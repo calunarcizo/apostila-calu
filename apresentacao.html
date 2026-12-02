@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+.backlink{display:inline-flex;align-items:center;gap:6px;font:600 .9rem Inter,system-ui,sans-serif;text-decoration:none;color:var(--accent);justify-self:start}
+</style>
+<title>Apresentação pessoal · Speaking</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column; a sticky score strip; each exercise is a numbered step (the order is the learning sequence: controlled to free) */
+:root {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --ink: #142233;
+  --muted: #586779;
+  --line: #d3dbe4;
+  --accent: #1f5fa8;
+  --accent-ink: #ffffff;
+  --signal: #f2b632;
+  --good: #1d7a4c;
+  --good-bg: #e2f3ea;
+  --bad: #b3362b;
+  --bad-bg: #f8e4e1;
+  --soft: #e3ebf5;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1722; --surface: #172231; --ink: #e8eef5; --muted: #9aabbf; --line: #2a3a4e;
+  --accent: #6aa5ec; --accent-ink: #0b1420; --signal: #f2c051; --good: #5fcf94; --good-bg: #173527; --bad: #f08075; --bad-bg: #3a1f1d; --soft: #1e2d40;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1722; --surface: #172231; --ink: #e8eef5; --muted: #9aabbf; --line: #2a3a4e;
+  --accent: #6aa5ec; --accent-ink: #0b1420; --signal: #f2c051; --good: #5fcf94; --good-bg: #173527; --bad: #f08075; --bad-bg: #3a1f1d; --soft: #1e2d40;
+  color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 24px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.muted { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 14px; min-width: 0; }
+.scorebar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.scorebar .track { flex: 1 1 160px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.scorebar .fill { height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.scorebar span { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.step-head { display: flex; gap: 12px; align-items: baseline; }
+.step-num { font-family: var(--display); font-weight: 700; color: var(--accent); font-size: 1.4rem; min-width: 1.6em; }
+/* explanation */
+.rule { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.rule > div { background: var(--soft); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; min-width: 0; }
+.rule b { font-family: var(--mono); font-weight: 500; font-size: .92rem; }
+.ex { font-family: var(--mono); font-size: .88rem; }
+.callout { border-left: 4px solid var(--signal); padding: 8px 14px; background: var(--soft); border-radius: 0 10px 10px 0; }
+.pron { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pron div { border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; min-width: 0; }
+.pron .sound { display: block; font-family: var(--mono); font-size: 1.1rem; color: var(--accent); margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.pron small { display: block; color: var(--muted); font-size: .8rem; }
+/* items */
+.items { display: grid; gap: 12px; counter-reset: it; }
+.item { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.item:last-child { border-bottom: 0; padding-bottom: 0; }
+.prompt { font-size: 1.02rem; }
+.prompt .ctx { display: block; font-size: .8rem; color: var(--muted); }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.right { background: var(--good-bg); border-color: var(--good); color: var(--good); font-weight: 600; }
+.opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.opt:disabled { cursor: default; }
+.inline-input { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+input[type=text], textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-width: 0; }
+input[type=text] { flex: 1 1 200px; }
+input.right { border-color: var(--good); background: var(--good-bg); }
+.prompt.blanks { line-height: 2.4; }
+input.slot { width: 7.5em; flex: none; display: inline-block; margin: 0 4px; padding: 2px 6px; border: 0; border-bottom: 2px solid var(--muted); border-radius: 4px 4px 0 0; background: var(--soft); text-align: center; vertical-align: baseline; }
+input.slot.right { border-bottom-color: var(--good); background: var(--good-bg); }
+input.slot.wrong { border-bottom-color: var(--bad); background: var(--bad-bg); }
+input.wrong { border-color: var(--bad); background: var(--bad-bg); }
+textarea { width: 100%; min-height: 150px; resize: vertical; }
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.btn { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer; background: var(--accent); color: var(--accent-ink); }
+.btn.small { padding: 7px 12px; font-size: .9rem; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.fb { font-size: .9rem; }
+.fb.ok { color: var(--good); }
+.fb.no { color: var(--bad); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+/* word order */
+.bank, .built { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; padding: 6px; border-radius: 10px; }
+.built { border: 1px dashed var(--line); }
+.tile { font: inherit; font-family: var(--mono); font-size: .9rem; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+/* flashcards */
+.verbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.verb { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 4px; min-width: 0; }
+.verb label { font-family: var(--mono); font-size: .88rem; }
+.verb label small { color: var(--muted); font-family: var(--body); }
+.verb input { width: 100%; padding: 6px 8px; }
+.checklist { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.checklist li { display: flex; gap: 8px; align-items: flex-start; }
+.checklist input { margin-top: 5px; }
+.ai { white-space: pre-wrap; background: var(--soft); border-radius: 10px; padding: 12px 14px; font-size: .95rem; }
+.final { text-align: center; }
+.final .big { font-family: var(--display); font-size: 3rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.themes-box { display: grid; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: .9rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .scorebar .fill { transition: none; } }
+@media (max-width: 420px) { .pron { grid-template-columns: 1fr; } }
+.vars { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.vars li { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: .92rem; }
+.vtag { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+</style>
+<style>
+.combo { font-family: var(--display); font-weight: 700; color: var(--signal); font-size: .95rem; min-width: 5.5em; }
+.combo.pop { animation: pop .35s ease; }
+@keyframes pop { 50% { transform: scale(1.25); } }
+.blocks { display: grid; gap: 6px; }
+.blk { font: inherit; text-align: left; font-size: .92rem; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.blk b { display: block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.built.blocks { min-height: 60px; }
+.mail { white-space: pre-line; font-size: .92rem; background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 10px 14px; }
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.match .col { display: grid; gap: 6px; align-content: start; }
+.mt { font: inherit; font-size: .9rem; text-align: left; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
+.mt[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
+.mt.done { background: var(--good-bg); border-color: var(--good); color: var(--good); cursor: default; }
+.mt.shake { animation: shake .3s; border-color: var(--bad); }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.words { display: flex; flex-wrap: wrap; gap: 6px; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.checks li { display: flex; gap: 8px; align-items: baseline; font-size: .92rem; }
+.checks li::before { content: "○"; color: var(--muted); font-weight: 700; }
+.checks li.ok::before { content: "✓"; color: var(--good); }
+.checks li.ok { color: var(--good); }
+.wc { font-family: var(--mono); font-size: .85rem; }
+.medal { font-size: 3rem; line-height: 1; }
+@media (prefers-reduced-motion: reduce) { .combo.pop, .mt.shake { animation: none; } }
+@media (max-width: 420px) { .match { grid-template-columns: 1fr 1fr; gap: 6px; } .mt { font-size: .84rem; padding: 7px 8px; } }
+</style>
+
+<style>
+.say { font-family: var(--mono); color: var(--accent); }
+.model { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.model li { display: flex; gap: 10px; align-items: baseline; background: var(--soft); border-radius: 10px; padding: 8px 12px; }
+.model li span { flex: 1; min-width: 0; }
+.model li small { display: block; color: var(--muted); font-family: var(--mono); font-size: .8rem; }
+.play { font: inherit; font-size: .82rem; font-weight: 600; flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--accent); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.stage { font-family: var(--display); font-size: 1.05rem; color: var(--accent); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; padding-top: 6px; border-top: 3px solid var(--accent); }
+.stage small { font-family: var(--body); font-size: .8rem; color: var(--muted); }
+.map { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.map li { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.map li b { font-family: var(--display); color: var(--accent); }
+.map li small { color: var(--muted); font-size: .8rem; text-align: right; }
+.map li.ok { border-color: var(--good); background: var(--good-bg); }
+.map li.ok small { color: var(--good); }
+.timer { font-family: var(--mono); font-size: 2rem; color: var(--accent); }
+.warn { border-left: 4px solid var(--bad); background: var(--bad-bg); padding: 8px 14px; border-radius: 0 10px 10px 0; font-size: .9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="backlink" href="index.html">← Voltar à trilha</a>
+  <header style="display:grid;gap:8px">
+    <span class="eyebrow">Teacher Calú Narcizo · Speaking · Trilha da apresentação</span>
+    <h1>Apresentação pessoal</h1>
+    <p class="muted">Do "oi, meu nome é…" de 30 segundos até uma apresentação de 2 a 3 minutos numa reunião, sem ler. São 6 etapas: cada uma acrescenta um bloco ao texto e treina a gramática desse bloco. Faça uma etapa por vez.</p>
+  </header>
+
+  <div class="scorebar" aria-live="polite">
+    <div class="track"><div class="fill" id="scoreFill"></div></div>
+    <span id="scoreText">0 pontos</span><span class="combo" id="combo"></span>
+    <button class="btn ghost small" id="resetAll">Recomeçar</button>
+  </div>
+  <div class="warn" id="noVoice" hidden>Não encontrei voz em inglês americano neste aparelho, então o áudio não vai tocar. Os jogos funcionam do mesmo jeito.</div>
+
+  <section class="card">
+    <div class="step-head"><span class="step-num">0</span><h2>A trilha</h2></div>
+    <ul class="map" id="map"></ul>
+    <p class="callout"><strong>Pontos:</strong> acerto de primeira vale 10, de segunda vale 5. Acertos seguidos viram combo. Uma etapa fica verde quando você acerta 60% dela. Toque em <b>Ouvir</b> para escutar as frases com voz americana e repetir junto.</p>
+    <p class="small muted" style="font-size:.88rem">Como se fala: MAIÚSCULA = sílaba forte, <span class="say">ã</span> = som fraco.</p>
+  </section>
+
+  <!-- ETAPA 1 -->
+  <div class="stage" id="st1">Etapa 1 · Quem sou eu <small>30 segundos · to be, a / an, números, alfabeto</small></div>
+  <section class="card">
+    <div class="step-head"><span class="step-num">1</span><h2>Ouça o modelo</h2></div>
+    <p class="muted">Uma apresentação curta, do jeito que se fala numa reunião online. Ouça, repita junto e depois troque pelos seus dados.</p>
+    <ul class="model" id="m1"></ul>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">2</span><h2>Monte a apresentação</h2></div>
+    <p class="muted">Toque nas frases na ordem certa. Para tirar uma frase, toque nela de novo.</p>
+    <div class="built blocks" id="o1built" aria-label="Sua apresentação"></div>
+    <div class="blocks" id="o1bank"></div>
+    <div class="row"><span class="fb" id="o1fb"></span><button class="btn small" id="o1btn">Conferir</button></div>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">3</span><h2>a ou an?</h2></div>
+    <p class="muted">Quem manda é o som da palavra logo depois: <b>a</b> antes de som de consoante, <b>an</b> antes de som de vogal.</p>
+    <div class="items" id="g_aan"></div>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">4</span><h2>A característica vem antes</h2></div>
+    <p class="muted">Em português: diretor audiovisual. Em inglês: audiovisual director. Uma palavra por linha.</p>
+    <div class="items" id="g_adj"></div>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">5</span><h2>Caça ao erro</h2></div>
+    <p class="muted">Erros de primeiras versões reais. Toque na palavra que está errada.</p>
+    <div class="items" id="g_find"></div>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">6</span><h2>-teen ou -ty?</h2></div>
+    <p class="muted">Toque em Ouvir e escolha o número. thirTEEN tem força no fim; THIRty, no começo.</p>
+    <div class="items" id="g_num"></div>
+  </section>
+
+  <!-- ETAPA 2 -->
+  <div class="stage" id="st2">Etapa 2 · O que eu faço <small>1 minuto · presente simples</small></div>
+  <section class="card">
+    <div class="step-head"><span class="step-num">7</span><h2>Ouça o bloco novo</h2></div>
+    <p class="muted">Este bloco entra depois do cargo. Exemplo de terceiro setor: troque pela sua organização.</p>
+    <ul class="model" id="m2"></ul>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">8</span><h2>I work ou it works?</h2></div>
+    <p class="muted">Com he, she, it, the company e the foundation, o verbo ganha -s. Uma palavra por linha.</p>
+    <div class="items" id="g_s"></div>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">9</span><h2>Negativa e pergunta</h2></div>
+    <p class="muted">do / does, don't / doesn't. Uma palavra por linha.</p>
+    <div class="items" id="g_neg"></div>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">10</span><h2>Ligue as palavras do trabalho</h2></div>
+    <p class="muted">Toque numa palavra em inglês e depois no significado.</p>
+    <div class="match"><div class="col" id="v1en"></div><div class="col" id="v1pt"></div></div>
+    <span class="fb" id="v1fb"></span>
+  </section>
+
+  <!-- ETAPA 3 -->
+  <div class="stage" id="st3">Etapa 3 · Como a gente trabalha <small>1 minuto e meio · first, then · because, but, so</small></div>
+  <section class="card">
+    <div class="step-head"><span class="step-num">11</span><h2>Os 4 passos</h2></div>
+    <p class="muted">Monte o processo na ordem certa. Depois ouça e fale sem olhar.</p>
+    <div class="built blocks" id="o2built" aria-label="O processo"></div>
+    <div class="blocks" id="o2bank"></div>
+    <div class="row"><span class="fb" id="o2fb"></span><button class="btn small" id="o2btn">Conferir</button></div>
+    <ul class="model" id="m3"></ul>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">12</span><h2>because, but ou so?</h2></div>
+    <p class="muted">because = porque · but = mas · so = então</p>
+    <div class="items" id="g_conn"></div>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">13</span><h2>can, need, want</h2></div>
+    <p class="muted">Uma palavra por linha.</p>
+    <div class="items" id="g_can"></div>
+  </section>
+
+  <!-- ETAPA 4 -->
+  <div class="stage" id="st4">Etapa 4 · Minha trajetória <small>2 minutos · passado simples, planos, números grandes</small></div>
+  <section class="card">
+    <div class="step-head"><span class="step-num">14</span><h2>Ouça o bloco novo</h2></div>
+    <ul class="model" id="m4"></ul>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">15</span><h2>Conte o que aconteceu</h2></div>
+    <p class="muted">Verbo no passado. Regular ganha -ed; was, became, went e got são irregulares. Uma palavra por linha.</p>
+    <div class="items" id="g_past"></div>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">16</span><h2>O som do -ed</h2></div>
+    <p class="muted">T depois de som surdo (worked), D depois de som sonoro (approved), ID só depois de T ou D (started). Ouça e escolha.</p>
+    <div class="items" id="g_ed"></div>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">17</span><h2>Planos e números grandes</h2></div>
+    <p class="muted">Uma palavra por linha. Em inglês, a vírgula separa milhar (50,000).</p>
+    <div class="items" id="g_plan"></div>
+  </section>
+
+  <!-- ETAPA 5 -->
+  <div class="stage" id="st5">Etapa 5 · Perguntas da reunião <small>responder e não travar</small></div>
+  <section class="card">
+    <div class="step-head"><span class="step-num">18</span><h2>Pergunta e resposta</h2></div>
+    <p class="muted">Toque numa pergunta e depois na resposta que combina.</p>
+    <div class="match"><div class="col" id="v2en"></div><div class="col" id="v2pt"></div></div>
+    <span class="fb" id="v2fb"></span>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">19</span><h2>Frases de sobrevivência</h2></div>
+    <p class="muted">Para usar quando não entender, em vez de ficar em silêncio. Uma palavra por linha.</p>
+    <div class="items" id="g_surv"></div>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">20</span><h2>O que você diz?</h2></div>
+    <p class="muted">Escolha a melhor reação para cada situação da reunião.</p>
+    <div class="items" id="g_sit"></div>
+  </section>
+
+  <!-- ETAPA 6 -->
+  <div class="stage" id="st6">Etapa 6 · Apresentação final <small>2 a 3 minutos, sem ler</small></div>
+  <section class="card">
+    <div class="step-head"><span class="step-num">21</span><h2>Agora é a sua apresentação</h2></div>
+    <p>Escreva a sua, juntando as etapas 1 a 4. A lista abaixo vai se marcando enquanto você escreve.</p>
+    <p class="small muted" style="font-size:.88rem"><i>Frases de apoio: Hi, good evening. Thank you for this meeting. · My name is… · I'm … years old. · I'm a / an… at… · I work with… · First, we… Then… · I started as… Then I became… · In the future, I want to… · Thank you for your time. Do you have any questions?</i></p>
+    <textarea id="mine" placeholder="Hi, good evening. Thank you for this meeting.&#10;My name is…" aria-label="Sua apresentação"></textarea>
+    <div class="row"><span class="wc" id="wc">0 palavras</span><span><button class="btn ghost small" id="hear">Ouvir a minha</button> <button class="btn ghost small" id="copy">Copiar</button></span></div>
+    <ul class="checks" id="checks"></ul>
+  </section>
+  <section class="card">
+    <div class="step-head"><span class="step-num">22</span><h2>Fale sem ler</h2></div>
+    <p>Esconda o texto, deixe só as palavras-chave e fale em voz alta. Grave com o celular e mande para Calú.</p>
+    <div class="row"><span class="timer" id="clock">0:00</span><span><button class="btn small" id="go">Começar</button> <button class="btn ghost small" id="hide">Esconder o texto</button></span></div>
+    <p class="fb" id="clockfb">Meta da etapa 1: 30 segundos. Meta final: 2 a 3 minutos.</p>
+    <p class="small muted" id="best" style="font-size:.88rem"></p>
+  </section>
+
+  <section class="card final" id="final">
+    <span class="medal" id="medal">🎤</span>
+    <p class="big" id="finalPct">0%</p>
+    <p id="finalMsg" class="muted">Faça os jogos para ver o seu resultado.</p>
+  </section>
+  <p class="muted" style="font-size:.85rem">Seu progresso e o seu texto ficam salvos neste navegador.</p>
+</div>
+
+<script>
+const KEY = "calu-ap-trilha";
+const $ = id => document.getElementById(id);
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const norm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/[.?!,]+$/g, "").replace(/\s+/g, " ").trim();
+let results = {}, combo = 0, saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
+results = saved.results || {};
+
+// ---------- voz americana (igual ao Listening)
+const VPREF = [/Samantha/i, /Google US English/i, /(Ava|Aria|Jenny|Emma|Andrew|Brian|Guy|Michelle).*(Natural|Online|Premium|Enhanced)/i, /(Ava|Allison|Susan|Tom|Alex|Nicky|Evan|Zoe)/i, /Microsoft (Zira|David|Mark)/i];
+const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+function bestVoice() { if (!("speechSynthesis" in window)) return null; const all = speechSynthesis.getVoices(), us = all.filter(isUS);
+  for (const r of VPREF) { const v = us.find(x => r.test(x.name)); if (v) return v; } return us[0] || null; }
+let VOICE_READY = !("speechSynthesis" in window) || speechSynthesis.getVoices().length > 0;
+if (!VOICE_READY) { speechSynthesis.addEventListener("voiceschanged", () => { VOICE_READY = true; }); speechSynthesis.getVoices(); setTimeout(() => { VOICE_READY = true; }, 2000); }
+function say(text, rate) {
+  const fail = () => { $("noVoice").hidden = false; };
+  if (!("speechSynthesis" in window)) return fail();
+  const go = () => { const v = bestVoice(); if (!v) return fail(); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang || "en-US"; u.rate = rate || 0.9; speechSynthesis.speak(u); };
+  if (VOICE_READY || speechSynthesis.getVoices().length) go(); else { let done = false; const once = () => { if (!done) { done = true; go(); } }; speechSynthesis.addEventListener("voiceschanged", once, { once: true }); setTimeout(once, 1200); }
+}
+function playBtn(text, label, rate) { const b = el("button", "play", label || "▶ Ouvir"); b.type = "button"; b.onclick = () => say(text, rate); return b; }
+function model(id, lines) {
+  const ul = $(id); ul.textContent = "";
+  lines.forEach(([en, how]) => { const li = el("li"); const s = el("span", null, en); if (how) s.append(el("small", null, how)); li.append(s, playBtn(en), playBtn(en, "devagar", 0.65)); ul.appendChild(li); });
+}
+
+// ---------- dados
+const M1 = [
+  ["Hi, good evening. Thank you for this meeting.", "rái, gud ÍVnin. THÊNK iu fór dis MÍrin."],
+  ["My name is Bruna Maciel. It's B-R-U-N-A, M-A-C-I-E-L.", "Soletrar o nome evita erro no e-mail e no crachá."],
+  ["I'm 32 years old.", "THÃRri TÚ ÍÃRZ ÔULD"],
+  ["I'm from Cuiabá, in Mato Grosso, Brazil. I live in Cuiabá.", null],
+  ["I'm a journalist and an audiovisual director.", "DJÃRnãlist · ódiouVÍjuãl dãRÉKtãr"],
+  ["I'm a project manager at the Amaggi Foundation.", "PRÁdjékt MÉnãdjãr · faunDÊIchãn"],
+  ["Nice to meet you.", "nais tu MÍtiu"]
+];
+const O1 = [["Abertura", "Hi, good evening. Thank you for this meeting."], ["Nome", "My name is Bruna Maciel. It's B-R-U-N-A."], ["Idade", "I'm 32 years old."], ["De onde vem", "I'm from Cuiabá, in Mato Grosso, Brazil."], ["Formação", "I'm a journalist and an audiovisual director."], ["Cargo", "I'm a project manager at the Amaggi Foundation."], ["Fechamento", "Nice to meet you."]];
+const AAN = [["I'm ___ journalist.", 0, "journalist começa com som de consoante (dj): a journalist."],
+  ["I'm ___ audiovisual director.", 1, "Quem manda é audiovisual, que começa com som de vogal: an audiovisual director."],
+  ["I'm ___ director.", 0, "director começa com som de consoante: a director. \"an director\" é o erro mais comum."],
+  ["I'm ___ engineer.", 1, "engineer começa com som de vogal: an engineer."],
+  ["It's ___ private company.", 0, "private começa com som de consoante: a private company."],
+  ["I'm ___ English student.", 1, "English começa com som de vogal: an English student."],
+  ["It's ___ university in São Paulo.", 0, "university começa com som de \"iu\", que é consoante: a university."],
+  ["I have ___ hour for lunch.", 1, "O h de hour não se fala (AUãr): an hour."]];
+const ADJ = [["director audiovisual → I'm an ___.", ["audiovisual director"], "A característica (audiovisual) vem antes."],
+  ["manager of projects → I'm a ___.", ["project manager"], "Em inglês: project manager, sem of e sem plural."],
+  ["foundation private → It's a ___.", ["private foundation"], "private vem antes de foundation."],
+  ["company multinational → It's a ___.", ["multinational company"], "multinational vem antes."],
+  ["meeting online → Thank you for this ___.", ["online meeting"], "online meeting: a característica vem antes."]];
+const FIND = [["Hi good evening thank you for this meeting.", 4, "thank → Thank. Começa outra frase: Hi, good evening. Thank you for this meeting."],
+  ["I am an director.", 2, "an → a. director começa com som de consoante: a director."],
+  ["I'm a director audio-visual.", 3, "A ordem: audiovisual director. A característica vem antes."],
+  ["Thanks you for your time.", 0, "Thanks → Thank. Ou Thank you, ou só Thanks."],
+  ["I have 32 years old.", 1, "have → am. Idade é com to be: I'm 32 years old."],
+  ["I am live in Cuiabá.", 1, "Tire o am: I live in Cuiabá. Ação é verbo, sem am."],
+  ["My name are Bruna.", 2, "are → is. My name is…"],
+  ["Nice to meet your.", 3, "your → you. Nice to meet you."]];
+const NUM = [[13, 30], [14, 40], [50, 15], [16, 60], [80, 18]];
+const NUMW = { 13: "thirteen", 30: "thirty", 14: "fourteen", 40: "forty", 15: "fifteen", 50: "fifty", 16: "sixteen", 60: "sixty", 18: "eighteen", 80: "eighty" };
+const M2 = [["I work at the Amaggi Foundation. It's a private foundation linked to an agribusiness company.", null],
+  ["I coordinate communities and territories.", "kouÓRdinêit"], ["I work with family farming communities and community leaders.", null],
+  ["I connect the company and the communities.", null], ["The foundation works in the territories where the company operates.", "Atenção ao -s: works, operates"]];
+const SFORM = [["I ___ at a foundation. (work)", ["work"], "I: o verbo fica sem -s."],
+  ["The company ___ in Brazil and Chile. (work)", ["works"], "The company = it: works."],
+  ["I ___ a team of five people. (coordinate)", ["coordinate"], "I: sem -s."],
+  ["The foundation ___ projects in the communities. (support)", ["supports"], "The foundation = it: supports."],
+  ["My manager ___ the budget. (plan)", ["plans"], "My manager = he ou she: plans."],
+  ["She ___ two languages. (speak)", ["speaks"], "She: speaks."]];
+const NEG = [["I ___ in São Paulo. (não trabalho)", ["don't work", "do not work"], "Com I, a negativa é don't + verbo."],
+  ["The community ___ a tractor. It needs chairs. (não precisa)", ["doesn't need", "does not need"], "Com it, doesn't + verbo sem -s: doesn't need."],
+  ["___? (O que você faz?)", ["what do you do"], "What do you do? é a pergunta mais comum numa reunião."],
+  ["Where ___ the foundation ___? (Onde a fundação trabalha?)", ["does work"], "Com it, a pergunta usa does, e o verbo perde o -s: Where does the foundation work?"],
+  ["___ work with clients? Yes, I do. (Você trabalha…?)", ["do you"], "Pergunta com you: Do you work…?"]];
+const VOC = [["foundation", "fundação"], ["agribusiness", "agronegócio"], ["family farming", "agricultura familiar"], ["funder", "financiador"], ["board", "conselho"], ["call for proposals", "edital"], ["funding", "recurso (dinheiro)"]];
+const O2 = [["Passo 1", "First, we get the community's authorization."], ["Passo 2", "Then, we listen to the community and identify their needs."], ["Passo 3", "After that, I create an action plan."], ["Passo 4", "Finally, we transfer the funds and follow the project."]];
+const CONN = [["We listen first ___ every community is different.", 0, "Dá o motivo: because."],
+  ["The community needs chairs, ___ the company offers a tractor.", 1, "Contraste entre as duas ideias: but."],
+  ["Trust is important, ___ we visit the communities often.", 2, "Consequência: so."],
+  ["The calls for proposals are difficult, ___ we help the leaders.", 2, "Consequência: so."],
+  ["I understand English, ___ I'm afraid to speak.", 1, "Contraste: but."]];
+const CAN = [["We ___ change the methodology. (podemos)", ["can"], "can + verbo, sem to."],
+  ["The community ___ chairs. (precisa)", ["needs"], "The community = it: needs."],
+  ["I ___ speak in meetings. (quero)", ["want to"], "want to + verbo: I want to speak."],
+  ["I ___ understand everything, but I can ask. (não consigo)", ["can't", "cannot", "can not"], "Negativa de can: can't."]];
+const M4 = [["I studied journalism. I started as a communications analyst.", "STÃdid · STÁRrid"], ["Then I became a project manager at the Amaggi Foundation.", null],
+  ["The foundation works with socio-productive inclusion and employability.", null], ["Last year, we helped approve a law.", "RÉLPT"],
+  ["In the future, I want to open a communications consultancy for the third sector.", null]];
+const PAST = [["I ___ journalism. (study)", ["studied"], "study → studied: consoante + y vira -ied."],
+  ["I ___ as an analyst. (start)", ["started"], "Regular: started."],
+  ["Last year, we ___ approve a law. (help)", ["helped"], "Regular: helped."],
+  ["The board ___ the project. (approve)", ["approved"], "Terminou em -e: só ganha -d."],
+  ["I ___ a journalist in 2015. (be)", ["was"], "be no passado com I: was."],
+  ["Then I ___ a project manager. (become)", ["became"], "Irregular: become → became."],
+  ["I ___ to the communities last week. (go)", ["went"], "Irregular: go → went."],
+  ["We ___ the funds in March. (get)", ["got"], "Irregular: get → got."]];
+const ED = [["worked", 0], ["approved", 1], ["started", 2], ["helped", 0], ["studied", 1], ["coordinated", 2]];
+const EDO = ["som de T", "som de D", "som de ID"];
+const PLAN = [["In the future, I ___ open a consultancy. (quero)", ["want to"], "want to + verbo."],
+  ["I ___ English every week. (planejo estudar)", ["plan to study"], "plan to + verbo: I plan to study."],
+  ["50,000 reais → ___ reais", ["fifty thousand"], "50 mil = fifty thousand. Thousand fica sem -s."],
+  ["120 communities → ___ communities", ["one hundred twenty", "one hundred and twenty", "a hundred twenty", "a hundred and twenty"], "one hundred twenty (EUA) ou one hundred and twenty (Reino Unido)."],
+  ["2,500 families → ___ families", ["two thousand five hundred"], "two thousand five hundred: sem -s em thousand e hundred."],
+  ["1,000,000 reais → ___ reais", ["one million", "a million"], "one million (ou a million)."]];
+const QA = [["What do you do?", "I coordinate projects at a private foundation."], ["How many communities do you work with?", "We work with 40 communities."], ["How do you measure impact?", "We visit the communities, and they report with videos."], ["What is your biggest challenge?", "Trust. Every community is different."]];
+const SURV = [["Could you ___ that, please?", ["repeat"], "Could you repeat that, please?"],
+  ["Could you speak more ___, please?", ["slowly"], "slowly: mais devagar."],
+  ["What do you ___ by \"governance\"?", ["mean"], "What do you mean by…? = o que você quer dizer com…?"],
+  ["Let ___. (deixa eu pensar)", ["me think"], "Let me think… ganha tempo sem ficar em silêncio."],
+  ["Sorry, I ___. (não entendi)", ["didn't understand", "did not understand"], "didn't + verbo na forma normal."],
+  ["How do you ___ \"edital\" in English?", ["say"], "How do you say ___ in English?"]];
+const SIT = [["A pessoa falou rápido e você não entendeu nada.", ["Yes, yes.", "Sorry, could you repeat that, please?", "I don't speak English."], 1, "Pedir para repetir é educado e mostra que você está prestando atenção."],
+  ["Perguntaram algo difícil e você precisa de alguns segundos.", ["That's a good question. Let me think…", "…", "Next question, please."], 0, "Ganhe tempo com uma frase pronta em vez de ficar em silêncio."],
+  ["Apareceu uma palavra que você não conhece: \"accountability\".", ["Ok.", "What do you mean by accountability?", "Accountability is bad."], 1, "What do you mean by…? pede explicação sem constrangimento."],
+  ["Você precisa da palavra \"edital\" e não lembra.", ["How do you say \"edital\" in English?", "Edital, you know?", "I forgot English."], 0, "Pergunte: How do you say ___ in English? Todo mundo entende."],
+  ["A reunião está acabando.", ["Bye.", "Thank you. It was great to meet you.", "Finish."], 1, "Feche com gentileza: Thank you. It was great to meet you."]];
+
+const STAGES = [
+  { n: 1, name: "Quem sou eu", ids: () => ["o1", ...AAN.map((_, i) => "aan-" + i), ...ADJ.map((_, i) => "adj-" + i), ...FIND.map((_, i) => "find-" + i), ...NUM.map((_, i) => "num-" + i)] },
+  { n: 2, name: "O que eu faço", ids: () => [...SFORM.map((_, i) => "s-" + i), ...NEG.map((_, i) => "neg-" + i), ...VOC.map((_, i) => "v1-" + i)] },
+  { n: 3, name: "Como a gente trabalha", ids: () => ["o2", ...CONN.map((_, i) => "conn-" + i), ...CAN.map((_, i) => "can-" + i)] },
+  { n: 4, name: "Minha trajetória", ids: () => [...PAST.map((_, i) => "past-" + i), ...ED.map((_, i) => "ed-" + i), ...PLAN.map((_, i) => "plan-" + i)] },
+  { n: 5, name: "Perguntas da reunião", ids: () => [...QA.map((_, i) => "v2-" + i), ...SURV.map((_, i) => "surv-" + i), ...SIT.map((_, i) => "sit-" + i)] },
+  { n: 6, name: "Apresentação final", ids: () => [] }
+];
+const TOTAL = STAGES.reduce((a, s) => a + s.ids().length, 0);
+
+// ---------- pontos
+const ptsOf = () => Object.values(results).reduce((a, v) => a + (v === 2 ? 10 : v === 1 ? 5 : 0), 0);
+function persist() {
+  const right = Object.values(results).filter(v => v > 0).length;
+  try { localStorage.setItem(KEY, JSON.stringify({ results, right, total: TOTAL, answered: Object.keys(results).length, pts: ptsOf(), mine: $("mine").value, best: saved.best || 0, t: Date.now() })); } catch {}
+  try { const d = new Date().toLocaleDateString("sv"); const days = JSON.parse(localStorage.getItem("calu-days") || "[]"); if (!days.includes(d)) { days.push(d); localStorage.setItem("calu-days", JSON.stringify(days.slice(-400))); } } catch {}
+  updateScore();
+}
+function updateScore() {
+  const done = Object.keys(results).length, right = Object.values(results).filter(v => v > 0).length, pts = ptsOf();
+  $("scoreText").textContent = `${pts} pontos · ${done} de ${TOTAL}`;
+  $("scoreFill").style.width = (done / TOTAL * 100) + "%";
+  $("map").innerHTML = STAGES.map(s => { const ids = s.ids();
+    if (!ids.length) { const ok = (saved.best || 0) >= 120; return `<li class="${ok ? "ok" : ""}"><b>${s.n}</b><a href="#st${s.n}">${s.name}</a><small>${ok ? "✓ 2 min sem ler" : "fale 2 a 3 min"}</small></li>`; }
+    const r = ids.filter(i => results[i] > 0).length, ok = r / ids.length >= 0.6;
+    return `<li class="${ok ? "ok" : ""}"><b>${s.n}</b><a href="#st${s.n}">${s.name}</a><small>${ok ? "✓ " : ""}${r} de ${ids.length}</small></li>`; }).join("");
+  const pct = Math.round(right / TOTAL * 100);
+  $("finalPct").textContent = pct + "%";
+  $("medal").textContent = done < TOTAL ? "🎤" : pct >= 90 ? "🥇" : pct >= 75 ? "🥈" : pct >= 60 ? "🥉" : "📝";
+  $("finalMsg").textContent = done < TOTAL ? `Faltam ${TOTAL - done} desafios para o resultado final.` :
+    pct >= 90 ? `Apresentação de ouro: ${pts} pontos. Agora grave a sua sem ler e mande para Calú.` :
+    pct >= 60 ? `Bom trabalho: ${pts} pontos. Volte às etapas em que errou e tente bater o seu recorde.` :
+    `Você terminou com ${pts} pontos. Toque em Recomeçar e jogue de novo: na segunda vez fica bem mais fácil.`;
+}
+function hit(id, ok) {
+  if (!(id in results)) { if (ok) { results[id] = 2; combo++; } else { results[id] = 0; combo = 0; } }
+  else if (results[id] === 0 && ok) results[id] = 1;
+  else if (!ok) combo = 0;
+  const c = $("combo"); c.textContent = combo >= 3 ? `🔥 ${combo} seguidos` : ""; c.classList.remove("pop"); void c.offsetWidth; if (combo >= 3) c.classList.add("pop");
+  persist();
+}
+const shuffle = (a, seed) => { const b = a.slice(); let h = seed || 7; for (let i = b.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) % 2147483648; const j = h % (i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+// ---------- montar na ordem
+function order(prefix, data, okMsg, seed) {
+  const bank = $(prefix + "bank"), built = $(prefix + "built"), btn = $(prefix + "btn"), fb = $(prefix + "fb"); bank.textContent = ""; built.textContent = ""; fb.textContent = "";
+  shuffle(data.map((b, i) => i), seed).forEach(i => { const t = el("button", "blk"); t.type = "button"; t.dataset.i = i; t.textContent = data[i][1];
+    t.onclick = () => { (t.parentElement === bank ? built : bank).appendChild(t); btn.disabled = bank.children.length > 0; }; bank.appendChild(t); });
+  btn.disabled = true;
+  btn.onclick = () => { const o = [...built.children].map(t => +t.dataset.i); const k = o.findIndex((v, i) => v !== i);
+    if (k < 0) { fb.className = "fb ok"; fb.textContent = okMsg; [...built.children].forEach((t, i) => { if (!t.querySelector("b")) t.prepend(el("b", null, (i + 1) + ". " + data[i][0])); }); hit(prefix, true); }
+    else { fb.className = "fb no"; fb.textContent = `${k ? "Até a frase " + k + " está certo. " : ""}Na posição ${k + 1} vem: ${data[k][0]}. Toque para trocar e confira de novo.`; hit(prefix, false); } };
+}
+// ---------- múltipla escolha
+function mc(box, prefix, list, render) {
+  box.textContent = "";
+  list.forEach((it, i) => { const { head, opts, ans, why, after } = render(it, i); const id = prefix + i;
+    const item = el("div", "item"); item.appendChild(head); const row = el("div", "opts"), fb = el("span", "fb");
+    opts.forEach((o, k) => { const b = el("button", "opt", o); b.type = "button";
+      b.onclick = () => { row.querySelectorAll("button").forEach(x => x.classList.remove("right", "wrong"));
+        if (k === ans) { b.classList.add("right"); fb.className = "fb ok"; fb.textContent = "Isso. " + why; row.dataset.solved = "1"; hit(id, true); if (after) after(); }
+        else { b.classList.add("wrong"); fb.className = "fb no"; fb.textContent = row.dataset.solved ? "Essa não é a melhor." : "Ainda não. Tente de novo."; if (!row.dataset.solved) hit(id, false); } };
+      row.appendChild(b); });
+    item.append(row, fb); box.appendChild(item); });
+}
+// ---------- lacunas: um campo por palavra
+function typed(box, prefix, list) {
+  box.textContent = "";
+  list.forEach(([q, ans, why], i) => {
+    const item = el("div", "item"), p = el("p", "prompt blanks"), fb = el("span", "fb");
+    const parts = q.split("___"), gaps = parts.length - 1, words = ans[0].split(" ");
+    const per = gaps === 1 ? [words.length] : words.map(() => 1); const slots = [];
+    parts.forEach((txt, g) => { p.append(document.createTextNode(txt)); if (g < gaps) for (let k = 0; k < per[g]; k++) { const x = el("input", "slot"); x.type = "text"; x.autocomplete = "off"; x.spellcheck = false; x.setAttribute("autocapitalize", "off"); x.setAttribute("aria-label", "Palavra " + (slots.length + 1)); slots.push(x); p.append(x); } });
+    const btn = el("button", "btn small", "Conferir"); btn.type = "button"; let miss = 0, solved = false;
+    const check = () => { const v = norm(slots.map(s => s.value.trim()).filter(Boolean).join(" ")); if (!v) return;
+      const ok = ans.map(norm).includes(v); slots.forEach(s => { s.classList.toggle("right", ok); s.classList.toggle("wrong", !ok); });
+      if (ok) { fb.className = "fb ok"; fb.textContent = "Isso. " + why; solved = true; hit(prefix + i, true); fb.append(" ", playBtn(fullSentence(q, v))); }
+      else { miss++; fb.className = "fb no"; fb.textContent = (miss > 1 ? "Resposta: " + ans[0] + ". " : "Ainda não. ") + why; if (!solved) hit(prefix + i, false); } };
+    btn.onclick = check; slots.forEach(s => s.addEventListener("keydown", e => { if (e.key === "Enter") check(); }));
+    const wrap = el("div", "inline-input"); wrap.append(btn); item.append(p, wrap, fb); box.appendChild(item);
+  });
+}
+function fullSentence(q, v) { const w = v.split(" "); const parts = q.replace(/\s*\([^)]*\)\s*$/, "").replace(/^.*→\s*/, "").split("___");
+  if (parts.length === 2) return parts[0] + v + parts[1]; return parts.map((t, i) => t + (w[i] || "")).join(""); }
+// ---------- caça ao erro
+function find(box) {
+  box.textContent = "";
+  FIND.forEach(([s, wi, why], i) => { const item = el("div", "item"), row = el("div", "words"), fb = el("span", "fb");
+    s.split(" ").forEach((w, k) => { const b = el("button", "opt", w); b.type = "button";
+      b.onclick = () => { row.querySelectorAll("button").forEach(x => x.classList.remove("right", "wrong"));
+        if (k === wi) { b.classList.add("right"); fb.className = "fb ok"; fb.textContent = why; row.dataset.solved = "1"; hit("find-" + i, true); }
+        else { b.classList.add("wrong"); fb.className = "fb no"; fb.textContent = `“${w.replace(/[.,]$/, "")}” está certa. O erro está ${k < wi ? "depois" : "antes"} dela.`; if (!row.dataset.solved) hit("find-" + i, false); } };
+      row.appendChild(b); });
+    item.append(row, fb); box.appendChild(item); });
+}
+// ---------- ligar
+function match(prefix, data, doneMsg, seed) {
+  const en = $(prefix + "en"), pt = $(prefix + "pt"), fb = $(prefix + "fb"); en.textContent = ""; pt.textContent = ""; fb.textContent = ""; let sel = null; const missed = {};
+  data.forEach(([e], i) => { const b = el("button", "mt", e); b.type = "button"; b.dataset.i = i; b.setAttribute("aria-pressed", "false"); en.appendChild(b);
+    b.onclick = () => { if (b.classList.contains("done")) return; en.querySelectorAll(".mt").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); sel = i; say(e); }; });
+  shuffle(data.map((v, i) => i), seed).forEach(i => { const b = el("button", "mt", data[i][1]); b.type = "button"; pt.appendChild(b);
+    b.onclick = () => { if (b.classList.contains("done")) return;
+      if (sel == null) { fb.className = "fb"; fb.textContent = "Primeiro toque num item da esquerda."; return; }
+      const e = en.querySelector(`[data-i="${sel}"]`);
+      if (sel === i) { b.classList.add("done"); e.classList.add("done"); e.setAttribute("aria-pressed", "false"); fb.className = "fb ok"; fb.textContent = `Isso: ${data[i][0]} → ${data[i][1]}`; hit(prefix + "-" + i, true); sel = null;
+        if (!en.querySelector(".mt:not(.done)")) fb.textContent = doneMsg; }
+      else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); fb.className = "fb no"; fb.textContent = "Não combina. Tente outra."; if (!missed[sel]) { missed[sel] = 1; hit(prefix + "-" + sel, false); } } }; });
+}
+// ---------- etapa 6: texto livre e cronômetro
+const CHECKS = [
+  ["Abertura (Hi / Good evening / Thank you for…)", t => /\b(hi|hello|good (morning|afternoon|evening))\b/i.test(t)],
+  ["Nome com My name is… ou I'm…", t => /my name is \w+|\bi'?m [A-Z][a-z]+/i.test(t)],
+  ["Idade com I'm … years old (não I have)", t => /\b(i'?m|i am) \w+(-\w+)? years old/i.test(t) && !/\bi have \w+ years/i.test(t)],
+  ["a / an certo antes da profissão", t => /\b(a|an) \w+/i.test(t) && !/\ba [aeiou]\w+/i.test(t.replace(/\ba (uni|use|eu|one)\w*/gi, "")) && !/\ban [bcdfgjklmnpqrstvwxyz]\w+/i.test(t.replace(/\ban (hour|honest|honor)\w*/gi, ""))],
+  ["Sem to be + verbo de ação (I am work)", t => t.trim().length > 40 && !/\b(i am|i'm|we are|we're)\s+(work|live|coordinate|connect|help|support|study|manage|plan|do)\b/i.test(t)],
+  ["Um processo com first / then", t => /\bfirst\b/i.test(t) && /\b(then|after that|finally)\b/i.test(t)],
+  ["Trajetória no passado (started, became…)", t => /\b(started|became|worked|studied|was|helped|joined)\b/i.test(t)],
+  ["Plano: I want to / I plan to", t => /\bi (want|plan|hope|would like) to\b/i.test(t)],
+  ["Fechamento (Thank you / Nice to meet you)", t => /(thank you|nice to meet you|any questions)/i.test(t.slice(-120))]
+];
+function mine() { const t = $("mine").value; const n = t.trim().split(/\s+/).filter(Boolean).length;
+  $("wc").textContent = `${n} palavra${n === 1 ? "" : "s"} · cerca de ${Math.max(0, Math.round(n / 2.2))} segundos falando`;
+  $("checks").innerHTML = CHECKS.map(([lab, f]) => `<li class="${f(t) ? "ok" : ""}">${lab}</li>`).join(""); }
+$("mine").addEventListener("input", () => { mine(); persist(); });
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText($("mine").value); $("copy").textContent = "Copiado"; setTimeout(() => $("copy").textContent = "Copiar", 1500); } catch { $("mine").select(); } };
+$("hear").onclick = () => $("mine").value.trim() && say($("mine").value, 0.85);
+$("hide").onclick = () => { const h = $("mine").style.filter; $("mine").style.filter = h ? "" : "blur(6px)"; $("hide").textContent = h ? "Esconder o texto" : "Mostrar o texto"; };
+let tick = null, t0 = 0;
+const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+$("go").onclick = () => {
+  if (tick) { clearInterval(tick); tick = null; const s = Math.round((Date.now() - t0) / 1000); $("go").textContent = "Começar";
+    saved.best = Math.max(saved.best || 0, s); persist();
+    $("clockfb").className = "fb " + (s >= 30 ? "ok" : "no");
+    $("clockfb").textContent = s >= 180 ? `${fmt(s)}: passou de 3 minutos. Corte um pouco para caber na reunião.` : s >= 120 ? `${fmt(s)}: meta final cumprida! Agora grave e mande para Calú.` : s >= 30 ? `${fmt(s)}: etapa 1 cumprida. Continue acrescentando blocos até chegar a 2 minutos.` : `${fmt(s)}: quase lá. A meta da etapa 1 é 30 segundos.`;
+    $("best").textContent = `Seu recorde: ${fmt(saved.best)}`; return; }
+  t0 = Date.now(); $("go").textContent = "Parar"; $("clockfb").className = "fb"; $("clockfb").textContent = "Falando… toque em Parar quando terminar.";
+  tick = setInterval(() => { $("clock").textContent = fmt(Math.round((Date.now() - t0) / 1000)); }, 250);
+};
+
+function buildAll() {
+  model("m1", M1); model("m2", M2); model("m3", O2.map(o => [o[1], null])); model("m4", M4);
+  order("o1", O1, "Isso! Abertura, quem você é, o que você faz e fechamento: essa é a ordem de uma apresentação.", 11);
+  mc($("g_aan"), "aan-", AAN, ([q, ans, why]) => ({ head: el("p", "prompt", q), opts: ["a", "an"], ans, why }));
+  typed($("g_adj"), "adj-", ADJ);
+  find($("g_find"));
+  mc($("g_num"), "num-", NUM, (pair, i) => { const target = pair[0]; const opts = shuffle(pair, i + 3).map(String); const head = el("p", "prompt"); head.append("Número " + (i + 1) + " ", playBtn(NUMW[target]), playBtn(NUMW[target], "devagar", 0.6));
+    return { head, opts, ans: opts.indexOf(String(target)), why: `${target} = ${NUMW[target]}.` }; });
+  typed($("g_s"), "s-", SFORM); typed($("g_neg"), "neg-", NEG);
+  match("v1", VOC, "Todas ligadas! Coloque as do seu setor no glossário, com a pronúncia.", 5);
+  order("o2", O2, "Isso! first, then, after that, finally: o processo em 4 passos.", 3);
+  mc($("g_conn"), "conn-", CONN, ([q, ans, why]) => ({ head: el("p", "prompt", q), opts: ["because", "but", "so"], ans, why }));
+  typed($("g_can"), "can-", CAN);
+  typed($("g_past"), "past-", PAST);
+  mc($("g_ed"), "ed-", ED, ([w, ans]) => { const head = el("p", "prompt"); head.append(w + " ", playBtn(w)); return { head, opts: EDO, ans, why: `${w}: ${EDO[ans]}.` }; });
+  typed($("g_plan"), "plan-", PLAN);
+  match("v2", QA, "Todas ligadas! Agora troque cada resposta pelos seus dados reais.", 9);
+  typed($("g_surv"), "surv-", SURV);
+  mc($("g_sit"), "sit-", SIT, ([ctx, opts, ans, why]) => ({ head: el("p", "prompt", ctx), opts, ans, why }));
+  $("mine").value = saved.mine || ""; mine();
+  $("best").textContent = saved.best ? `Seu recorde: ${fmt(saved.best)}` : "";
+  updateScore();
+}
+$("resetAll").onclick = () => { results = {}; combo = 0; $("combo").textContent = ""; saved = { mine: $("mine").value, best: saved.best }; persist(); buildAll(); window.scrollTo({ top: 0 }); };
+buildAll();
+</script>
+<!-- VOZ-CALU v1: velocidade, voz mais natural e pausas entre frases (vale para todos os botões de ouvir) -->
+<style id="voz-calu-css">
+.vz-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 50; font: 600 14px/1 var(--body, system-ui); }
+.vz-fab > button { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); box-shadow: 0 4px 14px rgba(0,0,0,.14); cursor: pointer; font: inherit; }
+.vz-fab > button b { color: var(--accent, #1f5fa8); }
+.vz-panel { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(300px, calc(100vw - 28px)); background: var(--surface, #fff); color: var(--ink, #142233); border: 1px solid var(--line, #d3dbe4); border-radius: 14px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); font-weight: 400; line-height: 1.4; }
+.vz-panel[hidden] { display: none; }
+.vz-panel h4 { margin: 0 0 4px; font: 700 15px/1.2 var(--display, system-ui); }
+.vz-panel p { margin: 0 0 10px; font-size: 13px; color: var(--muted, #586779); }
+.vz-panel label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
+.vz-speeds { display: flex; gap: 6px; }
+.vz-speeds button { flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--soft, #e3ebf5); color: var(--ink, #142233); font: 600 14px/1 var(--body, system-ui); cursor: pointer; }
+.vz-speeds button[aria-pressed="true"] { background: var(--accent, #1f5fa8); border-color: var(--accent, #1f5fa8); color: var(--accent-ink, #fff); }
+.vz-panel select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); font: 14px var(--body, system-ui); }
+.vz-check { display: flex !important; align-items: center; gap: 8px; font-weight: 400 !important; }
+.vz-test { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 0; background: var(--ink, #142233); color: var(--surface, #fff); font: 600 14px var(--body, system-ui); cursor: pointer; }
+@media print { .vz-fab { display: none; } }
+</style>
+<script id="voz-calu-js">
+(() => {
+  if (!("speechSynthesis" in window) || window.__VOZ_CALU) return;
+  window.__VOZ_CALU = true;
+  const SS = window.speechSynthesis, rawSpeak = SS.speak.bind(SS), rawCancel = SS.cancel.bind(SS);
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const cfg = { speed: parseFloat(get("calu-voz-vel", "0.8")) || 0.8, voice: get("calu-voz-nome", ""), pauses: get("calu-voz-pausa", "1") === "1" };
+
+  // só inglês americano; nunca voz em português. Ordem = do mais natural ao mais robótico.
+  const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+  const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Flo|Eddy|Reed|Sandy/i;
+  const RANK = [/(Natural|Neural)/i, /(Premium|Enhanced|Siri)/i, /Google US English/i, /Samantha|Ava|Allison|Susan|Evan|Zoe|Nicky|Tom|Alex/i, /Microsoft (Zira|David|Mark)/i];
+  const score = v => { const i = RANK.findIndex(r => r.test(v.name)); return i < 0 ? RANK.length : i; };
+  const usVoices = () => SS.getVoices().filter(v => isUS(v) && !NOVELTY.test(v.name)).sort((a, b) => score(a) - score(b));
+  const pick = () => { const list = usVoices(); return (cfg.voice && list.find(v => v.name === cfg.voice)) || list[0] || SS.getVoices().find(v => /^en[-_]/i.test(v.lang)) || null; };
+  window.bestVoice = pick; // as páginas passam a usar a mesma escolha
+
+  // fala em pedaços: uma frase por vez, com pausa entre elas
+  let token = 0, timer = null;
+  const chunks = t => { const s = String(t).replace(/\s+/g, " ").trim(); if (!cfg.pauses) return [s]; return s.split(/(?<=[.!?;:])\s+(?=\S)|\s+[—–]\s+/).map(x => x.trim()).filter(Boolean); };
+  SS.cancel = () => { token++; clearTimeout(timer); rawCancel(); };
+  SS.speak = u => {
+    const my = ++token, v = pick();
+    const base = u.rate && u.rate > 0 ? u.rate : 0.95;
+    const rate = Math.max(0.45, Math.min(1.3, base / 0.95 * cfg.speed));
+    const parts = chunks(u.text); if (!parts.length) return;
+    const gap = Math.round(420 / cfg.speed);
+    const next = i => {
+      if (my !== token) return;
+      if (i >= parts.length) { u.onend && u.onend(new Event("end")); return; }
+      const p = new SpeechSynthesisUtterance(parts[i]);
+      if (v) { p.voice = v; p.lang = v.lang; } else p.lang = "en-US";
+      p.rate = rate; p.pitch = u.pitch || 1; p.volume = u.volume ?? 1;
+      if (i === 0 && u.onstart) p.onstart = u.onstart;
+      p.onerror = e => { if (my === token && u.onerror) u.onerror(e); };
+      p.onend = () => { if (my !== token) return; timer = setTimeout(() => next(i + 1), i + 1 < parts.length ? gap : 0); };
+      rawSpeak(p);
+    };
+    next(0);
+  };
+
+  // controle flutuante
+  const fmt = s => String(s).replace(".", ",") + "x";
+  const SPEEDS = [0.6, 0.8, 1];
+  const box = document.createElement("div"); box.className = "vz-fab";
+  box.innerHTML = `<div class="vz-panel" id="vzPanel" hidden role="dialog" aria-label="Ajustes da voz">
+      <h4>Voz do áudio</h4><p>Vale para todos os botões ▶ Ouvir. Fica salvo neste aparelho.</p>
+      <label>Velocidade</label><div class="vz-speeds">${SPEEDS.map(s => `<button type="button" data-vz="${s}">${fmt(s)}</button>`).join("")}</div>
+      <label for="vzVoice">Voz (inglês americano)</label><select id="vzVoice"></select>
+      <label class="vz-check"><input type="checkbox" id="vzPause"> Pausa entre as frases</label>
+      <button type="button" class="vz-test" id="vzTest">▶ Testar a voz</button>
+    </div><button type="button" id="vzBtn" aria-expanded="false" aria-controls="vzPanel">🔊 Voz <b id="vzSpd"></b></button>`;
+  const mount = () => {
+    document.body.appendChild(box);
+    const $ = id => box.querySelector("#" + id), panel = $("vzPanel"), btn = $("vzBtn");
+    const paint = () => { $("vzSpd").textContent = fmt(cfg.speed); box.querySelectorAll("[data-vz]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.vz === cfg.speed)); $("vzPause").checked = cfg.pauses; };
+    const fill = () => { const list = usVoices(), sel = $("vzVoice"), cur = pick();
+      sel.innerHTML = `<option value="">Automática (a mais natural deste aparelho)</option>` + list.map(v => `<option value="${v.name.replace(/"/g, "&quot;")}">${v.name.replace(/\s*\(.*?\)\s*/g, " ").trim()}${RANK[0].test(v.name) || RANK[1].test(v.name) ? " ★" : ""}</option>`).join("");
+      sel.value = cfg.voice && list.some(v => v.name === cfg.voice) ? cfg.voice : "";
+      if (!list.length) sel.innerHTML = `<option value="">Nenhuma voz americana neste aparelho</option>`;
+      if (typeof window.voiceInfo === "function") try { window.voiceInfo(); } catch {} };
+    btn.onclick = () => { panel.hidden = !panel.hidden; btn.setAttribute("aria-expanded", !panel.hidden); if (!panel.hidden) fill(); };
+    document.addEventListener("click", e => { if (!box.contains(e.target)) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    box.querySelectorAll("[data-vz]").forEach(b => b.onclick = () => { cfg.speed = +b.dataset.vz; put("calu-voz-vel", cfg.speed); paint(); });
+    $("vzVoice").onchange = e => { cfg.voice = e.target.value; put("calu-voz-nome", cfg.voice); fill(); };
+    $("vzPause").onchange = e => { cfg.pauses = e.target.checked; put("calu-voz-pausa", cfg.pauses ? "1" : "0"); };
+    $("vzTest").onclick = () => { SS.cancel(); const t = new SpeechSynthesisUtterance("Hi! I worked at the port last year. Now I want to learn more."); t.rate = 0.95; SS.speak(t); };
+    SS.addEventListener && SS.addEventListener("voiceschanged", fill);
+    paint(); fill();
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();
+})();
+</script>
+
+</body>
+</html>

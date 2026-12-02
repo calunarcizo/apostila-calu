@@ -157,7 +157,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 <div class="wrap">
   <a class="backlink" href="index.html">← Voltar à trilha</a>
   <header style="display:grid;gap:8px">
-    <span class="eyebrow">Inglês com Calú · Listening · Terceiro setor</span>
+    <span class="eyebrow">Teacher Calú Narcizo · Listening · Terceiro setor</span>
     <h1>Ouvir e entender</h1>
     <p class="muted">Primeiro, os padrões de pronúncia que ajudam a reconhecer as palavras. Depois, 7 jogos com áudio: pares de som, números, ditado e uma escuta longa sobre uma ONG. Use fone de ouvido. Leva uns 25 minutos.</p>
   </header>
@@ -462,6 +462,99 @@ $("myWord").addEventListener("keydown", e => { if (e.key === "Enter") $("myPlay"
 $("myNotes").addEventListener("input", persist);
 $("resetAll").onclick = () => { results = {}; combo = 0; $("combo").textContent = ""; persist(); buildAll(); window.scrollTo({ top: 0 }); };
 buildAll();
+</script>
+
+<!-- VOZ-CALU v1: velocidade, voz mais natural e pausas entre frases (vale para todos os botões de ouvir) -->
+<style id="voz-calu-css">
+.vz-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 50; font: 600 14px/1 var(--body, system-ui); }
+.vz-fab > button { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); box-shadow: 0 4px 14px rgba(0,0,0,.14); cursor: pointer; font: inherit; }
+.vz-fab > button b { color: var(--accent, #1f5fa8); }
+.vz-panel { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(300px, calc(100vw - 28px)); background: var(--surface, #fff); color: var(--ink, #142233); border: 1px solid var(--line, #d3dbe4); border-radius: 14px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); font-weight: 400; line-height: 1.4; }
+.vz-panel[hidden] { display: none; }
+.vz-panel h4 { margin: 0 0 4px; font: 700 15px/1.2 var(--display, system-ui); }
+.vz-panel p { margin: 0 0 10px; font-size: 13px; color: var(--muted, #586779); }
+.vz-panel label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
+.vz-speeds { display: flex; gap: 6px; }
+.vz-speeds button { flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--soft, #e3ebf5); color: var(--ink, #142233); font: 600 14px/1 var(--body, system-ui); cursor: pointer; }
+.vz-speeds button[aria-pressed="true"] { background: var(--accent, #1f5fa8); border-color: var(--accent, #1f5fa8); color: var(--accent-ink, #fff); }
+.vz-panel select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); font: 14px var(--body, system-ui); }
+.vz-check { display: flex !important; align-items: center; gap: 8px; font-weight: 400 !important; }
+.vz-test { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 0; background: var(--ink, #142233); color: var(--surface, #fff); font: 600 14px var(--body, system-ui); cursor: pointer; }
+@media print { .vz-fab { display: none; } }
+</style>
+<script id="voz-calu-js">
+(() => {
+  if (!("speechSynthesis" in window) || window.__VOZ_CALU) return;
+  window.__VOZ_CALU = true;
+  const SS = window.speechSynthesis, rawSpeak = SS.speak.bind(SS), rawCancel = SS.cancel.bind(SS);
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const cfg = { speed: parseFloat(get("calu-voz-vel", "0.8")) || 0.8, voice: get("calu-voz-nome", ""), pauses: get("calu-voz-pausa", "1") === "1" };
+
+  // só inglês americano; nunca voz em português. Ordem = do mais natural ao mais robótico.
+  const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+  const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Flo|Eddy|Reed|Sandy/i;
+  const RANK = [/(Natural|Neural)/i, /(Premium|Enhanced|Siri)/i, /Google US English/i, /Samantha|Ava|Allison|Susan|Evan|Zoe|Nicky|Tom|Alex/i, /Microsoft (Zira|David|Mark)/i];
+  const score = v => { const i = RANK.findIndex(r => r.test(v.name)); return i < 0 ? RANK.length : i; };
+  const usVoices = () => SS.getVoices().filter(v => isUS(v) && !NOVELTY.test(v.name)).sort((a, b) => score(a) - score(b));
+  const pick = () => { const list = usVoices(); return (cfg.voice && list.find(v => v.name === cfg.voice)) || list[0] || SS.getVoices().find(v => /^en[-_]/i.test(v.lang)) || null; };
+  window.bestVoice = pick; // as páginas passam a usar a mesma escolha
+
+  // fala em pedaços: uma frase por vez, com pausa entre elas
+  let token = 0, timer = null;
+  const chunks = t => { const s = String(t).replace(/\s+/g, " ").trim(); if (!cfg.pauses) return [s]; return s.split(/(?<=[.!?;:])\s+(?=\S)|\s+[—–]\s+/).map(x => x.trim()).filter(Boolean); };
+  SS.cancel = () => { token++; clearTimeout(timer); rawCancel(); };
+  SS.speak = u => {
+    const my = ++token, v = pick();
+    const base = u.rate && u.rate > 0 ? u.rate : 0.95;
+    const rate = Math.max(0.45, Math.min(1.3, base / 0.95 * cfg.speed));
+    const parts = chunks(u.text); if (!parts.length) return;
+    const gap = Math.round(420 / cfg.speed);
+    const next = i => {
+      if (my !== token) return;
+      if (i >= parts.length) { u.onend && u.onend(new Event("end")); return; }
+      const p = new SpeechSynthesisUtterance(parts[i]);
+      if (v) { p.voice = v; p.lang = v.lang; } else p.lang = "en-US";
+      p.rate = rate; p.pitch = u.pitch || 1; p.volume = u.volume ?? 1;
+      if (i === 0 && u.onstart) p.onstart = u.onstart;
+      p.onerror = e => { if (my === token && u.onerror) u.onerror(e); };
+      p.onend = () => { if (my !== token) return; timer = setTimeout(() => next(i + 1), i + 1 < parts.length ? gap : 0); };
+      rawSpeak(p);
+    };
+    next(0);
+  };
+
+  // controle flutuante
+  const fmt = s => String(s).replace(".", ",") + "x";
+  const SPEEDS = [0.6, 0.8, 1];
+  const box = document.createElement("div"); box.className = "vz-fab";
+  box.innerHTML = `<div class="vz-panel" id="vzPanel" hidden role="dialog" aria-label="Ajustes da voz">
+      <h4>Voz do áudio</h4><p>Vale para todos os botões ▶ Ouvir. Fica salvo neste aparelho.</p>
+      <label>Velocidade</label><div class="vz-speeds">${SPEEDS.map(s => `<button type="button" data-vz="${s}">${fmt(s)}</button>`).join("")}</div>
+      <label for="vzVoice">Voz (inglês americano)</label><select id="vzVoice"></select>
+      <label class="vz-check"><input type="checkbox" id="vzPause"> Pausa entre as frases</label>
+      <button type="button" class="vz-test" id="vzTest">▶ Testar a voz</button>
+    </div><button type="button" id="vzBtn" aria-expanded="false" aria-controls="vzPanel">🔊 Voz <b id="vzSpd"></b></button>`;
+  const mount = () => {
+    document.body.appendChild(box);
+    const $ = id => box.querySelector("#" + id), panel = $("vzPanel"), btn = $("vzBtn");
+    const paint = () => { $("vzSpd").textContent = fmt(cfg.speed); box.querySelectorAll("[data-vz]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.vz === cfg.speed)); $("vzPause").checked = cfg.pauses; };
+    const fill = () => { const list = usVoices(), sel = $("vzVoice"), cur = pick();
+      sel.innerHTML = `<option value="">Automática (a mais natural deste aparelho)</option>` + list.map(v => `<option value="${v.name.replace(/"/g, "&quot;")}">${v.name.replace(/\s*\(.*?\)\s*/g, " ").trim()}${RANK[0].test(v.name) || RANK[1].test(v.name) ? " ★" : ""}</option>`).join("");
+      sel.value = cfg.voice && list.some(v => v.name === cfg.voice) ? cfg.voice : "";
+      if (!list.length) sel.innerHTML = `<option value="">Nenhuma voz americana neste aparelho</option>`;
+      if (typeof window.voiceInfo === "function") try { window.voiceInfo(); } catch {} };
+    btn.onclick = () => { panel.hidden = !panel.hidden; btn.setAttribute("aria-expanded", !panel.hidden); if (!panel.hidden) fill(); };
+    document.addEventListener("click", e => { if (!box.contains(e.target)) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    box.querySelectorAll("[data-vz]").forEach(b => b.onclick = () => { cfg.speed = +b.dataset.vz; put("calu-voz-vel", cfg.speed); paint(); });
+    $("vzVoice").onchange = e => { cfg.voice = e.target.value; put("calu-voz-nome", cfg.voice); fill(); };
+    $("vzPause").onchange = e => { cfg.pauses = e.target.checked; put("calu-voz-pausa", cfg.pauses ? "1" : "0"); };
+    $("vzTest").onclick = () => { SS.cancel(); const t = new SpeechSynthesisUtterance("Hi! I worked at the port last year. Now I want to learn more."); t.rate = 0.95; SS.speak(t); };
+    SS.addEventListener && SS.addEventListener("voiceschanged", fill);
+    paint(); fill();
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();
+})();
 </script>
 
 </body>

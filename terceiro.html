@@ -1,0 +1,1535 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+.backlink{display:inline-flex;align-items:center;gap:6px;font:600 .9rem Inter,system-ui,sans-serif;text-decoration:none;color:var(--accent);justify-self:start}
+</style>
+<title>Trilha do terceiro setor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column; a sticky score strip; each exercise is a numbered step (the order is the learning sequence: controlled to free) */
+:root {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --ink: #142233;
+  --muted: #586779;
+  --line: #d3dbe4;
+  --accent: #1f5fa8;
+  --accent-ink: #ffffff;
+  --signal: #f2b632;
+  --good: #1d7a4c;
+  --good-bg: #e2f3ea;
+  --bad: #b3362b;
+  --bad-bg: #f8e4e1;
+  --soft: #e3ebf5;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1722; --surface: #172231; --ink: #e8eef5; --muted: #9aabbf; --line: #2a3a4e;
+  --accent: #6aa5ec; --accent-ink: #0b1420; --signal: #f2c051; --good: #5fcf94; --good-bg: #173527; --bad: #f08075; --bad-bg: #3a1f1d; --soft: #1e2d40;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1722; --surface: #172231; --ink: #e8eef5; --muted: #9aabbf; --line: #2a3a4e;
+  --accent: #6aa5ec; --accent-ink: #0b1420; --signal: #f2c051; --good: #5fcf94; --good-bg: #173527; --bad: #f08075; --bad-bg: #3a1f1d; --soft: #1e2d40;
+  color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 24px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.muted { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 14px; min-width: 0; }
+.scorebar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.scorebar .track { flex: 1 1 160px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.scorebar .fill { height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.scorebar span { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.step-head { display: flex; gap: 12px; align-items: baseline; }
+.step-num { font-family: var(--display); font-weight: 700; color: var(--accent); font-size: 1.4rem; min-width: 1.6em; }
+/* explanation */
+.rule { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.rule > div { background: var(--soft); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; min-width: 0; }
+.rule b { font-family: var(--mono); font-weight: 500; font-size: .92rem; }
+.ex { font-family: var(--mono); font-size: .88rem; }
+.callout { border-left: 4px solid var(--signal); padding: 8px 14px; background: var(--soft); border-radius: 0 10px 10px 0; }
+.pron { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pron div { border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; min-width: 0; }
+.pron .sound { display: block; font-family: var(--mono); font-size: 1.1rem; color: var(--accent); margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.pron small { display: block; color: var(--muted); font-size: .8rem; }
+/* items */
+.items { display: grid; gap: 12px; counter-reset: it; }
+.item { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.item:last-child { border-bottom: 0; padding-bottom: 0; }
+.prompt { font-size: 1.02rem; }
+.prompt .ctx { display: block; font-size: .8rem; color: var(--muted); }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.right { background: var(--good-bg); border-color: var(--good); color: var(--good); font-weight: 600; }
+.opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.opt:disabled { cursor: default; }
+.inline-input { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+input[type=text], textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-width: 0; }
+input[type=text] { flex: 1 1 200px; }
+input.right { border-color: var(--good); background: var(--good-bg); }
+.prompt.blanks { line-height: 2.4; }
+input.slot { width: 7.5em; flex: none; display: inline-block; margin: 0 4px; padding: 2px 6px; border: 0; border-bottom: 2px solid var(--muted); border-radius: 4px 4px 0 0; background: var(--soft); text-align: center; vertical-align: baseline; }
+input.slot.right { border-bottom-color: var(--good); background: var(--good-bg); }
+input.slot.wrong { border-bottom-color: var(--bad); background: var(--bad-bg); }
+input.wrong { border-color: var(--bad); background: var(--bad-bg); }
+textarea { width: 100%; min-height: 150px; resize: vertical; }
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.btn { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer; background: var(--accent); color: var(--accent-ink); }
+.btn.small { padding: 7px 12px; font-size: .9rem; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.fb { font-size: .9rem; }
+.fb.ok { color: var(--good); }
+.fb.no { color: var(--bad); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+/* word order */
+.bank, .built { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; padding: 6px; border-radius: 10px; }
+.built { border: 1px dashed var(--line); }
+.tile { font: inherit; font-family: var(--mono); font-size: .9rem; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+/* flashcards */
+.verbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.verb { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 4px; min-width: 0; }
+.verb label { font-family: var(--mono); font-size: .88rem; }
+.verb label small { color: var(--muted); font-family: var(--body); }
+.verb input { width: 100%; padding: 6px 8px; }
+.checklist { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.checklist li { display: flex; gap: 8px; align-items: flex-start; }
+.checklist input { margin-top: 5px; }
+.ai { white-space: pre-wrap; background: var(--soft); border-radius: 10px; padding: 12px 14px; font-size: .95rem; }
+.final { text-align: center; }
+.final .big { font-family: var(--display); font-size: 3rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.themes-box { display: grid; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: .9rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .scorebar .fill { transition: none; } }
+@media (max-width: 420px) { .pron { grid-template-columns: 1fr; } }
+.vars { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.vars li { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: .92rem; }
+.vtag { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+</style>
+<style>
+.combo { font-family: var(--display); font-weight: 700; color: var(--signal); font-size: .95rem; min-width: 5.5em; }
+.combo.pop { animation: pop .35s ease; }
+@keyframes pop { 50% { transform: scale(1.25); } }
+.blocks { display: grid; gap: 6px; }
+.blk { font: inherit; text-align: left; font-size: .92rem; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.blk b { display: block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.built.blocks { min-height: 60px; }
+.mail { white-space: pre-line; font-size: .92rem; background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 10px 14px; }
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.match .col { display: grid; gap: 6px; align-content: start; }
+.mt { font: inherit; font-size: .9rem; text-align: left; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
+.mt[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
+.mt.done { background: var(--good-bg); border-color: var(--good); color: var(--good); cursor: default; }
+.mt.shake { animation: shake .3s; border-color: var(--bad); }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.words { display: flex; flex-wrap: wrap; gap: 6px; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.checks li { display: flex; gap: 8px; align-items: baseline; font-size: .92rem; }
+.checks li::before { content: "○"; color: var(--muted); font-weight: 700; }
+.checks li.ok::before { content: "✓"; color: var(--good); }
+.checks li.ok { color: var(--good); }
+.wc { font-family: var(--mono); font-size: .85rem; }
+.medal { font-size: 3rem; line-height: 1; }
+@media (prefers-reduced-motion: reduce) { .combo.pop, .mt.shake { animation: none; } }
+@media (max-width: 420px) { .match { grid-template-columns: 1fr 1fr; gap: 6px; } .mt { font-size: .84rem; padding: 7px 8px; } }
+</style>
+
+<style>
+.say { font-family: var(--mono); color: var(--accent); }
+.model { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.model li { display: flex; gap: 10px; align-items: baseline; background: var(--soft); border-radius: 10px; padding: 8px 12px; }
+.model li span { flex: 1; min-width: 0; }
+.model li small { display: block; color: var(--muted); font-family: var(--mono); font-size: .8rem; }
+.play { font: inherit; font-size: .82rem; font-weight: 600; flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--accent); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.stage { font-family: var(--display); font-size: 1.05rem; color: var(--accent); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; padding-top: 6px; border-top: 3px solid var(--accent); }
+.stage small { font-family: var(--body); font-size: .8rem; color: var(--muted); }
+.map { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.map li { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.map li b { font-family: var(--display); color: var(--accent); }
+.map li small { color: var(--muted); font-size: .8rem; text-align: right; }
+.map li.ok { border-color: var(--good); background: var(--good-bg); }
+.map li.ok small { color: var(--good); }
+.timer { font-family: var(--mono); font-size: 2rem; color: var(--accent); }
+.warn { border-left: 4px solid var(--bad); background: var(--bad-bg); padding: 8px 14px; border-radius: 0 10px 10px 0; font-size: .9rem; }
+</style>
+</head>
+<body>
+<script>
+// ===== Trilha do terceiro setor · dados, parte 1 (Níveis 1 a 3)
+// Tipos de exercício: mc [pergunta, opções, índice certo, por quê, tradução]
+// typed [frase com ___, [respostas], por quê, tradução]  (um campo por palavra)
+// order [[rótulo, frase, tradução]...]   find [frase, índice da palavra errada, por quê, tradução]
+// match [[en, pt]...]   rewrite {from, tip, keys:[[regex, rótulo]], need, model, pt}
+const MODS = [];
+
+MODS.push({
+  id: "recepcao", lvl: "N1", title: "Receber visitantes", sub: "Small talk, café e o tour pelo espaço",
+  goal: "Receber uma visita estrangeira no instituto do portão até a sala de reunião, sem travar.",
+  intro: `<p>Quando chega visita de fora, quem recebe quase nunca é a diretoria: é a recepção, a equipe de comunicação, quem estiver na sala. Esta é a sequência de 5 passos que resolve 90% das visitas.</p>
+  <div class="rule"><div><b>1. Boas-vindas</b><span>Hi, welcome! I'm… Nice to meet you.</span></div><div><b>2. Small talk</b><span>Did you find us easily? How was your trip?</span></div><div><b>3. Oferecer</b><span>Can I get you some coffee or water?</span></div><div><b>4. O tour</b><span>Let me show you around. This is…</span></div><div><b>5. Levar à reunião</b><span>Please, have a seat. Ana will be here in a minute.</span></div></div>
+  <p class="callout"><b>Dica de Calú:</b> small talk em inglês é curto e leve. Duas ou três perguntas e você segue. Não precisa de resposta longa nem de assunto profundo.</p>`,
+  model: [
+    ["Hi, welcome to the institute! I'm Calú. Nice to meet you.", "Oi, boas-vindas ao instituto! Eu sou Calú. Prazer."],
+    ["Did you find us easily?", "Foi fácil chegar aqui?"],
+    ["How was your trip?", "Como foi a viagem?"],
+    ["Can I get you some coffee or water?", "Posso te oferecer um café ou uma água?"],
+    ["Let me show you around.", "Deixa eu te mostrar o espaço."],
+    ["This is our meeting room, and over there is the kitchen.", "Esta é a nossa sala de reunião, e ali fica a cozinha."],
+    ["The restroom is down the hall, on the left.", "O banheiro fica no fim do corredor, à esquerda."],
+    ["Please, have a seat. Ana will be here in a minute.", "Pode se sentar. A Ana chega em um minutinho."]
+  ],
+  vocab: [["restroom", "banheiro"], ["down the hall", "no fim do corredor"], ["upstairs", "no andar de cima"], ["front desk", "recepção"], ["badge", "crachá"], ["have a seat", "sentar-se"], ["show around", "mostrar o espaço"], ["over there", "ali, lá"]],
+  ex: [
+    { kind: "mc", title: "O que você diz?", hint: "Escolha a melhor frase para cada momento da visita.", items: [
+      ["A visita acabou de entrar pela porta.", ["Hi, welcome! Nice to meet you.", "Hi, goodbye!", "Who are you?"], 0, "Boas-vindas + prazer: o primeiro passo.", "Oi, boas-vindas! Prazer."],
+      ["Você quer oferecer uma bebida.", ["Do you want drink?", "Can I get you some coffee or water?", "Coffee is there."], 1, "Can I get you…? é a forma educada de oferecer.", "Posso te oferecer um café ou uma água?"],
+      ["A pessoa pergunta onde é o banheiro.", ["It's down the hall, on the left.", "It's in the left.", "Restroom no."], 0, "on the left (à esquerda), down the hall (no fim do corredor).", "Fica no fim do corredor, à esquerda."],
+      ["A diretora vai atrasar 5 minutos.", ["Ana is late, sorry.", "Ana will be here in five minutes. Please, have a seat.", "Wait."], 1, "Diga quando a pessoa chega e ofereça um lugar.", "A Ana chega em cinco minutos. Pode se sentar."],
+      ["A visita agradece o café.", ["You're welcome!", "Yes.", "Thank you too."], 0, "Resposta a thank you: You're welcome! (ou No problem!).", "De nada!"]
+    ]},
+    { kind: "typed", title: "Complete", hint: "Uma palavra por linha.", items: [
+      ["Can I ___ you some coffee?", ["get"], "Can I get you…? = posso te trazer / oferecer…?", "Posso te oferecer um café?"],
+      ["Please, ___ a seat.", ["have", "take"], "have a seat (ou take a seat) = sente-se.", "Pode se sentar."],
+      ["Let me ___ you around.", ["show"], "show around = mostrar o espaço.", "Deixa eu te mostrar o espaço."],
+      ["The kitchen is ___ ___ ___. (à direita)", ["on the right"], "on the right / on the left.", "A cozinha fica à direita."],
+      ["How ___ your trip?", ["was"], "A viagem já aconteceu: was.", "Como foi a viagem?"],
+      ["Would you ___ some water?", ["like"], "Would you like…? = você gostaria de…?", "Você gostaria de uma água?"]
+    ]},
+    { kind: "order", title: "A visita em 5 passos", hint: "Toque nas frases na ordem da visita.", items: [
+      ["Boas-vindas", "Hi, welcome to the institute! I'm Calú.", "Oi, boas-vindas ao instituto! Eu sou Calú."],
+      ["Small talk", "Did you find us easily?", "Foi fácil chegar aqui?"],
+      ["Oferecer", "Can I get you some coffee or water?", "Posso te oferecer um café ou uma água?"],
+      ["Tour", "Let me show you around. This is our library.", "Deixa eu te mostrar o espaço. Esta é a nossa biblioteca."],
+      ["Reunião", "Please, have a seat. Ana will be here in a minute.", "Pode se sentar. A Ana chega em um minuto."]
+    ]}
+  ],
+  role: {
+    title: "A visita da fundação canadense", setup: "Calú faz o papel de Emily, de uma fundação do Canadá, que chega ao instituto sem avisar o horário certo. O aluno recebe, faz o small talk, oferece café, mostra o espaço e leva até a sala.",
+    lines: [
+      ["Hi! I'm Emily, from the Maple Foundation. I have a meeting with Ana.", "Oi! Sou Emily, da Maple Foundation. Tenho reunião com a Ana.", "Hi Emily, welcome! I'm ___. Nice to meet you.", "Oi Emily, boas-vindas! Eu sou ___. Prazer."],
+      ["Nice to meet you too. Sorry, I'm a bit early.", "Prazer também. Desculpa, cheguei um pouco cedo.", "No problem! Did you find us easily?", "Sem problema! Foi fácil chegar aqui?"],
+      ["Yes, the taxi driver knew the street. It's very hot today!", "Sim, o taxista conhecia a rua. Está muito quente hoje!", "Yes, it's summer in Brazil! Can I get you some water or coffee?", "Sim, é verão no Brasil! Posso te oferecer uma água ou um café?"],
+      ["Water, please. Thank you!", "Uma água, por favor. Obrigada!", "You're welcome. Let me show you around. This is our library.", "De nada. Deixa eu te mostrar o espaço. Esta é a nossa biblioteca."],
+      ["It's beautiful! Where is the restroom, please?", "Que lindo! Onde fica o banheiro, por favor?", "It's down the hall, on the left.", "Fica no fim do corredor, à esquerda."],
+      ["Great. And where is the meeting?", "Ótimo. E onde é a reunião?", "It's upstairs. Please, have a seat. Ana will be here in a minute.", "É no andar de cima. Pode se sentar. A Ana chega em um minuto."]
+    ],
+    push: ["Se travar no small talk: pergunte só How was your trip?", "Se não souber o nome do lugar: This is our… + aponte. Depois pergunte How do you say ___ in English?", "Variação: Emily pede o Wi-Fi (Here is the Wi-Fi password) ou um carregador (a charger)."]
+  }
+});
+
+MODS.push({
+  id: "fazemos", lvl: "N1", title: "O que nós fazemos", sub: "Explicar a ONG no presente simples",
+  goal: "Responder What does your organization do? em 4 frases, sem misturar to be com verbo de ação.",
+  intro: `<p>A pergunta que mais aparece em qualquer encontro: <b>So, what does your organization do?</b> A resposta usa o presente simples, porque fala do que a organização faz sempre.</p>
+  <div class="rule"><div><b>Quem é: to be</b><span>We are a nonprofit. It is a small team.</span></div><div><b>O que faz: verbo de ação</b><span>We work with… We offer… We support…</span></div></div>
+  <p class="callout"><b>O erro número 1:</b> <span class="ex">We are work with women.</span> Ou é <i>to be</i> (We are a team), ou é verbo de ação (We work). Os dois juntos, não. E com <i>the organization / it / she</i>, o verbo ganha -s: <span class="ex">The institute works…</span></p>`,
+  model: [
+    ["We are a nonprofit organization in Santos.", "Somos uma organização sem fins lucrativos em Santos."],
+    ["We work with young people from the outskirts of the city.", "Trabalhamos com jovens da periferia da cidade."],
+    ["We offer free English and coding classes.", "Oferecemos aulas gratuitas de inglês e programação."],
+    ["Our team has twelve people.", "Nossa equipe tem doze pessoas."],
+    ["We don't charge for the classes.", "Não cobramos pelas aulas."],
+    ["Every year, we support about three hundred young people.", "Todo ano apoiamos cerca de trezentos jovens."],
+    ["Our main area is education, but we also work with culture.", "Nossa área principal é educação, mas também trabalhamos com cultura."]
+  ],
+  vocab: [["human rights", "direitos humanos"], ["public policy", "políticas públicas"], ["food security", "segurança alimentar"], ["housing", "moradia"], ["climate", "clima"], ["outskirts", "periferia"], ["free (classes)", "gratuito"], ["to charge", "cobrar"]],
+  ex: [
+    { kind: "mc", title: "to be ou verbo de ação?", hint: "Escolha a forma certa.", items: [
+      ["We ___ with women in the favelas.", ["are work", "work", "are"], 1, "Verbo de ação sozinho: We work. Sem are.", "Trabalhamos com mulheres nas favelas."],
+      ["We ___ a small organization.", ["are", "work", "are work"], 0, "Dizer o que a organização é: to be.", "Somos uma organização pequena."],
+      ["The institute ___ free classes.", ["offer", "offers", "is offer"], 1, "The institute = it: offers.", "O instituto oferece aulas gratuitas."],
+      ["Our coordinator ___ in Recife.", ["lives", "is live", "live"], 0, "Our coordinator = she / he: lives.", "Nossa coordenadora mora em Recife."],
+      ["___ you work with children?", ["Are", "Do", "Does"], 1, "Pergunta com verbo de ação e you: Do.", "Vocês trabalham com crianças?"],
+      ["The project ___ have a website yet.", ["doesn't", "isn't", "don't"], 0, "Negativa com it + verbo de ação: doesn't have.", "O projeto ainda não tem site."]
+    ]},
+    { kind: "typed", title: "Complete", hint: "Use o verbo entre parênteses. Uma palavra por linha.", items: [
+      ["We ___ young people from the outskirts. (support)", ["support"], "We: verbo sem -s.", "Apoiamos jovens da periferia."],
+      ["The organization ___ in three cities. (work)", ["works"], "The organization = it: works.", "A organização trabalha em três cidades."],
+      ["We ___ ___ for the classes. (não cobramos)", ["don't charge", "do not charge"], "Negativa com we: don't + verbo.", "Não cobramos pelas aulas."],
+      ["What ___ your organization ___? (do)", ["does do"], "Pergunta com it: does … do? O primeiro é auxiliar, o segundo é o verbo fazer.", "O que a sua organização faz?"],
+      ["Our team ___ twelve people. (have)", ["has"], "Our team = it: has.", "Nossa equipe tem doze pessoas."],
+      ["We ___ a nonprofit. (be)", ["are"], "We + to be: are.", "Somos uma organização sem fins lucrativos."]
+    ]},
+    { kind: "find", title: "Caça ao erro", hint: "Toque na palavra errada.", items: [
+      ["We are work with families.", 1, "Tire o are: We work with families.", "Trabalhamos com famílias."],
+      ["The institute offer free classes.", 2, "offer → offers. The institute = it.", "O instituto oferece aulas gratuitas."],
+      ["She don't work on Fridays.", 1, "don't → doesn't. Com she: doesn't.", "Ela não trabalha às sextas."],
+      ["Our team have twelve people.", 2, "have → has. Our team = it.", "Nossa equipe tem doze pessoas."],
+      ["We is a small organization.", 1, "is → are. We are.", "Somos uma organização pequena."]
+    ]}
+  ],
+  role: {
+    title: "So, what do you do?", setup: "Calú é Mark, um voluntário americano num evento. Ele pergunta sobre a organização do aluno. Meta: 4 frases (quem somos, com quem trabalhamos, o que oferecemos, um número).",
+    lines: [
+      ["Hi! So, what does your organization do?", "Oi! Então, o que a sua organização faz?", "We are a nonprofit in ___. We work with ___.", "Somos uma organização sem fins lucrativos em ___. Trabalhamos com ___."],
+      ["Interesting! What kind of activities do you have?", "Interessante! Que tipo de atividades vocês têm?", "We offer ___ and ___.", "Oferecemos ___ e ___."],
+      ["Do people pay for that?", "As pessoas pagam por isso?", "No, we don't charge. It's free.", "Não, não cobramos. É gratuito."],
+      ["How many people do you support?", "Quantas pessoas vocês apoiam?", "Every year, we support about ___ people.", "Todo ano apoiamos cerca de ___ pessoas."],
+      ["And how big is your team?", "E qual o tamanho da equipe?", "Our team has ___ people.", "Nossa equipe tem ___ pessoas."]
+    ],
+    push: ["Se o aluno disser We are work: pare e pergunte É quem vocês são ou o que vocês fazem?", "Para subir o nível: Mark pergunta Where does the money come from? (We have funding from…)"]
+  }
+});
+
+MODS.push({
+  id: "voluntarios", lvl: "N2", title: "Voluntários e parceiros", sub: "Horários, regras do espaço e saída de campo",
+  goal: "Orientar um voluntário estrangeiro no primeiro dia: horário, regras e saída de campo.",
+  intro: `<p>No onboarding você dá instruções. Em inglês, instrução é curta: verbo no começo, ou <i>you need to / you can't</i>.</p>
+  <div class="rule"><div><b>Instrução</b><span>Sign in at the front desk. Wear your badge.</span></div><div><b>Obrigação</b><span>You need to… / You have to…</span></div><div><b>Proibição</b><span>Don't… / You can't…</span></div><div><b>Horário</b><span>at 9 a.m. · on Monday · in the morning · from 12 to 1</span></div></div>
+  <p class="callout"><b>at, on, in:</b> <b>at</b> para hora (at 9), <b>on</b> para dia (on Monday, on May 5th), <b>in</b> para parte do dia, mês e ano (in the morning, in May, in 2026).</p>`,
+  model: [
+    ["Welcome to the team! Your shift starts at 9 a.m.", "Boas-vindas à equipe! Seu turno começa às 9h."],
+    ["Please sign in at the front desk when you arrive.", "Assine na recepção quando chegar."],
+    ["You need to wear your badge at all times.", "Você precisa usar o crachá o tempo todo."],
+    ["Don't take photos of the children without permission.", "Não tire fotos das crianças sem autorização."],
+    ["Lunch is from twelve to one.", "O almoço é do meio-dia à uma."],
+    ["Tomorrow we go to the field. The van leaves at seven thirty.", "Amanhã vamos a campo. A van sai às sete e meia."],
+    ["If you have any questions, ask me or text me.", "Se tiver qualquer dúvida, me pergunte ou me mande mensagem."]
+  ],
+  vocab: [["shift", "turno"], ["sign in", "registrar a chegada"], ["field visit", "visita de campo"], ["consent form", "termo de autorização"], ["safeguarding", "proteção (de crianças e pessoas vulneráveis)"], ["volunteer", "voluntário(a)"], ["guidelines", "orientações, regras"], ["schedule", "cronograma, agenda"]],
+  ex: [
+    { kind: "mc", title: "at, on ou in?", hint: "Hora, dia ou parte do dia?", items: [
+      ["Your shift starts ___ 9 a.m.", ["at", "on", "in"], 0, "Hora: at.", "Seu turno começa às 9h."],
+      ["We visit the community ___ Tuesdays.", ["at", "on", "in"], 1, "Dia da semana: on.", "Visitamos a comunidade às terças."],
+      ["The workshop is ___ the afternoon.", ["at", "on", "in"], 2, "Parte do dia: in the afternoon.", "A oficina é à tarde."],
+      ["The program starts ___ March.", ["at", "on", "in"], 2, "Mês: in.", "O programa começa em março."],
+      ["Lunch is ___ noon.", ["at", "on", "in"], 0, "at noon, at midnight.", "O almoço é ao meio-dia."],
+      ["The event is ___ May 5th.", ["at", "on", "in"], 1, "Data completa: on.", "O evento é em 5 de maio."]
+    ]},
+    { kind: "typed", title: "Regras do espaço", hint: "Uma palavra por linha.", items: [
+      ["You ___ ___ wear your badge. (precisa)", ["need to", "have to"], "need to / have to + verbo.", "Você precisa usar o crachá."],
+      ["___ take photos without permission. (não tire)", ["don't", "do not"], "Proibição: Don't + verbo.", "Não tire fotos sem autorização."],
+      ["Please ___ ___ at the front desk. (registre a chegada)", ["sign in"], "sign in = registrar a chegada.", "Registre a chegada na recepção."],
+      ["You ___ smoke inside the building. (não pode)", ["can't", "cannot"], "Proibição: can't.", "Você não pode fumar dentro do prédio."],
+      ["The van ___ at 7:30. (sai)", ["leaves"], "The van = it: leaves.", "A van sai às 7h30."]
+    ]},
+    { kind: "match", title: "Pergunta do voluntário → sua resposta", hint: "Toque numa pergunta e depois na resposta.", items: [
+      ["What time do I start?", "At 9 a.m., from Monday to Friday."], ["Where do I sign in?", "At the front desk, on the first floor."], ["Can I take pictures?", "Only with a signed consent form."], ["What do I wear to the field?", "Comfortable clothes and closed shoes."], ["Who do I talk to if I have a problem?", "Talk to me or text me."]
+    ]}
+  ],
+  role: {
+    title: "Primeiro dia do voluntário", setup: "Calú é Jake, voluntário dos EUA no primeiro dia. O aluno explica horário, regras e a saída de campo de amanhã.",
+    lines: [
+      ["Hi, I'm Jake, the new volunteer. What time do I start every day?", "Oi, sou o Jake, o voluntário novo. Que horas eu começo todo dia?", "Welcome, Jake! Your shift starts at ___ and ends at ___.", "Boas-vindas, Jake! Seu turno começa às ___ e termina às ___."],
+      ["Great. Do I need to do anything when I arrive?", "Ótimo. Preciso fazer algo quando chegar?", "Yes, please sign in at the front desk and wear your badge.", "Sim, registre a chegada na recepção e use o crachá."],
+      ["Can I take photos of the kids for my Instagram?", "Posso tirar foto das crianças pro meu Instagram?", "Sorry, you can't. Only with a signed consent form from the parents.", "Desculpa, não pode. Só com termo assinado pelos responsáveis."],
+      ["Got it. What's the plan for tomorrow?", "Entendi. Qual é o plano pra amanhã?", "Tomorrow we go to the field. The van leaves at ___. Wear closed shoes.", "Amanhã vamos a campo. A van sai às ___. Use sapato fechado."],
+      ["Perfect. And if I have a question?", "Perfeito. E se eu tiver dúvida?", "Just ask me or text me. Here's my number.", "É só me perguntar ou me mandar mensagem. Aqui está meu número."]
+    ],
+    push: ["Se travar nas horas: diga só o número (At nine.) e siga.", "Variação: Jake se atrasa (Sorry I'm late!) e o aluno responde No problem, but please text me next time."]
+  }
+});
+
+MODS.push({
+  id: "eventos", lvl: "N2", title: "Viagens e eventos", sub: "Check-in, deslocamento e networking no intervalo",
+  goal: "Fazer check-in, chegar ao evento e puxar conversa no coffee break sem desespero.",
+  intro: `<p>Em conferência, metade das parcerias nasce no intervalo. Você não precisa de discurso: precisa de 3 perguntas e um jeito de manter contato.</p>
+  <div class="rule"><div><b>Abrir</b><span>Hi, I don't think we've met. I'm…</span></div><div><b>Perguntar</b><span>What brings you to the conference? Which session did you like most?</span></div><div><b>Fechar</b><span>Let's keep in touch. Can I add you on LinkedIn?</span></div></div>`,
+  model: [
+    ["Hi, I have a reservation under Silva.", "Oi, tenho uma reserva no nome de Silva."],
+    ["What time is check-out?", "Que horas é o check-out?"],
+    ["How do I get to the convention center?", "Como eu chego ao centro de convenções?"],
+    ["Hi, I don't think we've met. I'm Ana, from an NGO in Brazil.", "Oi, acho que a gente não se conhece. Sou a Ana, de uma ONG no Brasil."],
+    ["What brings you to the conference?", "O que te traz à conferência?"],
+    ["Which session did you like most?", "De qual sessão você mais gostou?"],
+    ["It was great talking to you. Let's keep in touch!", "Foi ótimo conversar com você. Vamos manter contato!"],
+    ["Can I add you on LinkedIn?", "Posso te adicionar no LinkedIn?"]
+  ],
+  vocab: [["reservation", "reserva"], ["boarding pass", "cartão de embarque"], ["name tag", "crachá (de evento)"], ["breakout session", "sessão paralela"], ["keynote", "palestra principal"], ["coffee break", "intervalo"], ["business card", "cartão de visita"], ["keep in touch", "manter contato"]],
+  ex: [
+    { kind: "order", title: "A conversa do intervalo", hint: "Monte a conversa na ordem.", items: [
+      ["Abrir", "Hi, I don't think we've met. I'm Ana, from Brazil.", "Oi, acho que a gente não se conhece. Sou a Ana, do Brasil."],
+      ["Perguntar", "What brings you to the conference?", "O que te traz à conferência?"],
+      ["Comentar", "I really liked the keynote this morning.", "Gostei muito da palestra principal de manhã."],
+      ["Conectar", "We work on that too, in São Paulo.", "Nós também trabalhamos com isso, em São Paulo."],
+      ["Fechar", "It was great talking to you. Can I add you on LinkedIn?", "Foi ótimo conversar com você. Posso te adicionar no LinkedIn?"]
+    ]},
+    { kind: "mc", title: "A melhor resposta", hint: "Escolha a resposta natural.", items: [
+      ["What brings you to the conference?", ["I'm presenting our youth program.", "I come by taxi.", "Yes, I do."], 0, "A pergunta é o motivo, não o transporte.", "O que te traz à conferência? / Vou apresentar nosso programa de juventude."],
+      ["How do I get to the convention center?", ["It's very big.", "Take the blue line and get off at Central Station.", "At 9 a.m."], 1, "Pergunta de caminho: take / get off.", "Pegue a linha azul e desça na Estação Central."],
+      ["It was great talking to you!", ["You too! Let's keep in touch.", "Yes, it was.", "Goodbye forever."], 0, "You too! e manter contato.", "Pra mim também! Vamos manter contato."],
+      ["Do you have a business card?", ["I don't have business.", "Sorry, I don't, but can I add you on LinkedIn?", "No."], 1, "Sem cartão? Ofereça o LinkedIn.", "Desculpa, não tenho, mas posso te adicionar no LinkedIn?"],
+      ["Which session did you like most?", ["The one on climate finance.", "I like.", "Session is good."], 0, "Diga qual: The one on…", "A de financiamento climático."]
+    ]},
+    { kind: "typed", title: "Complete", hint: "Uma palavra por linha.", items: [
+      ["I have a reservation ___ Silva.", ["under"], "a reservation under [nome].", "Tenho uma reserva no nome de Silva."],
+      ["How do I ___ ___ the airport? (chego ao)", ["get to"], "How do I get to…?", "Como eu chego ao aeroporto?"],
+      ["Let's keep ___ ___. (em contato)", ["in touch"], "keep in touch = manter contato.", "Vamos manter contato."],
+      ["I don't think we've ___. (nos conhecemos)", ["met"], "I don't think we've met = acho que não nos conhecemos.", "Acho que a gente não se conhece."]
+    ]}
+  ],
+  role: {
+    title: "Coffee break em Bogotá", setup: "Calú é Laura, de uma fundação colombiana, no intervalo de uma conferência. O aluno puxa a conversa, descobre o que ela faz, conecta com o próprio trabalho e pega o contato.",
+    lines: [
+      ["(Laura está sozinha com um café.)", "(Laura está sozinha com um café.)", "Hi, I don't think we've met. I'm ___, from ___ in Brazil.", "Oi, acho que a gente não se conhece. Sou ___, de ___ no Brasil."],
+      ["Hi! I'm Laura, from a foundation in Bogotá.", "Oi! Sou a Laura, de uma fundação em Bogotá.", "Nice to meet you! What brings you to the conference?", "Prazer! O que te traz à conferência?"],
+      ["We fund youth projects in Latin America. And you?", "Financiamos projetos de juventude na América Latina. E você?", "We work with young people too, in ___. We offer ___.", "Também trabalhamos com jovens, em ___. Oferecemos ___."],
+      ["Oh, interesting! Which session did you like most?", "Ah, interessante! De qual sessão você mais gostou?", "The one on ___. It was really useful.", "A de ___. Foi muito útil."],
+      ["The next session is starting. It was nice to meet you!", "A próxima sessão vai começar. Foi um prazer!", "It was great talking to you. Can I add you on LinkedIn?", "Foi ótimo conversar com você. Posso te adicionar no LinkedIn?"]
+    ],
+    push: ["Se travar: volte para a pergunta coringa What brings you here?", "Desafio extra: pergunte o nome da fundação de novo sem constrangimento: Sorry, what's the name of your foundation again?"]
+  }
+});
+
+MODS.push({
+  id: "pitch", lvl: "N3", title: "O pitch de 2 minutos", sub: "Quem somos, onde, por quê, como, resultado e pedido",
+  goal: "Apresentar a organização em 2 minutos com estrutura fixa e um número de impacto.",
+  intro: `<p>Pitch não é a história toda: é a estrutura certa, no tempo certo. Use sempre os mesmos 7 blocos e troque só os dados.</p>
+  <div class="rule"><div><b>1. Nome e ano</b><span>We are X, founded in 2012.</span></div><div><b>2. Território</b><span>We're based in…</span></div><div><b>3. Problema</b><span>In our region, … (dado)</span></div><div><b>4. Propósito</b><span>Our mission is to…</span></div><div><b>5. Como</b><span>We do this by + -ing</span></div><div><b>6. Resultado</b><span>Since 2012, we have…</span></div><div><b>7. Pedido</b><span>We're looking for partners to…</span></div></div>
+  <p class="callout"><b>Tempos verbais do pitch:</b> passado para o começo (<i>was founded in 2012</i>), presente para o que fazem (<i>we work</i>), present perfect para o resultado acumulado (<i>we have trained 2,000 young people</i>).</p>`,
+  model: [
+    ["We are Instituto Maré Viva, founded in 2012.", "Somos o Instituto Maré Viva, fundado em 2012."],
+    ["We're based in Santos, in the largest port in Latin America.", "Estamos em Santos, no maior porto da América Latina."],
+    ["In our region, four out of ten young people are not in school or work.", "Na nossa região, quatro em cada dez jovens não estudam nem trabalham."],
+    ["Our mission is to open career paths for young people from the outskirts.", "Nossa missão é abrir caminhos profissionais para jovens da periferia."],
+    ["We do this by offering free English and logistics courses.", "Fazemos isso oferecendo cursos gratuitos de inglês e logística."],
+    ["Since 2012, we have trained more than two thousand young people.", "Desde 2012, já formamos mais de dois mil jovens."],
+    ["We're looking for partners to take this model to two new cities.", "Buscamos parceiros para levar esse modelo a duas novas cidades."]
+  ],
+  vocab: [["founded in", "fundado em"], ["based in", "sediado em"], ["mission", "missão"], ["track record", "histórico (de resultados)"], ["to scale", "ampliar, escalar"], ["outcome", "resultado"], ["partner", "parceiro"], ["territory", "território"]],
+  ex: [
+    { kind: "order", title: "Monte o pitch", hint: "Os 7 blocos na ordem.", items: [
+      ["Nome e ano", "We are Instituto Maré Viva, founded in 2012.", "Somos o Instituto Maré Viva, fundado em 2012."],
+      ["Território", "We're based in Santos.", "Estamos em Santos."],
+      ["Problema", "Four out of ten young people are not in school or work.", "Quatro em cada dez jovens não estudam nem trabalham."],
+      ["Propósito", "Our mission is to open career paths for them.", "Nossa missão é abrir caminhos profissionais para eles."],
+      ["Como", "We do this by offering free courses.", "Fazemos isso oferecendo cursos gratuitos."],
+      ["Resultado", "Since 2012, we have trained more than 2,000 young people.", "Desde 2012, já formamos mais de 2 mil jovens."],
+      ["Pedido", "We're looking for partners to reach two new cities.", "Buscamos parceiros para chegar a duas novas cidades."]
+    ]},
+    { kind: "typed", title: "Complete o pitch", hint: "Uma palavra por linha.", items: [
+      ["We were ___ in 2012. (fundados)", ["founded"], "was / were founded = foi fundado.", "Fomos fundados em 2012."],
+      ["We're ___ in Recife. (sediados)", ["based"], "based in = sediado em.", "Estamos sediados em Recife."],
+      ["We do this ___ ___ workshops. (oferecendo)", ["by offering"], "by + verbo com -ing = fazendo isso por meio de.", "Fazemos isso oferecendo oficinas."],
+      ["Since 2015, we ___ ___ 500 families. (apoiamos até hoje)", ["have supported"], "Resultado acumulado até hoje: have + particípio.", "Desde 2015, já apoiamos 500 famílias."],
+      ["We're ___ ___ partners. (procurando)", ["looking for"], "look for = procurar.", "Estamos procurando parceiros."]
+    ]},
+    { kind: "mc", title: "since, for ou in?", hint: "Escolha a palavra certa.", items: [
+      ["We were founded ___ 2012.", ["since", "for", "in"], 2, "Momento exato no passado: in 2012.", "Fomos fundados em 2012."],
+      ["We have worked in Santos ___ 2012.", ["since", "for", "in"], 0, "Desde quando: since.", "Trabalhamos em Santos desde 2012."],
+      ["We have worked in Santos ___ ten years.", ["since", "for", "in"], 1, "Duração: for.", "Trabalhamos em Santos há dez anos."],
+      ["The program started ___ March.", ["since", "for", "in"], 2, "Momento terminado: in March.", "O programa começou em março."]
+    ]}
+  ],
+  role: {
+    title: "Elevator pitch para uma Program Officer", setup: "Calú é Sarah, Program Officer de uma fundação americana, numa conferência. Ela tem 2 minutos. O aluno faz o pitch e responde às perguntas de sequência.",
+    lines: [
+      ["Hi, I'm Sarah, from the Horizon Fund. Tell me about your organization.", "Oi, sou a Sarah, do Horizon Fund. Me fale da sua organização.", "We are ___, founded in ___. We're based in ___.", "Somos ___, fundados em ___. Estamos em ___."],
+      ["What problem are you trying to solve?", "Que problema vocês tentam resolver?", "In our region, ___ (dado). Our mission is to ___.", "Na nossa região, ___. Nossa missão é ___."],
+      ["And how do you do that?", "E como vocês fazem isso?", "We do this by ___ing ___.", "Fazemos isso ___."],
+      ["What results have you seen so far?", "Que resultados vocês tiveram até agora?", "Since ___, we have ___ (número).", "Desde ___, já ___."],
+      ["Interesting. What are you looking for right now?", "Interessante. O que vocês estão buscando agora?", "We're looking for partners to ___.", "Buscamos parceiros para ___."],
+      ["Send me an email next week. Here's my card.", "Me manda um e-mail semana que vem. Aqui está meu cartão.", "Thank you, Sarah. I'll follow up next week.", "Obrigado(a), Sarah. Te escrevo semana que vem."]
+    ],
+    push: ["Cronometre: o pitch sozinho (sem as perguntas) cabe em 90 segundos.", "Se faltar dado, ensine a frase honesta: We're still measuring that, but early results show…"]
+  }
+});
+
+MODS.push({
+  id: "termos", lvl: "N3", title: "NGO, nonprofit ou charity?", sub: "O vocabulário do setor nos EUA, no Reino Unido e no Sul Global",
+  goal: "Escolher o nome certo para o tipo de organização, conforme o país e o contexto.",
+  intro: `<div class="rule">
+  <div><b>nonprofit</b><span>EUA. Organização sem fins lucrativos (o termo do dia a dia e da lei de impostos).</span></div>
+  <div><b>charity</b><span>Reino Unido. Organização registrada na Charity Commission. Nos EUA, soa como “caridade”.</span></div>
+  <div><b>NGO</b><span>Contexto internacional, ONU, cooperação. É o termo que a gente traduz de “ONG”.</span></div>
+  <div><b>civil society organization (CSO)</b><span>Linguagem de ONU, bancos de desenvolvimento e governos. Inclui coletivos, movimentos e associações.</span></div>
+  <div><b>grassroots organization</b><span>De base: nasce e é liderada pela própria comunidade.</span></div>
+  <div><b>third sector</b><span>Mais acadêmico e europeu. Nos EUA, quase ninguém fala.</span></div>
+  <div><b>foundation</b><span>Fundação. Muitas vezes é quem financia (grantmaker), não quem executa.</span></div>
+  <div><b>social enterprise</b><span>Negócio de impacto: vende algo, mas com missão social.</span></div></div>
+  <p class="callout"><b>No Sul Global</b> muita gente prefere <i>community-led organization</i> ou <i>social movement</i>, porque NGO às vezes lembra organizações estrangeiras que chegam de fora.</p>`,
+  model: [
+    ["We are a grassroots organization led by women from the community.", "Somos uma organização de base liderada por mulheres da comunidade."],
+    ["In the US, we would be called a nonprofit.", "Nos EUA, nós seríamos chamados de nonprofit."],
+    ["In the UK, a registered charity has to report to the Charity Commission.", "No Reino Unido, uma charity registrada presta contas à Charity Commission."],
+    ["Civil society organizations play a key role in public policy.", "As organizações da sociedade civil têm papel central nas políticas públicas."],
+    ["The foundation is a grantmaker: it funds other organizations.", "A fundação é financiadora: ela financia outras organizações."]
+  ],
+  vocab: [["grantmaker", "financiador(a), quem concede recursos"], ["grantee", "organização que recebe o recurso"], ["grassroots", "de base"], ["community-led", "liderado pela comunidade"], ["social movement", "movimento social"], ["registered charity", "entidade beneficente registrada (Reino Unido)"], ["social enterprise", "negócio de impacto"], ["philanthropy", "filantropia"]],
+  ex: [
+    { kind: "mc", title: "Qual termo usar?", hint: "Pense no país e no contexto.", items: [
+      ["Você escreve para uma fundação em Londres.", ["charity", "nonprofit", "third sector"], 0, "No Reino Unido: charity.", "Escrevendo para uma fundação em Londres."],
+      ["Você preenche um formulário de doação nos EUA.", ["NGO", "nonprofit", "charity"], 1, "Nos EUA: nonprofit.", "Formulário de doação nos EUA."],
+      ["Você fala num evento da ONU.", ["civil society organization", "charity", "small business"], 0, "Linguagem multilateral: civil society organization (ou NGO).", "Fala num evento da ONU."],
+      ["Um coletivo criado por moradores da favela.", ["foundation", "grassroots organization", "grantmaker"], 1, "Nasceu da comunidade: grassroots.", "Coletivo criado por moradores."],
+      ["Uma fundação que só financia outros projetos.", ["grantee", "grantmaker", "social movement"], 1, "Quem dá o recurso: grantmaker. Quem recebe: grantee.", "Fundação que financia outros projetos."],
+      ["Uma empresa que vende produtos e reinveste o lucro na missão.", ["charity", "social enterprise", "grassroots organization"], 1, "Negócio de impacto: social enterprise.", "Empresa com missão social."]
+    ]},
+    { kind: "typed", title: "Complete", hint: "Uma palavra por linha.", items: [
+      ["We are a ___ organization led by residents. (de base)", ["grassroots"], "grassroots = de base.", "Somos uma organização de base liderada por moradores."],
+      ["The foundation is our main ___. (financiador)", ["funder", "grantmaker"], "funder ou grantmaker.", "A fundação é nossa principal financiadora."],
+      ["We are a ___ of the Ford Foundation. (organização apoiada)", ["grantee"], "grantee = quem recebe o grant.", "Somos apoiados pela Fundação Ford."],
+      ["___ ___ organizations shape public policy. (sociedade civil)", ["civil society"], "civil society organizations.", "Organizações da sociedade civil influenciam as políticas públicas."]
+    ]}
+  ],
+  role: {
+    title: "Explicando o que vocês são", setup: "Calú é Oliver, de uma fundação britânica, que não entende a diferença entre ONG, OSCIP e associação. O aluno explica o tipo de organização com os termos certos.",
+    lines: [
+      ["So, are you a charity?", "Então, vocês são uma charity?", "In Brazil we don't use that term. We are a nonprofit association, a civil society organization.", "No Brasil a gente não usa esse termo. Somos uma associação sem fins lucrativos, uma organização da sociedade civil."],
+      ["Are you a big NGO, like Oxfam?", "Vocês são uma ONG grande, tipo a Oxfam?", "No, we are a grassroots organization. We were created by residents of ___.", "Não, somos uma organização de base. Fomos criados por moradores de ___."],
+      ["Do you also fund other groups?", "Vocês também financiam outros grupos?", "No, we are not a grantmaker. We are a grantee: we receive funding and run projects.", "Não, não somos financiadores. Recebemos recursos e executamos projetos."]
+    ],
+    push: ["Se perguntar de OSCIP: It's a legal status in Brazil for nonprofits that can sign partnerships with the government."]
+  }
+});
+
+MODS.push({
+  id: "raca", lvl: "N3", title: "Raça e território no Brasil", sub: "Categorias do IBGE, favela e periferia sem estigma",
+  goal: "Explicar raça e território do Brasil para quem é de fora, com os termos certos e sem reforçar estigmas.",
+  intro: `<div class="rule">
+  <div><b>preto</b><span>Black</span></div><div><b>pardo</b><span>Brown ou mixed-race (muita gente mantém “pardo”)</span></div><div><b>negro (pretos + pardos)</b><span>Black Brazilians, Afro-Brazilians</span></div>
+  <div><b>branco</b><span>White</span></div><div><b>amarelo</b><span>Asian, of East Asian descent</span></div><div><b>indígena</b><span>Indigenous (com maiúscula)</span></div></div>
+  <p class="callout">Em inglês, <b>Black</b> e <b>Indigenous</b> vão com letra maiúscula quando falam de identidade. No Censo de 2022, pretos e pardos somaram mais da metade da população: em inglês, <i>more than half of Brazil's population identifies as Black or Brown</i>.</p>
+  <div class="rule"><div><b>favela</b><span>Use “favela” mesmo. Explique: a neighborhood built by residents themselves, often without public services.</span></div><div><b>periferia</b><span>the outskirts, peripheral neighborhoods, urban peripheries</span></div><div><b>quilombo</b><span>quilombola communities: Afro-Brazilian communities founded by people who resisted slavery</span></div></div>
+  <p class="warn">Evite <i>slum</i> e <i>ghetto</i>: soam como “lugar sem saída”. Prefira favela, low-income neighborhood, informal settlement (contexto técnico).</p>`,
+  model: [
+    ["More than half of Brazil's population identifies as Black or Brown.", "Mais da metade da população do Brasil se declara preta ou parda."],
+    ["In the census, Black and Brown people together are called negros.", "No censo, pretos e pardos juntos são chamados de negros."],
+    ["A favela is a neighborhood built by its own residents, often without public services.", "Uma favela é um bairro construído pelos próprios moradores, muitas vezes sem serviços públicos."],
+    ["Favelas are also places of culture, entrepreneurship and strong community networks.", "As favelas também são lugares de cultura, empreendedorismo e redes comunitárias fortes."],
+    ["Quilombola communities were founded by people who resisted slavery.", "As comunidades quilombolas foram fundadas por pessoas que resistiram à escravidão."],
+    ["Most of our team lives in the same neighborhood where we work.", "A maior parte da nossa equipe mora no mesmo bairro onde trabalhamos."]
+  ],
+  vocab: [["Black", "preto(a), negro(a)"], ["Brown / mixed-race", "pardo(a)"], ["Indigenous peoples", "povos indígenas"], ["Afro-Brazilian", "afro-brasileiro"], ["structural racism", "racismo estrutural"], ["outskirts", "periferia"], ["residents", "moradores"], ["public services", "serviços públicos"]],
+  ex: [
+    { kind: "mc", title: "Qual frase usar?", hint: "Escolha a que informa sem estigmatizar.", items: [
+      ["Descrever o bairro onde a ONG atua.", ["We work in a dangerous slum.", "We work in a favela with more than 30,000 residents.", "We work in a poor ghetto."], 1, "Use favela + um dado concreto. Slum e ghetto carregam estigma.", "Trabalhamos numa favela com mais de 30 mil moradores."],
+      ["Falar da equipe.", ["Our team is mostly black and brown.", "Our team is mostly Black and Brown.", "Our team is mostly colored."], 1, "Black e Brown com maiúscula. Colored é ofensivo.", "Nossa equipe é majoritariamente preta e parda."],
+      ["Falar de povos indígenas.", ["the indians", "Indigenous peoples", "the natives"], 1, "Indigenous peoples. Indians e natives soam ultrapassados.", "povos indígenas"],
+      ["Explicar pardo.", ["Pardo means Brown, or mixed-race, in the census.", "Pardo means almost white.", "Pardo is a color of paint."], 0, "Brown ou mixed-race.", "Pardo significa Brown, ou mixed-race, no censo."],
+      ["Contar o que a favela tem de forte.", ["There is nothing there.", "It has strong community networks and a lot of culture.", "People there need help."], 1, "Mostre a potência, não só a falta.", "Tem redes comunitárias fortes e muita cultura."]
+    ]},
+    { kind: "typed", title: "Complete", hint: "Uma palavra por linha.", items: [
+      ["Most residents ___ as Black or Brown. (se declaram)", ["identify"], "identify as = se declarar, se identificar como.", "A maioria dos moradores se declara preta ou parda."],
+      ["The neighborhood was ___ by its own residents. (construído)", ["built"], "build → built.", "O bairro foi construído pelos próprios moradores."],
+      ["___ racism affects access to jobs. (estrutural)", ["structural", "systemic"], "structural (ou systemic) racism.", "O racismo estrutural afeta o acesso ao emprego."],
+      ["We work with ___ communities. (quilombolas)", ["quilombola"], "quilombola communities (o termo fica em português).", "Trabalhamos com comunidades quilombolas."]
+    ]}
+  ],
+  role: {
+    title: "A pergunta da jornalista", setup: "Calú é Hannah, jornalista alemã, que chega com estereótipos sobre favela. O aluno corrige com dados e com calma.",
+    lines: [
+      ["Isn't it dangerous to work in a slum?", "Não é perigoso trabalhar numa favela?", "We say favela. It's a neighborhood of ___ residents, built by the people who live there.", "A gente diz favela. É um bairro de ___ moradores, construído por quem mora lá."],
+      ["But there's a lot of violence, right?", "Mas tem muita violência, né?", "There are challenges, like ___. But there's also a lot of culture and strong community networks.", "Tem desafios, como ___. Mas também tem muita cultura e redes comunitárias fortes."],
+      ["Who lives there, mostly?", "Quem mora lá, na maioria?", "Most residents identify as Black or Brown. That's why we talk about structural racism.", "A maioria se declara preta ou parda. Por isso a gente fala de racismo estrutural."],
+      ["What does pardo mean?", "O que significa pardo?", "It's a census category. It means Brown, or mixed-race.", "É uma categoria do censo. Significa Brown, ou mixed-race."]
+    ],
+    push: ["Se o aluno se irritar: ensine a ponte That's a common image, but… (essa é uma imagem comum, mas…)."]
+  }
+});
+
+MODS.push({
+  id: "reuniao", lvl: "N3", title: "Falar em reunião internacional", sub: "circle back, piggyback, ping, ditto, take it offline…",
+  goal: "Entender e usar as expressões que aparecem em toda call com parceiros estrangeiros.",
+  intro: `<p>Essas expressões não estão no livro, mas aparecem em toda reunião. Você não precisa usar todas: precisa entender todas e usar 4 ou 5 com segurança.</p>
+  <div class="rule">
+  <div><b>piggyback on</b><span>aproveitar a ideia de alguém: “To piggyback on Ana's point…”</span></div>
+  <div><b>echo</b><span>reforçar: “I just want to echo what Ana said.”</span></div>
+  <div><b>ditto / same here</b><span>idem, digo o mesmo (bem informal).</span></div>
+  <div><b>circle back</b><span>voltar ao assunto depois: “Let's circle back to the budget next week.”</span></div>
+  <div><b>follow up on</b><span>dar retorno, retomar: “I'll follow up on that by Friday.”</span></div>
+  <div><b>ping someone</b><span>mandar mensagem rápida: “Ping me on WhatsApp.”</span></div>
+  <div><b>put a pin in it / park it</b><span>deixar para depois: “Let's put a pin in that.”</span></div>
+  <div><b>pin (a video)</b><span>fixar a câmera de alguém no Zoom: “Can you pin the interpreter?”</span></div>
+  <div><b>loop in</b><span>incluir alguém (no e-mail, no assunto): “I'll loop in our finance team.”</span></div>
+  <div><b>take it offline</b><span>falar disso fora da reunião: “Let's take this offline.”</span></div>
+  <div><b>on the same page</b><span>alinhados: “Just to make sure we're on the same page…”</span></div>
+  <div><b>touch base</b><span>conversar rapidinho, checar: “Let's touch base on Monday.”</span></div>
+  <div><b>action items</b><span>encaminhamentos, tarefas que saem da reunião.</span></div>
+  <div><b>heads-up</b><span>aviso prévio: “Just a heads-up: the deadline changed.”</span></div>
+  <div><b>bandwidth</b><span>disponibilidade, tempo: “We don't have the bandwidth for that right now.”</span></div>
+  <div><b>You're on mute</b><span>Seu microfone está desligado.</span></div></div>
+  <p class="callout"><b>Inglês como língua franca:</b> numa call com Quênia, Índia e Colômbia, ninguém é nativo. Fale num ritmo calmo, uma ideia por frase, e anuncie o que vem (<i>I have two points. First… Second…</i>). Isso vale mais do que gíria.</p>`,
+  model: [
+    ["Sorry, you're on mute.", "Desculpa, seu microfone está desligado."],
+    ["To piggyback on Ana's point, we saw the same thing in Recife.", "Aproveitando o que a Ana disse, vimos a mesma coisa em Recife."],
+    ["I just want to echo what Kofi said about the timeline.", "Só quero reforçar o que o Kofi disse sobre o cronograma."],
+    ["Let's put a pin in that and circle back next week.", "Vamos deixar isso para depois e retomar semana que vem."],
+    ["I'll loop in our finance coordinator.", "Vou incluir nossa coordenadora financeira."],
+    ["I'll follow up on that by Friday.", "Te dou um retorno sobre isso até sexta."],
+    ["Just to make sure we're on the same page: the report is due on the 15th.", "Só para garantir que estamos alinhados: o relatório vence dia 15."],
+    ["Feel free to ping me on WhatsApp.", "Pode me mandar mensagem no WhatsApp."]
+  ],
+  vocab: [["circle back", "retomar depois"], ["piggyback on", "aproveitar a ideia de alguém"], ["loop in", "incluir alguém"], ["follow up on", "dar retorno sobre"], ["take it offline", "falar fora da reunião"], ["on the same page", "alinhados"], ["heads-up", "aviso prévio"], ["action items", "encaminhamentos"]],
+  ex: [
+    { kind: "mc", title: "Qual expressão?", hint: "Escolha a expressão que resolve a situação.", items: [
+      ["Você quer continuar a ideia que a Ana acabou de dar.", ["To piggyback on Ana's point…", "Ditto.", "You're on mute."], 0, "piggyback on = aproveitar a ideia de alguém.", "Aproveitando o que a Ana disse…"],
+      ["O assunto é importante, mas não cabe hoje.", ["Let's put a pin in that.", "Let's loop in that.", "Heads-up."], 0, "put a pin in it = deixar para depois.", "Vamos deixar isso para depois."],
+      ["Duas pessoas discordam de um detalhe que só interessa a elas.", ["Maybe we can take this offline.", "Let's echo this.", "Ping."], 0, "take it offline = falar fora da reunião.", "Talvez a gente possa falar disso depois, fora da reunião."],
+      ["O financeiro precisa saber dessa conversa.", ["I'll pin our finance team.", "I'll loop in our finance team.", "I'll ditto our finance team."], 1, "loop in = incluir. pin é fixar vídeo.", "Vou incluir nossa equipe financeira."],
+      ["Você precisa avisar que o prazo mudou.", ["Just a heads-up: the deadline changed.", "Circle back: the deadline changed.", "Bandwidth: the deadline changed."], 0, "heads-up = aviso prévio.", "Só avisando: o prazo mudou."],
+      ["A equipe não tem tempo para mais um projeto.", ["We don't have the bandwidth right now.", "We are not on the same page.", "We are on mute."], 0, "bandwidth = disponibilidade.", "Não temos disponibilidade agora."],
+      ["Você concorda totalmente com o que o Kofi disse.", ["I want to echo Kofi's point.", "I want to loop Kofi.", "I want to pin Kofi."], 0, "echo = reforçar.", "Quero reforçar o que o Kofi disse."]
+    ]},
+    { kind: "typed", title: "Complete", hint: "Uma palavra por linha.", items: [
+      ["Let's ___ ___ to this next week. (retomar)", ["circle back"], "circle back to = voltar a um assunto.", "Vamos retomar isso semana que vem."],
+      ["I'll ___ ___ ___ that by Friday. (dar retorno sobre)", ["follow up on"], "follow up on = dar retorno sobre.", "Te dou retorno sobre isso até sexta."],
+      ["Are we on the ___ ___? (alinhados)", ["same page"], "on the same page = alinhados.", "Estamos alinhados?"],
+      ["Let's ___ ___ on Monday. (conversar rapidinho)", ["touch base"], "touch base = checar, conversar rapidinho.", "Vamos conversar rapidinho na segunda."],
+      ["Feel free to ___ me. (mandar mensagem)", ["ping"], "ping = mandar mensagem rápida.", "Pode me mandar mensagem."]
+    ]},
+    { kind: "match", title: "Ligue", hint: "Expressão → significado.", items: [["ditto", "idem"], ["park it", "deixar para depois"], ["action items", "encaminhamentos"], ["You're on mute", "seu microfone está desligado"], ["wrap up", "encerrar"], ["quick sync", "alinhamento rápido"]] }
+  ],
+  role: {
+    title: "A call semanal com os parceiros", setup: "Calú é Priya, facilitadora de uma rede internacional (Índia, Quênia, Brasil). O aluno precisa usar pelo menos 4 expressões do módulo. Calú marca cada uma que ouvir.",
+    lines: [
+      ["Welcome, everyone. Can everyone hear me? Kofi, you're on mute.", "Boas-vindas a todos. Todo mundo me ouve? Kofi, seu microfone está desligado.", "I can hear you, Priya. Thanks.", "Estou te ouvindo, Priya. Obrigado(a)."],
+      ["Kofi just said the training was too short. Any thoughts?", "O Kofi acabou de dizer que a formação foi curta. Alguma ideia?", "To piggyback on Kofi's point, we had the same problem in ___.", "Aproveitando o que o Kofi disse, tivemos o mesmo problema em ___."],
+      ["Should we talk about the budget changes now?", "Falamos agora das mudanças no orçamento?", "Maybe we can put a pin in that and circle back next week. I'll loop in our finance team.", "Talvez a gente deixe isso para depois e retome semana que vem. Vou incluir nossa equipe financeira."],
+      ["Good idea. Can you send the numbers before then?", "Boa ideia. Você manda os números antes?", "Sure, I'll follow up on that by Friday.", "Claro, te dou retorno até sexta."],
+      ["Great. Let's wrap up. What are our action items?", "Ótimo. Vamos encerrar. Quais são os encaminhamentos?", "Just to make sure we're on the same page: I send the numbers by Friday, and we circle back on the budget next week.", "Só para garantir que estamos alinhados: eu mando os números até sexta e retomamos o orçamento semana que vem."]
+    ],
+    push: ["Placar: 1 ponto por expressão usada certo. Meta: 4.", "Se travar, aponte para a lista do quadro e deixe o aluno escolher uma."]
+  }
+});
+// ===== Trilha do terceiro setor · dados, parte 2 (Níveis 4 e 5)
+MODS.push({
+  id: "pessoas", lvl: "N4", title: "Linguagem que respeita as pessoas", sub: "People-first e asset-based framing",
+  goal: "Trocar palavras que reduzem as pessoas à carência por palavras que mostram quem elas são e o que já fazem.",
+  intro: `<p>Fundações internacionais leem a linguagem como sinal de método. Um texto que chama a comunidade de <i>the poor</i> ou <i>victims</i> passa a ideia de que a organização “salva” as pessoas. A tendência hoje é:</p>
+  <div class="rule"><div><b>People-first</b><span>a pessoa vem antes da condição: people experiencing homelessness, não the homeless.</span></div><div><b>Asset-based</b><span>começar pelo que a comunidade tem (lideranças, redes, saberes), não só pelo que falta.</span></div></div>
+  <div class="rule">
+  <div><b>beneficiaries</b><span>→ program participants, community members</span></div>
+  <div><b>the poor</b><span>→ people living in poverty, low-income families</span></div>
+  <div><b>victims</b><span>→ survivors (ou people who experienced violence)</span></div>
+  <div><b>the homeless</b><span>→ people experiencing homelessness</span></div>
+  <div><b>at-risk youth</b><span>→ young people facing systemic barriers</span></div>
+  <div><b>needy</b><span>→ underserved, under-resourced</span></div>
+  <div><b>give a voice to</b><span>→ amplify the voices of (a voz já existe)</span></div>
+  <div><b>empower them</b><span>→ partner with, support the leadership of</span></div></div>
+  <p class="callout"><b>Atenção:</b> algumas comunidades preferem a identidade primeiro (por exemplo, parte da comunidade surda e autista diz <i>Deaf people</i>, <i>autistic people</i>). A regra de ouro é: pergunte e use o termo que o grupo usa para si.</p>`,
+  model: [
+    ["Our program participants are young people facing systemic barriers to employment.", "Os participantes do programa são jovens que enfrentam barreiras sistêmicas para conseguir emprego."],
+    ["We work with survivors of gender-based violence.", "Trabalhamos com sobreviventes de violência de gênero."],
+    ["The community already has strong local leadership.", "A comunidade já tem lideranças locais fortes."],
+    ["We amplify the voices of residents in policy debates.", "Amplificamos a voz dos moradores nos debates de políticas públicas."],
+    ["Instead of a lack of talent, there is a lack of opportunity.", "Em vez de falta de talento, há falta de oportunidade."],
+    ["Underserved neighborhoods receive less than half of the city's cultural budget.", "Os bairros mal atendidos recebem menos da metade do orçamento cultural da cidade."]
+  ],
+  vocab: [["program participants", "participantes do programa"], ["survivors", "sobreviventes"], ["underserved", "mal atendido, com menos acesso"], ["systemic barriers", "barreiras sistêmicas"], ["to amplify", "amplificar"], ["assets", "potências, recursos que já existem"], ["deficit-based", "focado na falta"], ["lived experience", "vivência, experiência de vida"]],
+  ex: [
+    { kind: "mc", title: "Qual versão é melhor?", hint: "Escolha a que respeita as pessoas.", items: [
+      ["Descrever quem o projeto atende.", ["our beneficiaries", "our program participants", "the poor we help"], 1, "program participants mostra que as pessoas participam, não só recebem.", "os participantes do nosso programa"],
+      ["Falar de mulheres que sofreram violência.", ["victims", "survivors", "poor women"], 1, "survivors destaca a força, não só o dano.", "sobreviventes"],
+      ["Falar de pessoas em situação de rua.", ["the homeless", "homeless people", "people experiencing homelessness"], 2, "A pessoa vem antes da condição, que é temporária.", "pessoas em situação de rua"],
+      ["Contar o papel da ONG.", ["We give a voice to the community.", "We amplify the voices of the community.", "We save the community."], 1, "A voz já existe: amplify.", "Amplificamos a voz da comunidade."],
+      ["Descrever a juventude da periferia.", ["at-risk youth", "young people facing systemic barriers", "problem youth"], 1, "O risco está no sistema, não nos jovens.", "jovens que enfrentam barreiras sistêmicas"],
+      ["Abrir a seção sobre a comunidade.", ["The community has nothing.", "The community has strong networks of mutual support.", "The community is very needy."], 1, "Asset-based: comece pelo que existe.", "A comunidade tem redes fortes de apoio mútuo."]
+    ]},
+    { kind: "rewrite", title: "Reescreva com foco na potência", hint: "Reescreva em inglês. A lista se marca quando você usa os termos-chave.", items: [
+      { from: "We help poor victims who have nothing and need us.", tip: "Use survivors, community, networks ou leadership.", keys: [["survivor", "survivors"], ["communit|network|leader", "community / networks / leadership"]], need: 2, model: "We partner with survivors and build on the strong networks they already have.", pt: "Trabalhamos em parceria com sobreviventes e partimos das redes fortes que elas já têm." },
+      { from: "Our beneficiaries are at-risk youth from the slums.", tip: "Use program participants, systemic barriers, favelas.", keys: [["participant", "program participants"], ["barrier", "systemic barriers"], ["favela|neighbo", "favelas / neighborhoods"]], need: 2, model: "Our program participants are young people from favelas who face systemic barriers to education and work.", pt: "Os participantes do programa são jovens de favelas que enfrentam barreiras sistêmicas na educação e no trabalho." },
+      { from: "We give a voice to people who don't have one.", tip: "Use amplify e voices.", keys: [["amplif", "amplify"], ["voices", "voices"]], need: 2, model: "We amplify the voices of residents in public policy debates.", pt: "Amplificamos a voz dos moradores nos debates de políticas públicas." }
+    ]},
+    { kind: "find", title: "Caça ao termo", hint: "Toque na palavra que um financiador estranharia.", items: [
+      ["We distribute food to needy families.", 4, "needy → low-income ou underserved.", "Distribuímos comida para famílias de baixa renda."],
+      ["The project empowers poor women in Bahia.", 3, "poor women → women living in poverty. Melhor ainda: dizer o que elas fazem.", "O projeto apoia mulheres em situação de pobreza na Bahia."],
+      ["Our beneficiaries designed the new program.", 1, "beneficiaries → participants. Quem desenha o programa não é só beneficiário.", "Os participantes desenharam o novo programa."]
+    ]}
+  ],
+  role: {
+    title: "O financiador com linguagem antiga", setup: "Calú é George, de uma fundação tradicional, que usa linguagem de carência. O aluno reformula com elegância, sem corrigir de forma agressiva.",
+    lines: [
+      ["So how many beneficiaries do you serve?", "Quantos beneficiários vocês atendem?", "We work with about ___ program participants every year.", "Trabalhamos com cerca de ___ participantes por ano."],
+      ["And these poor kids, they have nothing, right?", "E essas crianças pobres não têm nada, né?", "They face many barriers, but they also have a lot: strong families, culture and local leaders.", "Elas enfrentam muitas barreiras, mas também têm muito: famílias fortes, cultura e lideranças locais."],
+      ["How do you empower them?", "Como vocês empoderam essas pessoas?", "We partner with community leaders. They design the activities with us.", "Trabalhamos em parceria com as lideranças. Elas desenham as atividades com a gente."],
+      ["Why should we fund you and not a bigger NGO?", "Por que financiar vocês e não uma ONG maior?", "Because we are community-led. Our team has lived experience in the territory.", "Porque somos liderados pela comunidade. Nossa equipe tem vivência no território."]
+    ],
+    push: ["Reformular sem corrigir: repita a ideia com o termo bom (We call them program participants) e siga a conversa.", "Desafio: responder às 4 perguntas sem usar beneficiaries, poor ou victims nenhuma vez."]
+  }
+});
+
+MODS.push({
+  id: "officer", lvl: "N4", title: "Quem é quem e o Program Officer", sub: "Cargos, o que o PO faz, o que pergunta e como persuadir",
+  goal: "Saber com quem você está falando, o que essa pessoa precisa e como facilitar a vida dela.",
+  intro: `<div class="rule">
+  <div><b>Executive Director / CEO</b><span>diretor(a) executivo(a)</span></div>
+  <div><b>Board of Directors / Trustees</b><span>conselho (Trustees no Reino Unido)</span></div>
+  <div><b>Program Officer (PO)</b><span>analista de portfólio da fundação: sua ponte com o financiador</span></div>
+  <div><b>Program Director</b><span>chefe dos Program Officers de uma área</span></div>
+  <div><b>Grants Manager</b><span>cuida de contrato, prazos e relatórios</span></div>
+  <div><b>Development Director / Head of Fundraising</b><span>diretor(a) de captação (development = captação, não “desenvolvimento”!)</span></div>
+  <div><b>M&amp;E Officer</b><span>monitoramento e avaliação</span></div>
+  <div><b>Field Coordinator</b><span>coordenador(a) de campo</span></div></div>
+  <h3>O que o Program Officer faz</h3>
+  <p>Lê as propostas, visita os projetos, acompanha um portfólio de organizações e <b>defende você para o conselho da fundação</b>. O PO não decide sozinho: precisa de argumentos para convencer quem decide. Seu trabalho é dar esses argumentos prontos.</p>
+  <h3>O que o PO costuma perguntar</h3>
+  <ul class="model" id="poq"></ul>
+  <h3>Como se comunicar e persuadir</h3>
+  <div class="rule"><div><b>Alinhe</b><span>Leia a estratégia da fundação e use as palavras dela: This aligns with your focus on…</span></div><div><b>Dado + história</b><span>Um número e um caso real. Nunca só emoção.</span></div><div><b>Seja honesto(a) sobre riscos</b><span>PO confia mais em quem mostra o risco e o plano B.</span></div><div><b>Facilite</b><span>Resumo de 1 página, follow-up em 48h, prazos cumpridos.</span></div><div><b>Pergunte</b><span>What does your board look for? What would make this proposal stronger?</span></div></div>`,
+  extraModel: { id: "poq", lines: [
+    ["What problem are you solving, and why now?", "Que problema vocês resolvem, e por que agora?"],
+    ["What's your theory of change?", "Qual é a teoria da mudança de vocês?"],
+    ["How do you measure success?", "Como vocês medem o sucesso?"],
+    ["Who else funds you?", "Quem mais financia vocês?"],
+    ["What are the main risks, and how will you manage them?", "Quais são os principais riscos e como vão lidar com eles?"],
+    ["What happens when our grant ends?", "O que acontece quando o nosso apoio acabar?"],
+    ["How does this fit our strategy?", "Como isso se encaixa na nossa estratégia?"]
+  ]},
+  model: [
+    ["Thank you for your time, Sarah. I know your portfolio is very busy.", "Obrigado(a) pelo seu tempo, Sarah. Sei que seu portfólio está bem cheio."],
+    ["This project aligns with your focus on youth employment.", "Este projeto se alinha ao foco de vocês em empregabilidade jovem."],
+    ["Last year, 68% of our participants found a job within six months.", "No ano passado, 68% dos participantes conseguiram emprego em até seis meses."],
+    ["The main risk is staff turnover, so we budgeted for a training plan.", "O principal risco é a rotatividade da equipe, então incluímos um plano de formação no orçamento."],
+    ["What would make this proposal stronger for your board?", "O que deixaria esta proposta mais forte para o seu conselho?"],
+    ["I'll send you a one-page summary by Thursday.", "Te mando um resumo de uma página até quinta."]
+  ],
+  vocab: [["Program Officer", "analista de portfólio do financiador"], ["Development Director", "diretor(a) de captação"], ["board", "conselho"], ["portfolio", "conjunto de projetos apoiados"], ["Grants Manager", "gestor(a) de contratos e relatórios"], ["M&E", "monitoramento e avaliação"], ["staff turnover", "rotatividade da equipe"], ["one-pager", "resumo de uma página"]],
+  ex: [
+    { kind: "match", title: "Cargo → função", hint: "Ligue o cargo ao que a pessoa faz.", items: [["Program Officer", "acompanha os projetos e defende você no conselho"], ["Grants Manager", "contrato, prazos e relatórios"], ["Development Director", "lidera a captação da ONG"], ["Board of Trustees", "conselho que aprova os recursos"], ["M&E Officer", "mede indicadores e resultados"], ["Executive Director", "dirige a organização"]] },
+    { kind: "mc", title: "Que pergunta o PO faria?", hint: "Leia a situação e escolha a pergunta do Program Officer.", items: [
+      ["A proposta não diz como vão medir resultados.", ["How do you measure success?", "Who is your CEO?", "Do you like our foundation?"], 0, "Sem indicadores, o PO pergunta de medição.", "Como vocês medem o sucesso?"],
+      ["Todo o orçamento depende de um só financiador.", ["Who else funds you?", "What is your mission?", "Where are you based?"], 0, "Dependência de um financiador é risco.", "Quem mais financia vocês?"],
+      ["O projeto acaba quando o recurso acabar.", ["What happens when our grant ends?", "How was your trip?", "How many staff do you have?"], 0, "Sustentabilidade.", "O que acontece quando o nosso apoio acabar?"],
+      ["O tema do projeto é diferente do foco da fundação.", ["How does this fit our strategy?", "What's your budget?", "Can you send photos?"], 0, "Alinhamento estratégico.", "Como isso se encaixa na nossa estratégia?"]
+    ]},
+    { kind: "mc", title: "Como responder ao PO", hint: "Escolha a resposta mais persuasiva.", items: [
+      ["What are the main risks?", ["There are no risks.", "The main risk is X, and our plan is Y.", "We trust God."], 1, "Mostrar risco + plano gera confiança.", "O principal risco é X, e nosso plano é Y."],
+      ["How do you measure success?", ["We feel it in our hearts.", "We track three indicators: attendance, job placement and income.", "Success is subjective."], 1, "Indicadores concretos.", "Acompanhamos três indicadores: frequência, inserção no emprego e renda."],
+      ["Why now?", ["Because we need money.", "Because the new municipal law opens a window to scale this model.", "Why not?"], 1, "Urgência estrutural, não desespero.", "Porque a nova lei municipal abre uma janela para ampliar o modelo."]
+    ]},
+    { kind: "typed", title: "Complete", hint: "Uma palavra por linha.", items: [
+      ["This project ___ ___ your focus on youth employment. (se alinha a)", ["aligns with"], "align with = alinhar-se a.", "Este projeto se alinha ao foco de vocês em empregabilidade jovem."],
+      ["I'll send you a one-page ___. (resumo)", ["summary"], "one-page summary ou one-pager.", "Te mando um resumo de uma página."],
+      ["What would make this proposal ___? (mais forte)", ["stronger"], "strong → stronger.", "O que deixaria esta proposta mais forte?"],
+      ["Our Development ___ leads fundraising. (Diretor)", ["Director"], "Development Director = diretor(a) de captação.", "Nosso diretor de captação lidera a captação."]
+    ]}
+  ],
+  role: {
+    title: "Reunião de captação de 30 minutos", setup: "Calú é Sarah, Program Officer de uma fundação americana focada em juventude e trabalho. Roteiro completo: abertura (5 min), impacto (10), perguntas difíceis (10), fechamento (5).",
+    lines: [
+      ["Hi! Thanks for joining. So, tell me a bit about your organization.", "Oi! Obrigada por entrar. Me conte um pouco da organização.", "Thank you for your time, Sarah. We are ___, founded in ___. We work with ___ in ___.", "Obrigado(a) pelo seu tempo, Sarah. Somos ___, fundados em ___. Trabalhamos com ___ em ___."],
+      ["What results can you share?", "Que resultados você pode compartilhar?", "Last year, ___% of our participants ___. For example, ___ (um caso real em 2 frases).", "No ano passado, ___% dos participantes ___. Por exemplo, ___."],
+      ["What's your theory of change?", "Qual é a teoria da mudança de vocês?", "If young people get ___ and ___, then they ___, because ___.", "Se os jovens tiverem ___ e ___, então eles ___, porque ___."],
+      ["Who else funds you?", "Quem mais financia vocês?", "Today we have ___ funders. The largest is ___, with ___% of our budget.", "Hoje temos ___ financiadores. O maior é ___, com ___% do orçamento."],
+      ["What happens when our grant ends?", "O que acontece quando o nosso apoio acabar?", "We are building ___ (outra fonte). This grant helps us prove the model so the city can adopt it.", "Estamos construindo ___. Este apoio nos ajuda a provar o modelo para que a prefeitura o adote."],
+      ["Honestly, our board is worried about overhead. 25% is high.", "Sinceramente, o conselho se preocupa com custos indiretos. 25% é alto.", "I understand. That 25% pays for our M&E team, which produces the data you just saw.", "Entendo. Esses 25% pagam nossa equipe de monitoramento, que produz os dados que você acabou de ver."],
+      ["OK. What do you need from me?", "Tá. O que você precisa de mim?", "What would make this proposal stronger for your board? I'll send a one-page summary by Thursday.", "O que deixaria a proposta mais forte para o seu conselho? Te mando um resumo de uma página até quinta."]
+    ],
+    push: ["Pergunta-surpresa para alunos B2+: What would you do if we gave you half of the amount?", "Depois do role-play, o aluno escreve o follow-up de 3 frases (ver trilha Writing)."]
+  }
+});
+
+MODS.push({
+  id: "captacao", lvl: "N4", title: "Tipos de captação e prazos", sub: "Grants, endowment, crowdfunding, LOI e negociar prazo",
+  goal: "Dominar o vocabulário de captação e pedir mais prazo sem parecer desorganizado(a).",
+  intro: `<div class="rule">
+  <div><b>fundraising</b><span>captação de recursos (o guarda-chuva de tudo)</span></div>
+  <div><b>grant</b><span>recurso concedido por fundação ou governo para um projeto</span></div>
+  <div><b>call for proposals / RFP</b><span>edital</span></div>
+  <div><b>LOI (letter of inquiry)</b><span>carta de intenção: a primeira etapa antes da proposta completa</span></div>
+  <div><b>endowment</b><span>fundo patrimonial: o dinheiro fica investido e só os rendimentos são usados</span></div>
+  <div><b>crowdfunding</b><span>financiamento coletivo, vaquinha online</span></div>
+  <div><b>individual giving / major donors</b><span>doação de pessoas físicas / grandes doadores</span></div>
+  <div><b>corporate partnership</b><span>parceria com empresa (muitas vezes via responsabilidade social)</span></div>
+  <div><b>matching gift</b><span>a empresa dobra o valor que alguém doa</span></div>
+  <div><b>in-kind donation</b><span>doação em bens ou serviços, não em dinheiro</span></div></div>
+  <p class="callout"><b>Pedir mais prazo:</b> agradeça, dê o motivo em uma frase, proponha uma data e mostre que o resto está em dia. <i>Would it be possible to extend the deadline to March 15th? We are waiting for the audited statements, and everything else is ready.</i></p>`,
+  model: [
+    ["We are preparing a letter of inquiry for the Ford Foundation.", "Estamos preparando uma carta de intenção para a Fundação Ford."],
+    ["Our endowment covers about ten percent of our annual budget.", "Nosso fundo patrimonial cobre cerca de dez por cento do orçamento anual."],
+    ["Last year we raised fifty thousand reais through crowdfunding.", "No ano passado arrecadamos cinquenta mil reais com financiamento coletivo."],
+    ["Would it be possible to extend the deadline to March 15th?", "Seria possível estender o prazo para 15 de março?"],
+    ["We are waiting for the audited statements, and everything else is ready.", "Estamos esperando as demonstrações auditadas, e todo o resto está pronto."],
+    ["Thank you for your flexibility. We really appreciate it.", "Obrigado(a) pela flexibilidade. Agradecemos muito."]
+  ],
+  vocab: [["fundraising", "captação"], ["call for proposals", "edital"], ["letter of inquiry", "carta de intenção"], ["endowment", "fundo patrimonial"], ["crowdfunding", "financiamento coletivo"], ["matching gift", "doação equivalente da empresa"], ["deadline", "prazo"], ["to raise (funds)", "arrecadar"]],
+  ex: [
+    { kind: "mc", title: "Que tipo de captação é?", hint: "Escolha o termo.", items: [
+      ["Mil pessoas doaram 20 reais numa plataforma online.", ["endowment", "crowdfunding", "grant"], 1, "Muitas pessoas, pouco cada uma, online: crowdfunding.", "Mil pessoas doaram 20 reais online."],
+      ["Uma fundação aprovou 300 mil reais para um projeto de dois anos.", ["grant", "matching gift", "in-kind donation"], 0, "Recurso de fundação para projeto: grant.", "Uma fundação aprovou 300 mil reais."],
+      ["Um fundo investido do qual só os rendimentos são usados.", ["crowdfunding", "endowment", "major donor"], 1, "endowment = fundo patrimonial.", "Um fundo investido."],
+      ["Uma empresa doou 50 computadores.", ["in-kind donation", "grant", "endowment"], 0, "Bens, não dinheiro: in-kind.", "Uma empresa doou 50 computadores."],
+      ["A empresa dobrou o valor que cada funcionário doou.", ["matching gift", "LOI", "RFP"], 0, "matching gift.", "A empresa dobrou o valor doado."],
+      ["Uma carta curta antes da proposta completa.", ["LOI", "endowment", "audit"], 0, "letter of inquiry (LOI).", "Carta de intenção."]
+    ]},
+    { kind: "typed", title: "Pedindo mais prazo", hint: "Uma palavra por linha.", items: [
+      ["Would it be ___ to extend the deadline? (possível)", ["possible"], "Would it be possible to…? é o pedido mais educado.", "Seria possível estender o prazo?"],
+      ["We are ___ ___ the audited statements. (esperando)", ["waiting for"], "wait for = esperar algo.", "Estamos esperando as demonstrações auditadas."],
+      ["Everything ___ is ready. (todo o resto)", ["else"], "everything else = todo o resto.", "Todo o resto está pronto."],
+      ["Thank you for your ___. (flexibilidade)", ["flexibility"], "flexibility.", "Obrigado(a) pela flexibilidade."],
+      ["Last year we ___ R$ 50,000. (arrecadamos)", ["raised"], "raise funds = arrecadar.", "No ano passado arrecadamos R$ 50 mil."]
+    ]},
+    { kind: "order", title: "O e-mail de prazo", hint: "Monte o e-mail na ordem.", items: [
+      ["Saudação", "Dear Ms. Brown,", "Prezada Sra. Brown,"],
+      ["Agradecimento", "Thank you again for the invitation to submit a full proposal.", "Obrigado(a) mais uma vez pelo convite para enviar a proposta completa."],
+      ["Pedido", "Would it be possible to extend the deadline to March 15th?", "Seria possível estender o prazo para 15 de março?"],
+      ["Motivo", "We are waiting for the audited statements, and everything else is ready.", "Estamos esperando as demonstrações auditadas, e todo o resto está pronto."],
+      ["Fechamento", "Thank you for your flexibility. Best regards, Ana", "Obrigado(a) pela flexibilidade. Atenciosamente, Ana"]
+    ]}
+  ],
+  role: {
+    title: "Ligação para pedir mais prazo", setup: "Calú é Ms. Brown, Grants Manager, bem formal. O aluno pede uma semana a mais para o relatório.",
+    lines: [
+      ["Good morning, this is Margaret Brown.", "Bom dia, aqui é Margaret Brown.", "Good morning, Ms. Brown. This is ___, from ___. Thank you for taking my call.", "Bom dia, Sra. Brown. Aqui é ___, de ___. Obrigado(a) por atender."],
+      ["How can I help you?", "Como posso ajudar?", "It's about the report due on the 30th. Would it be possible to extend the deadline to ___?", "É sobre o relatório que vence dia 30. Seria possível estender o prazo para ___?"],
+      ["May I ask why?", "Posso perguntar o motivo?", "We are waiting for ___. Everything else is ready.", "Estamos esperando ___. Todo o resto está pronto."],
+      ["I can give you five more days, not ten.", "Posso dar mais cinco dias, não dez.", "That works for us. Thank you for your flexibility.", "Funciona para nós. Obrigado(a) pela flexibilidade."]
+    ],
+    push: ["Variação difícil: Ms. Brown diz We can't extend it. Ensine: Understood. Could we submit the financial annex a few days later?"]
+  }
+});
+
+MODS.push({
+  id: "grant", lvl: "N5", title: "Grant proposal, logframe e teoria da mudança", sub: "Do edital brasileiro à lógica internacional",
+  goal: "Montar uma proposta nos blocos internacionais e traduzir projetos de lei de incentivo para o logframe.",
+  intro: `<h3>Anatomia de uma proposta</h3>
+  <div class="rule"><div><b>Executive summary</b><span>resumo executivo (escreva por último)</span></div><div><b>Need statement</b><span>justificativa: o problema, com dados</span></div><div><b>Goals and objectives</b><span>objetivo geral e específicos (SMART)</span></div><div><b>Activities and methodology</b><span>atividades e metodologia</span></div><div><b>M&amp;E plan</b><span>plano de monitoramento e avaliação</span></div><div><b>Budget and budget narrative</b><span>orçamento e justificativa de cada linha</span></div><div><b>Sustainability</b><span>o que acontece depois do recurso</span></div><div><b>Organizational capacity</b><span>por que vocês conseguem fazer</span></div></div>
+  <h3>O logframe</h3>
+  <div class="rule"><div><b>Inputs</b><span>recursos: equipe, dinheiro, espaço</span></div><div><b>Activities</b><span>o que vocês fazem: oficinas, visitas</span></div><div><b>Outputs</b><span>o produto direto, contável: 40 oficinas, 300 jovens formados</span></div><div><b>Outcomes</b><span>a mudança nas pessoas: 60% conseguem emprego</span></div><div><b>Impact</b><span>a mudança de longo prazo: menos desemprego juvenil na região</span></div></div>
+  <p class="callout"><b>Da Lei Rouanet para o logframe:</b> projetos de lei de incentivo (Rouanet, Lei de Incentivo ao Esporte) costumam medir <i>metas de produto</i> (número de apresentações, de público). Isso é <b>output</b>. A fundação internacional quer ver também <b>outcome</b>: o que mudou para quem participou. Em inglês: <i>Brazil's federal tax-incentive law for culture (Lei Rouanet)</i>.</p>
+  <h3>Teoria da mudança em uma frase</h3>
+  <p class="ex">If we [activities], then [outcomes], because [why it works]. This contributes to [impact].</p>`,
+  model: [
+    ["If young people receive English and logistics training, then they can access better jobs in the port, because local companies need bilingual staff.", "Se os jovens receberem formação em inglês e logística, então podem acessar empregos melhores no porto, porque as empresas locais precisam de equipe bilíngue."],
+    ["Our outputs are forty workshops and three hundred young people trained.", "Nossos produtos são quarenta oficinas e trezentos jovens formados."],
+    ["Our main outcome is that sixty percent of participants find a job within six months.", "Nosso principal resultado é que sessenta por cento dos participantes consigam emprego em seis meses."],
+    ["This contributes to reducing youth unemployment in the region.", "Isso contribui para reduzir o desemprego juvenil na região."],
+    ["The project was originally designed for Brazil's tax-incentive law for culture.", "O projeto foi desenhado originalmente para a lei federal de incentivo à cultura."],
+    ["As a result, participants gain both skills and professional networks.", "Como resultado, os participantes ganham competências e também redes profissionais."]
+  ],
+  vocab: [["need statement", "justificativa"], ["executive summary", "resumo executivo"], ["output", "produto (entrega contável)"], ["outcome", "resultado (mudança nas pessoas)"], ["impact", "impacto (longo prazo)"], ["budget narrative", "justificativa do orçamento"], ["baseline", "linha de base"], ["indicator", "indicador"]],
+  ex: [
+    { kind: "mc", title: "Input, activity, output, outcome ou impact?", hint: "Classifique cada item do logframe.", items: [
+      ["Two social workers and a meeting room.", ["Input", "Output", "Impact"], 0, "Recursos: input.", "Duas assistentes sociais e uma sala."],
+      ["Weekly reading workshops for children.", ["Activity", "Outcome", "Impact"], 0, "O que vocês fazem: activity.", "Oficinas semanais de leitura."],
+      ["120 children attended at least 80% of the workshops.", ["Output", "Outcome", "Input"], 0, "Entrega contável: output.", "120 crianças frequentaram 80% das oficinas."],
+      ["70% of the children improved their reading scores.", ["Output", "Outcome", "Activity"], 1, "Mudança nas pessoas: outcome.", "70% das crianças melhoraram a leitura."],
+      ["Lower school dropout rates in the city.", ["Activity", "Output", "Impact"], 2, "Mudança de longo prazo na região: impact.", "Menos evasão escolar na cidade."],
+      ["50 concerts with an audience of 10,000 people.", ["Output", "Outcome", "Impact"], 0, "Meta típica de lei de incentivo: é output.", "50 shows para 10 mil pessoas."],
+      ["Young musicians earn income from performances.", ["Input", "Output", "Outcome"], 2, "Mudança na vida dos participantes: outcome.", "Jovens músicos passam a ter renda com apresentações."]
+    ]},
+    { kind: "order", title: "A ordem da proposta", hint: "Ordem comum de um formulário internacional.", items: [
+      ["1", "Executive summary", "Resumo executivo"], ["2", "Need statement", "Justificativa"], ["3", "Goals and objectives", "Objetivos"], ["4", "Activities and methodology", "Atividades e metodologia"], ["5", "Monitoring and evaluation", "Monitoramento e avaliação"], ["6", "Budget and budget narrative", "Orçamento e justificativa"], ["7", "Sustainability", "Sustentabilidade"]
+    ]},
+    { kind: "typed", title: "Conectores da teoria da mudança", hint: "Uma palavra por linha.", items: [
+      ["___ we train local leaders, ___ they can run the program. (se… então)", ["if then"], "If…, then… é o coração da teoria da mudança.", "Se formarmos lideranças locais, então elas podem tocar o programa."],
+      ["This ___ ___ lower dropout rates. (contribui para)", ["contributes to"], "contribute to + substantivo ou -ing.", "Isso contribui para menos evasão."],
+      ["As a ___, families have more income. (resultado)", ["result"], "As a result = como resultado.", "Como resultado, as famílias têm mais renda."],
+      ["This, ___, strengthens local governance. (por sua vez)", ["in turn"], "in turn = por sua vez: mostra a corrente de efeitos.", "Isso, por sua vez, fortalece a governança local."]
+    ]}
+  ],
+  role: {
+    title: "A PO revisa o logframe", setup: "Calú é Sarah, Program Officer. Ela leu a proposta e acha que as metas são só de produto. O aluno defende e ajusta.",
+    lines: [
+      ["I see a lot of outputs here: workshops, events, audience. But what changes for people?", "Vejo muitos produtos aqui: oficinas, eventos, público. Mas o que muda para as pessoas?", "Good point. Our main outcome is that ___% of participants ___ within ___ months.", "Boa observação. Nosso principal resultado é que ___% dos participantes ___ em até ___ meses."],
+      ["How will you measure that?", "Como vão medir isso?", "We'll collect a baseline at the start and survey participants after six months.", "Vamos coletar uma linha de base no início e aplicar um questionário depois de seis meses."],
+      ["What's the logic between your activities and that outcome?", "Qual a lógica entre as atividades e esse resultado?", "If participants get ___, then they ___, because ___.", "Se os participantes tiverem ___, então ___, porque ___."],
+      ["This project looks like it was written for a Brazilian incentive law.", "Parece que o projeto foi escrito para uma lei de incentivo brasileira.", "Yes, it was originally designed for Lei Rouanet, Brazil's tax-incentive law for culture. We've adapted it to show outcomes, not only outputs.", "Sim, foi desenhado para a Lei Rouanet, a lei federal de incentivo à cultura. Adaptamos para mostrar resultados, não só produtos."]
+    ],
+    push: ["Exercício de casa: pegar um projeto real do aluno (Rouanet, edital municipal) e preencher as 5 colunas do logframe em inglês."]
+  }
+});
+// ===== Trilha do terceiro setor · dados, parte 3 (Nível 5, C2 e extras)
+MODS.push({
+  id: "contas", lvl: "N5", title: "Prestação de contas e relatório de impacto", sub: "Accountability, contrapartida e escrita orientada a dados",
+  goal: "Explicar contrapartida e auditoria e transformar um relato emocionado num parágrafo de impacto com dados.",
+  intro: `<div class="rule">
+  <div><b>accountability</b><span>prestação de contas, responsabilização</span></div>
+  <div><b>independent audit</b><span>auditoria independente</span></div>
+  <div><b>financial statements</b><span>demonstrações financeiras</span></div>
+  <div><b>cash match</b><span>contrapartida em dinheiro</span></div>
+  <div><b>in-kind contribution</b><span>contrapartida não financeira: horas de voluntariado, espaço, equipamento</span></div>
+  <div><b>overhead / indirect costs</b><span>custos indiretos (aluguel, contabilidade, gestão)</span></div>
+  <div><b>budget reallocation</b><span>remanejamento de rubrica</span></div>
+  <div><b>variance</b><span>diferença entre o previsto e o executado</span></div></div>
+  <h3>Do relato ao relatório</h3>
+  <p>Em português, relatório costuma abrir com emoção e adjetivo. Em inglês, abra com o dado, explique o que ele significa e só então traga a história de uma pessoa, curta.</p>
+  <p class="ex">Dado → significado → exemplo → próximo passo</p>`,
+  model: [
+    ["Our financial statements are reviewed every year by an independent audit firm.", "Nossas demonstrações financeiras são revisadas todo ano por uma auditoria independente."],
+    ["We will provide an in-kind contribution of 800 volunteer hours.", "Vamos oferecer uma contrapartida não financeira de 800 horas de voluntariado."],
+    ["We request a budget reallocation of 8% from travel to training.", "Solicitamos um remanejamento de 8% da rubrica de viagens para formação."],
+    ["The variance is due to the exchange rate.", "A diferença se deve à variação cambial."],
+    ["In 2025, 312 women completed the program, and 64% increased their monthly income.", "Em 2025, 312 mulheres concluíram o programa, e 64% aumentaram a renda mensal."],
+    ["One of them, Joana, now employs three neighbors in her catering business.", "Uma delas, a Joana, hoje emprega três vizinhas no seu negócio de buffet."]
+  ],
+  vocab: [["accountability", "prestação de contas"], ["audit", "auditoria"], ["cash match", "contrapartida em dinheiro"], ["in-kind contribution", "contrapartida em bens ou serviços"], ["overhead", "custos indiretos"], ["reallocation", "remanejamento"], ["variance", "diferença entre previsto e realizado"], ["receipts", "comprovantes, notas"]],
+  ex: [
+    { kind: "mc", title: "Cash match ou in-kind?", hint: "Classifique a contrapartida.", items: [
+      ["R$ 40 mil da própria ONG depositados na conta do projeto.", ["cash match", "in-kind contribution"], 0, "Dinheiro: cash match.", "R$ 40 mil depositados."],
+      ["A sede da ONG usada para as oficinas, sem custo.", ["cash match", "in-kind contribution"], 1, "Espaço: in-kind.", "A sede usada para as oficinas."],
+      ["300 horas de voluntariado de advogadas.", ["cash match", "in-kind contribution"], 1, "Horas de trabalho: in-kind.", "300 horas de voluntariado."],
+      ["Um repasse da prefeitura para o mesmo projeto.", ["cash match", "in-kind contribution"], 0, "Recurso financeiro de outro parceiro: cash match (co-funding).", "Repasse da prefeitura."]
+    ]},
+    { kind: "rewrite", title: "Do relato ao impacto", hint: "Reescreva o trecho em inglês: dado primeiro, sem adjetivo emocional.", items: [
+      { from: "Foi um ano incrível e emocionante! Nossas maravilhosas mulheres mudaram de vida graças ao nosso trabalho tão importante. (Dados: 312 mulheres concluíram; 64% aumentaram a renda.)", tip: "Comece pelo número. Use completed, increased, income.", keys: [["312", "312"], ["64", "64%"], ["complet", "completed"], ["income", "income"], ["^(?![\\s\\S]*(amazing|incredible|wonderful))", "sem amazing / incredible / wonderful"]], need: 4, model: "In 2025, 312 women completed the program, and 64% increased their monthly income.", pt: "Em 2025, 312 mulheres concluíram o programa, e 64% aumentaram a renda mensal." },
+      { from: "Infelizmente gastamos mais em viagens porque o dólar subiu muito, mas não foi culpa nossa.", tip: "Use variance, exchange rate, reallocation.", keys: [["variance", "variance"], ["exchange rate", "exchange rate"], ["realloc", "reallocation"]], need: 2, model: "The variance in travel costs is due to the exchange rate. We request a reallocation from the contingency line.", pt: "A diferença nos custos de viagem se deve ao câmbio. Solicitamos remanejamento da rubrica de contingência." }
+    ]},
+    { kind: "order", title: "Checklist final antes de submeter", hint: "Ordem de revisão do edital.", items: [
+      ["1", "Check eligibility and every required document.", "Confira elegibilidade e todos os documentos exigidos."],
+      ["2", "Check word limits for each section.", "Confira o limite de palavras de cada seção."],
+      ["3", "Make sure the budget matches the activities.", "Garanta que o orçamento bate com as atividades."],
+      ["4", "Cut adjectives and add data.", "Corte adjetivos e coloque dados."],
+      ["5", "Ask someone outside the project to read it.", "Peça para alguém de fora do projeto ler."],
+      ["6", "Submit at least 48 hours before the deadline.", "Submeta pelo menos 48 horas antes do prazo."]
+    ]}
+  ],
+  role: {
+    title: "A ligação sobre o orçamento", setup: "Calú é Tom, Grants Manager. O relatório financeiro mostra 15% a mais em viagens. O aluno explica a diferença e pede remanejamento.",
+    lines: [
+      ["I noticed your travel costs are 15% over budget. Can you explain?", "Notei que os custos de viagem estão 15% acima do orçamento. Pode explicar?", "Yes. The variance is due to ___. We have the receipts for every trip.", "Sim. A diferença se deve a ___. Temos os comprovantes de cada viagem."],
+      ["How will you cover the difference?", "Como vão cobrir a diferença?", "We request a reallocation of ___% from ___ to travel.", "Solicitamos um remanejamento de ___% de ___ para viagens."],
+      ["And your match? The contract says 20%.", "E a contrapartida? O contrato diz 20%.", "Our match is in-kind: ___ volunteer hours and our office space, valued at ___.", "Nossa contrapartida é não financeira: ___ horas de voluntariado e nosso espaço, avaliados em ___."],
+      ["Fine. Please send that in writing.", "Certo. Mande isso por escrito.", "Of course. I'll send a short memo with the numbers by tomorrow.", "Claro. Mando um memorando curto com os números até amanhã."]
+    ],
+    push: ["Se o aluno se justificar demais: ensine a fórmula dado + motivo + solução, em 3 frases."]
+  }
+});
+
+// ---------------- C2
+MODS.push({
+  id: "c2escrita", lvl: "C2", title: "Escrita persuasiva e defesa de impacto", sub: "Grant writing C2: show, don't just tell",
+  goal: "Escrever orientado a impacto, sem excesso de adjetivos, e defender a lógica do projeto com precisão técnica e diplomática.",
+  intro: `<h3>O choque cultural na escrita</h3>
+  <p>No português do Brasil, propostas usam frases longas, tom emocional e muitos adjetivos para gerar empatia. Para avaliadores de fundações internacionais, isso soa vago. <b>Regra de ouro C2: show, don't just tell.</b> Troque o apelo emocional pela urgência estrutural: em vez de dizer que o problema é “terrível e urgente”, mostre o dado que prova a gravidade e a solução que vocês dominam.</p>
+  <h3>Vocabulário de alta precisão</h3>
+  <div class="rule"><div><b>scalable framework</b><span>metodologia escalável, replicável</span></div><div><b>evidence-based intervention</b><span>intervenção baseada em evidências</span></div><div><b>catalytic funding</b><span>recurso catalisador: destrava outras mudanças</span></div><div><b>unrestricted funding / core support</b><span>recurso livre para manutenção institucional e equipe</span></div><div><b>in-kind contribution</b><span>contrapartida não financeira</span></div><div><b>fiduciary oversight</b><span>governança fiduciária, controle financeiro rigoroso</span></div><div><b>By leveraging X, we enable Y</b><span>ao potencializar X, viabilizamos Y</span></div><div><b>This mitigates the risk of…</b><span>isso mitiga o risco de…</span></div></div>
+  <h3>Antes e depois</h3>
+  <p class="warn"><b>Evitar (tradução literal):</b> “Our incredible organization works hard in a very poor and forgotten region where people suffer a lot without public policies. We desperately need money to continue our wonderful work and save these families.”<br><i>Nossa incrível organização trabalha duro numa região muito pobre e esquecida, onde as pessoas sofrem muito sem políticas públicas. Precisamos desesperadamente de dinheiro para continuar nosso trabalho maravilhoso e salvar essas famílias.</i></p>
+  <p class="callout"><b>Versão C2:</b> “Despite systemic underinvestment in public infrastructure, communities in [Territory] demonstrate strong local leadership. Our organization bridges the gap between grassroots mobilization and policy advocacy. With catalytic core support, we will scale our evidence-based methodology to reach 1,500 residents over the next 24 months.”<br><i>Apesar do subinvestimento sistêmico em infraestrutura pública, as comunidades de [Território] demonstram lideranças locais fortes. Nossa organização faz a ponte entre a mobilização de base e a incidência política. Com um apoio institucional catalisador, vamos ampliar nossa metodologia baseada em evidências para alcançar 1.500 moradores nos próximos 24 meses.</i></p>`,
+  model: [
+    ["Despite systemic underinvestment in public infrastructure, communities in the region demonstrate strong local leadership.", "Apesar do subinvestimento sistêmico em infraestrutura pública, as comunidades da região demonstram lideranças locais fortes."],
+    ["Our organization bridges the gap between grassroots mobilization and policy advocacy.", "Nossa organização faz a ponte entre a mobilização de base e a incidência política."],
+    ["With catalytic core support, we will scale our evidence-based methodology to reach 1,500 residents over the next 24 months.", "Com apoio institucional catalisador, vamos ampliar nossa metodologia baseada em evidências para alcançar 1.500 moradores nos próximos 24 meses."],
+    ["By leveraging existing community networks, we enable faster and cheaper outreach.", "Ao potencializar as redes comunitárias que já existem, viabilizamos uma mobilização mais rápida e mais barata."],
+    ["This mitigates the risk of programmatic discontinuity.", "Isso mitiga o risco de descontinuidade do programa."],
+    ["Sustainable systemic change requires strong institutional capacity, not just short-term project execution.", "A mudança sistêmica sustentável exige capacidade institucional forte, não só execução de projetos de curto prazo."]
+  ],
+  vocab: [["scalable framework", "metodologia escalável"], ["evidence-based", "baseado em evidências"], ["catalytic funding", "recurso catalisador"], ["core support", "apoio institucional"], ["fiduciary oversight", "controle fiduciário"], ["track record", "histórico comprovado"], ["to bridge the gap", "fazer a ponte"], ["policy advocacy", "incidência política"]],
+  ex: [
+    { kind: "rewrite", title: "Cirurgia de texto: tire o fluff", hint: "Reescreva em inglês C2. A lista se marca quando os termos-chave aparecem.", items: [
+      { from: "We have a very big and important experience talking to the government to make things better for Black women.", tip: "Use extensive track record, advocating / advocacy, systemic equity.", keys: [["track record", "track record"], ["advoca", "advocacy / advocating"], ["equity", "equity"], ["^(?![\\s\\S]*very big)", "sem very big"]], need: 3, model: "We have an extensive track record in policy advocacy, driving systemic equity for Black women.", pt: "Temos um amplo histórico em incidência política, promovendo equidade sistêmica para mulheres negras." },
+      { from: "If you give us this grant, we will use our own office and volunteers as our part of the deal.", tip: "Use matching contribution, in-kind, leveraging existing infrastructure.", keys: [["in-kind", "in-kind"], ["match", "matching contribution"], ["leverag", "leveraging"], ["infrastructure|network", "infrastructure / network"]], need: 3, model: "Should this proposal be approved, we will provide an in-kind matching contribution by leveraging our existing physical infrastructure and volunteer network.", pt: "Caso esta proposta seja aprovada, ofereceremos uma contrapartida não financeira, potencializando nossa infraestrutura física e nossa rede de voluntariado já existentes." },
+      { from: "We desperately need money to continue our wonderful work.", tip: "Use core support, sustain, scale. Nada de desperately nem wonderful.", keys: [["core support|unrestricted", "core / unrestricted support"], ["sustain|scale", "sustain / scale"], ["^(?![\\s\\S]*(desperate|wonderful))", "sem desperately / wonderful"]], need: 3, model: "Core support will allow us to sustain and scale a model that has already proven results.", pt: "O apoio institucional vai nos permitir sustentar e ampliar um modelo que já comprovou resultados." }
+    ]},
+    { kind: "mc", title: "Qual frase é C2?", hint: "Escolha a versão orientada a impacto.", items: [
+      ["Justificativa", ["The situation is terrible and very urgent.", "Youth unemployment in the region reached 31%, twice the national average.", "Everybody knows the situation is bad."], 1, "Dado concreto e comparação: urgência estrutural.", "O desemprego juvenil na região chegou a 31%, o dobro da média nacional."],
+      ["Metodologia", ["Our amazing method changes lives.", "Our evidence-based methodology has been replicated in four municipalities.", "We do a very special work."], 1, "Evidência + replicação.", "Nossa metodologia baseada em evidências foi replicada em quatro municípios."],
+      ["Pedido", ["Please help us, we need money.", "With catalytic core support, we will scale the model to two new cities.", "Money is important for us."], 1, "Pedido como investimento com resultado.", "Com apoio institucional catalisador, vamos ampliar o modelo para duas novas cidades."],
+      ["Contrapartida", ["We will give our office.", "We will provide an in-kind contribution of office space and 600 staff hours.", "We give what we can."], 1, "Termo técnico + quantidade.", "Ofereceremos contrapartida não financeira de espaço e 600 horas de equipe."]
+    ]},
+    { kind: "typed", title: "Estrutura do argumento de core support", hint: "Complete a frase-modelo. Uma palavra por linha.", items: [
+      ["By ___ 20% of this grant to core institutional support, you directly strengthen our M&E team. (destinar)", ["allocating"], "By + -ing: allocating = destinando.", "Ao destinar 20% deste apoio à estrutura institucional, vocês fortalecem diretamente nossa equipe de monitoramento."],
+      ["This ensures that our interventions remain resilient and ___ beyond this funding cycle. (escaláveis)", ["scalable"], "scalable = escalável.", "Isso garante que nossas intervenções continuem resilientes e escaláveis além deste ciclo de financiamento."],
+      ["___ this proposal be approved, we will… (caso)", ["should"], "Should + sujeito + verbo = caso (inversão formal, típica de C2).", "Caso esta proposta seja aprovada, nós…"],
+      ["This ___ the risk of staff turnover. (mitiga)", ["mitigates"], "mitigate = mitigar, reduzir.", "Isso mitiga o risco de rotatividade da equipe."]
+    ]}
+  ],
+  role: {
+    title: "Sabatina do comitê avaliador", setup: "Calú é uma Program Officer de fundação internacional fazendo perguntas difíceis sobre a teoria da mudança. O aluno responde com conectores lógicos, sem perder a firmeza diplomática. Estrutura: validar a pergunta → apresentar o mecanismo → dar evidência → fechar.",
+    lines: [
+      ["How does your Theory of Change account for local political instability or sudden shifts in public administration?", "Como a teoria da mudança de vocês lida com instabilidade política local ou mudanças bruscas na gestão pública?", "That is a critical point, and it sits at the core of our risk-mitigation strategy. Rather than relying on a single administration, we embed our methodology within local community leaders, so the work continues regardless of who is in office.", "Esse é um ponto crítico, e está no centro da nossa estratégia de mitigação de riscos. Em vez de depender de uma única gestão, enraizamos nossa metodologia nas lideranças comunitárias, para que o trabalho continue independentemente de quem esteja no governo."],
+      ["Once our catalytic grant ends in two years, how will you sustain these outcomes without creating donor dependency?", "Quando nosso apoio catalisador acabar em dois anos, como vão sustentar esses resultados sem criar dependência de doador?", "We are diversifying our funding streams through ___ and ___. This grant allows us to generate the evidence we need to secure public funding.", "Estamos diversificando nossas fontes por meio de ___ e ___. Este apoio nos permite gerar a evidência necessária para garantir recurso público."],
+      ["Your budget allocates 25% to core costs. Why should we fund salaries instead of activities?", "O orçamento destina 25% a custos institucionais. Por que financiar salários em vez de atividades?", "Because programmatic excellence depends on strong institutional capacity. Those costs fund the M&E team that produces the data in this proposal.", "Porque a excelência programática depende de capacidade institucional forte. Esses custos financiam a equipe de monitoramento que produz os dados desta proposta."],
+      ["What evidence do you have that this model works?", "Que evidência vocês têm de que esse modelo funciona?", "Over the past ___ years, ___% of participants ___. The model has been replicated in ___.", "Nos últimos ___ anos, ___% dos participantes ___. O modelo foi replicado em ___."]
+    ],
+    push: ["Regra da sabatina: nunca começar com Sorry ou Actually. Comece validando: That's a fair question.", "Ponto extra para quem usar Rather than…, By leveraging… ou This mitigates…"]
+  }
+});
+
+MODS.push({
+  id: "c2negocia", lvl: "C2", title: "Negociação de recursos e contrapartidas", sub: "Core support, overhead e relatórios em pé de igualdade",
+  goal: "Negociar condições com financiadores estrangeiros como co-investimento, defendendo recurso flexível e prazos realistas.",
+  intro: `<p>No inglês avançado de captação, a postura deixa de ser “pedido de ajuda” e passa a ser <b>co-investimento estratégico</b>. Fundações respeitam organizações que conhecem seus custos reais. <b>Mutual accountability:</b> você oferece ao financiador a chance de gerar impacto real pela capilaridade de vocês no território. O ponto crítico é negociar overhead e prazos de relatório <i>antes</i> de assinar o Grant Agreement.</p>
+  <div class="rule"><div><b>restricted vs. unrestricted</b><span>verba carimbada vs. verba livre</span></div><div><b>multi-year commitment</b><span>compromisso plurianual</span></div><div><b>seed funding</b><span>capital semente</span></div><div><b>deliverables and milestones</b><span>entregáveis e marcos</span></div><div><b>reporting burden</b><span>carga de relatórios</span></div><div><b>cash match vs. in-kind match</b><span>contrapartida em dinheiro vs. em serviços</span></div><div><b>co-funding / leveraged funds</b><span>cofinanciamento: um doador atrai outros</span></div></div>
+  <h3>Frases para impasses</h3>
+  <p class="callout"><b>“Só financiamos atividade na ponta”:</b> “We fully share your commitment to maximizing field impact. However, our experience shows that programmatic excellence depends directly on strong operational infrastructure. Allocating 20% to core management ensures the fidelity and compliance you expect from this partnership.”<br><i>Compartilhamos totalmente o compromisso de vocês com o impacto em campo. Porém, nossa experiência mostra que a excelência programática depende diretamente de uma estrutura operacional forte. Destinar 20% à gestão garante a fidelidade e a conformidade que vocês esperam desta parceria.</i></p>
+  <p class="callout"><b>Edital exige contrapartida em dinheiro que vocês não têm:</b> “While our current liquidity restricts a direct cash match, we bring substantial in-kind equity to the table, including our established community network, technical staff hours and physical spaces, which we conservatively value at USD 40,000.”<br><i>Embora nossa liquidez atual limite uma contrapartida em dinheiro, trazemos uma contribuição não financeira substancial: nossa rede comunitária consolidada, horas da equipe técnica e espaços físicos, que avaliamos de forma conservadora em US$ 40 mil.</i></p>
+  <p class="callout"><b>Relatórios trimestrais burocráticos demais:</b> “To keep our team focused on execution on the ground, could we align on a streamlined semi-annual narrative report, complemented by a brief quarterly check-in call?”<br><i>Para manter a equipe focada na execução em campo, poderíamos combinar um relatório narrativo semestral mais enxuto, complementado por uma breve call trimestral?</i></p>`,
+  model: [
+    ["We fully share your commitment to maximizing field impact.", "Compartilhamos totalmente o compromisso de vocês com o impacto em campo."],
+    ["However, programmatic excellence depends directly on strong operational infrastructure.", "Porém, a excelência programática depende diretamente de uma estrutura operacional forte."],
+    ["Could we align on a streamlined semi-annual narrative report?", "Poderíamos combinar um relatório narrativo semestral mais enxuto?"],
+    ["Your contribution will act as catalytic funding, allowing us to leverage additional public resources.", "A contribuição de vocês vai funcionar como recurso catalisador, permitindo alavancar recursos públicos adicionais."],
+    ["How does this allocation align with your current portfolio guidelines, and where do you see room for flexibility?", "Como essa alocação se alinha às diretrizes atuais do portfólio de vocês, e onde vocês veem espaço para flexibilidade?"]
+  ],
+  vocab: [["overhead", "custos indiretos"], ["unrestricted funding", "recurso livre"], ["multi-year commitment", "compromisso plurianual"], ["reporting burden", "carga de relatórios"], ["milestones", "marcos"], ["streamlined", "enxuto, simplificado"], ["room for flexibility", "espaço para flexibilizar"], ["grant agreement", "termo de parceria, contrato"]],
+  ex: [
+    { kind: "rewrite", title: "Suavize e fortaleça", hint: "Transforme a frase direta (e arriscada) num argumento diplomático C2.", items: [
+      { from: "We can't accept this grant if you don't pay for our coordinator's salary. Nobody works for free.", tip: "Use programmatic continuity, dedicated leadership, core staffing.", keys: [["continuity", "programmatic continuity"], ["leadership", "dedicated leadership"], ["staff", "core staffing"], ["^(?![\\s\\S]*(nobody|for free))", "sem nobody works for free"]], need: 3, model: "To guarantee programmatic continuity and high-quality execution, it is essential that the budget includes dedicated leadership and core staffing costs.", pt: "Para garantir a continuidade programática e uma execução de qualidade, é essencial que o orçamento inclua liderança dedicada e custos de equipe essencial." },
+      { from: "Your reporting template is too complicated and takes too much time from our small team.", tip: "Use reporting burden ou proportionate, streamlined metrics.", keys: [["proportion|burden", "proportionate / reporting burden"], ["streamlin", "streamlined"], ["^(?![\\s\\S]*too complicated)", "sem too complicated"]], need: 2, model: "Given the size of our team, we would appreciate discussing a proportionate reporting structure with streamlined metrics, so we can dedicate maximum capacity to field delivery.", pt: "Considerando o tamanho da equipe, gostaríamos de discutir uma estrutura de relatórios proporcional, com métricas enxutas, para dedicar o máximo de capacidade à execução em campo." }
+    ]},
+    { kind: "order", title: "Roteiro de fechamento (co-investimento)", hint: "Monte a fala de negociação na ordem.", items: [
+      ["Alinhamento", "It's clear that your foundation and our organization share a long-term vision for climate justice in urban peripheries.", "Está claro que a fundação de vocês e a nossa organização compartilham uma visão de longo prazo de justiça climática nas periferias urbanas."],
+      ["Cenário financeiro", "To achieve the outcomes in our proposal, we are structuring a three-year budget of USD 450,000.", "Para alcançar os resultados da proposta, estamos estruturando um orçamento de três anos de US$ 450 mil."],
+      ["Alavancagem", "Your contribution will act as catalytic funding, allowing us to leverage municipal resources.", "A contribuição de vocês vai funcionar como recurso catalisador, permitindo alavancar recursos municipais."],
+      ["Fechamento", "How does this allocation align with your portfolio guidelines, and where do you see room for flexibility?", "Como essa alocação se alinha às diretrizes do portfólio de vocês, e onde vocês veem espaço para flexibilidade?"]
+    ]},
+    { kind: "mc", title: "A melhor resposta no impasse", hint: "Escolha a que mantém o tom de co-investimento.", items: [
+      ["We can only fund direct activities.", ["Then we don't want your money.", "We fully share your focus on field impact. However, field results depend on core management.", "OK, no problem, we'll work for free."], 1, "Valida, depois contra-argumenta com lógica.", "Compartilhamos o foco de vocês no impacto em campo. Porém, os resultados dependem da gestão."],
+      ["We need monthly financial reports.", ["Could we align on a quarterly financial update and a semi-annual narrative report?", "That's impossible.", "Fine, whatever you want."], 0, "Contraproposta concreta.", "Poderíamos combinar uma atualização financeira trimestral e um relatório narrativo semestral?"],
+      ["We require a 30% cash match.", ["We don't have money.", "While our liquidity restricts a direct cash match, we bring substantial in-kind equity to the table.", "30% is crazy."], 1, "Reenquadra a contrapartida como ativo.", "Embora nossa liquidez limite a contrapartida em dinheiro, trazemos uma contribuição não financeira substancial."]
+    ]}
+  ],
+  role: {
+    title: "Negociação em tempo real", setup: "Calú é o diretor financeiro de uma fundação europeia que quer cortar 30% do orçamento administrativo e exigir prestação de contas mensal. Meta do aluno: manter 15 a 20% de core support, negociar relatórios semestrais e fechar com tom cordial e estratégico.",
+    lines: [
+      ["We like the project, but our board will not approve 25% for administrative costs. We need to cut that by 30%.", "Gostamos do projeto, mas o conselho não aprova 25% para custos administrativos. Precisamos cortar 30% disso.", "I appreciate your transparency. We fully share your commitment to field impact. However, our M&E and financial team is what guarantees the compliance you expect. Could we find a middle ground at 20%?", "Agradeço a transparência. Compartilhamos o compromisso de vocês com o impacto em campo. Porém, nossa equipe de monitoramento e financeira é o que garante a conformidade que vocês esperam. Podemos chegar a um meio-termo em 20%?"],
+      ["Maybe 15%. And we'll need monthly financial reports.", "Talvez 15%. E vamos precisar de relatórios financeiros mensais.", "We can work with 18%. On reporting, to keep the team focused on execution, could we align on a semi-annual narrative report with a brief quarterly check-in call?", "Conseguimos trabalhar com 18%. Sobre os relatórios, para manter a equipe focada na execução, poderíamos combinar um relatório narrativo semestral com uma breve call trimestral?"],
+      ["Quarterly financial updates, semi-annual narrative. That's my final offer.", "Atualização financeira trimestral, narrativo semestral. É minha oferta final.", "That works for us. Let's put it in the grant agreement. Thank you for your flexibility.", "Funciona para nós. Vamos colocar isso no contrato. Obrigado(a) pela flexibilidade."]
+    ],
+    push: ["Se o aluno aceitar rápido demais: Calú para e pergunta Você perguntou onde há espaço para flexibilidade?", "Placar: manteve 15%+? Conseguiu relatório semestral? Fechou sem soar defensivo(a)?"]
+  }
+});
+
+MODS.push({
+  id: "c2painel", lvl: "C2", title: "Diplomacia, advocacy e painéis internacionais", sub: "Falar e moderar na ONU, na COP e em fóruns globais",
+  goal: "Liderar falas públicas, moderar painéis e articular redes do Sul Global com fluência, nuance política e precisão cultural.",
+  intro: `<h3>Inglês como língua franca global</h3>
+  <p>Em eventos internacionais, o público raramente é só de nativos. O C2 global é <b>clareza estrutural, ritmo controlado (pacing), zero gíria americana e signposting</b>: marcadores que ajudam qualquer ouvinte a acompanhar (<i>I'd like to make two points. First… Second… To wrap up…</i>).</p>
+  <div class="rule"><div><b>cross-sector coalition</b><span>coalizão multissetorial</span></div><div><b>South-South cooperation</b><span>cooperação Sul-Sul</span></div><div><b>decision-makers / policymakers</b><span>tomadores de decisão / formuladores de políticas</span></div><div><b>grassroots-to-global approach</b><span>abordagem que liga a base ao cenário global</span></div><div><b>tokenism</b><span>inclusão simbólica, sem poder real de decisão</span></div><div><b>To unpack that idea…</b><span>para destrinchar essa ideia…</span></div><div><b>I'd like to push back gently on that point…</b><span>gostaria de discordar respeitosamente desse ponto…</span></div><div><b>Let's bring [Name] into the conversation</b><span>vamos trazer [Nome] para a conversa</span></div></div>
+  <h3>Roteiro de fala em painel (3 minutos)</h3>
+  <p class="callout"><b>1. Abertura e posicionamento:</b> “Thank you for bringing us together. Speaking from the frontlines of urban policy in Brazil, I want to challenge the notion that marginalized communities are merely passive recipients of climate or social aid.”<br><i>Obrigado(a) por nos reunir. Falando da linha de frente das políticas urbanas no Brasil, quero questionar a ideia de que comunidades marginalizadas são apenas receptoras passivas de ajuda climática ou social.</i></p>
+  <p class="callout"><b>2. Argumento central:</b> “Across the Global South, grassroots movements are already designing the most resilient solutions. What we face is not a lack of innovation, but a structural gap in direct funding and decision-making power.”<br><i>Em todo o Sul Global, movimentos de base já estão desenhando as soluções mais resilientes. O que enfrentamos não é falta de inovação, mas uma lacuna estrutural de financiamento direto e de poder de decisão.</i></p>
+  <p class="callout"><b>3. Chamado político:</b> “If global institutions are serious about systemic change, we must move beyond tokenism and channel resources directly to community-led organizations. Thank you.”<br><i>Se as instituições globais levam a sério a mudança sistêmica, precisamos superar a inclusão simbólica e direcionar recursos diretamente às organizações lideradas pelas comunidades. Obrigado(a).</i></p>`,
+  model: [
+    ["Speaking from the frontlines of urban policy in Brazil, I want to challenge the notion that marginalized communities are passive recipients of aid.", "Falando da linha de frente das políticas urbanas no Brasil, quero questionar a ideia de que comunidades marginalizadas são receptoras passivas de ajuda."],
+    ["What we face is not a lack of innovation, but a structural gap in direct funding.", "O que enfrentamos não é falta de inovação, mas uma lacuna estrutural de financiamento direto."],
+    ["I'd like to push back gently on that point.", "Gostaria de discordar respeitosamente desse ponto."],
+    ["To unpack that idea a little further…", "Para destrinchar um pouco mais essa ideia…"],
+    ["Thank you, Amina, for highlighting the role of public funding. Diego, building on that point, how does this play out in Colombia?", "Obrigado(a), Amina, por destacar o papel do financiamento público. Diego, partindo desse ponto, como isso acontece na Colômbia?"],
+    ["In the interest of time, I'd love to hear a brief final thought from each panelist before we open the floor.", "Por causa do tempo, gostaria de ouvir uma breve consideração final de cada pessoa do painel antes de abrir para perguntas."]
+  ],
+  vocab: [["tokenism", "inclusão simbólica"], ["policymakers", "formuladores de políticas"], ["South-South cooperation", "cooperação Sul-Sul"], ["to push back", "discordar, contestar"], ["to unpack", "destrinchar"], ["signposting", "marcadores do discurso"], ["to open the floor", "abrir para perguntas"], ["one-size-fits-all", "modelo único para tudo"]],
+  ex: [
+    { kind: "rewrite", title: "Discordar com elegância diplomática", hint: "Reescreva a reação em linguagem diplomática C2.", items: [
+      { from: "You don't understand Brazil. Solutions from Europe don't work in our favelas.", tip: "Use context-specific realities, one-size-fits-all, co-created locally.", keys: [["context", "context-specific"], ["one-size", "one-size-fits-all"], ["co-creat|locally", "co-created locally"], ["^(?![\\s\\S]*don't understand)", "sem you don't understand"]], need: 3, model: "While we value international exchange, one-size-fits-all models rarely succeed without adapting to context-specific realities; solutions must be co-created locally.", pt: "Embora valorizemos o intercâmbio internacional, modelos únicos raramente funcionam sem se adaptar às realidades de cada contexto; as soluções precisam ser cocriadas localmente." },
+      { from: "Stop inviting us to panels just to look diverse if you don't give us real power.", tip: "Use meaningful participation, move beyond tokenism, decision-making tables.", keys: [["meaningful", "meaningful participation"], ["tokenism", "tokenism"], ["decision", "decision-making"], ["^(?![\\s\\S]*stop inviting)", "sem stop inviting"]], need: 3, model: "We advocate for meaningful participation that moves beyond tokenism, ensuring community leaders have an equal seat at decision-making tables.", pt: "Defendemos uma participação significativa, que vá além da inclusão simbólica, garantindo às lideranças comunitárias um lugar igual nas mesas de decisão." }
+    ]},
+    { kind: "typed", title: "Frases do moderador", hint: "Uma palavra por linha.", items: [
+      ["Today's session ___ how grassroots initiatives are shaping climate policy. (explora)", ["explores"], "Today's session = it: explores.", "A sessão de hoje explora como iniciativas de base estão moldando a política climática."],
+      ["Diego, ___ ___ that point, how does this play out in Colombia? (partindo de)", ["building on"], "building on = partindo de, aproveitando.", "Diego, partindo desse ponto, como isso acontece na Colômbia?"],
+      ["In the ___ of time, I'd love a brief final thought. (por causa do)", ["interest"], "In the interest of time = por causa do tempo.", "Por causa do tempo, gostaria de uma breve consideração final."],
+      ["Before we ___ the ___ for questions… (abrir para)", ["open floor"], "open the floor = abrir para perguntas.", "Antes de abrirmos para perguntas…"],
+      ["I'd like to push ___ gently on that point. (discordar)", ["back"], "push back = discordar, contestar.", "Gostaria de discordar respeitosamente desse ponto."]
+    ]},
+    { kind: "order", title: "A fala de 3 minutos", hint: "Monte a intervenção na ordem.", items: [
+      ["Abertura", "Thank you for bringing us together.", "Obrigado(a) por nos reunir."],
+      ["Posicionamento", "Speaking from the frontlines of urban policy in Brazil, I want to challenge one idea.", "Falando da linha de frente das políticas urbanas no Brasil, quero questionar uma ideia."],
+      ["Argumento", "Grassroots movements are already designing resilient solutions.", "Movimentos de base já estão desenhando soluções resilientes."],
+      ["Lacuna", "What we face is a structural gap in direct funding and decision-making power.", "O que enfrentamos é uma lacuna estrutural de financiamento direto e de poder de decisão."],
+      ["Chamado", "We must channel resources directly to community-led organizations. Thank you.", "Precisamos direcionar recursos diretamente às organizações lideradas pelas comunidades. Obrigado(a)."]
+    ]}
+  ],
+  role: {
+    title: "Painel simulado + pergunta provocativa", setup: "O aluno tem 2 minutos de abertura num painel simulado da ONU ou da COP sobre o tema real da organização. Depois Calú faz o papel de um debatedor que defende soluções puramente tecnológicas e de mercado vindas de países ricos. Meta: usar I'd like to push back gently on that point e defender o protagonismo das organizações locais.",
+    lines: [
+      ["(Moderação) Welcome. Let's start with you. Two minutes, please.", "(Moderação) Boas-vindas. Vamos começar com você. Dois minutos, por favor.", "Thank you for bringing us together. Speaking from ___, I want to challenge the notion that ___.", "Obrigado(a) por nos reunir. Falando de ___, quero questionar a ideia de que ___."],
+      ["Frankly, technology and private capital will solve this faster than small local groups.", "Francamente, tecnologia e capital privado vão resolver isso mais rápido do que grupos locais pequenos.", "I'd like to push back gently on that point. Technology matters, but without local knowledge it rarely reaches the people who need it most.", "Gostaria de discordar respeitosamente. A tecnologia importa, mas sem conhecimento local raramente chega a quem mais precisa."],
+      ["But local groups don't have the capacity to manage large funds.", "Mas grupos locais não têm capacidade de gerir grandes recursos.", "That's a common concern. To unpack it: capacity grows with direct and multi-year funding. In ___, we managed ___ with independent audits.", "É uma preocupação comum. Para destrinchar: a capacidade cresce com financiamento direto e plurianual. Em ___, gerimos ___ com auditoria independente."],
+      ["(Moderação) We have one minute. Final thought?", "(Moderação) Temos um minuto. Consideração final?", "If we are serious about systemic change, we must move beyond tokenism and fund community-led organizations directly. Thank you.", "Se levamos a sério a mudança sistêmica, precisamos superar a inclusão simbólica e financiar diretamente as organizações comunitárias. Obrigado(a)."]
+    ],
+    push: ["Inverter os papéis: o aluno modera e Calú faz 3 painelistas (um que fala demais, um tímido, um que foge do tema).", "Observar o ritmo: uma ideia por frase, pausas depois de cada ponto."]
+  }
+});
+
+// ---------------- extras
+MODS.push({
+  id: "politica", lvl: "N4", title: "Política brasileira em inglês", sub: "Eleição de 2026, economia, tarifaço e polarização",
+  goal: "Explicar o cenário político e econômico do Brasil para parceiros de fora, com fatos e sem tomar partido.",
+  intro: `<p>Todo parceiro estrangeiro vai perguntar. A regra para quem trabalha com terceiro setor: <b>fato primeiro, opinião com cuidado, impacto no seu trabalho no fim</b>. Linguagem de cautela (<i>hedging</i>) é sua melhor amiga.</p>
+  <div class="rule"><div><b>Fatos</b><span>In October 2026, President Lula was re-elected in a runoff against Flávio Bolsonaro, by a narrow margin.</span></div><div><b>Cautela</b><span>It's too early to say… · It remains to be seen whether… · Analysts expect…</span></div><div><b>Seu trabalho</b><span>For our sector, this means…</span></div></div>
+  <div class="rule"><div><b>runoff</b><span>segundo turno</span></div><div><b>incumbent</b><span>quem já está no cargo</span></div><div><b>to take office / inauguration</b><span>tomar posse / posse (1º de janeiro de 2027)</span></div><div><b>Congress</b><span>Congresso: Chamber of Deputies + Senate</span></div><div><b>left-wing / right-wing</b><span>esquerda / direita</span></div><div><b>polarization</b><span>polarização</span></div><div><b>tariffs (tarifaço)</b><span>Em 2025, os EUA impuseram tarifas de 50% sobre muitos produtos brasileiros; parte deles foi isentada depois.</span></div><div><b>benchmark interest rate (Selic)</b><span>taxa básica de juros</span></div><div><b>cash transfer program</b><span>programa de transferência de renda (Bolsa Família)</span></div><div><b>fiscal framework</b><span>arcabouço fiscal</span></div></div>
+  <p class="callout"><b>Atualize com a turma:</b> política muda rápido. Antes da aula, troque os números e as notícias do mês. As estruturas das frases continuam valendo.</p>`,
+  model: [
+    ["Brazil held a general election in October 2026.", "O Brasil teve eleições gerais em outubro de 2026."],
+    ["President Lula was re-elected in a runoff against Flávio Bolsonaro, by a narrow margin.", "O presidente Lula foi reeleito no segundo turno contra Flávio Bolsonaro, por uma margem apertada."],
+    ["His fourth term begins on January 1st, 2027.", "O quarto mandato dele começa em 1º de janeiro de 2027."],
+    ["The country remains deeply polarized.", "O país continua profundamente polarizado."],
+    ["In 2025, the United States imposed 50% tariffs on many Brazilian exports.", "Em 2025, os Estados Unidos impuseram tarifas de 50% sobre muitas exportações brasileiras."],
+    ["It remains to be seen how Congress will vote on the main reforms.", "Ainda não se sabe como o Congresso vai votar as principais reformas."],
+    ["For our sector, a new term can mean new public policies and new partnership opportunities.", "Para o nosso setor, um novo mandato pode significar novas políticas públicas e novas oportunidades de parceria."]
+  ],
+  vocab: [["runoff", "segundo turno"], ["incumbent", "atual ocupante do cargo"], ["to take office", "tomar posse"], ["narrow margin", "margem apertada"], ["tariffs", "tarifas de importação"], ["approval rating", "índice de aprovação"], ["polarized", "polarizado"], ["coalition", "coalizão, base aliada"]],
+  ex: [
+    { kind: "mc", title: "Fato, opinião com cuidado ou opinião forte demais?", hint: "Escolha a frase adequada para falar com um financiador estrangeiro.", items: [
+      ["Explicar o resultado da eleição.", ["The good guys won, finally!", "Lula was re-elected in a runoff, by a narrow margin.", "Half the country is crazy."], 1, "Fato, sem torcida.", "Lula foi reeleito no segundo turno, por uma margem apertada."],
+      ["Falar do futuro.", ["Everything will be perfect now.", "It remains to be seen how Congress will react.", "The country is finished."], 1, "Hedging: it remains to be seen.", "Ainda não se sabe como o Congresso vai reagir."],
+      ["Falar da polarização.", ["The country remains deeply polarized.", "The other side is stupid.", "There is no polarization."], 0, "Descritivo e neutro.", "O país continua profundamente polarizado."],
+      ["Falar do tarifaço.", ["The US hates Brazil.", "In 2025, the US imposed 50% tariffs on many Brazilian exports, which hit sectors like coffee and beef.", "Tariffs are a joke."], 1, "Fato com consequência.", "Em 2025, os EUA impuseram tarifas de 50% sobre muitas exportações brasileiras, o que atingiu setores como café e carne."],
+      ["Ligar política ao seu trabalho.", ["Politics doesn't matter to us.", "For our sector, this may affect public funding for social programs.", "We will leave Brazil."], 1, "Mostre o impacto no setor com may.", "Para o nosso setor, isso pode afetar o financiamento público de programas sociais."]
+    ]},
+    { kind: "typed", title: "Complete", hint: "Uma palavra por linha.", items: [
+      ["Lula was ___ in a runoff. (reeleito)", ["re-elected", "reelected"], "re-elected (com ou sem hífen).", "Lula foi reeleito no segundo turno."],
+      ["The president will ___ ___ on January 1st. (tomar posse)", ["take office"], "take office = tomar posse.", "O presidente toma posse em 1º de janeiro."],
+      ["It's too ___ to say. (cedo)", ["early"], "It's too early to say = é cedo para dizer.", "É cedo para dizer."],
+      ["It ___ to be seen whether the reform will pass. (resta)", ["remains"], "It remains to be seen = ainda não se sabe.", "Ainda não se sabe se a reforma vai passar."],
+      ["The US ___ 50% tariffs on Brazilian exports. (impôs)", ["imposed"], "impose = impor.", "Os EUA impuseram tarifas de 50% sobre exportações brasileiras."],
+      ["Inflation and ___ ___ are key issues. (juros)", ["interest rates"], "interest rates = taxas de juros.", "A inflação e os juros são temas centrais."]
+    ]},
+    { kind: "match", title: "Ligue", hint: "Termo → significado.", items: [["runoff", "segundo turno"], ["incumbent", "quem já ocupa o cargo"], ["Chamber of Deputies", "Câmara dos Deputados"], ["cash transfer program", "transferência de renda"], ["fiscal framework", "arcabouço fiscal"], ["approval rating", "índice de aprovação"]] }
+  ],
+  role: {
+    title: "E aí, o que aconteceu no Brasil?", setup: "Calú é Peter, parceiro de uma fundação dos EUA, curioso e um pouco preocupado. O aluno explica com fatos, usa hedging e liga ao trabalho da organização.",
+    lines: [
+      ["So, what happened in the Brazilian election?", "Então, o que aconteceu na eleição brasileira?", "Lula was re-elected in a runoff against Flávio Bolsonaro, by a narrow margin. His fourth term begins in January.", "Lula foi reeleito no segundo turno contra Flávio Bolsonaro, por margem apertada. O quarto mandato começa em janeiro."],
+      ["Is the country still very divided?", "O país continua muito dividido?", "Yes, it remains deeply polarized. Almost half of voters chose the other candidate.", "Sim, continua profundamente polarizado. Quase metade do eleitorado escolheu o outro candidato."],
+      ["And the economy? I read about the tariffs.", "E a economia? Li sobre as tarifas.", "In 2025, the US imposed 50% tariffs on many Brazilian exports. Some products were exempted later, but sectors like ___ were affected.", "Em 2025, os EUA impuseram tarifas de 50% sobre muitas exportações brasileiras. Alguns produtos foram isentados depois, mas setores como ___ foram afetados."],
+      ["What does it mean for your work?", "O que isso significa para o trabalho de vocês?", "It's too early to say, but for our sector this may mean ___. That's why diversified funding is so important for us.", "É cedo para dizer, mas para o nosso setor isso pode significar ___. Por isso o financiamento diversificado é tão importante para nós."]
+    ],
+    push: ["Se o aluno começar a dar opinião forte: pergunte E se o Peter for de outro lado? Como você diria isso de forma neutra?", "Antes da aula, Calú atualiza 1 ou 2 notícias do mês."]
+  }
+});
+
+MODS.push({
+  id: "perfis", lvl: "N4", title: "Perfis de personalidade e liderança", sub: "DISC, bússola da liderança e como adaptar a conversa",
+  goal: "Reconhecer o perfil de quem está do outro lado (financiador, parceiro, equipe) e adaptar o jeito de falar.",
+  intro: `<h3>DISC em 4 cores</h3>
+  <div class="rule">
+  <div><b>D · Dominance</b><span>direto, rápido, focado em resultado. <i>Bottom line?</i> Fale curto, comece pela conclusão, dê opções.</span></div>
+  <div><b>I · Influence</b><span>falante, entusiasmado, gosta de gente e de história. Fale da visão, conte um caso, dê espaço para ele falar.</span></div>
+  <div><b>S · Steadiness</b><span>calmo, leal, cuidadoso com as pessoas, não gosta de mudança brusca. Vá com calma, mostre o passo a passo e o impacto na equipe.</span></div>
+  <div><b>C · Conscientiousness</b><span>analítico, preciso, quer dados e detalhes. Mande antes, com números, fontes e prazos. Nada de exagero.</span></div></div>
+  <h3>Como spotar (pistas na reunião e no e-mail)</h3>
+  <div class="rule"><div><b>D</b><span>e-mail de uma linha, interrompe, pergunta “so what?”, olha o relógio</span></div><div><b>I</b><span>emojis, ponto de exclamação, conta histórias, chama pelo nome</span></div><div><b>S</b><span>pergunta pelas pessoas, demora para decidir, “let me check with the team”</span></div><div><b>C</b><span>pede planilha, aponta erro de vírgula, faz perguntas de método</span></div></div>
+  <h3>Bússola da liderança (Leadership Compass)</h3>
+  <div class="rule"><div><b>North · Action</b><span>age rápido, decide, assume riscos</span></div><div><b>East · Vision</b><span>enxerga o futuro, ideias, inovação</span></div><div><b>South · Relationships</b><span>cuida das pessoas, escuta, constrói consenso</span></div><div><b>West · Analysis</b><span>planeja, organiza, olha os detalhes</span></div></div>
+  <p class="callout">Ninguém é um perfil só. Os quizzes abaixo mostram sua tendência; use para conversar, não para rotular.</p>`,
+  model: [
+    ["She's very direct. Let's get to the bottom line quickly.", "Ela é muito direta. Vamos direto ao ponto."],
+    ["He loves stories, so start with a real case from the community.", "Ele adora histórias, então comece com um caso real da comunidade."],
+    ["She'll want to check with her team before deciding.", "Ela vai querer consultar a equipe antes de decidir."],
+    ["Send him the spreadsheet before the meeting. He's very detail-oriented.", "Mande a planilha para ele antes da reunião. Ele é muito detalhista."],
+    ["I'm more of a big-picture thinker, so I need someone who looks at the details.", "Eu sou mais de ver o todo, então preciso de alguém que olhe os detalhes."]
+  ],
+  vocab: [["assertive", "assertivo(a)"], ["outgoing", "extrovertido(a)"], ["supportive", "acolhedor(a), que apoia"], ["detail-oriented", "detalhista"], ["decisive", "decidido(a)"], ["big-picture thinker", "quem enxerga o todo"], ["people person", "pessoa que gosta de gente"], ["bottom line", "o essencial, a conclusão"]],
+  ex: [
+    { kind: "mc", title: "Que perfil é esse?", hint: "Leia o que a pessoa diz e escolha o perfil DISC.", items: [
+      ["“I have ten minutes. What do you need from us?”", ["D", "I", "S", "C"], 0, "Rápido e focado no resultado: D.", "Tenho dez minutos. O que vocês precisam de nós?"],
+      ["“I love this! Tell me more about the kids, what a story!”", ["D", "I", "S", "C"], 1, "Entusiasmo e histórias: I.", "Adorei! Me conte mais sobre as crianças, que história!"],
+      ["“Can you send me the methodology and the data sources first?”", ["D", "I", "S", "C"], 3, "Dados e método: C.", "Pode me mandar antes a metodologia e as fontes de dados?"],
+      ["“How will this change affect the team? Let me talk to them first.”", ["D", "I", "S", "C"], 2, "Cuidado com as pessoas e com a mudança: S.", "Como essa mudança vai afetar a equipe? Deixa eu conversar com eles antes."],
+      ["“There's a mistake in row 14 of your budget.”", ["D", "I", "S", "C"], 3, "Precisão: C.", "Tem um erro na linha 14 do orçamento."],
+      ["“Bottom line: can you deliver by June or not?”", ["D", "I", "S", "C"], 0, "Direto ao ponto: D.", "Resumindo: vocês entregam até junho ou não?"]
+    ]},
+    { kind: "mc", title: "Como falar com cada perfil?", hint: "Escolha a melhor abertura.", items: [
+      ["Financiador D.", ["Let me tell you our whole history since 1998…", "In short: we need USD 50,000 to reach 300 more families by June.", "How are you feeling today?"], 1, "Conclusão primeiro.", "Resumindo: precisamos de US$ 50 mil para chegar a mais 300 famílias até junho."],
+      ["Parceira C.", ["Trust me, it works!", "I've attached the data, the sources and the timeline.", "It's going to be amazing!"], 1, "Dados e anexos.", "Anexei os dados, as fontes e o cronograma."],
+      ["Coordenador S.", ["We're changing everything tomorrow.", "Here's the plan step by step, and how we'll support the team during the change.", "Just do it."], 1, "Passo a passo e cuidado com a equipe.", "Aqui está o plano passo a passo, e como vamos apoiar a equipe na mudança."],
+      ["Doadora I.", ["Please read the 40-page report.", "Let me tell you about Joana, who started her business after our course.", "Here are the numbers only."], 1, "Uma história real.", "Deixa eu te contar da Joana, que abriu o negócio depois do curso."]
+    ]}
+  ],
+  quizzes: [
+    { id: "disc", title: "Qual é o seu perfil DISC?", hint: "Escolha a opção mais parecida com você. Não tem resposta certa.", tags: { D: "Dominance: direto(a), decidido(a), focado(a) em resultado. Cuidado para não atropelar as pessoas.", I: "Influence: comunicativo(a), entusiasmado(a), conecta gente. Cuidado com prazos e detalhes.", S: "Steadiness: calmo(a), leal, cuida da equipe. Cuidado para não evitar conflitos necessários.", C: "Conscientiousness: analítico(a), preciso(a), cuidadoso(a). Cuidado para não travar no perfeccionismo." }, qs: [
+      ["In a meeting, I usually…", [["get to the point quickly", "D"], ["make people laugh and share ideas", "I"], ["listen and make sure everyone is OK", "S"], ["ask questions about the details", "C"]]],
+      ["When a deadline changes, I…", [["make a new plan right away", "D"], ["call people to talk about it", "I"], ["feel a bit stressed but adapt", "S"], ["check what exactly changed", "C"]]],
+      ["My emails are…", [["short and direct", "D"], ["friendly, with exclamation marks!", "I"], ["polite and careful", "S"], ["organized, with bullet points", "C"]]],
+      ["People say I am…", [["decisive", "D"], ["outgoing", "I"], ["supportive", "S"], ["detail-oriented", "C"]]],
+      ["In a conflict, I…", [["say what I think", "D"], ["try to make it light", "I"], ["try to calm everyone down", "S"], ["look for the facts", "C"]]],
+      ["My favorite part of a project is…", [["the result", "D"], ["the people and the launch", "I"], ["the team working well together", "S"], ["the planning", "C"]]]
+    ]},
+    { id: "compass", title: "Bússola da liderança: qual é a sua direção?", hint: "Escolha a opção que mais combina com você como líder.", tags: { N: "North · Action: você puxa a ação e decide rápido. Combine com alguém do Sul para cuidar das pessoas.", E: "East · Vision: você enxerga o futuro e traz ideias. Combine com alguém do Oeste para tirar do papel.", S: "South · Relationships: você cuida das pessoas e constrói consenso. Combine com alguém do Norte para acelerar decisões.", W: "West · Analysis: você planeja e garante a qualidade. Combine com alguém do Leste para não perder a visão." }, qs: [
+      ["When we start a new project, I…", [["want to start right away", "N"], ["imagine where it can go in 5 years", "E"], ["think about who should be involved", "S"], ["write the plan and the budget", "W"]]],
+      ["As a leader, I'm best at…", [["making decisions", "N"], ["inspiring people with ideas", "E"], ["listening and supporting", "S"], ["organizing processes", "W"]]],
+      ["What frustrates me most is…", [["slow decisions", "N"], ["no new ideas", "E"], ["people being treated badly", "S"], ["messy work", "W"]]],
+      ["In a crisis, I…", [["take charge", "N"], ["look for a creative way out", "E"], ["check on everyone", "S"], ["analyze the risks", "W"]]],
+      ["My team needs me to…", [["push things forward", "N"], ["show the big picture", "E"], ["keep the team together", "S"], ["make sure nothing is missing", "W"]]]
+    ]}
+  ],
+  role: {
+    title: "Dois financiadores, dois perfis", setup: "Calú faz o mesmo pedido duas vezes: primeiro como Richard (perfil D, apressado), depois como Mei (perfil C, analítica). O aluno adapta a fala a cada um.",
+    lines: [
+      ["(Richard, D) I've got five minutes. What do you need?", "(Richard, D) Tenho cinco minutos. O que você precisa?", "In short: USD 50,000 to reach 300 more families by June. Here are the three results we'll deliver.", "Resumindo: US$ 50 mil para chegar a mais 300 famílias até junho. Aqui estão os três resultados que vamos entregar."],
+      ["(Richard, D) Why you and not someone else?", "(Richard, D) Por que vocês e não outra organização?", "Because we've done it before: ___ families in ___ years, with independent audits.", "Porque já fizemos: ___ famílias em ___ anos, com auditoria independente."],
+      ["(Mei, C) Before we talk, can you explain your methodology?", "(Mei, C) Antes de conversarmos, pode explicar a metodologia?", "Of course. I've sent you the document. We work in three steps: ___, ___ and ___. Our data comes from ___.", "Claro. Te mandei o documento. Trabalhamos em três etapas: ___, ___ e ___. Nossos dados vêm de ___."],
+      ["(Mei, C) Your budget says 300 families, but your report says 280. Why?", "(Mei, C) O orçamento diz 300 famílias, mas o relatório diz 280. Por quê?", "Good catch. 300 is the target; 280 completed the program. The other 20 moved out of the area.", "Bem observado. 300 é a meta; 280 concluíram o programa. As outras 20 se mudaram da região."]
+    ],
+    push: ["Depois do role-play: o aluno identifica o próprio perfil no quiz e diz qual perfil acha mais difícil e por quê (em inglês).", "Variação: Calú faz um perfil I e um S."]
+  }
+});
+
+const LEVEL_NAMES = { N1: "Nível 1 · A1", N2: "Nível 2 · A2", N3: "Nível 3 · B1", N4: "Nível 4 · B2", N5: "Nível 5 · C1", C2: "C2 · Domínio pleno" };
+
+</script>
+<style>
+.lvl { display: inline-block; font: 700 .72rem var(--body); letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); vertical-align: middle; }
+.lvl.c2 { background: var(--signal); color: #1d1606; }
+.map li a { text-decoration: none; color: var(--ink); font-weight: 600; }
+.map li[aria-current="true"] { border-color: var(--accent); border-width: 2px; }
+.map-level { font: 700 .78rem var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 10px 0 2px; }
+.pt, .tr-line { display: block; color: var(--muted); font-size: .86rem; font-style: italic; font-family: var(--body); }
+body.no-tr .pt, body.no-tr .tr-line { display: none; }
+details.tr { font-size: .86rem; color: var(--muted); }
+details.tr summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .82rem; }
+.rw-from { background: var(--bad-bg); border-left: 4px solid var(--bad); padding: 8px 12px; border-radius: 0 10px 10px 0; font-size: .95rem; }
+.rw-model { background: var(--good-bg); border-left: 4px solid var(--good); padding: 8px 12px; border-radius: 0 10px 10px 0; font-size: .95rem; display: grid; gap: 4px; }
+.rp-line { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.rp-who { font: 700 .72rem var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rp-t { font-size: 1.02rem; }
+.rp-s { background: var(--soft); border-radius: 10px; padding: 8px 12px; display: grid; gap: 4px; }
+.rp-script { display: grid; gap: 8px; }
+.rp-script p { font-size: .92rem; }
+.quizq { display: grid; gap: 6px; }
+.qres { background: var(--soft); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; }
+.qres b { font-family: var(--display); font-size: 1.15rem; color: var(--accent); }
+h3 { margin-top: 4px; }
+</style>
+<div class="wrap">
+  <a class="backlink" href="index.html">← Voltar à trilha</a>
+  <header style="display:grid;gap:8px">
+    <span class="eyebrow">Teacher Calú Narcizo · Trilha do terceiro setor</span>
+    <h1 id="title">Terceiro setor</h1>
+    <p class="muted" id="goal"></p>
+  </header>
+
+  <div class="scorebar" aria-live="polite">
+    <div class="track"><div class="fill" id="scoreFill"></div></div>
+    <span id="scoreText">0 pontos</span><span class="combo" id="combo"></span>
+    <button class="btn ghost small" id="trToggle" aria-pressed="true">🇧🇷 Tradução: sim</button>
+    <button class="btn ghost small" id="resetAll">Recomeçar</button>
+  </div>
+  <div class="warn" id="noVoice" hidden>Não encontrei voz em inglês americano neste aparelho, então o áudio não vai tocar. Os jogos funcionam do mesmo jeito.</div>
+
+  <section class="card">
+    <div class="step-head"><span class="step-num">0</span><h2>Os módulos</h2></div>
+    <p class="muted">Do acolhimento de visitantes ao grant writing C2. Comece pelo seu nível e avance quando quiser: todos os módulos ficam abertos. Um módulo fica verde quando você acerta 60% dele.</p>
+    <div id="map"></div>
+    <p class="callout"><strong>Pontos:</strong> acerto de primeira vale 10, de segunda vale 5. Acertos seguidos viram combo. Toque em <b>Ouvir</b> para escutar com voz americana. Cada módulo termina com um <b>role-play com roteiro pronto</b>: dá para treinar sozinho(a) com a voz ou fazer em aula com Calú.</p>
+  </section>
+
+  <div id="mod" style="display:grid;gap:22px"></div>
+
+  <section class="card final" id="final">
+    <span class="medal" id="medal">🌱</span>
+    <p class="big" id="finalPct">0%</p>
+    <p id="finalMsg" class="muted">Faça os jogos para ver o seu resultado.</p>
+    <p><a class="btn" id="nextMod" href="#">Próximo módulo →</a></p>
+  </section>
+  <p class="muted" style="font-size:.85rem">Seu progresso fica salvo neste navegador.</p>
+</div>
+<script>
+const LORDER = ["N1", "N2", "N3", "N4", "N5", "C2"];
+MODS.sort((a, b) => LORDER.indexOf(a.lvl) - LORDER.indexOf(b.lvl));
+const $ = id => document.getElementById(id);
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const norm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/[.?!,;]+$/g, "").replace(/\s+/g, " ").trim();
+const lsg = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
+const lss = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const KEY = id => "calu-3s-" + id;
+let M = null, results = {}, combo = 0, saved = {}, TOTAL = 0;
+
+// ---------- voz americana (igual ao Listening)
+const VPREF = [/Samantha/i, /Google US English/i, /(Ava|Aria|Jenny|Emma|Andrew|Brian|Guy|Michelle).*(Natural|Online|Premium|Enhanced)/i, /(Ava|Allison|Susan|Tom|Alex|Nicky|Evan|Zoe)/i, /Microsoft (Zira|David|Mark)/i];
+const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+function bestVoice() { if (!("speechSynthesis" in window)) return null; const all = speechSynthesis.getVoices(), us = all.filter(isUS);
+  for (const r of VPREF) { const v = us.find(x => r.test(x.name)); if (v) return v; } return us[0] || null; }
+let VOICE_READY = !("speechSynthesis" in window) || speechSynthesis.getVoices().length > 0;
+if (!VOICE_READY) { speechSynthesis.addEventListener("voiceschanged", () => { VOICE_READY = true; }); speechSynthesis.getVoices(); setTimeout(() => { VOICE_READY = true; }, 2000); }
+function say(text, rate) {
+  const fail = () => { $("noVoice").hidden = false; };
+  if (!("speechSynthesis" in window)) return fail();
+  text = text.replace(/___/g, "blank").replace(/\([^)]*\)/g, "");
+  const go = () => { const v = bestVoice(); if (!v) return fail(); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang || "en-US"; u.rate = rate || 0.9; speechSynthesis.speak(u); };
+  if (VOICE_READY || speechSynthesis.getVoices().length) go(); else { let done = false; const once = () => { if (!done) { done = true; go(); } }; speechSynthesis.addEventListener("voiceschanged", once, { once: true }); setTimeout(once, 1200); }
+}
+function playBtn(text, label, rate) { const b = el("button", "play", label || "▶ Ouvir"); b.type = "button"; b.onclick = () => say(text, rate); return b; }
+function trBox(pt) { const d = el("details", "tr"); d.append(el("summary", null, "🇧🇷 Ver tradução"), el("span", null, pt)); return d; }
+function modelList(ul, lines) {
+  ul.textContent = "";
+  lines.forEach(([en, pt]) => { const li = el("li"); const s = el("span", null, en); if (pt) s.append(el("span", "pt", pt)); li.append(s, playBtn(en), playBtn(en, "devagar", 0.65)); ul.appendChild(li); });
+}
+
+// ---------- pontos
+const ptsOf = () => Object.values(results).reduce((a, v) => a + (v === 2 ? 10 : v === 1 ? 5 : 0), 0);
+function statsOf(id) { const s = lsg(KEY(id), null); return s && s.total ? s : null; }
+function persist() {
+  const right = Object.values(results).filter(v => v > 0).length;
+  lss(KEY(M.id), { results, right, total: TOTAL, answered: Object.keys(results).length, pts: ptsOf(), quiz: saved.quiz || {}, t: Date.now() });
+  try { const d = new Date().toLocaleDateString("sv"); const days = JSON.parse(localStorage.getItem("calu-days") || "[]"); if (!days.includes(d)) { days.push(d); localStorage.setItem("calu-days", JSON.stringify(days.slice(-400))); } } catch {}
+  updateScore();
+}
+function renderMap() {
+  let html = "", last = null;
+  MODS.forEach((m, i) => { if (m.lvl !== last) { if (last) html += "</ul>"; html += `<p class="map-level">${LEVEL_NAMES[m.lvl]}</p><ul class="map">`; last = m.lvl; }
+    const s = m.id === M.id ? { right: Object.values(results).filter(v => v > 0).length, total: TOTAL } : statsOf(m.id);
+    const ok = s && s.right / s.total >= 0.6;
+    html += `<li class="${ok ? "ok" : ""}" ${m.id === M.id ? 'aria-current="true"' : ""}><b>${i + 1}</b><a href="#${m.id}">${m.title}</a><small>${ok ? "✓ " : ""}${s ? s.right + " de " + s.total : "novo"}</small></li>`; });
+  $("map").innerHTML = html + "</ul>";
+}
+function updateScore() {
+  const done = Object.keys(results).length, right = Object.values(results).filter(v => v > 0).length, pts = ptsOf();
+  $("scoreText").textContent = `${pts} pontos · ${done} de ${TOTAL}`;
+  $("scoreFill").style.width = (TOTAL ? done / TOTAL * 100 : 0) + "%";
+  const pct = TOTAL ? Math.round(right / TOTAL * 100) : 0;
+  $("finalPct").textContent = pct + "%";
+  $("medal").textContent = done < TOTAL ? "🌱" : pct >= 90 ? "🥇" : pct >= 75 ? "🥈" : pct >= 60 ? "🥉" : "📝";
+  $("finalMsg").textContent = done < TOTAL ? `Faltam ${TOTAL - done} desafios para a medalha deste módulo.` :
+    pct >= 90 ? `Medalha de ouro: ${pts} pontos. Agora faça o role-play em voz alta e grave para Calú.` :
+    pct >= 60 ? `Módulo concluído com ${pts} pontos. Refaça os itens com erro para subir de medalha.` :
+    `Você terminou com ${pts} pontos. Toque em Recomeçar módulo: na segunda vez fica bem mais fácil.`;
+  renderMap();
+}
+function hit(id, ok) {
+  if (!(id in results)) { if (ok) { results[id] = 2; combo++; } else { results[id] = 0; combo = 0; } }
+  else if (results[id] === 0 && ok) results[id] = 1;
+  else if (!ok) combo = 0;
+  const c = $("combo"); c.textContent = combo >= 3 ? `🔥 ${combo} seguidos` : ""; c.classList.remove("pop"); void c.offsetWidth; if (combo >= 3) c.classList.add("pop");
+  persist();
+}
+const shuffle = (a, seed) => { const b = a.slice(); let h = seed || 7; for (let i = b.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) % 2147483648; const j = h % (i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+// ---------- tipos de exercício
+function card(n, title, hint) { const c = el("section", "card"); const h = el("div", "step-head"); h.append(el("span", "step-num", String(n)), el("h2", null, title)); c.append(h); if (hint) c.append(el("p", "muted", hint)); $("mod").appendChild(c); return c; }
+function mc(box, pre, items) {
+  items.forEach(([q, opts, ans, why, pt], i) => { const id = pre + i, item = el("div", "item"), row = el("div", "opts"), fb = el("span", "fb");
+    item.append(el("p", "prompt", q));
+    opts.forEach((o, k) => { const b = el("button", "opt", o); b.type = "button";
+      b.onclick = () => { row.querySelectorAll("button").forEach(x => x.classList.remove("right", "wrong"));
+        if (k === ans) { b.classList.add("right"); fb.className = "fb ok"; fb.textContent = "Isso. " + why + " "; if (/[a-z]{3}/i.test(o) && o.length > 3) fb.append(playBtn(o)); row.dataset.solved = "1"; hit(id, true); }
+        else { b.classList.add("wrong"); fb.className = "fb no"; fb.textContent = row.dataset.solved ? "Essa não serve. " + why : "Ainda não. Pense no que a situação pede e tente de novo."; if (!row.dataset.solved) hit(id, false); } };
+      row.appendChild(b); });
+    item.append(row, fb); if (pt) item.append(trBox(pt)); box.appendChild(item); });
+}
+function fullSentence(q, v) { const w = v.split(" "); const parts = q.replace(/\s*\([^)]*\)\s*$/, "").split("___");
+  if (parts.length === 2) return parts[0] + v + parts[1]; return parts.map((t, i) => t + (w[i] || "")).join(""); }
+function typed(box, pre, items) {
+  items.forEach(([q, ans, why, pt], i) => {
+    const item = el("div", "item"), p = el("p", "prompt blanks"), fb = el("span", "fb");
+    const parts = q.split("___"), gaps = parts.length - 1, words = ans[0].split(" ");
+    const per = gaps === 1 ? [words.length] : words.map(() => 1); const slots = [];
+    parts.forEach((txt, g) => { p.append(document.createTextNode(txt)); if (g < gaps) for (let k = 0; k < per[g]; k++) { const x = el("input", "slot"); x.type = "text"; x.autocomplete = "off"; x.spellcheck = false; x.setAttribute("autocapitalize", "off"); x.setAttribute("aria-label", "Palavra " + (slots.length + 1)); slots.push(x); p.append(x); } });
+    const btn = el("button", "btn small", "Conferir"); btn.type = "button"; let miss = 0, solved = false;
+    const check = () => { const v = norm(slots.map(s => s.value.trim()).filter(Boolean).join(" ")); if (!v) return;
+      const ok = ans.map(norm).includes(v); slots.forEach(s => { s.classList.toggle("right", ok); s.classList.toggle("wrong", !ok); });
+      if (ok) { fb.className = "fb ok"; fb.textContent = "Isso. " + why + " "; solved = true; hit(pre + i, true); fb.append(playBtn(fullSentence(q, slots.map(s => s.value.trim()).join(" ")))); }
+      else { miss++; fb.className = "fb no"; fb.textContent = (miss > 1 ? "Resposta: " + ans[0] + ". " : "Ainda não. ") + why; if (!solved) hit(pre + i, false); } };
+    btn.onclick = check; slots.forEach(s => s.addEventListener("keydown", e => { if (e.key === "Enter") check(); }));
+    const wrap = el("div", "inline-input"); wrap.append(btn); item.append(p, wrap, fb); if (pt) item.append(trBox(pt)); box.appendChild(item);
+  });
+}
+function find(box, pre, items) {
+  items.forEach(([s, wi, why, pt], i) => { const item = el("div", "item"), row = el("div", "words"), fb = el("span", "fb");
+    s.split(" ").forEach((w, k) => { const b = el("button", "opt", w); b.type = "button";
+      b.onclick = () => { row.querySelectorAll("button").forEach(x => x.classList.remove("right", "wrong"));
+        if (k === wi) { b.classList.add("right"); fb.className = "fb ok"; fb.textContent = why; row.dataset.solved = "1"; hit(pre + i, true); }
+        else { b.classList.add("wrong"); fb.className = "fb no"; fb.textContent = `“${w.replace(/[.,]$/, "")}” está certa. O problema está ${k < wi ? "depois" : "antes"} dela.`; if (!row.dataset.solved) hit(pre + i, false); } };
+      row.appendChild(b); });
+    item.append(row, fb); if (pt) item.append(trBox(pt)); box.appendChild(item); });
+}
+function order(box, id, data, seed) {
+  const built = el("div", "built blocks"), bank = el("div", "blocks"), row = el("div", "row"), fb = el("span", "fb"), btn = el("button", "btn small", "Conferir"); btn.type = "button";
+  built.setAttribute("aria-label", "Sua ordem"); row.append(fb, btn); box.append(built, bank, row);
+  shuffle(data.map((b, i) => i), seed).forEach(i => { const t = el("button", "blk"); t.type = "button"; t.dataset.i = i; t.textContent = data[i][1];
+    t.onclick = () => { (t.parentElement === bank ? built : bank).appendChild(t); btn.disabled = bank.children.length > 0; }; bank.appendChild(t); });
+  btn.disabled = true;
+  btn.onclick = () => { const o = [...built.children].map(t => +t.dataset.i); const k = o.findIndex((v, i) => v !== i);
+    if (k < 0) { fb.className = "fb ok"; fb.textContent = "Isso! Ordem certa."; [...built.children].forEach((t, i) => { if (!t.querySelector("b")) { t.prepend(el("b", null, (i + 1) + ". " + data[i][0])); if (data[i][2]) t.append(el("span", "tr-line", data[i][2])); } }); hit(id, true); }
+    else { fb.className = "fb no"; fb.textContent = `${k ? "Até a posição " + k + " está certo. " : ""}Na posição ${k + 1} vem: ${data[k][0]}. Toque para trocar e confira de novo.`; hit(id, false); } };
+}
+function match(box, pre, data, seed) {
+  const wrap = el("div", "match"), en = el("div", "col"), pt = el("div", "col"), fb = el("span", "fb"); wrap.append(en, pt); box.append(wrap, fb); let sel = null; const missed = {};
+  data.forEach(([e], i) => { const b = el("button", "mt", e); b.type = "button"; b.dataset.i = i; b.setAttribute("aria-pressed", "false"); en.appendChild(b);
+    b.onclick = () => { if (b.classList.contains("done")) return; en.querySelectorAll(".mt").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); sel = i; say(e); }; });
+  shuffle(data.map((v, i) => i), seed).forEach(i => { const b = el("button", "mt", data[i][1]); b.type = "button"; pt.appendChild(b);
+    b.onclick = () => { if (b.classList.contains("done")) return;
+      if (sel == null) { fb.className = "fb"; fb.textContent = "Primeiro toque num item da esquerda."; return; }
+      const e = en.querySelector(`[data-i="${sel}"]`);
+      if (sel === i) { b.classList.add("done"); e.classList.add("done"); e.setAttribute("aria-pressed", "false"); fb.className = "fb ok"; fb.textContent = `Isso: ${data[i][0]} → ${data[i][1]}`; hit(pre + i, true); sel = null;
+        if (!en.querySelector(".mt:not(.done)")) fb.textContent = "Todas ligadas! Coloque as que você mais vai usar no seu glossário."; }
+      else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); fb.className = "fb no"; fb.textContent = "Não combina. Tente outra."; if (!missed[sel]) { missed[sel] = 1; hit(pre + sel, false); } } }; });
+}
+function rewrite(box, pre, items) {
+  items.forEach((it, i) => { const id = pre + i, item = el("div", "item");
+    const from = el("p", "rw-from"); from.append(el("span", "rp-who", "Versão original"), document.createElement("br"), document.createTextNode(it.from));
+    const tip = el("p", "small muted", "Dica: " + it.tip);
+    const ta = el("textarea"); ta.placeholder = "Escreva a sua versão em inglês…"; ta.style.minHeight = "90px"; ta.setAttribute("aria-label", "Sua versão");
+    const checks = el("ul", "checks"); const fb = el("span", "fb"); const btn = el("button", "btn small", "Conferir"); btn.type = "button";
+    const show = el("div"); let miss = 0;
+    const test = () => it.keys.map(([re, lab]) => [lab, new RegExp(re, "i").test(ta.value)]);
+    const paint = () => { checks.innerHTML = test().map(([lab, ok]) => `<li class="${ok ? "ok" : ""}">${lab}</li>`).join(""); };
+    ta.addEventListener("input", paint); paint();
+    const reveal = () => { if (show.firstChild) return; const m = el("div", "rw-model"); m.append(el("span", "rp-who", "Versão-modelo"), el("span", null, it.model), el("span", "pt", it.pt)); const r = el("div", "row"); r.append(playBtn(it.model), playBtn(it.model, "devagar", 0.7)); m.append(r); show.append(m); };
+    btn.onclick = () => { if (ta.value.trim().split(/\s+/).length < 5) { fb.className = "fb no"; fb.textContent = "Escreva a frase inteira antes de conferir."; return; }
+      const n = test().filter(x => x[1]).length, ok = n >= it.need;
+      if (ok) { fb.className = "fb ok"; fb.textContent = `Isso: ${n} de ${it.keys.length} pontos-chave. Compare com a versão-modelo.`; hit(id, true); reveal(); }
+      else { miss++; fb.className = "fb no"; fb.textContent = `Ainda faltam pontos-chave (você tem ${n}, precisa de ${it.need}). Olhe a lista e a dica.`; hit(id, false); if (miss > 1) reveal(); } };
+    const row = el("div", "row"); row.append(fb, btn);
+    item.append(from, tip, ta, checks, row, show); box.appendChild(item); });
+}
+function quiz(box, q) {
+  const ans = (saved.quiz || {})[q.id] || {}; const res = el("div", "qres"); res.hidden = true;
+  const paint = () => { const n = Object.keys(ans).length; if (n < q.qs.length) { res.hidden = true; return; }
+    const cnt = {}; Object.values(ans).forEach(t => cnt[t] = (cnt[t] || 0) + 1); const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+    res.hidden = false; res.innerHTML = ""; res.append(el("b", null, "Seu resultado: " + top[0][0] + (top[1] && top[1][1] === top[0][1] ? " + " + top[1][0] : "")), el("span", null, q.tags[top[0][0]]));
+    if (top[1] && top[1][1] === top[0][1]) res.append(el("span", null, q.tags[top[1][0]])); res.append(el("span", "small muted", "Em aula: conte para Calú, em inglês, se você concorda com o resultado e por quê.")); };
+  q.qs.forEach(([qq, opts], i) => { const item = el("div", "item quizq"), row = el("div", "opts"); const h = el("p", "prompt", qq); h.append(" ", playBtn(qq));
+    opts.forEach(([o, tag]) => { const b = el("button", "chip", o); b.type = "button"; b.setAttribute("aria-pressed", ans[i] === tag ? "true" : "false");
+      b.onclick = () => { ans[i] = tag; row.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); saved.quiz = saved.quiz || {}; saved.quiz[q.id] = ans; persist(); paint(); };
+      row.appendChild(b); });
+    item.append(h, row); box.appendChild(item); });
+  box.appendChild(res); paint();
+}
+function roleplay(c, r) {
+  c.append(el("p", null, r.setup));
+  const stage = el("div", "rp-line"), ctl = el("div", "row"); let k = -1;
+  const start = el("button", "btn small", "▶ Começar o treino com voz"); start.type = "button";
+  const draw = () => { stage.innerHTML = ""; if (k < 0) { stage.append(el("p", "muted", "Calú (ou a voz) faz a fala do outro personagem. Você responde em voz alta e depois confere a resposta-modelo.")); return; }
+    if (k >= r.lines.length) { stage.append(el("p", "fb ok", "Fim do role-play! Faça de novo sem olhar as respostas-modelo, e depois troque os ___ pelos dados reais da sua organização.")); start.textContent = "↺ Treinar de novo"; return; }
+    const [t, tpt, s, spt] = r.lines[k]; stage.append(el("span", "rp-who", `Fala ${k + 1} de ${r.lines.length} · o outro personagem`));
+    const tl = el("p", "rp-t", t); tl.append(el("span", "pt", tpt)); stage.append(tl);
+    const rr = el("div", "row"); rr.append(playBtn(t), playBtn(t, "devagar", 0.7)); stage.append(rr);
+    const rev = el("button", "btn ghost small", "Responda em voz alta e toque aqui para ver a resposta-modelo"); rev.type = "button";
+    rev.onclick = () => { const box = el("div", "rp-s"); box.append(el("span", "rp-who", "Resposta-modelo (você)"), el("span", null, s), el("span", "pt", spt)); const r2 = el("div", "row"); r2.append(playBtn(s), playBtn(s, "devagar", 0.7)); box.append(r2); rev.replaceWith(box);
+      const nx = el("button", "btn small", k + 1 < r.lines.length ? "Próxima fala →" : "Terminar"); nx.type = "button"; nx.onclick = () => { k++; draw(); }; stage.append(nx); };
+    stage.append(rev); if (k === 0) say(t); };
+  start.onclick = () => { k = 0; start.textContent = "↺ Recomeçar"; draw(); };
+  ctl.append(start); c.append(ctl, stage); draw();
+  const d = el("details"); d.append(el("summary", null, "📋 Roteiro completo para a aula (Calú e aluno)"));
+  const sc = el("div", "rp-script");
+  r.lines.forEach(([t, tpt, s, spt], i) => { const p = el("p"); p.innerHTML = `<b>${i + 1}. Calú:</b> ${esc(t)}<span class="pt">${esc(tpt)}</span><b>Aluno (modelo):</b> ${esc(s)}<span class="pt">${esc(spt)}</span>`; sc.append(p); });
+  if (r.push) { sc.append(el("p", null, "Se travar / para subir o nível:")); const ul = el("ul"); r.push.forEach(x => ul.append(el("li", "small", x))); sc.append(ul); }
+  d.append(sc); c.append(d);
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---------- montar o módulo
+function load(id) {
+  M = MODS.find(m => m.id === id) || MODS[0]; lss("calu-3s-last", M.id);
+  saved = lsg(KEY(M.id), {}) || {}; results = saved.results || {}; combo = 0; $("combo").textContent = "";
+  document.title = M.title + " · Terceiro setor";
+  $("title").innerHTML = esc(M.title) + ` <span class="lvl ${M.lvl === "C2" ? "c2" : ""}">${LEVEL_NAMES[M.lvl]}</span>`;
+  $("goal").textContent = "Meta: " + M.goal;
+  const mod = $("mod"); mod.textContent = "";
+  const stg = el("div", "stage"); stg.append(document.createTextNode(M.title), el("small", null, M.sub)); mod.append(stg);
+  let n = 1, total = 0;
+  const c1 = card(n++, "O que muda"); const intro = el("div"); intro.style.display = "grid"; intro.style.gap = "12px"; intro.innerHTML = M.intro; c1.append(intro);
+  if (M.extraModel) modelList(intro.querySelector("#" + M.extraModel.id), M.extraModel.lines);
+  const c2 = card(n++, "Ouça o modelo", "Ouça, repita junto e troque pelos dados da sua organização."); const ul = el("ul", "model"); c2.append(ul); modelList(ul, M.model);
+  const c3 = card(n++, "Ligue o vocabulário", "Toque numa palavra em inglês e depois no significado."); match(c3, "v-", M.vocab, 5); total += M.vocab.length;
+  M.ex.forEach((e, ei) => { const c = card(n++, e.title, e.hint); const box = el("div", "items"); c.append(box); const pre = ei + "-";
+    if (e.kind === "mc") { mc(box, pre, e.items); total += e.items.length; }
+    else if (e.kind === "typed") { typed(box, pre, e.items); total += e.items.length; }
+    else if (e.kind === "find") { find(box, pre, e.items); total += e.items.length; }
+    else if (e.kind === "rewrite") { rewrite(box, pre, e.items); total += e.items.length; }
+    else if (e.kind === "match") { match(box, pre, e.items, ei + 3); total += e.items.length; }
+    else if (e.kind === "order") { order(box, "o" + ei, e.items, ei + 11); total += 1; } });
+  (M.quizzes || []).forEach(q => { const c = card(n++, q.title, q.hint); quiz(c, q); });
+  const cr = card(n++, "🎭 Role-play: " + M.role.title); roleplay(cr, M.role);
+  TOTAL = total;
+  const i = MODS.indexOf(M), nx = MODS[(i + 1) % MODS.length];
+  $("nextMod").href = "#" + nx.id; $("nextMod").textContent = (i + 1 < MODS.length ? "Próximo módulo: " : "Voltar ao começo: ") + nx.title + " →";
+  updateScore();
+}
+$("resetAll").onclick = () => { if (!M) return; results = {}; saved = { quiz: saved.quiz }; persist(); load(M.id); window.scrollTo({ top: 0 }); };
+function setTr(on) { document.body.classList.toggle("no-tr", !on); $("trToggle").setAttribute("aria-pressed", on ? "true" : "false"); $("trToggle").textContent = "🇧🇷 Tradução: " + (on ? "sim" : "não"); }
+$("trToggle").onclick = () => { const on = $("trToggle").getAttribute("aria-pressed") !== "true"; lss("calu-3s-tr", on); setTr(on); };
+setTr(lsg("calu-3s-tr", true));
+function route() { const h = location.hash.slice(1); const id = MODS.some(m => m.id === h) ? h : lsg("calu-3s-last", MODS[0].id); if (!M || M.id !== id) { load(id); window.scrollTo({ top: 0 }); } }
+window.addEventListener("hashchange", route);
+route();
+</script>
+<!-- VOZ-CALU v1: velocidade, voz mais natural e pausas entre frases (vale para todos os botões de ouvir) -->
+<style id="voz-calu-css">
+.vz-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 50; font: 600 14px/1 var(--body, system-ui); }
+.vz-fab > button { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); box-shadow: 0 4px 14px rgba(0,0,0,.14); cursor: pointer; font: inherit; }
+.vz-fab > button b { color: var(--accent, #1f5fa8); }
+.vz-panel { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(300px, calc(100vw - 28px)); background: var(--surface, #fff); color: var(--ink, #142233); border: 1px solid var(--line, #d3dbe4); border-radius: 14px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); font-weight: 400; line-height: 1.4; }
+.vz-panel[hidden] { display: none; }
+.vz-panel h4 { margin: 0 0 4px; font: 700 15px/1.2 var(--display, system-ui); }
+.vz-panel p { margin: 0 0 10px; font-size: 13px; color: var(--muted, #586779); }
+.vz-panel label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
+.vz-speeds { display: flex; gap: 6px; }
+.vz-speeds button { flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--soft, #e3ebf5); color: var(--ink, #142233); font: 600 14px/1 var(--body, system-ui); cursor: pointer; }
+.vz-speeds button[aria-pressed="true"] { background: var(--accent, #1f5fa8); border-color: var(--accent, #1f5fa8); color: var(--accent-ink, #fff); }
+.vz-panel select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); font: 14px var(--body, system-ui); }
+.vz-check { display: flex !important; align-items: center; gap: 8px; font-weight: 400 !important; }
+.vz-test { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 0; background: var(--ink, #142233); color: var(--surface, #fff); font: 600 14px var(--body, system-ui); cursor: pointer; }
+@media print { .vz-fab { display: none; } }
+</style>
+<script id="voz-calu-js">
+(() => {
+  if (!("speechSynthesis" in window) || window.__VOZ_CALU) return;
+  window.__VOZ_CALU = true;
+  const SS = window.speechSynthesis, rawSpeak = SS.speak.bind(SS), rawCancel = SS.cancel.bind(SS);
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const cfg = { speed: parseFloat(get("calu-voz-vel", "0.8")) || 0.8, voice: get("calu-voz-nome", ""), pauses: get("calu-voz-pausa", "1") === "1" };
+
+  // só inglês americano; nunca voz em português. Ordem = do mais natural ao mais robótico.
+  const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+  const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Flo|Eddy|Reed|Sandy/i;
+  const RANK = [/(Natural|Neural)/i, /(Premium|Enhanced|Siri)/i, /Google US English/i, /Samantha|Ava|Allison|Susan|Evan|Zoe|Nicky|Tom|Alex/i, /Microsoft (Zira|David|Mark)/i];
+  const score = v => { const i = RANK.findIndex(r => r.test(v.name)); return i < 0 ? RANK.length : i; };
+  const usVoices = () => SS.getVoices().filter(v => isUS(v) && !NOVELTY.test(v.name)).sort((a, b) => score(a) - score(b));
+  const pick = () => { const list = usVoices(); return (cfg.voice && list.find(v => v.name === cfg.voice)) || list[0] || SS.getVoices().find(v => /^en[-_]/i.test(v.lang)) || null; };
+  window.bestVoice = pick; // as páginas passam a usar a mesma escolha
+
+  // fala em pedaços: uma frase por vez, com pausa entre elas
+  let token = 0, timer = null;
+  const chunks = t => { const s = String(t).replace(/\s+/g, " ").trim(); if (!cfg.pauses) return [s]; return s.split(/(?<=[.!?;:])\s+(?=\S)|\s+[—–]\s+/).map(x => x.trim()).filter(Boolean); };
+  SS.cancel = () => { token++; clearTimeout(timer); rawCancel(); };
+  SS.speak = u => {
+    const my = ++token, v = pick();
+    const base = u.rate && u.rate > 0 ? u.rate : 0.95;
+    const rate = Math.max(0.45, Math.min(1.3, base / 0.95 * cfg.speed));
+    const parts = chunks(u.text); if (!parts.length) return;
+    const gap = Math.round(420 / cfg.speed);
+    const next = i => {
+      if (my !== token) return;
+      if (i >= parts.length) { u.onend && u.onend(new Event("end")); return; }
+      const p = new SpeechSynthesisUtterance(parts[i]);
+      if (v) { p.voice = v; p.lang = v.lang; } else p.lang = "en-US";
+      p.rate = rate; p.pitch = u.pitch || 1; p.volume = u.volume ?? 1;
+      if (i === 0 && u.onstart) p.onstart = u.onstart;
+      p.onerror = e => { if (my === token && u.onerror) u.onerror(e); };
+      p.onend = () => { if (my !== token) return; timer = setTimeout(() => next(i + 1), i + 1 < parts.length ? gap : 0); };
+      rawSpeak(p);
+    };
+    next(0);
+  };
+
+  // controle flutuante
+  const fmt = s => String(s).replace(".", ",") + "x";
+  const SPEEDS = [0.6, 0.8, 1];
+  const box = document.createElement("div"); box.className = "vz-fab";
+  box.innerHTML = `<div class="vz-panel" id="vzPanel" hidden role="dialog" aria-label="Ajustes da voz">
+      <h4>Voz do áudio</h4><p>Vale para todos os botões ▶ Ouvir. Fica salvo neste aparelho.</p>
+      <label>Velocidade</label><div class="vz-speeds">${SPEEDS.map(s => `<button type="button" data-vz="${s}">${fmt(s)}</button>`).join("")}</div>
+      <label for="vzVoice">Voz (inglês americano)</label><select id="vzVoice"></select>
+      <label class="vz-check"><input type="checkbox" id="vzPause"> Pausa entre as frases</label>
+      <button type="button" class="vz-test" id="vzTest">▶ Testar a voz</button>
+    </div><button type="button" id="vzBtn" aria-expanded="false" aria-controls="vzPanel">🔊 Voz <b id="vzSpd"></b></button>`;
+  const mount = () => {
+    document.body.appendChild(box);
+    const $ = id => box.querySelector("#" + id), panel = $("vzPanel"), btn = $("vzBtn");
+    const paint = () => { $("vzSpd").textContent = fmt(cfg.speed); box.querySelectorAll("[data-vz]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.vz === cfg.speed)); $("vzPause").checked = cfg.pauses; };
+    const fill = () => { const list = usVoices(), sel = $("vzVoice"), cur = pick();
+      sel.innerHTML = `<option value="">Automática (a mais natural deste aparelho)</option>` + list.map(v => `<option value="${v.name.replace(/"/g, "&quot;")}">${v.name.replace(/\s*\(.*?\)\s*/g, " ").trim()}${RANK[0].test(v.name) || RANK[1].test(v.name) ? " ★" : ""}</option>`).join("");
+      sel.value = cfg.voice && list.some(v => v.name === cfg.voice) ? cfg.voice : "";
+      if (!list.length) sel.innerHTML = `<option value="">Nenhuma voz americana neste aparelho</option>`;
+      if (typeof window.voiceInfo === "function") try { window.voiceInfo(); } catch {} };
+    btn.onclick = () => { panel.hidden = !panel.hidden; btn.setAttribute("aria-expanded", !panel.hidden); if (!panel.hidden) fill(); };
+    document.addEventListener("click", e => { if (!box.contains(e.target)) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    box.querySelectorAll("[data-vz]").forEach(b => b.onclick = () => { cfg.speed = +b.dataset.vz; put("calu-voz-vel", cfg.speed); paint(); });
+    $("vzVoice").onchange = e => { cfg.voice = e.target.value; put("calu-voz-nome", cfg.voice); fill(); };
+    $("vzPause").onchange = e => { cfg.pauses = e.target.checked; put("calu-voz-pausa", cfg.pauses ? "1" : "0"); };
+    $("vzTest").onclick = () => { SS.cancel(); const t = new SpeechSynthesisUtterance("Hi! I worked at the port last year. Now I want to learn more."); t.rate = 0.95; SS.speak(t); };
+    SS.addEventListener && SS.addEventListener("voiceschanged", fill);
+    paint(); fill();
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();
+})();
+</script>
+
+</body>
+</html>

@@ -99,6 +99,12 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 .fb.ok { color: var(--good); }
 .sayit { font: inherit; font-size: .85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; justify-self: start; border: 1px solid var(--good); background: var(--good-bg); color: var(--good); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 .sayit .t { font-weight: 400; color: var(--ink); }
+details.tr { font-size: .85rem; color: var(--muted); }
+details.tr summary { cursor: pointer; display: inline-block; font-weight: 600; color: var(--muted); list-style: none; padding: 2px 0; }
+details.tr summary::-webkit-details-marker { display: none; }
+details.tr summary::before { content: "🇧🇷 Ver tradução"; }
+details.tr[open] summary::before { content: "🇧🇷 Esconder tradução"; }
+details.tr .t { display: block; color: var(--ink); font-style: italic; margin-top: 2px; }
 .fb.no { color: var(--bad); }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
 /* word order */
@@ -123,6 +129,31 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .scorebar .fill { transition: none; } }
 @media (max-width: 420px) { .pron { grid-template-columns: 1fr; } }
+.ref { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 6px 0 4px; }
+.ref th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.ref td { padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ref td:first-child { font-weight: 600; color: var(--accent); white-space: nowrap; width: 1%; }
+.ref td:last-child { white-space: nowrap; }
+.ref small { display: block; color: var(--muted); font-size: .8rem; }
+.ref .muted { font-size: .82rem; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 18px; }
+.vmatch { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 6px 0 10px; }
+.vm-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
+.vm-bar { flex: 1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.vm-bar i { display: block; height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.vm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vm-col { display: grid; gap: 8px; align-content: start; }
+.vm-card { font: inherit; font-size: .92rem; text-align: left; border: 1px solid var(--line); background: var(--paper, #fff); color: var(--ink); border-radius: 10px; padding: 9px 10px; cursor: pointer; min-height: 44px; }
+.vm-card.en { font-weight: 600; color: var(--accent); }
+.vm-card.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.vm-card.ok { border-color: var(--good); background: var(--good-bg); color: var(--good); cursor: default; }
+.vm-card.ok small { display: block; font-weight: 400; color: var(--ink); font-size: .78rem; }
+.vm-card.no { border-color: var(--bad); animation: vmshake .3s; }
+@keyframes vmshake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .vm-card.no { animation: none; } }
+.vm-msg { min-height: 1.4em; font-size: .88rem; margin-top: 10px; }
+.vm-msg.no { color: var(--bad); } .vm-msg.ok { color: var(--good); }
+.vm-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .vars { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .vars li { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: .92rem; }
 .vtag { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
@@ -133,7 +164,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 <div class="wrap">
   <a class="backlink" href="index.html">← Voltar à trilha</a>
   <header style="display:grid;gap:8px">
-    <span class="eyebrow">Inglês com Calú · Nível 2 (A2) · Unidade 4</span>
+    <span class="eyebrow">Teacher Calú Narcizo · Nível 2 (A2) · Unidade 4</span>
     <h1>Passado simples</h1>
     <p class="muted">Contar o que aconteceu: no trabalho, na viagem, no fim de semana. Uns 20 minutos. Cada exercício corrige na hora.</p>
   </header>
@@ -520,6 +551,7 @@ const THEMES = {
   clima: {"label": "Clima e território", "A": [["The heavy rain ___ the neighborhood last summer.", ["flooded", "flood", "flooding"], 0], ["We ___ the community in Rio das Pedras.", ["visited", "visit", "visitted"], 0], ["___ you go to COP30 in Belém?", ["Do", "Did", "Were"], 1], ["The city didn't ___ the sewage system.", ["improved", "improve", "improves"], 1], ["I ___ nervous on my first international panel.", ["was", "were", "did"], 0], ["The temperatures ___ very high in 2024.", ["was", "were", "did"], 1], ["Our team ___ a report on climate justice.", ["published", "publish", "publishing"], 0], ["Many families ___ their homes in the flood.", ["lost", "lose", "losed"], 0]], "B": [["The residents ___ (build) a community garden.", ["built"]], ["We ___ (plant) 2,000 trees last year.", ["planted"]], ["The mayor ___ (promise) new sanitation projects.", ["promised"]], ["I ___ (speak) about our territory at the G20.", ["spoke"]], ["The river ___ (rise) two meters in one night.", ["rose"]], ["They ___ (map) the risk areas in 2023.", ["mapped"]], ["She ___ (meet) activists from Nigeria.", ["met"]], ["The project ___ (bring) clean water to 300 homes.", ["brought"]]], "C": [["The government kept its promise.", "negativa", ["the government didn't keep its promise", "the government did not keep its promise"]], ["They measured the air quality.", "pergunta", ["did they measure the air quality"]], ["The project reached its goal.", "negativa", ["the project didn't reach its goal", "the project did not reach its goal"]], ["You attended the climate summit.", "pergunta", ["did you attend the climate summit"]], ["The water was clean.", "negativa", ["the water wasn't clean", "the water was not clean"]], ["The residents were part of the decision.", "pergunta", ["were the residents part of the decision"]]], "D": [["The city didn't cleaned the river.", 3, "cleaned → clean (depois de didn't, verbo normal)"], ["Did you saw the new report?", 2, "saw → see (depois de did, verbo normal)"], ["The streets was full of water.", 2, "was → were (plural usa were)"], ["We growed vegetables in the garden.", 1, "growed → grew (grow é irregular)"], ["The storm destroy the bridge last week.", 2, "destroy → destroyed (last week pede passado)"], ["Where did the flood started?", 4, "started → start (depois de did, verbo normal)"]], "E": [["did", "the", "residents", "what", "say"], ["did", "the", "flood", "when", "happen"], ["the", "did", "city", "invest", "in", "sanitation"], ["the", "was", "panel", "in", "English"]], "Eans": ["what did the residents say", "when did the flood happen", "did the city invest in sanitation", "was the panel in English"], "R": [["Every year the rainy season ___ (start) in December.", ["starts"], "presente: it + s"], ["Last year the rainy season ___ (start) in November.", ["started"], "passado"], ["We usually ___ (not / travel) for work.", ["don't travel", "do not travel"], "presente negativa"], ["Last month we ___ (not / travel) for work.", ["didn't travel", "did not travel"], "passado negativa"], ["The situation ___ better now.", ["is"], "to be presente"], ["The situation ___ very bad last year.", ["was"], "to be passado"]], "story": "Conte, em 5 a 8 frases, sobre <strong>um projeto no seu território ou um evento climático</strong> (COP, G20, uma enchente). O que aconteceu? O que vocês fizeram? Quem participou? Qual foi o resultado?", "ph": "Last year our organization started a project in..."},
   cultura: {"label": "Séries, música e memes", "A": [["Last night I ___ two episodes of The Office.", ["watched", "watch", "watching"], 0], ["The singer ___ a new album in May.", ["released", "release", "releasing"], 0], ["___ you see the last season?", ["Do", "Did", "Were"], 1], ["I didn't ___ the joke in the meme.", ["understood", "understand", "understands"], 1], ["The concert ___ amazing.", ["was", "were", "did"], 0], ["The actors ___ really funny.", ["was", "were", "did"], 1], ["My friend ___ me a meme about Mondays.", ["sent", "send", "sended"], 0], ["We ___ the song in the car.", ["sang", "sing", "singed"], 0]], "B": [["I ___ (listen) to the new album yesterday.", ["listened"]], ["The main character ___ (fall) in love with her boss.", ["fell"]], ["We ___ (laugh) a lot at the movie.", ["laughed"]], ["She ___ (win) an Oscar in 2023.", ["won"]], ["I ___ (read) the book before the series.", ["read"]], ["The band ___ (play) in São Paulo last year.", ["played"]], ["Michael ___ (say) something terrible at the meeting.", ["said"]], ["The video ___ (become) a meme in one day.", ["became"]]], "C": [["I liked the ending.", "negativa", ["i didn't like the ending", "i did not like the ending"]], ["She cried at the end of the movie.", "pergunta", ["did she cry at the end of the movie"]], ["They understood the lyrics.", "negativa", ["they didn't understand the lyrics", "they did not understand the lyrics"]], ["You heard the new song.", "pergunta", ["did you hear the new song"]], ["The show was popular in Brazil.", "negativa", ["the show wasn't popular in brazil", "the show was not popular in brazil"]], ["The tickets were cheap.", "pergunta", ["were the tickets cheap"]]], "D": [["I didn't liked the last episode.", 2, "liked → like (depois de didn't, verbo normal)"], ["Did you watched the finale?", 2, "watched → watch (depois de did, verbo normal)"], ["The songs was really good.", 2, "was → were (plural usa were)"], ["We singed karaoke on Saturday.", 1, "singed → sang (sing é irregular)"], ["The series end two years ago.", 2, "end → ended (ago pede passado)"], ["Who did you saw at the concert?", 3, "saw → see (depois de did, verbo normal)"]], "E": [["did", "you", "what", "watch", "last", "night"], ["did", "the", "series", "when", "start"], ["you", "did", "understand", "the", "meme"], ["the", "was", "movie", "good"]], "Eans": ["what did you watch last night", "when did the series start", "did you understand the meme", "was the movie good"], "R": [["Every night my sister ___ (watch) a series.", ["watches"], "presente: she + es"], ["Last night my sister ___ (watch) a horror movie.", ["watched"], "passado"], ["I usually ___ (not / listen) to rap.", ["don't listen", "do not listen"], "presente negativa"], ["Yesterday I ___ (not / listen) to music.", ["didn't listen", "did not listen"], "passado negativa"], ["My favorite show ___ on Netflix now.", ["is"], "to be presente"], ["My favorite show ___ on TV in the 2000s.", ["was"], "to be passado"]], "story": "Conte, em 5 a 8 frases, sobre <strong>uma série, um filme ou um show</strong> que você viu. O que aconteceu na história? Do que você gostou ou não gostou? Com quem você viu?", "ph": "Last weekend I watched..."},
   politicas: {"label": "Políticas públicas", "A": [["The city ___ a new housing program in 2023.", ["launch", "launched", "launching"], 1], ["The councilors ___ the budget last week.", ["approved", "approve", "approveed"], 0], ["___ you vote in the last election?", ["Do", "Did", "Were"], 1], ["The policy didn't ___ poverty.", ["reduced", "reduces", "reduce"], 2], ["I ___ very nervous at the public hearing.", ["was", "were", "did"], 0], ["The results ___ disappointing.", ["was", "were", "did"], 1], ["Yesterday the mayor ___ a new decree.", ["sign", "signing", "signed"], 2], ["We ___ data from 300 schools.", ["collected", "collect", "collectted"], 0]], "B": [["The minister ___ (announce) the plan in March.", ["announced"]], ["The researchers ___ (analyze) the census data.", ["analyzed", "analysed"]], ["She ___ (give) a talk at the city council.", ["gave"]], ["We ___ (read) the new law before the meeting.", ["read"]], ["The senators ___ (pass) the bill in 2024.", ["passed"]], ["I ___ (spend) two years in the planning department.", ["spent"]], ["The evaluation ___ (show) good results.", ["showed"]], ["The program ___ (begin) in 2003.", ["began"]]], "C": [["The city met its goals.", "negativa", ["the city didn't meet its goals", "the city did not meet its goals"]], ["She wrote the policy brief.", "pergunta", ["did she write the policy brief"]], ["The mayor kept the promise.", "negativa", ["the mayor didn't keep the promise", "the mayor did not keep the promise"]], ["You attended the public hearing.", "pergunta", ["did you attend the public hearing"]], ["The plan was clear.", "negativa", ["the plan wasn't clear", "the plan was not clear"]], ["The citizens were satisfied.", "pergunta", ["were the citizens satisfied"]]], "D": [["The city didn't spent the money.", 3, "spent → spend (depois de didn't, verbo normal)"], ["Did you voted in the election?", 2, "voted → vote (depois de did, verbo normal)"], ["The taxes was too high.", 2, "was → were (plural usa were)"], ["The mayor choosed a new secretary.", 2, "choosed → chose (choose é irregular)"], ["We present the report two weeks ago.", 1, "present → presented (ago pede passado)"], ["What did the minister said?", 4, "said → say (depois de did, verbo normal)"]], "E": [["promise", "what", "mayor", "did", "the"], ["they", "measure", "did", "impact", "the", "how"], ["read", "law", "the", "did", "you", "new"], ["public", "to", "hearing", "the", "the", "was", "open"]], "Eans": ["what did the mayor promise", "how did they measure the impact", "did you read the new law", "was the hearing open to the public"], "R": [["Every year the city ___ (publish) its budget.", ["publishes"], "presente: it + es"], ["Last year the city ___ (publish) its budget late.", ["published"], "passado"], ["I usually ___ (not / work) on weekends.", ["don't work", "do not work"], "presente negativa"], ["Last Saturday I ___ (not / work).", ["didn't work", "did not work"], "passado negativa"], ["The minister ___ in Brasília this week.", ["is"], "to be presente"], ["The minister ___ in Brasília last week.", ["was"], "to be passado"]], "story": "Conte, em 5 a 8 frases, <strong>uma política pública que mudou alguma coisa na sua cidade</strong>. Quando começou? O que o governo fez? O que aconteceu depois?", "ph": "In 2023 the city started a program to..."},
+  pilates: {"label": "Pilates e massagem", "A": [["Last week a new client ___ me on Instagram.", ["find", "found", "finded"], 1], ["I ___ ten massages yesterday.", ["gave", "give", "gived"], 0], ["___ you sleep well last night?", ["Do", "Were", "Did"], 2], ["The client didn't ___ any pain after the session.", ["felt", "feels", "feel"], 2], ["I ___ very tired after the class.", ["were", "was", "did"], 1], ["My hands ___ cold this morning.", ["was", "were", "did"], 1], ["He ___ his lower back at the gym.", ["hurt", "hurted", "hurting"], 0], ["She ___ ten sessions last month.", ["booked", "book", "bookked"], 0]], "B": [["The pain ___ (start) two weeks ago.", ["started"]], ["The client ___ (lift) a heavy box at work.", ["lifted"]], ["I ___ (teach) three Pilates classes on Monday.", ["taught"]], ["She ___ (fall) in the shower.", ["fell"]], ["We ___ (do) a deep tissue massage on his back.", ["did"]], ["He ___ (feel) much better after the session.", ["felt"]], ["I ___ (bring) my massage table to his house.", ["brought"]], ["The client ___ (pay) for the package in advance.", ["paid"]]], "C": [["The massage helped.", "negativa", ["the massage didn't help", "the massage did not help"]], ["You hurt your back at work.", "pergunta", ["did you hurt your back at work"]], ["She took the medicine.", "negativa", ["she didn't take the medicine", "she did not take the medicine"]], ["You did some exercise last week.", "pergunta", ["did you do any exercise last week", "did you do some exercise last week"]], ["The pressure was too strong.", "negativa", ["the pressure wasn't too strong", "the pressure was not too strong"]], ["The clients were happy.", "pergunta", ["were the clients happy"]]], "D": [["The client didn't felt any pain.", 3, "felt → feel (depois de didn't, verbo normal)"], ["Did you slept well last night?", 2, "slept → sleep (depois de did, verbo normal)"], ["My shoulders was very tight.", 2, "was → were (plural usa were)"], ["She falled down the stairs.", 1, "falled → fell (fall é irregular)"], ["I start Pilates two years ago.", 1, "start → started (ago pede passado)"], ["Where did it started?", 3, "started → start (depois de did, verbo normal)"]], "E": [["where", "did", "it", "hurt"], ["when", "did", "the", "pain", "start"], ["did", "you", "sleep", "well"], ["was", "the", "massage", "too", "strong"]], "Eans": ["where did it hurt", "when did the pain start", "did you sleep well", "was the massage too strong"], "R": [["Every week he ___ (come) for a massage.", ["comes"], "presente: he + s"], ["Last week he ___ (come) on Tuesday.", ["came"], "passado"], ["I usually ___ (not / work) on Sundays.", ["don't work", "do not work"], "presente negativa"], ["Last Sunday I ___ (not / work).", ["didn't work", "did not work"], "passado negativa"], ["The client ___ in London this month.", ["is"], "to be presente"], ["The client ___ in Brazil last month.", ["was"], "to be passado"]], "story": "Conte, em 5 a 8 frases, <strong>um atendimento que marcou você</strong>. Quem era o cliente? Qual era a dor? O que você fez? Como ele se sentiu depois?", "ph": "Last year I massaged a client from London. He had..."},
 };
 let A, B, C, D, E, Eans, R, theme, KEY, results = {}, TOTAL = 0;
 function themeKey() { return "calu-ps-u4-" + theme; }
@@ -761,6 +793,13 @@ function addSay(item, text) {
   b.append(document.createTextNode("▶ Ouvir"), el("span", "t", text)); b.onclick = () => speak(text);
   item.appendChild(b);
 }
+function addTr(container, sec) {
+  const tr = THEMES[theme].TR && THEMES[theme].TR[sec]; if (!tr) return;
+  [...container.children].filter(x => x.classList.contains("item")).forEach((item, i) => {
+    if (!tr[i]) return; const d = el("details", "tr"); d.appendChild(el("summary")); d.appendChild(el("span", "t", tr[i]));
+    item.insertBefore(d, item.children[1] || null);
+  });
+}
 // ---------- builders
 function buildChoice(container, list, prefix) {
   list.forEach(([q, opts, ans, ctx], i) => {
@@ -951,6 +990,7 @@ function applyTheme(name) {
   buildFind(document.getElementById("exD"));
   buildOrder(document.getElementById("exE"));
   buildTyped(document.getElementById("exR"), R, "R");
+  [["exA","A"],["exB","B"],["exC","C"],["exD","D"],["exE","E"],["exR","R"]].forEach(([c, k]) => addTr(document.getElementById(c), k));
   document.getElementById("storyPrompt").innerHTML = T.story;
   const st = document.getElementById("story"); st.value = saved.story || ""; st.placeholder = T.ph;
   document.getElementById("aiOut").hidden = true;
@@ -1000,6 +1040,149 @@ Texto do aluno:
       out.textContent = e && e.code === "rate_limited" ? "Muitos pedidos agora. Tente de novo em alguns minutos." : "Não deu para corrigir agora. Mande o texto para Calú.";
     } finally { btn.disabled = false; }
   });
+})();
+
+// ---------- verb match (unit 1 explanation)
+(function () {
+  const box = document.getElementById("vmatch"); if (!box) return;
+  let V; try { V = JSON.parse(box.dataset.verbs); } catch { return; }
+  const ROUND = 6, rounds = Math.ceil(V.length / ROUND);
+  let order = shuffle(V.map((_, i) => i)), r = 0, done = 0, misses = 0, firstTry = 0, pick = { en: null, pt: null };
+  const head = el("div", "vm-head"), lab = el("span"), bar = el("div", "vm-bar"), fill = el("i"); bar.appendChild(fill); head.append(lab, bar);
+  const cols = el("div", "vm-cols"), cEn = el("div", "vm-col"), cPt = el("div", "vm-col"); cols.append(cEn, cPt);
+  const msg = el("p", "vm-msg"), act = el("div", "vm-actions");
+  box.append(head, cols, msg, act);
+  const total = () => { fill.style.width = (100 * done / V.length) + "%"; lab.textContent = `Rodada ${Math.min(r + 1, rounds)} de ${rounds} · ${done} de ${V.length}`; };
+  function round() {
+    cEn.textContent = ""; cPt.textContent = ""; act.textContent = ""; msg.textContent = ""; msg.className = "vm-msg"; pick = { en: null, pt: null };
+    const ids = order.slice(r * ROUND, r * ROUND + ROUND); let left = ids.length; const missed = new Set();
+    const tryPair = () => {
+      if (!pick.en || !pick.pt) return;
+      const a = pick.en, b = pick.pt; pick = { en: null, pt: null };
+      if (a.dataset.i === b.dataset.i) {
+        const v = V[+a.dataset.i]; [a, b].forEach(x => { x.classList.remove("sel"); x.classList.add("ok"); x.disabled = true; });
+        a.textContent = v[0]; a.appendChild(el("small", null, "she " + v[2])); b.textContent = v[1];
+        const m = ids.length - left; cEn.insertBefore(a, cEn.children[m] || null); cPt.insertBefore(b, cPt.children[m] || null);
+        const h = Math.max(a.offsetHeight, b.offsetHeight); a.style.minHeight = b.style.minHeight = h + "px";
+        if (!missed.has(a.dataset.i)) firstTry++; done++; left--; total();
+        msg.className = "vm-msg ok"; msg.textContent = `Isso: ${v[0]} = ${v[1]}. Com he, she, it: ${v[2]}.`;
+        if (typeof speakUS === "function") speakUS(v[0], 0.9, () => {});
+        if (!left) next();
+      } else {
+        const va = V[+a.dataset.i], vb = V[+b.dataset.i]; missed.add(a.dataset.i); misses++;
+        [a, b].forEach(x => { x.classList.remove("sel"); x.classList.add("no"); setTimeout(() => x.classList.remove("no"), 400); });
+        msg.className = "vm-msg no"; msg.textContent = `Ainda não. ${va[0]} quer dizer outra coisa; “${vb[1]}” é ${vb[0]}. Tente outro par.`;
+      }
+    };
+    const mk = (side, i, text) => { const b = el("button", "vm-card " + side, text); b.type = "button"; b.dataset.i = i;
+      b.onclick = () => { if (b.disabled) return; const prev = pick[side]; if (prev) prev.classList.remove("sel"); if (prev === b) { pick[side] = null; return; } pick[side] = b; b.classList.add("sel"); tryPair(); }; return b; };
+    ids.forEach(i => cEn.appendChild(mk("en", i, V[i][0])));
+    shuffle(ids).forEach(i => cPt.appendChild(mk("pt", i, V[i][1])));
+    total();
+  }
+  function next() {
+    r++;
+    if (r < rounds) { const b = el("button", "btn small", "Próxima rodada →"); b.type = "button"; b.onclick = round; act.appendChild(b); return; }
+    total(); msg.className = "vm-msg ok";
+    msg.textContent = `Fechou os ${V.length} verbos! ${firstTry} de primeira${misses ? ", " + misses + (misses === 1 ? " troca" : " trocas") + " no caminho" : ""}.`;
+    const again = el("button", "btn small", "Jogar de novo (nova ordem)"); again.type = "button";
+    again.onclick = () => { order = shuffle(V.map((_, i) => i)); r = 0; done = 0; misses = 0; firstTry = 0; round(); };
+    act.appendChild(again);
+  }
+  round();
+})();
+</script>
+
+<!-- VOZ-CALU v1: velocidade, voz mais natural e pausas entre frases (vale para todos os botões de ouvir) -->
+<style id="voz-calu-css">
+.vz-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 50; font: 600 14px/1 var(--body, system-ui); }
+.vz-fab > button { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); box-shadow: 0 4px 14px rgba(0,0,0,.14); cursor: pointer; font: inherit; }
+.vz-fab > button b { color: var(--accent, #1f5fa8); }
+.vz-panel { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(300px, calc(100vw - 28px)); background: var(--surface, #fff); color: var(--ink, #142233); border: 1px solid var(--line, #d3dbe4); border-radius: 14px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); font-weight: 400; line-height: 1.4; }
+.vz-panel[hidden] { display: none; }
+.vz-panel h4 { margin: 0 0 4px; font: 700 15px/1.2 var(--display, system-ui); }
+.vz-panel p { margin: 0 0 10px; font-size: 13px; color: var(--muted, #586779); }
+.vz-panel label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
+.vz-speeds { display: flex; gap: 6px; }
+.vz-speeds button { flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--soft, #e3ebf5); color: var(--ink, #142233); font: 600 14px/1 var(--body, system-ui); cursor: pointer; }
+.vz-speeds button[aria-pressed="true"] { background: var(--accent, #1f5fa8); border-color: var(--accent, #1f5fa8); color: var(--accent-ink, #fff); }
+.vz-panel select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); font: 14px var(--body, system-ui); }
+.vz-check { display: flex !important; align-items: center; gap: 8px; font-weight: 400 !important; }
+.vz-test { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 0; background: var(--ink, #142233); color: var(--surface, #fff); font: 600 14px var(--body, system-ui); cursor: pointer; }
+@media print { .vz-fab { display: none; } }
+</style>
+<script id="voz-calu-js">
+(() => {
+  if (!("speechSynthesis" in window) || window.__VOZ_CALU) return;
+  window.__VOZ_CALU = true;
+  const SS = window.speechSynthesis, rawSpeak = SS.speak.bind(SS), rawCancel = SS.cancel.bind(SS);
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const cfg = { speed: parseFloat(get("calu-voz-vel", "0.8")) || 0.8, voice: get("calu-voz-nome", ""), pauses: get("calu-voz-pausa", "1") === "1" };
+
+  // só inglês americano; nunca voz em português. Ordem = do mais natural ao mais robótico.
+  const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+  const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Flo|Eddy|Reed|Sandy/i;
+  const RANK = [/(Natural|Neural)/i, /(Premium|Enhanced|Siri)/i, /Google US English/i, /Samantha|Ava|Allison|Susan|Evan|Zoe|Nicky|Tom|Alex/i, /Microsoft (Zira|David|Mark)/i];
+  const score = v => { const i = RANK.findIndex(r => r.test(v.name)); return i < 0 ? RANK.length : i; };
+  const usVoices = () => SS.getVoices().filter(v => isUS(v) && !NOVELTY.test(v.name)).sort((a, b) => score(a) - score(b));
+  const pick = () => { const list = usVoices(); return (cfg.voice && list.find(v => v.name === cfg.voice)) || list[0] || SS.getVoices().find(v => /^en[-_]/i.test(v.lang)) || null; };
+  window.bestVoice = pick; // as páginas passam a usar a mesma escolha
+
+  // fala em pedaços: uma frase por vez, com pausa entre elas
+  let token = 0, timer = null;
+  const chunks = t => { const s = String(t).replace(/\s+/g, " ").trim(); if (!cfg.pauses) return [s]; return s.split(/(?<=[.!?;:])\s+(?=\S)|\s+[—–]\s+/).map(x => x.trim()).filter(Boolean); };
+  SS.cancel = () => { token++; clearTimeout(timer); rawCancel(); };
+  SS.speak = u => {
+    const my = ++token, v = pick();
+    const base = u.rate && u.rate > 0 ? u.rate : 0.95;
+    const rate = Math.max(0.45, Math.min(1.3, base / 0.95 * cfg.speed));
+    const parts = chunks(u.text); if (!parts.length) return;
+    const gap = Math.round(420 / cfg.speed);
+    const next = i => {
+      if (my !== token) return;
+      if (i >= parts.length) { u.onend && u.onend(new Event("end")); return; }
+      const p = new SpeechSynthesisUtterance(parts[i]);
+      if (v) { p.voice = v; p.lang = v.lang; } else p.lang = "en-US";
+      p.rate = rate; p.pitch = u.pitch || 1; p.volume = u.volume ?? 1;
+      if (i === 0 && u.onstart) p.onstart = u.onstart;
+      p.onerror = e => { if (my === token && u.onerror) u.onerror(e); };
+      p.onend = () => { if (my !== token) return; timer = setTimeout(() => next(i + 1), i + 1 < parts.length ? gap : 0); };
+      rawSpeak(p);
+    };
+    next(0);
+  };
+
+  // controle flutuante
+  const fmt = s => String(s).replace(".", ",") + "x";
+  const SPEEDS = [0.6, 0.8, 1];
+  const box = document.createElement("div"); box.className = "vz-fab";
+  box.innerHTML = `<div class="vz-panel" id="vzPanel" hidden role="dialog" aria-label="Ajustes da voz">
+      <h4>Voz do áudio</h4><p>Vale para todos os botões ▶ Ouvir. Fica salvo neste aparelho.</p>
+      <label>Velocidade</label><div class="vz-speeds">${SPEEDS.map(s => `<button type="button" data-vz="${s}">${fmt(s)}</button>`).join("")}</div>
+      <label for="vzVoice">Voz (inglês americano)</label><select id="vzVoice"></select>
+      <label class="vz-check"><input type="checkbox" id="vzPause"> Pausa entre as frases</label>
+      <button type="button" class="vz-test" id="vzTest">▶ Testar a voz</button>
+    </div><button type="button" id="vzBtn" aria-expanded="false" aria-controls="vzPanel">🔊 Voz <b id="vzSpd"></b></button>`;
+  const mount = () => {
+    document.body.appendChild(box);
+    const $ = id => box.querySelector("#" + id), panel = $("vzPanel"), btn = $("vzBtn");
+    const paint = () => { $("vzSpd").textContent = fmt(cfg.speed); box.querySelectorAll("[data-vz]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.vz === cfg.speed)); $("vzPause").checked = cfg.pauses; };
+    const fill = () => { const list = usVoices(), sel = $("vzVoice"), cur = pick();
+      sel.innerHTML = `<option value="">Automática (a mais natural deste aparelho)</option>` + list.map(v => `<option value="${v.name.replace(/"/g, "&quot;")}">${v.name.replace(/\s*\(.*?\)\s*/g, " ").trim()}${RANK[0].test(v.name) || RANK[1].test(v.name) ? " ★" : ""}</option>`).join("");
+      sel.value = cfg.voice && list.some(v => v.name === cfg.voice) ? cfg.voice : "";
+      if (!list.length) sel.innerHTML = `<option value="">Nenhuma voz americana neste aparelho</option>`;
+      if (typeof window.voiceInfo === "function") try { window.voiceInfo(); } catch {} };
+    btn.onclick = () => { panel.hidden = !panel.hidden; btn.setAttribute("aria-expanded", !panel.hidden); if (!panel.hidden) fill(); };
+    document.addEventListener("click", e => { if (!box.contains(e.target)) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    box.querySelectorAll("[data-vz]").forEach(b => b.onclick = () => { cfg.speed = +b.dataset.vz; put("calu-voz-vel", cfg.speed); paint(); });
+    $("vzVoice").onchange = e => { cfg.voice = e.target.value; put("calu-voz-nome", cfg.voice); fill(); };
+    $("vzPause").onchange = e => { cfg.pauses = e.target.checked; put("calu-voz-pausa", cfg.pauses ? "1" : "0"); };
+    $("vzTest").onclick = () => { SS.cancel(); const t = new SpeechSynthesisUtterance("Hi! I worked at the port last year. Now I want to learn more."); t.rate = 0.95; SS.speak(t); };
+    SS.addEventListener && SS.addEventListener("voiceschanged", fill);
+    paint(); fill();
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();
 })();
 </script>
 

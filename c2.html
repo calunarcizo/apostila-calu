@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+.backlink{display:inline-flex;align-items:center;gap:6px;font:600 .9rem Inter,system-ui,sans-serif;text-decoration:none;color:var(--accent);justify-self:start}
+</style>
+<title>Inversão e ênfase · Nível 6</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column; a sticky score strip; each exercise is a numbered step (the order is the learning sequence: controlled to free) */
+:root {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --ink: #142233;
+  --muted: #586779;
+  --line: #d3dbe4;
+  --accent: #1f5fa8;
+  --accent-ink: #ffffff;
+  --signal: #f2b632;
+  --good: #1d7a4c;
+  --good-bg: #e2f3ea;
+  --bad: #b3362b;
+  --bad-bg: #f8e4e1;
+  --soft: #e3ebf5;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1722; --surface: #172231; --ink: #e8eef5; --muted: #9aabbf; --line: #2a3a4e;
+  --accent: #6aa5ec; --accent-ink: #0b1420; --signal: #f2c051; --good: #5fcf94; --good-bg: #173527; --bad: #f08075; --bad-bg: #3a1f1d; --soft: #1e2d40;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1722; --surface: #172231; --ink: #e8eef5; --muted: #9aabbf; --line: #2a3a4e;
+  --accent: #6aa5ec; --accent-ink: #0b1420; --signal: #f2c051; --good: #5fcf94; --good-bg: #173527; --bad: #f08075; --bad-bg: #3a1f1d; --soft: #1e2d40;
+  color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 24px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.muted { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 14px; min-width: 0; }
+.scorebar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.scorebar .track { flex: 1 1 160px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.scorebar .fill { height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.scorebar span { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.step-head { display: flex; gap: 12px; align-items: baseline; }
+.step-num { font-family: var(--display); font-weight: 700; color: var(--accent); font-size: 1.4rem; min-width: 1.6em; }
+/* explanation */
+.rule { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.rule > div { background: var(--soft); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; min-width: 0; }
+.rule b { font-family: var(--mono); font-weight: 500; font-size: .92rem; }
+.ex { font-family: var(--mono); font-size: .88rem; }
+.callout { border-left: 4px solid var(--signal); padding: 8px 14px; background: var(--soft); border-radius: 0 10px 10px 0; }
+.pron { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pron div { border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; min-width: 0; }
+.pron .sound { display: block; font-family: var(--mono); font-size: 1.1rem; color: var(--accent); margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.pron small { display: block; color: var(--muted); font-size: .8rem; }
+/* items */
+.items { display: grid; gap: 12px; counter-reset: it; }
+.item { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.item:last-child { border-bottom: 0; padding-bottom: 0; }
+.prompt { font-size: 1.02rem; }
+.prompt .ctx { display: block; font-size: .8rem; color: var(--muted); }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.right { background: var(--good-bg); border-color: var(--good); color: var(--good); font-weight: 600; }
+.opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.opt:disabled { cursor: default; }
+.inline-input { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+input[type=text], textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-width: 0; }
+input[type=text] { flex: 1 1 200px; }
+input.right { border-color: var(--good); background: var(--good-bg); }
+.prompt.blanks { line-height: 2.4; }
+input.slot { width: 7.5em; flex: none; display: inline-block; margin: 0 4px; padding: 2px 6px; border: 0; border-bottom: 2px solid var(--muted); border-radius: 4px 4px 0 0; background: var(--soft); text-align: center; vertical-align: baseline; }
+input.slot.right { border-bottom-color: var(--good); background: var(--good-bg); }
+input.slot.wrong { border-bottom-color: var(--bad); background: var(--bad-bg); }
+input.wrong { border-color: var(--bad); background: var(--bad-bg); }
+textarea { width: 100%; min-height: 150px; resize: vertical; }
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.btn { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer; background: var(--accent); color: var(--accent-ink); }
+.btn.small { padding: 7px 12px; font-size: .9rem; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.fb { font-size: .9rem; }
+.fb.ok { color: var(--good); }
+.sayit { font: inherit; font-size: .85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; justify-self: start; border: 1px solid var(--good); background: var(--good-bg); color: var(--good); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.sayit .t { font-weight: 400; color: var(--ink); }
+details.tr { font-size: .85rem; color: var(--muted); }
+details.tr summary { cursor: pointer; display: inline-block; font-weight: 600; color: var(--muted); list-style: none; padding: 2px 0; }
+details.tr summary::-webkit-details-marker { display: none; }
+details.tr summary::before { content: "🇧🇷 Ver tradução"; }
+details.tr[open] summary::before { content: "🇧🇷 Esconder tradução"; }
+details.tr .t { display: block; color: var(--ink); font-style: italic; margin-top: 2px; }
+.fb.no { color: var(--bad); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+/* word order */
+.bank, .built { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; padding: 6px; border-radius: 10px; }
+.built { border: 1px dashed var(--line); }
+.tile { font: inherit; font-family: var(--mono); font-size: .9rem; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+/* flashcards */
+.verbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.verb { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 4px; min-width: 0; }
+.verb label { font-family: var(--mono); font-size: .88rem; }
+.verb label small { color: var(--muted); font-family: var(--body); }
+.verb input { width: 100%; padding: 6px 8px; }
+.checklist { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.checklist li { display: flex; gap: 8px; align-items: flex-start; }
+.checklist input { margin-top: 5px; }
+.ai { white-space: pre-wrap; background: var(--soft); border-radius: 10px; padding: 12px 14px; font-size: .95rem; }
+.final { text-align: center; }
+.final .big { font-family: var(--display); font-size: 3rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.themes-box { display: grid; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: .9rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .scorebar .fill { transition: none; } }
+@media (max-width: 420px) { .pron { grid-template-columns: 1fr; } }
+.ref { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 6px 0 4px; }
+.ref th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.ref td { padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ref td:first-child { font-weight: 600; color: var(--accent); white-space: nowrap; width: 1%; }
+.ref td:last-child { white-space: nowrap; }
+.ref small { display: block; color: var(--muted); font-size: .8rem; }
+.ref .muted { font-size: .82rem; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 18px; }
+.vmatch { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 6px 0 10px; }
+.vm-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
+.vm-bar { flex: 1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.vm-bar i { display: block; height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.vm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vm-col { display: grid; gap: 8px; align-content: start; }
+.vm-card { font: inherit; font-size: .92rem; text-align: left; border: 1px solid var(--line); background: var(--paper, #fff); color: var(--ink); border-radius: 10px; padding: 9px 10px; cursor: pointer; min-height: 44px; }
+.vm-card.en { font-weight: 600; color: var(--accent); }
+.vm-card.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.vm-card.ok { border-color: var(--good); background: var(--good-bg); color: var(--good); cursor: default; }
+.vm-card.ok small { display: block; font-weight: 400; color: var(--ink); font-size: .78rem; }
+.vm-card.no { border-color: var(--bad); animation: vmshake .3s; }
+@keyframes vmshake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .vm-card.no { animation: none; } }
+.vm-msg { min-height: 1.4em; font-size: .88rem; margin-top: 10px; }
+.vm-msg.no { color: var(--bad); } .vm-msg.ok { color: var(--good); }
+.vm-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.vars { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.vars li { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: .92rem; }
+.vtag { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.ref td { white-space: normal !important; word-break: break-word; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <a class="backlink" href="index.html">← Voltar à trilha</a>
+  <header style="display:grid;gap:8px">
+    <span class="eyebrow">Teacher Calú Narcizo · Nível 6 (C2) · Unidade 8</span>
+    <h1>Inversão e ênfase</h1>
+    <p class="muted">Never have I seen…, Not only did…, Had I known…, What we need is…: as estruturas que dão peso a um discurso, a um relatório ou a um e-mail formal. Uns 30 minutos. Cada exercício corrige na hora.</p>
+  </header>
+
+  <section class="themes-box">
+    <span class="eyebrow">Tema do vocabulário</span>
+    <div class="chips" id="themes"></div>
+    <p class="muted" style="font-size:.88rem">Mesma aula, mesmos exercícios: só muda o vocabulário. Para mandar um tema direto ao aluno, copie o link com ele já escolhido.</p>
+  </section>
+
+  <div class="scorebar" aria-live="polite">
+    <div class="track"><div class="fill" id="scoreFill"></div></div>
+    <span id="scoreText">0 de 0 acertos</span><span id="themeName" class="muted"></span>
+    <button class="btn ghost small" id="resetAll">Recomeçar</button>
+  </div>
+
+  <!-- 0 EXPLICAÇÃO -->
+  <section class="card">
+    <div class="step-head"><span class="step-num">0</span><h2>Como funciona</h2></div>
+    <p>No nível C2, o que muda não é saber mais tempos verbais: é <strong>escolher onde cai o peso da frase</strong>. Duas ferramentas fazem isso. A <strong>inversão</strong> põe uma palavra negativa ou restritiva no começo e troca a ordem: o auxiliar vem antes do sujeito, como numa pergunta, mas a frase não é pergunta. A <strong>frase clivada</strong> (cleft) separa a informação para pôr o foco nela.</p>
+    <div class="rule">
+      <div><span class="eyebrow">Frase normal</span><b>I have never seen this.</b><span class="muted" style="font-size:.85rem">sujeito + auxiliar + verbo</span></div>
+      <div><span class="eyebrow">Com inversão</span><b>Never have I seen this.</b><span class="muted" style="font-size:.85rem">palavra negativa + auxiliar + sujeito + verbo</span></div>
+      <div><span class="eyebrow">Sem auxiliar? Use do / does / did</span><b>We rarely meet. →</b><b>Rarely do we meet.</b><span class="muted" style="font-size:.85rem">o verbo volta à forma base, como na pergunta</span></div>
+    </div>
+    <p class="callout"><strong>A regra de ouro:</strong> a inversão só acontece quando a expressão negativa ou restritiva vem <strong>no começo</strong>. No meio da frase, a ordem é a normal: <span class="ex">I have never seen this.</span> Com o verbo to be, ele mesmo inverte: <span class="ex">Never was I so happy.</span></p>
+
+    <h3>As expressões que puxam a inversão</h3>
+    <table class="ref" style="table-layout:fixed">
+      <colgroup><col style="width:38%"><col></colgroup><thead><tr><th>Começo</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Never, Rarely, Seldom</td><td>Rarely do we see such commitment.<small>nunca, raramente</small></td></tr>
+        <tr><td>At no time, Under no circumstances, In no way</td><td>Under no circumstances should you share this file.<small>em nenhum momento, de jeito nenhum</small></td></tr>
+        <tr><td>Not only… but (also)</td><td>Not only did she lead the project, but she also raised the funds.<small>a inversão fica só na primeira parte</small></td></tr>
+        <tr><td>Only when / Only after / Only then</td><td>Only when the data arrived did we understand the problem.<small>a inversão vai na segunda oração, a principal</small></td></tr>
+        <tr><td>Not until</td><td>Not until 2020 did the city change the law.<small>só em 2020 (e não antes)</small></td></tr>
+        <tr><td>Little</td><td>Little did I know that…<small>mal sabia eu que… (comum até na fala)</small></td></tr>
+        <tr><td>Hardly / Scarcely… when</td><td>Hardly had we started when it rained.<small>uma coisa logo depois da outra, com past perfect</small></td></tr>
+        <tr><td>No sooner… than</td><td>No sooner had we started than it rained.<small>mesmo sentido; aqui é <strong>than</strong>, nunca when</small></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Condicional sem if</h3>
+    <div class="rule">
+      <div><span class="eyebrow">Had = If… had</span><b>Had I known, I would have come.</b><span class="muted" style="font-size:.85rem">= If I had known… (passado que não aconteceu)</span></div>
+      <div><span class="eyebrow">Should = If (formal)</span><b>Should you need help, call us.</b><span class="muted" style="font-size:.85rem">= If you need help… Verbo na forma base: should you need, não should you needs</span></div>
+      <div><span class="eyebrow">Were = If… were</span><b>Were it not for the volunteers, …</b><span class="muted" style="font-size:.85rem">= If it weren't for the volunteers… (não fosse por)</span></div>
+    </div>
+
+    <h3>Ênfase sem inversão: frases clivadas, so e such</h3>
+    <div class="pron">
+      <div><span class="sound">What… is</span>What we need is time.<small>o foco cai no fim: time</small></div>
+      <div><span class="sound">It was… who/that</span>It was Ana who found it.<small>foi a Ana (e não outra pessoa)</small></div>
+      <div><span class="sound">So / Such</span>So high were the costs that…<small>Such was the demand that…</small></div>
+    </div>
+
+    <h3>Variações</h3>
+    <p class="muted" style="font-size:.9rem">Inversão é marca de registro: discurso, relatório, artigo, e-mail formal. Nos exercícios, as formas indicadas abaixo contam como certas.</p>
+    <ul class="vars">
+      <li><span class="vtag">Fala × escrita</span>Na conversa do dia a dia, as que mais aparecem são <span class="ex">Little did I know</span>, <span class="ex">Not only… but also</span>, <span class="ex">What I need is…</span> e o jogo <span class="ex">Never have I ever</span>. As outras soam como discurso: use com moderação, uma ou duas por texto.</li>
+      <li><span class="vtag">E-mails e avisos</span><span class="ex">Should you have any questions, …</span> é fórmula de e-mail comercial nos EUA e no Reino Unido. Mais neutro: <span class="ex">If you have any questions, …</span></li>
+      <li><span class="vtag">Reino Unido × EUA</span><span class="ex">Hardly had I got home</span> × <span class="ex">Hardly had I gotten home</span>; <span class="ex">realise</span> × <span class="ex">realize</span>. As duas contam como certas.</li>
+      <li><span class="vtag">who × that</span>Na frase clivada com pessoa, <span class="ex">It was Ana who…</span> e <span class="ex">It was Ana that…</span> estão certas.</li>
+    </ul>
+  </section>
+
+  <!-- 1 ESCOLHA -->
+  <section class="card" data-ex="A">
+    <div class="step-head"><span class="step-num">1</span><h2>Escolha a forma certa</h2></div>
+    <p class="muted">Toque na opção correta.</p>
+    <div class="items" id="exA"></div>
+  </section>
+
+  <!-- 2 COMPLETE -->
+  <section class="card" data-ex="B">
+    <div class="step-head"><span class="step-num">2</span><h2>Complete com a inversão</h2></div>
+    <p class="muted">Uma palavra em cada espaço. A dica diz quem faz a ação, o verbo e o tempo.</p>
+    <div class="items" id="exB"></div>
+  </section>
+
+  <!-- 3 REESCREVA -->
+  <section class="card" data-ex="C">
+    <div class="step-head"><span class="step-num">3</span><h2>Reescreva com ênfase</h2></div>
+    <p class="muted">Escreva a frase inteira começando pelas palavras indicadas. O sentido continua o mesmo.</p>
+    <div class="items" id="exC"></div>
+  </section>
+
+  <!-- 4 CORRIJA -->
+  <section class="card" data-ex="D">
+    <div class="step-head"><span class="step-num">4</span><h2>Ache o erro</h2></div>
+    <p class="muted">Cada frase tem uma palavra errada. Toque nela.</p>
+    <div class="items" id="exD"></div>
+  </section>
+
+  <!-- 5 ORDENE -->
+  <section class="card" data-ex="E">
+    <div class="step-head"><span class="step-num">5</span><h2>Monte a frase</h2></div>
+    <p class="muted">Toque nas palavras na ordem certa. Toque de novo para tirar. A frase começa pela expressão que dá ênfase.</p>
+    <div class="items" id="exE"></div>
+  </section>
+
+  <!-- 6 REVISÃO -->
+  <section class="card" data-ex="R">
+    <div class="step-head"><span class="step-num">6</span><h2>Revisão: past perfect</h2></div>
+    <p class="muted">A inversão com Hardly, No sooner e Had usa o past perfect. Uma passada rápida para não enferrujar. Uma palavra em cada espaço.</p>
+    <div class="items" id="exR"></div>
+  </section>
+
+  <!-- 7 PRODUÇÃO -->
+  <section class="card" id="prod">
+    <div class="step-head"><span class="step-num">7</span><h2>Agora é com você</h2></div>
+    <p id="storyPrompt"></p>
+    <textarea id="story" placeholder=""></textarea>
+    <ul class="checklist" id="selfCheck">
+      <li><input type="checkbox" id="c1"><label for="c1">Usei pelo menos duas inversões com expressão negativa ou restritiva (Never, Rarely, Not only, Only when, Not until, Hardly, No sooner…)</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">Usei uma condicional sem if (Had I…, Should you…, Were it not for…)</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">Usei uma frase clivada (What… is/was, It was… who/that)</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">Conferi o auxiliar: do/does/did com verbo na forma base, have/had com particípio</label></li>
+      <li><input type="checkbox" id="c5"><label for="c5">Li em voz alta, com a força na expressão do começo (NEVer have I…)</label></li>
+    </ul>
+    <div class="row">
+      <span class="fb muted" id="aiNote">Mande o texto para Calú na próxima aula.</span>
+      <button class="btn" id="aiBtn" hidden>Pedir correção</button>
+    </div>
+    <div class="ai" id="aiOut" hidden></div>
+  </section>
+
+  <section class="card final" id="finalCard">
+    <span class="eyebrow">Seu resultado nesta unidade</span>
+    <span class="big" id="finalPct">0%</span>
+    <p id="finalMsg" class="muted">Faça os exercícios para ver seu resultado.</p>
+  </section>
+</div>
+
+<script>
+const THEMES = {
+geral: { label: "Geral",
+  A: [["Never ___ such a beautiful sunset.", ["I have seen", "have I seen", "I saw"], 1, "neg"],
+      ["Not only ___ late, but he also forgot the tickets.", ["did he arrive", "he arrived", "arrived he"], 0, "notonly"],
+      ["___ I known about the traffic, I would have left earlier.", ["If", "Had", "Did"], 1, "had"],
+      ["No sooner had we sat down ___ the phone rang.", ["when", "than", "that"], 1, "nosooner"],
+      ["Little ___ that the party was for me.", ["I knew", "did I know", "I did know"], 1, "little"],
+      ["What I need right now ___ a long holiday.", ["is", "does", "it is"], 0, "cleftwhat"]],
+  B: [["Rarely ___ time to cook during the week.", ["do we have"], "we / have · presente", "neg"],
+      ["Hardly ___ home when it started to rain.", ["had I got", "had I gotten"], "I / get · past perfect", "hardly"],
+      ["Only after the guests left ___ how tired I was.", ["did I realize", "did I realise"], "I / realize · passado", "only"],
+      ["___ you need anything, just call me.", ["Should"], "formal para: if you need", "should"],
+      ["So loud ___ that nobody could sleep.", ["was the music"], "the music / be · passado", "so"],
+      ["It was my sister ___ me the news.", ["who told", "that told"], "who ou that + tell · passado", "cleftit"]],
+  C: [["I have never been so tired.", "Never", ["Never have I been so tired."], "neg"],
+      ["If I had known, I would have helped.", "Had", ["Had I known, I would have helped."], "had"],
+      ["We didn't understand the problem until we read the manual.", "Not until", ["Not until we read the manual did we understand the problem."], "notuntil"],
+      ["I want a quiet weekend.", "What", ["What I want is a quiet weekend."], "cleftwhat"]],
+  D: [["Seldom does people say thank you these days.", 1, "Seldom do people say thank you these days.", "agree"],
+      ["No sooner had she left when he arrived.", 5, "No sooner had she left than he arrived.", "nosooner"],
+      ["Little did I knew what was coming.", 3, "Little did I know what was coming.", "little"],
+      ["Had we leave earlier, we would have caught the train.", 2, "Had we left earlier, we would have caught the train.", "had"]],
+  E: ["not only did she cook dinner but she also washed the dishes", "under no circumstances should you open this door", "it was the noise that woke me up"],
+  R: [["By the time we arrived, the film ___.", ["had started", "had already started"], "start"],
+      ["She was tired because she ___ all night.", ["hadn't slept", "had not slept"], "not sleep"],
+      ["When I called, they ___ dinner.", ["had already finished"], "already finish"]],
+  story: "Escreva um parágrafo sobre um dia em que tudo deu errado (ou certo demais). Use pelo menos duas inversões (Never have I…, Not only did…, Hardly had… when…), uma condicional sem if (Had I known…) e uma frase com What… is/was.",
+  ph: "Never have I had a day like that. Hardly had I left home when…" },
+
+porto: { label: "Porto e logística",
+  A: [["Never ___ so many containers waiting at the terminal.", ["we have seen", "have we seen", "we saw"], 1, "neg"],
+      ["Not only ___ the ship arrive late, but the cranes also broke down.", ["did", "was", "had"], 0, "notonly"],
+      ["___ the broker sent the documents on time, the cargo would have been released.", ["If", "Had", "Did"], 1, "had"],
+      ["Hardly had the ship docked ___ the strike began.", ["than", "when", "that"], 1, "hardly"],
+      ["Under no circumstances ___ enter the yard without a helmet.", ["visitors should", "should visitors", "visitors must"], 1, "neg"],
+      ["It was the night shift ___ found the damaged seal.", ["that", "what", "where"], 0, "cleftit"]],
+  B: [["Seldom ___ delays like this in December.", ["do we see"], "we / see · presente", "neg"],
+      ["No sooner ___ the gate than the trucks rushed in.", ["had they opened"], "they / open · past perfect", "nosooner"],
+      ["Only when the inspector arrived ___ the containers.", ["did we open"], "we / open · passado", "only"],
+      ["___ the vessel be delayed, we will inform all clients.", ["Should"], "formal para: if the vessel is delayed", "should"],
+      ["Such ___ the congestion that ships waited for a week.", ["was"], "be · passado", "such"],
+      ["What the terminal needs ___ more cranes.", ["is"], "be · presente", "cleftwhat"]],
+  C: [["The port has never handled so much cargo.", "Never", ["Never has the port handled so much cargo."], "neg"],
+      ["If we had checked the seal, we would have found the problem.", "Had", ["Had we checked the seal, we would have found the problem."], "had"],
+      ["The crane operator realized the error only after the container fell.", "Only after", ["Only after the container fell did the crane operator realize the error.", "Only after the container fell did the crane operator realise the error."], "only"],
+      ["The pilot guided the ship into the berth.", "It was", ["It was the pilot who guided the ship into the berth.", "It was the pilot that guided the ship into the berth."], "cleftit"]],
+  D: [["Rarely does ships arrive on schedule in winter.", 1, "Rarely do ships arrive on schedule in winter.", "agree"],
+      ["No sooner had the truck left than the driver remember the papers.", 9, "No sooner had the truck left than the driver remembered the papers.", "tense"],
+      ["Had the crane not break, we would have finished on time.", 4, "Had the crane not broken, we would have finished on time.", "had"],
+      ["Not until the strike ended did the port reopened.", 8, "Not until the strike ended did the port reopen.", "did"]],
+  E: ["seldom do the cranes stop at night", "should the cargo arrive damaged contact the insurer", "what slowed us down was the paperwork"],
+  R: [["By the time the truck arrived, the ship ___.", ["had already left"], "already leave"],
+      ["We couldn't unload because the crane ___.", ["had broken", "had broken down"], "break"],
+      ["When the inspector checked, we ___ the seals.", ["hadn't changed", "had not changed"], "not change"]],
+  story: "Escreva um relatório curto sobre uma semana difícil no porto. Use pelo menos duas inversões (Never has the terminal…, Hardly had the ship docked when…), uma condicional sem if (Had the documents…) e uma frase com What… is/was.",
+  ph: "Hardly had the vessel docked when the strike began. Not only did…" },
+
+saude: { label: "Saúde",
+  A: [["Never ___ a patient so calm before surgery.", ["I have met", "have I met", "I met"], 1, "neg"],
+      ["Not only ___ the pain, but it also reduced the swelling.", ["did the medicine relieve", "the medicine relieved", "relieved the medicine"], 0, "notonly"],
+      ["___ the patient taken the antibiotic, the infection would have cleared.", ["If", "Had", "Has"], 1, "had"],
+      ["No sooner had the anesthetic worn off ___ the pain returned.", ["when", "than", "then"], 1, "nosooner"],
+      ["Under no circumstances ___ this medication with alcohol.", ["you should take", "should you take", "you take"], 1, "neg"],
+      ["What worries me ___ the high blood pressure.", ["is", "are", "it is"], 0, "cleftwhat"]],
+  B: [["Rarely ___ patients with such a strong reaction.", ["do we see"], "we / see · presente", "neg"],
+      ["Hardly ___ the room when the alarm went off.", ["had the nurse left"], "the nurse / leave · past perfect", "hardly"],
+      ["Only after the X-ray ___ the fracture.", ["did the doctor notice"], "the doctor / notice · passado", "only"],
+      ["___ you experience any side effects, stop the treatment.", ["Should"], "formal para: if you experience", "should"],
+      ["So severe ___ that he couldn't walk.", ["was the pain"], "the pain / be · passado", "so"],
+      ["It was the dental hygienist ___ the cavity.", ["who spotted", "that spotted"], "who ou that + spot · passado", "cleftit"]],
+  C: [["I have rarely seen such a well-organized clinic.", "Rarely", ["Rarely have I seen such a well-organized clinic.", "Rarely have I seen such a well-organised clinic."], "neg"],
+      ["If you should need a new appointment, call the front desk.", "Should", ["Should you need a new appointment, call the front desk."], "should"],
+      ["The patient didn't feel better until he started physical therapy.", "Not until", ["Not until he started physical therapy did the patient feel better.", "Not until the patient started physical therapy did he feel better."], "notuntil"],
+      ["The patient needs rest.", "What", ["What the patient needs is rest."], "cleftwhat"]],
+  D: [["Seldom does patients complain about this treatment.", 1, "Seldom do patients complain about this treatment.", "agree"],
+      ["Hardly had the doctor arrived than the patient woke up.", 5, "Hardly had the doctor arrived when the patient woke up.", "hardly"],
+      ["Little did she knew how serious it was.", 3, "Little did she know how serious it was.", "little"],
+      ["Should you needs help, press the red button.", 2, "Should you need help, press the red button.", "should"]],
+  E: ["under no circumstances should you stop the treatment", "only after the test did we understand the problem", "it was the nurse who noticed the allergy"],
+  R: [["When the ambulance arrived, the patient ___.", ["had already woken up"], "already wake up"],
+      ["She felt better because she ___ the medicine.", ["had taken"], "take"],
+      ["By the time the dentist called, I ___ for an hour.", ["had waited", "had been waiting"], "wait"]],
+  story: "Escreva um parágrafo formal para pacientes (orientação, aviso ou relato de caso). Use pelo menos duas inversões (Under no circumstances should…, Rarely do we…), uma condicional sem if (Should you experience…) e uma frase com What… is/was.",
+  ph: "Should you experience any pain after the procedure, … Under no circumstances should you…" },
+
+terceiro: { label: "Terceiro setor",
+  A: [["Never ___ so many volunteers at one event.", ["we have had", "have we had", "we had"], 1, "neg"],
+      ["Not only ___ the project feed families, but it also created jobs.", ["did", "does it", "has"], 0, "notonly"],
+      ["___ we submitted the proposal earlier, the foundation would have funded it.", ["If", "Had", "Did"], 1, "had"],
+      ["No sooner had the grant been approved ___ the prices went up.", ["when", "than", "that"], 1, "nosooner"],
+      ["At no time ___ the community leaders lose hope.", ["did", "have", "were"], 0, "neg"],
+      ["It was the local volunteers ___ made the campaign a success.", ["who", "what", "where"], 0, "cleftit"]],
+  B: [["Seldom ___ funding for long-term projects.", ["do we get"], "we / get · presente", "neg"],
+      ["Hardly ___ the campaign when the donations started to come in.", ["had we launched"], "we / launch · past perfect", "hardly"],
+      ["Only after the evaluation ___ the real impact of the program.", ["did we understand"], "we / understand · passado", "only"],
+      ["___ you wish to make a donation, please visit our website.", ["Should"], "formal para: if you wish", "should"],
+      ["Such ___ the response that we had to close registrations early.", ["was"], "be · passado", "such"],
+      ["What we need now ___ a long-term partner.", ["is"], "be · presente", "cleftwhat"]],
+  C: [["We have never received such a generous donation.", "Never", ["Never have we received such a generous donation."], "neg"],
+      ["If we had known about the deadline, we would have applied.", "Had", ["Had we known about the deadline, we would have applied."], "had"],
+      ["The board approved the budget only when the director presented the data.", "Only when", ["Only when the director presented the data did the board approve the budget."], "only"],
+      ["The community leaders changed the project.", "It was", ["It was the community leaders who changed the project.", "It was the community leaders that changed the project."], "cleftit"]],
+  D: [["Rarely does NGOs receive funding for overheads.", 1, "Rarely do NGOs receive funding for overheads.", "agree"],
+      ["No sooner had we sent the report when the funder called.", 7, "No sooner had we sent the report than the funder called.", "nosooner"],
+      ["Under no circumstances should we spent the grant on salaries.", 5, "Under no circumstances should we spend the grant on salaries.", "should"],
+      ["Had the funder not support us, the shelter would have closed.", 4, "Had the funder not supported us, the shelter would have closed.", "had"]],
+  E: ["not only did they raise money but they also trained volunteers", "should you have any questions please contact our team", "what really matters is the impact on the community"],
+  R: [["When the funder visited, we ___ the new library.", ["had already opened"], "already open"],
+      ["The project failed because the team ___ to the community.", ["hadn't listened", "had not listened"], "not listen"],
+      ["By the time the money arrived, the volunteers ___.", ["had left", "had already left"], "leave"]],
+  story: "Escreva um parágrafo de relatório para financiadores (ou um trecho de discurso de evento). Use pelo menos duas inversões (Not only did the project…, Never have we…), uma condicional sem if (Had the foundation not…) e uma frase com What… is/was.",
+  ph: "Not only did the project feed 300 families, but it also… Never have we…" },
+
+viagem: { label: "Viagem e hotelaria",
+  A: [["Never ___ in such a comfortable hotel.", ["I have stayed", "have I stayed", "I stayed"], 1, "neg"],
+      ["Not only ___ the flight, but they also lost my luggage.", ["did they cancel", "they canceled", "canceled they"], 0, "notonly"],
+      ["___ we booked earlier, we would have paid less.", ["If", "Had", "Did"], 1, "had"],
+      ["No sooner had we checked in ___ the fire alarm went off.", ["when", "than", "then"], 1, "nosooner"],
+      ["Only after landing ___ that my passport was missing.", ["I realized", "did I realize", "I did realize"], 1, "only"],
+      ["What I loved most ___ the street food.", ["was", "were", "it was"], 0, "cleftwhat"]],
+  B: [["Rarely ___ such friendly hotel staff.", ["do you find"], "you / find · presente", "neg"],
+      ["Hardly ___ the airport when the storm started.", ["had we left"], "we / leave · past perfect", "hardly"],
+      ["Not until we reached the hotel ___ the wrong address.", ["did we notice"], "we / notice · passado", "notuntil"],
+      ["___ you require a late check-out, please inform the front desk.", ["Should"], "formal para: if you require", "should"],
+      ["So long ___ that we missed our connection.", ["was the line", "was the queue"], "the line / be · passado", "so"],
+      ["It was the receptionist ___ the best restaurant.", ["who recommended", "that recommended"], "who ou that + recommend · passado", "cleftit"]],
+  C: [["I have seldom traveled with such a good group.", "Seldom", ["Seldom have I traveled with such a good group.", "Seldom have I travelled with such a good group."], "neg"],
+      ["If you should need a taxi, the concierge will call one.", "Should", ["Should you need a taxi, the concierge will call one."], "should"],
+      ["We didn't relax until we arrived at the beach.", "Not until", ["Not until we arrived at the beach did we relax."], "notuntil"],
+      ["I want a window seat.", "What", ["What I want is a window seat."], "cleftwhat"]],
+  D: [["Seldom do tourists visits this part of the city.", 3, "Seldom do tourists visit this part of the city.", "did"],
+      ["Had we take the earlier train, we would have arrived on time.", 2, "Had we taken the earlier train, we would have arrived on time.", "had"],
+      ["Little did we knew that the museum was closed.", 3, "Little did we know that the museum was closed.", "little"],
+      ["No sooner had the bus left when I saw my bag on the seat.", 6, "No sooner had the bus left than I saw my bag on the seat.", "nosooner"]],
+  E: ["rarely have I seen such a crowded airport", "should your flight be delayed you will receive a voucher", "it was the guide who saved our trip"],
+  R: [["When we got to the gate, the plane ___.", ["had already left"], "already leave"],
+      ["I was nervous because I ___ abroad before.", ["had never traveled", "had never travelled"], "never travel"],
+      ["By the time we checked in, the restaurant ___.", ["had closed", "had already closed"], "close"]],
+  story: "Escreva uma avaliação de hotel ou o relato de uma viagem inesquecível. Use pelo menos duas inversões (Never have I stayed…, Hardly had we… when…), uma condicional sem if (Had we known…) e uma frase com What… is/was.",
+  ph: "Never have I stayed in such a charming place. What I loved most was…" },
+
+tecnologia: { label: "Tecnologia",
+  A: [["Never ___ such a fast deployment.", ["we have done", "have we done", "we did"], 1, "neg"],
+      ["Not only ___ the bug, but she also improved the tests.", ["did she fix", "she fixed", "fixed she"], 0, "notonly"],
+      ["___ we tested the update, the app wouldn't have crashed.", ["If", "Had", "Did"], 1, "had"],
+      ["Hardly had we launched the feature ___ users started complaining.", ["than", "when", "that"], 1, "hardly"],
+      ["Under no circumstances ___ your password with anyone.", ["you should share", "should you share", "you share"], 1, "neg"],
+      ["What the team needs ___ better documentation.", ["is", "are", "it is"], 0, "cleftwhat"]],
+  B: [["Rarely ___ a release without at least one bug.", ["do we ship"], "we / ship · presente", "neg"],
+      ["No sooner ___ the server than it crashed again.", ["had we restarted"], "we / restart · past perfect", "nosooner"],
+      ["Only after the audit ___ the security flaw.", ["did the company discover"], "the company / discover · passado", "only"],
+      ["___ the problem persist, please contact support.", ["Should"], "formal para: if the problem persists", "should"],
+      ["So slow ___ that users gave up.", ["was the website"], "the website / be · passado", "so"],
+      ["It was the intern ___ the bug.", ["who found", "that found"], "who ou that + find · passado", "cleftit"]],
+  C: [["We have never had so many downloads in one day.", "Never", ["Never have we had so many downloads in one day."], "neg"],
+      ["If we had backed up the files, we wouldn't have lost the data.", "Had", ["Had we backed up the files, we wouldn't have lost the data.", "Had we backed up the files, we would not have lost the data."], "had"],
+      ["The team noticed the problem only after the update went live.", "Only after", ["Only after the update went live did the team notice the problem."], "only"],
+      ["The new developer solved the problem.", "It was", ["It was the new developer who solved the problem.", "It was the new developer that solved the problem."], "cleftit"]],
+  D: [["Seldom does our servers go down.", 1, "Seldom do our servers go down.", "agree"],
+      ["Hardly had the update finished than the app crashed.", 5, "Hardly had the update finished when the app crashed.", "hardly"],
+      ["Should you forgot your password, click the link below.", 2, "Should you forget your password, click the link below.", "should"],
+      ["Not until the users complained did the company fixed the bug.", 8, "Not until the users complained did the company fix the bug.", "did"]],
+  E: ["never have we had so many users online", "should the app crash please send us a report", "what we need is a faster server"],
+  R: [["When I opened the laptop, the update ___.", ["had already finished"], "already finish"],
+      ["The app crashed because nobody ___ it.", ["had tested"], "test"],
+      ["By the time the client called, we ___ the bug.", ["had fixed", "had already fixed"], "fix"]],
+  story: "Escreva um post-mortem curto (o que deu errado num lançamento e o que vocês aprenderam). Use pelo menos duas inversões (Hardly had we deployed… when…, Not until… did we…), uma condicional sem if (Had we tested…) e uma frase com What… is/was.",
+  ph: "Hardly had we deployed the update when the alerts started. Not until…" },
+
+academico: { label: "Vida acadêmica",
+  A: [["Never ___ such a clear explanation of this theory.", ["I have read", "have I read", "I read"], 1, "neg"],
+      ["Not only ___ the hypothesis, but they also expanded it.", ["did the results confirm", "the results confirmed", "confirmed the results"], 0, "notonly"],
+      ["___ I received the feedback earlier, I would have revised the chapter.", ["If", "Had", "Did"], 1, "had"],
+      ["No sooner had I submitted the article ___ I found a typo in the abstract.", ["when", "than", "that"], 1, "nosooner"],
+      ["Only then ___ the importance of the data.", ["we understood", "did we understand", "we did understand"], 1, "only"],
+      ["What this study shows ___ that the policy failed.", ["is", "are", "it is"], 0, "cleftwhat"]],
+  B: [["Seldom ___ such consistent results in field research.", ["do we obtain"], "we / obtain · presente", "neg"],
+      ["Hardly ___ the presentation when the projector failed.", ["had I begun"], "I / begin · past perfect", "hardly"],
+      ["Not until the defense ___ how much I had learned.", ["did I realize", "did I realise"], "I / realize · passado", "notuntil"],
+      ["___ you have any questions, please contact the program office.", ["Should"], "formal para: if you have", "should"],
+      ["Such ___ the impact of the paper that it was cited 300 times.", ["was"], "be · passado", "such"],
+      ["It was my advisor ___ me to publish.", ["who encouraged", "that encouraged"], "who ou that + encourage · passado", "cleftit"]],
+  C: [["I have rarely seen such a well-written dissertation.", "Rarely", ["Rarely have I seen such a well-written dissertation."], "neg"],
+      ["If the committee had approved the project, we would have started in March.", "Had", ["Had the committee approved the project, we would have started in March."], "had"],
+      ["The researchers didn't publish the data until the study ended.", "Not until", ["Not until the study ended did the researchers publish the data."], "notuntil"],
+      ["The study needs a larger sample.", "What", ["What the study needs is a larger sample."], "cleftwhat"]],
+  D: [["Rarely does researchers agree on this point.", 1, "Rarely do researchers agree on this point.", "agree"],
+      ["Little did the students knew about the new rules.", 4, "Little did the students know about the new rules.", "little"],
+      ["Had the data be collected properly, the results would be different.", 3, "Had the data been collected properly, the results would be different.", "had"],
+      ["No sooner had the seminar started when the lights went out.", 6, "No sooner had the seminar started than the lights went out.", "nosooner"]],
+  E: ["not only does the paper review the literature but it also proposes a model", "only after the interviews did the pattern become clear", "it was this article that changed my research"],
+  R: [["When I submitted my thesis, my advisor ___ the department.", ["had already left"], "already leave"],
+      ["I couldn't quote the author because I ___ the original text.", ["hadn't read", "had not read"], "not read"],
+      ["By the time the conference started, we ___ the data.", ["had analyzed", "had analysed"], "analyze"]],
+  story: "Escreva um parágrafo de discussão ou de conclusão de artigo. Use pelo menos duas inversões (Not only do the results…, Only by… can we…), uma condicional sem if (Had the sample been…) e uma frase com What… is/was.",
+  ph: "Not only do these findings confirm…, but they also… What this study shows is…" },
+
+comex: { label: "Comércio exterior",
+  A: [["Never ___ such a large order from one client.", ["we have received", "have we received", "we received"], 1, "neg"],
+      ["Not only ___ the tariffs, but they also changed the import rules.", ["did the government raise", "the government raised", "raised the government"], 0, "notonly"],
+      ["___ the supplier shipped on time, we wouldn't have lost the contract.", ["If", "Had", "Did"], 1, "had"],
+      ["Hardly had the goods arrived ___ the client canceled the order.", ["than", "when", "that"], 1, "hardly"],
+      ["At no time ___ the buyer mention extra fees.", ["did", "has", "was"], 0, "neg"],
+      ["It was the exchange rate ___ hurt our profits.", ["that", "what", "where"], 0, "cleftit"]],
+  B: [["Seldom ___ such low freight rates.", ["do we get"], "we / get · presente", "neg"],
+      ["No sooner ___ the contract than the prices went up.", ["had we signed"], "we / sign · past perfect", "nosooner"],
+      ["Only when the cargo was released ___ the invoice.", ["did the client pay"], "the client / pay · passado", "only"],
+      ["___ the shipment be delayed, the supplier will pay a penalty.", ["Should"], "formal para: if the shipment is delayed", "should"],
+      ["So high ___ that we changed suppliers.", ["were the costs"], "the costs / be · passado", "so"],
+      ["What we need ___ a reliable freight forwarder.", ["is"], "be · presente", "cleftwhat"]],
+  C: [["Our company has never exported so much coffee.", "Never", ["Never has our company exported so much coffee."], "neg"],
+      ["If the documents had been correct, the cargo would have cleared customs.", "Had", ["Had the documents been correct, the cargo would have cleared customs."], "had"],
+      ["We understood the new rules only after the webinar.", "Only after", ["Only after the webinar did we understand the new rules."], "only"],
+      ["The customs broker found the mistake.", "It was", ["It was the customs broker who found the mistake.", "It was the customs broker that found the mistake."], "cleftit"]],
+  D: [["Rarely does exporters get such good prices.", 1, "Rarely do exporters get such good prices.", "agree"],
+      ["Should the buyer rejects the goods, we will cover the return.", 3, "Should the buyer reject the goods, we will cover the return.", "should"],
+      ["Not only did the price rose, but the quality also dropped.", 5, "Not only did the price rise, but the quality also dropped.", "did"],
+      ["Had we knew about the strike, we would have used another port.", 2, "Had we known about the strike, we would have used another port.", "had"]],
+  E: ["under no circumstances should the cargo be opened", "not until the payment cleared did we ship the goods", "what changed everything was the new trade agreement"],
+  R: [["When the client called, we ___ the goods.", ["had already shipped"], "already ship"],
+      ["The cargo was stuck because the broker ___ the license.", ["hadn't renewed", "had not renewed"], "not renew"],
+      ["By the time the ship arrived, the prices ___.", ["had risen", "had gone up"], "rise"]],
+  story: "Escreva um e-mail formal para um cliente explicando um atraso. Use pelo menos duas inversões (Not only did the port…, At no time did we…), uma condicional sem if (Should you need…, Had the documents…) e uma frase com What… is/was.",
+  ph: "Not only did the strike close the port, but it also… Should you need further information, …" },
+
+atendimento: { label: "Atendimento e entrevista",
+  A: [["Never ___ such a polite customer.", ["I have served", "have I served", "I served"], 1, "neg"],
+      ["Not only ___ the problem, but she also offered a discount.", ["did the agent solve", "the agent solved", "solved the agent"], 0, "notonly"],
+      ["___ I prepared better, I would have gotten the job.", ["If", "Had", "Did"], 1, "had"],
+      ["No sooner had I sat down ___ the interviewer asked about my weaknesses.", ["when", "than", "then"], 1, "nosooner"],
+      ["Under no circumstances ___ argue with a client.", ["you should", "should you", "you must"], 1, "neg"],
+      ["What impressed the manager ___ your attitude.", ["was", "were", "it was"], 0, "cleftwhat"]],
+  B: [["Rarely ___ complaints about our service.", ["do we receive"], "we / receive · presente", "neg"],
+      ["Hardly ___ the store when a line started to form.", ["had we opened"], "we / open · past perfect", "hardly"],
+      ["Only after the interview ___ how nervous I had been.", ["did I realize", "did I realise"], "I / realize · passado", "only"],
+      ["___ you have any further questions, don't hesitate to contact us.", ["Should"], "formal para: if you have", "should"],
+      ["So long ___ that some customers left.", ["was the wait"], "the wait / be · passado", "so"],
+      ["It was the manager ___ me the job.", ["who offered", "that offered"], "who ou that + offer · passado", "cleftit"]],
+  C: [["I have never had such a difficult interview.", "Never", ["Never have I had such a difficult interview."], "neg"],
+      ["If you should need help, our team is available 24/7.", "Should", ["Should you need help, our team is available 24/7."], "should"],
+      ["The customer calmed down only when the manager apologized.", "Only when", ["Only when the manager apologized did the customer calm down.", "Only when the manager apologised did the customer calm down."], "only"],
+      ["I want a clear answer.", "What", ["What I want is a clear answer."], "cleftwhat"]],
+  D: [["Seldom does customers wait more than five minutes.", 1, "Seldom do customers wait more than five minutes.", "agree"],
+      ["Little did I knew that the manager was watching.", 3, "Little did I know that the manager was watching.", "little"],
+      ["Had I arrive on time, I would have gotten the job.", 2, "Had I arrived on time, I would have gotten the job.", "had"],
+      ["Hardly had the call ended than the phone rang again.", 5, "Hardly had the call ended when the phone rang again.", "hardly"]],
+  E: ["should you have any questions please call us", "rarely have I met such a patient customer", "it was your experience that impressed us"],
+  R: [["When I arrived for the interview, the manager ___.", ["had already left"], "already leave"],
+      ["The customer was angry because nobody ___ her email.", ["had answered"], "answer"],
+      ["By the time we closed, we ___ 200 customers.", ["had served"], "serve"]],
+  story: "Escreva a resposta para a pergunta de entrevista \"Tell me about a difficult situation at work\". Use pelo menos duas inversões (Never had I…, Only when… did I…), uma condicional sem if (Had I not…) e uma frase com What… is/was.",
+  ph: "Never had I faced such an angry customer. Only when I… did she… What I learned was…" },
+
+clima: { label: "Clima e território",
+  A: [["Never ___ such a long drought in this region.", ["we have had", "have we had", "we had"], 1, "neg"],
+      ["Not only ___ the river, but it also destroyed the bridge.", ["did the flood reach", "the flood reached", "reached the flood"], 0, "notonly"],
+      ["___ the city protected the hillsides, the landslide wouldn't have happened.", ["If", "Had", "Did"], 1, "had"],
+      ["Hardly had the rain stopped ___ the fires started.", ["than", "when", "that"], 1, "hardly"],
+      ["Only then ___ the scale of the damage.", ["we saw", "did we see", "we did see"], 1, "only"],
+      ["It was the residents ___ planted the first trees.", ["who", "what", "where"], 0, "cleftit"]],
+  B: [["Rarely ___ so much rain in July.", ["do we get"], "we / get · presente", "neg"],
+      ["No sooner ___ the alert than the river overflowed.", ["had the city issued"], "the city / issue · past perfect", "nosooner"],
+      ["Not until the forest burned ___ the risk seriously.", ["did the authorities take"], "the authorities / take · passado", "notuntil"],
+      ["___ the water level rise, residents must leave immediately.", ["Should"], "formal para: if the water level rises", "should"],
+      ["So hot ___ that the crops dried up.", ["was the summer"], "the summer / be · passado", "so"],
+      ["What the region needs ___ a real adaptation plan.", ["is"], "be · presente", "cleftwhat"]],
+  C: [["The temperature has rarely been so high in May.", "Rarely", ["Rarely has the temperature been so high in May."], "neg"],
+      ["If we had restored the mangroves, the flood would have been smaller.", "Had", ["Had we restored the mangroves, the flood would have been smaller."], "had"],
+      ["The council approved the plan only after the floods.", "Only after", ["Only after the floods did the council approve the plan."], "only"],
+      ["The community organized the evacuation.", "It was", ["It was the community that organized the evacuation.", "It was the community who organized the evacuation.", "It was the community that organised the evacuation."], "cleftit"]],
+  D: [["Seldom does the rivers flood in winter.", 1, "Seldom do the rivers flood in winter.", "agree"],
+      ["No sooner had the storm passed when the heat returned.", 6, "No sooner had the storm passed than the heat returned.", "nosooner"],
+      ["Little did we expected such a strong storm.", 3, "Little did we expect such a strong storm.", "little"],
+      ["Should the forecast changes, we will cancel the trip.", 3, "Should the forecast change, we will cancel the trip.", "should"]],
+  E: ["never have we seen the river so low", "under no circumstances should you cross the flooded road", "what worries the farmers is the lack of rain"],
+  R: [["When the firefighters arrived, the fire ___.", ["had already spread"], "already spread"],
+      ["The crops died because it ___ for months.", ["hadn't rained", "had not rained"], "not rain"],
+      ["By the time the city reacted, the water ___ the houses.", ["had reached", "had already reached"], "reach"]],
+  story: "Escreva um trecho de discurso numa audiência sobre clima no seu território. Use pelo menos duas inversões (Never have we seen…, Not until… did…), uma condicional sem if (Had the city…) e uma frase com What… is/was.",
+  ph: "Never have we seen the river so low. Not until the floods did the council…" },
+
+cultura: { label: "Séries, música e memes",
+  A: [["Never ___ such a perfect season finale.", ["I have watched", "have I watched", "I watched"], 1, "neg"],
+      ["Not only ___ the song go viral, but it also topped the charts.", ["did", "was", "had"], 0, "notonly"],
+      ["___ I known about the spoiler, I wouldn't have opened the app.", ["If", "Had", "Did"], 1, "had"],
+      ["No sooner had the trailer dropped ___ the memes started.", ["when", "than", "that"], 1, "nosooner"],
+      ["Little ___ that the villain was her father.", ["she knew", "did she know", "she did know"], 1, "little"],
+      ["What I love about this series ___ the soundtrack.", ["is", "are", "it is"], 0, "cleftwhat"]],
+  B: [["Rarely ___ a sequel better than the original.", ["do you see"], "you / see · presente", "neg"],
+      ["Hardly ___ the episode when the internet went down.", ["had I started"], "I / start · past perfect", "hardly"],
+      ["Only in the last episode ___ the truth.", ["did we discover"], "we / discover · passado", "only"],
+      ["___ you miss the live show, you can watch it on demand.", ["Should"], "formal para: if you miss", "should"],
+      ["Such ___ the hype that the tickets sold out in minutes.", ["was"], "be · passado", "such"],
+      ["It was this meme ___ the song famous.", ["that made", "which made"], "that + make · passado", "cleftit"]],
+  C: [["I have never laughed so much at a movie.", "Never", ["Never have I laughed so much at a movie."], "neg"],
+      ["If the band had released the album earlier, it would have won the award.", "Had", ["Had the band released the album earlier, it would have won the award."], "had"],
+      ["We didn't understand the plot until the final episode.", "Not until", ["Not until the final episode did we understand the plot."], "notuntil"],
+      ["The fans saved the show.", "It was", ["It was the fans who saved the show.", "It was the fans that saved the show."], "cleftit"]],
+  D: [["Rarely does movies make me cry.", 1, "Rarely do movies make me cry.", "agree"],
+      ["Little did we knew that the band would break up.", 3, "Little did we know that the band would break up.", "little"],
+      ["Had the director listen to the fans, the ending would be better.", 3, "Had the director listened to the fans, the ending would be better.", "had"],
+      ["Hardly had the show started than the power went out.", 5, "Hardly had the show started when the power went out.", "hardly"]],
+  E: ["not only did she write the song but she also directed the video", "little did I know that the series would end so soon", "what made the movie special was the music"],
+  R: [["When I turned on the TV, the episode ___.", ["had already started"], "already start"],
+      ["I didn't get the joke because I ___ the first season.", ["hadn't watched", "had not watched", "hadn't seen"], "not watch"],
+      ["By the time the album came out, the band ___.", ["had broken up"], "break up"]],
+  story: "Escreva uma crítica curta de uma série, filme ou álbum (como num blog ou review). Use pelo menos duas inversões (Rarely does a sequel…, Little did I know…), uma condicional sem if (Had the writers…) e uma frase com What… is/was.",
+  ph: "Rarely does a second season live up to the first. Little did I know…" },
+
+politicas: { label: "Políticas públicas",
+  A: [["Never ___ so many people at a public hearing.", ["we have seen", "have we seen", "we saw"], 1, "neg"],
+      ["Not only ___ the bill, but they also increased the budget.", ["did the council members approve", "the council members approved", "approved the council members"], 0, "notonly"],
+      ["___ the government consulted the community, the policy wouldn't have failed.", ["If", "Had", "Did"], 1, "had"],
+      ["No sooner had the law been passed ___ it was challenged in court.", ["when", "than", "that"], 1, "nosooner"],
+      ["At no time ___ the minister mention the cuts.", ["did", "has", "was"], 0, "neg"],
+      ["It was the social movements ___ put the issue on the agenda.", ["that", "what", "where"], 0, "cleftit"]],
+  B: [["Seldom ___ such broad support for a reform.", ["do we see"], "we / see · presente", "neg"],
+      ["Hardly ___ office when the crisis began.", ["had the mayor taken"], "the mayor / take · past perfect", "hardly"],
+      ["Only after the protests ___ the decision.", ["did the government reconsider"], "the government / reconsider · passado", "only"],
+      ["___ you wish to speak at the hearing, please register in advance.", ["Should"], "formal para: if you wish", "should"],
+      ["So strong ___ that the bill was withdrawn.", ["was the opposition"], "the opposition / be · passado", "so"],
+      ["What the city needs ___ more participation.", ["is"], "be · presente", "cleftwhat"]],
+  C: [["The city has never invested so much in housing.", "Never", ["Never has the city invested so much in housing."], "neg"],
+      ["If the program had been evaluated, we would have seen the problems.", "Had", ["Had the program been evaluated, we would have seen the problems."], "had"],
+      ["The council didn't act until the press published the data.", "Not until", ["Not until the press published the data did the council act."], "notuntil"],
+      ["The residents proposed the new bus line.", "It was", ["It was the residents who proposed the new bus line.", "It was the residents that proposed the new bus line."], "cleftit"]],
+  D: [["Rarely does policies reach the poorest families.", 1, "Rarely do policies reach the poorest families.", "agree"],
+      ["Should the bill passes, thousands of families will benefit.", 3, "Should the bill pass, thousands of families will benefit.", "should"],
+      ["No sooner had the mayor spoken when the protest began.", 6, "No sooner had the mayor spoken than the protest began.", "nosooner"],
+      ["Under no circumstances should public money been used for campaigns.", 6, "Under no circumstances should public money be used for campaigns.", "should"]],
+  E: ["not until the election did the reform move forward", "should the program be approved it will start in January", "it was the data that convinced the council"],
+  R: [["When we arrived at the hearing, the vote ___.", ["had already happened", "had already taken place"], "already happen"],
+      ["The policy failed because the government ___ the community.", ["hadn't consulted", "had not consulted"], "not consult"],
+      ["By the time the law passed, the movement ___ for ten years.", ["had fought", "had been fighting"], "fight"]],
+  story: "Escreva um trecho de discurso numa audiência pública ou de uma nota técnica. Use pelo menos duas inversões (At no time did the government…, Not only does the program…), uma condicional sem if (Had the policy been…) e uma frase com What… is/was.",
+  ph: "At no time did the government consult the residents. What this city needs is…" },
+
+pilates: { label: "Pilates e massagem",
+  A: [["Never ___ such a flexible client.", ["I have had", "have I had", "I had"], 1, "neg"],
+      ["Not only ___ the pain, but it also improved her sleep.", ["did the massage reduce", "the massage reduced", "reduced the massage"], 0, "notonly"],
+      ["___ he warmed up properly, he wouldn't have hurt his back.", ["If", "Had", "Did"], 1, "had"],
+      ["Hardly had we started the class ___ her knee began to hurt.", ["than", "when", "that"], 1, "hardly"],
+      ["Under no circumstances ___ through sharp pain.", ["you should push", "should you push", "you push"], 1, "neg"],
+      ["What your body needs ___ more rest between sessions.", ["is", "are", "it is"], 0, "cleftwhat"]],
+  B: [["Rarely ___ a client with such good posture.", ["do I see"], "I / see · presente", "neg"],
+      ["No sooner ___ the massage than he fell asleep.", ["had I started"], "I / start · past perfect", "nosooner"],
+      ["Only after a month of classes ___ the difference in her posture.", ["did she notice"], "she / notice · passado", "only"],
+      ["___ you feel any discomfort, tell me immediately.", ["Should"], "formal para: if you feel", "should"],
+      ["So tight ___ that he couldn't touch his toes.", ["were his hamstrings"], "his hamstrings / be · passado", "so"],
+      ["It was the breathing ___ her relax.", ["that helped", "which helped"], "that + help · passado", "cleftit"]],
+  C: [["I have rarely felt so relaxed after a massage.", "Rarely", ["Rarely have I felt so relaxed after a massage."], "neg"],
+      ["If you should feel dizzy, stop the exercise.", "Should", ["Should you feel dizzy, stop the exercise."], "should"],
+      ["She didn't feel the difference until the fifth session.", "Not until", ["Not until the fifth session did she feel the difference."], "notuntil"],
+      ["Your core needs strength.", "What", ["What your core needs is strength."], "cleftwhat"]],
+  D: [["Seldom does my clients skip a class.", 1, "Seldom do my clients skip a class.", "agree"],
+      ["Had she tell me about the injury, I would have changed the exercise.", 2, "Had she told me about the injury, I would have changed the exercise.", "had"],
+      ["Little did he knew how strong his core was.", 3, "Little did he know how strong his core was.", "little"],
+      ["No sooner had the class ended when it started to rain.", 6, "No sooner had the class ended than it started to rain.", "nosooner"]],
+  E: ["only after the massage did the pain go away", "should you feel any pain please stop", "what makes the difference is consistency"],
+  R: [["When I arrived, the client ___ the mat.", ["had already set up"], "already set up"],
+      ["Her back hurt because she ___ for weeks.", ["hadn't exercised", "had not exercised"], "not exercise"],
+      ["By the time the session ended, he ___ completely.", ["had relaxed"], "relax"]],
+  story: "Escreva o texto de apresentação do seu trabalho para o site ou para um cliente estrangeiro. Use pelo menos duas inversões (Not only does Pilates…, Rarely do clients…), uma condicional sem if (Should you feel…) e uma frase com What… is/was.",
+  ph: "Not only does Pilates strengthen your core, but it also… What makes the difference is…" }
+};
+
+// ---------- explicações por estrutura (aparecem quando a resposta não serve)
+const TAG = {
+  neg: "Com Never, Rarely, Seldom, At no time ou Under no circumstances no começo, a ordem vira a de pergunta: auxiliar antes do sujeito (Never have I…, Rarely do we…, Under no circumstances should you…).",
+  notonly: "Not only no começo pede inversão só na primeira parte: Not only did + sujeito + verbo base. A segunda parte volta ao normal, com but (also).",
+  only: "Com Only when / Only after / Only then, a inversão vai na oração principal: Only after the test did we understand. Passado sem outro auxiliar: did + sujeito + verbo base.",
+  notuntil: "Not until + momento no começo: a oração principal inverte (Not until 2020 did the city act). Did + sujeito + verbo base.",
+  little: "Little no começo quer dizer \"mal sabia\": Little did I know. Depois de did, o verbo fica na forma base (know, não knew).",
+  hardly: "Hardly (ou Scarcely) had + sujeito + particípio… when: uma coisa logo depois da outra. Com hardly é when; than é só com no sooner.",
+  nosooner: "No sooner had + sujeito + particípio… than. Com no sooner é sempre than, porque é uma comparação (sooner than).",
+  had: "Had no começo substitui o if: Had I known = If I had known. Depois vem o sujeito e o particípio (known, left, taken).",
+  should: "Should no começo substitui o if num tom formal: Should you need = If you need. Depois de should, o verbo fica na forma base (need, não needs).",
+  so: "So + adjetivo no começo: o verbo to be vem antes do sujeito (So loud was the music that…). Concorda com o sujeito: was para singular, were para plural.",
+  such: "Such no começo: Such + be + sujeito + that (Such was the demand that…). Aqui o be fica no passado.",
+  cleftwhat: "Frase clivada com What: What + sujeito + verbo + is/was + o foco. O verbo do meio é is ou was, sem it.",
+  cleftit: "Frase clivada com It: It is/was + o foco + who (pessoa) ou that (pessoa ou coisa) + o resto da frase.",
+  agree: "O auxiliar concorda com o sujeito: do com plural (do people, do ships), does só com singular.",
+  did: "Depois de do / does / did, o verbo volta à forma base, como na pergunta: did the port reopen, do tourists visit.",
+  tense: "A inversão fica só na primeira parte. Depois de than ou when, a frase é normal e segue o tempo da história: aqui, passado simples."
+};
+let A, B, C, D, E, R, theme, results = {}, TOTAL = 0;
+function themeKey() { return "calu-iv-c2-" + theme; }
+
+// ---------- state & scoring
+let saved = {};
+function persist() {
+  try { localStorage.setItem(themeKey(), JSON.stringify({ results, story: document.getElementById("story").value, total: TOTAL, t: Date.now() })); } catch {}
+  try { const d = new Date().toLocaleDateString("sv"); const days = JSON.parse(localStorage.getItem("calu-days") || "[]"); if (!days.includes(d)) { days.push(d); localStorage.setItem("calu-days", JSON.stringify(days.slice(-400))); } } catch {}
+}
+function mark(id, ok) { if (!(id in results)) results[id] = ok; else if (ok) results[id] = results[id] || false; updateScore(); persist(); }
+function miss(id) { if (!(id in results)) { results[id] = false; updateScore(); persist(); } }
+function updateScore() {
+  const done = Object.keys(results).length;
+  const right = Object.values(results).filter(Boolean).length;
+  document.getElementById("scoreText").textContent = `${right} de ${done} acertos · ${TOTAL - done} faltando`;
+  document.getElementById("scoreFill").style.width = (done / TOTAL * 100) + "%";
+  const pct = done ? Math.round(right / TOTAL * 100) : 0;
+  document.getElementById("finalPct").textContent = pct + "%";
+  document.getElementById("finalMsg").textContent =
+    done < TOTAL ? `Você respondeu ${done} de ${TOTAL}. Termine para ver o resultado completo.` :
+    pct >= 85 ? "Excelente. Agora use duas ou três dessas estruturas no próximo texto ou apresentação de verdade." :
+    pct >= 65 ? "Bom caminho. Refaça os passos 1 e 4 amanhã, e faça a unidade em outro tema." :
+    "Vale refazer com calma. Releia a tabela do passo 0 e preste atenção no auxiliar de cada frase.";
+}
+const norm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/[.?!,;:]+/g, " ").replace(/\s+/g, " ").trim();
+const canon = s => norm(s).replace(/\brealis/g, "realiz").replace(/\borganis/g, "organiz").replace(/\bapologis/g, "apologiz").replace(/\banalys/g, "analyz").replace(/travell/g, "travel").replace(/\bwouldn't\b/g, "would not").replace(/\bhadn't\b/g, "had not").replace(/\bdon't\b/g, "do not");
+const VARIANTS = [
+  [/\b(realis|organis|apologis|analys)/, "Grafia britânica, com s. Nos EUA: realize, organize, analyze."],
+  [/travell/, "Grafia britânica, com ll. Nos EUA: traveled."],
+  [/\bhad i got\b/, "Forma britânica. Nos EUA: had I gotten."]];
+const variantNote = raw => { const v = norm(raw); const hit = VARIANTS.find(([re]) => re.test(v)); return hit ? " " + hit[1] : ""; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+// ---------- ouvir a frase depois do acerto (só voz americana)
+const TTS = "speechSynthesis" in window;
+const VPREF = [/Samantha/i, /Google US English/i, /(Ava|Aria|Jenny|Emma|Andrew|Brian|Guy|Michelle).*(Natural|Online|Premium|Enhanced)/i, /(Ava|Allison|Susan|Tom|Alex|Nicky|Evan|Zoe)/i, /Microsoft (Zira|David|Mark)/i];
+const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+function bestVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const all = speechSynthesis.getVoices(), us = all.filter(isUS);
+  for (const r of VPREF) { const v = us.find(x => r.test(x.name)); if (v) return v; }
+  return us[0] || all.find(v => /^en[-_]/i.test(v.lang)) || null;
+}
+let VOICE_READY = !("speechSynthesis" in window) || speechSynthesis.getVoices().length > 0;
+if (!VOICE_READY) { speechSynthesis.addEventListener("voiceschanged", () => { VOICE_READY = true; }); speechSynthesis.getVoices(); setTimeout(() => { VOICE_READY = true; }, 2000); }
+function speakUS(text, rate, onFail) {
+  if (!("speechSynthesis" in window)) { onFail && onFail(); return; }
+  const go = () => { const v = bestVoice(); if (!v) { onFail && onFail(); return; }
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang || "en-US"; u.rate = rate || 0.95; speechSynthesis.speak(u); };
+  if (VOICE_READY || speechSynthesis.getVoices().length) go(); else { let done = false; const once = () => { if (!done) { done = true; go(); } }; speechSynthesis.addEventListener("voiceschanged", once, { once: true }); setTimeout(once, 1200); }
+}
+const tidy = s => { s = s.replace(/\s+/g, " ").replace(/\s+([.,?!])/g, "$1").trim(); s = cap(s); return /[.?!]$/.test(s) ? s : s + "."; };
+function addSay(item, text) {
+  if (!TTS) return; item.querySelector(".sayit")?.remove();
+  const b = el("button", "sayit"); b.type = "button"; b.setAttribute("aria-label", "Ouvir: " + text);
+  b.append(document.createTextNode("▶ Ouvir"), el("span", "t", text)); b.onclick = () => speakUS(text, 0.92);
+  item.appendChild(b);
+}
+
+// ---------- builders
+function buildChoice(container, list, prefix) {
+  list.forEach(([q, opts, ans, tag], i) => {
+    const id = prefix + i, item = el("div", "item");
+    const p = el("p", "prompt"); p.appendChild(document.createTextNode(q.replace("___", "_____")));
+    const row = el("div", "opts"), fb = el("span", "fb");
+    opts.forEach((o, k) => {
+      const b = el("button", "opt", o); b.type = "button";
+      b.addEventListener("click", () => {
+        row.querySelectorAll("button").forEach(x => x.classList.remove("right", "wrong"));
+        if (k === ans) { b.classList.add("right"); fb.className = "fb ok"; fb.textContent = "Isso." + (row.dataset.solved ? "" : " Se quiser, toque nas outras opções para ver por que não servem."); row.dataset.solved = "1"; mark(id, !row.dataset.missed); addSay(item, tidy(q.replace("___", opts[ans]))); }
+        else { b.classList.add("wrong"); if (!row.dataset.solved) row.dataset.missed = "1"; fb.className = "fb no"; fb.textContent = (row.dataset.solved ? "Essa não serve. " : "Ainda não. ") + TAG[tag] + (row.dataset.solved ? "" : " Tente de novo."); miss(id); }
+      });
+      row.appendChild(b);
+    });
+    item.append(p, row, fb); container.appendChild(item);
+  });
+}
+// one blank line per word of the answer ("Rarely ___ ___ ___" for "do we have")
+function buildBlanks(container, list, prefix) {
+  list.forEach(([q, answers, hint, tag], i) => {
+    const id = prefix + i, item = el("div", "item");
+    const p = el("p", "prompt blanks"); p.appendChild(el("span", "ctx", hint));
+    const n = answers[0].trim().split(/\s+/).length, [before, after] = q.split("___"), slots = [];
+    if (before) p.appendChild(document.createTextNode(before));
+    for (let m = 0; m < n; m++) { const x = el("input", "slot"); x.type = "text"; x.autocomplete = "off"; x.spellcheck = false; x.setAttribute("autocapitalize", "off"); x.setAttribute("aria-label", "Palavra " + (m + 1)); slots.push(x); p.appendChild(x); }
+    p.appendChild(document.createTextNode(after || ""));
+    const wrap = el("div", "inline-input"), btn = el("button", "btn small", "Conferir"), fb = el("span", "fb"); btn.type = "button";
+    const check = () => {
+      const raw = slots.map(f => f.value.trim()).filter(Boolean).join(" "); if (!raw) return;
+      const ok = answers.map(canon).includes(canon(raw));
+      slots.forEach(f => { f.classList.toggle("right", ok); f.classList.toggle("wrong", !ok); });
+      if (ok) { fb.className = "fb ok"; fb.textContent = "Isso." + variantNote(raw); item.dataset.solved = "1"; mark(id, !item.dataset.missed); addSay(item, tidy(q.replace("___", raw))); }
+      else {
+        fb.className = "fb no"; const ex = (tag ? TAG[tag] : "") || "";
+        if (item.dataset.solved) fb.textContent = "Essa não serve. " + ex;
+        else if (item.dataset.missed) fb.textContent = "Resposta: " + answers[0] + ". " + ex;
+        else fb.textContent = "Ainda não. " + ex + " Tente mais uma vez.";
+        if (!item.dataset.solved) item.dataset.missed = "1"; miss(id);
+      }
+    };
+    btn.addEventListener("click", check); slots.forEach(f => f.addEventListener("keydown", e => { if (e.key === "Enter") check(); }));
+    wrap.append(btn); item.append(p, wrap, fb); container.appendChild(item);
+  });
+}
+function buildRewrite(container, list, prefix) {
+  list.forEach(([orig, start, answers, tag], i) => {
+    const id = prefix + i, item = el("div", "item");
+    const p = el("p", "prompt"); p.appendChild(el("span", "ctx", "Comece com: " + start + "…")); p.appendChild(document.createTextNode(orig));
+    const wrap = el("div", "inline-input"), inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("aria-label", "Frase reescrita"); inp.placeholder = start + " …";
+    const btn = el("button", "btn small", "Conferir"), fb = el("span", "fb"); btn.type = "button";
+    const check = () => {
+      const raw = inp.value.trim(); if (!raw) return;
+      const ok = answers.map(canon).includes(canon(raw));
+      inp.classList.toggle("right", ok); inp.classList.toggle("wrong", !ok);
+      if (ok) { fb.className = "fb ok"; fb.textContent = "Isso." + variantNote(raw); item.dataset.solved = "1"; mark(id, !item.dataset.missed); addSay(item, tidy(raw)); }
+      else {
+        fb.className = "fb no"; let ex = TAG[tag];
+        if (!norm(raw).startsWith(norm(start))) ex = `Comece exatamente com “${start}”. ` + ex;
+        if (item.dataset.solved) fb.textContent = "Essa não serve. " + ex;
+        else if (item.dataset.missed) fb.textContent = "Resposta: " + answers[0] + " " + ex;
+        else fb.textContent = "Ainda não. " + ex + " Tente mais uma vez.";
+        if (!item.dataset.solved) item.dataset.missed = "1"; miss(id);
+      }
+    };
+    btn.addEventListener("click", check); inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+    wrap.append(inp, btn); item.append(p, wrap, fb); container.appendChild(item);
+  });
+}
+function buildFind(container) {
+  D.forEach(([s, wrongIdx, fixedS, tag], i) => {
+    const id = "D" + i, item = el("div", "item"), row = el("div", "opts"), fb = el("span", "fb");
+    const fw = fixedS.split(" ");
+    s.split(" ").forEach((w, k) => {
+      const b = el("button", "opt", w); b.type = "button";
+      b.addEventListener("click", () => {
+        row.querySelectorAll("button").forEach(x => x.classList.remove("right", "wrong"));
+        if (k === wrongIdx) { b.classList.add("right"); row.dataset.solved = "1"; fb.className = "fb ok"; fb.textContent = `Isso: ${w.replace(/[.,]$/, "")} → ${fw[k].replace(/[.,]$/, "")}. ${TAG[tag]}`; mark(id, !row.dataset.missed); addSay(item, fixedS); }
+        else { b.classList.add("wrong"); if (!row.dataset.solved) row.dataset.missed = "1"; fb.className = "fb no"; fb.textContent = `“${w.replace(/[.,]$/, "")}” está certa aqui. O erro está ${k < wrongIdx ? "depois" : "antes"} dessa palavra. Olhe o auxiliar, a forma do verbo e a palavra que liga as duas partes (when, than).`; miss(id); }
+      });
+      row.appendChild(b);
+    });
+    item.append(row, fb); container.appendChild(item);
+  });
+}
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+const AUXW = /^(do|does|did|have|has|had|should|is|was|were|can)$/;
+function buildOrder(container) {
+  E.forEach((ans, i) => {
+    const id = "E" + i, item = el("div", "item"), words = ans.split(" ");
+    const built = el("div", "built"), bank = el("div", "bank"), fb = el("span", "fb");
+    const actions = el("div", "row"); const btn = el("button", "btn small", "Conferir"); btn.type = "button";
+    const refresh = () => { btn.disabled = bank.children.length > 0; };
+    let mix = shuffle(words); while (words.length > 2 && mix.join(" ") === ans) mix = shuffle(words);
+    mix.forEach(w => { const t = el("button", "tile", w); t.type = "button"; t.addEventListener("click", () => { (t.parentElement === bank ? built : bank).appendChild(t); refresh(); }); bank.appendChild(t); });
+    btn.addEventListener("click", () => {
+      const got = [...built.children].map(t => t.textContent), v = got.join(" ");
+      if (v === ans) { fb.className = "fb ok"; fb.textContent = "Isso: " + tidy(v); item.dataset.done = "1"; mark(id, !item.dataset.missed); addSay(item, tidy(v)); }
+      else {
+        let k = 0; while (k < words.length && got[k] === words[k]) k++;
+        const head = k ? `Até “${got.slice(0, k).join(" ")}” está certo. ` : "";
+        const tip = k === 0 ? "A frase começa pela expressão que dá ênfase (Never, Not only, Should, What, It was…)." : AUXW.test(words[k]) && k <= 3 ? "Agora vem o auxiliar, antes do sujeito." : AUXW.test(words[k - 1]) ? "Depois do auxiliar vem o sujeito, e só depois o verbo." : "Confira a ordem do resto da frase.";
+        fb.className = "fb no"; fb.textContent = (item.dataset.done ? "Essa ordem não serve. " : "Ainda não. ") + head + tip; if (!item.dataset.done) item.dataset.missed = "1"; miss(id);
+      }
+    });
+    refresh(); actions.append(fb, btn);
+    item.append(built, bank, actions); container.appendChild(item);
+  });
+}
+
+function applyTheme(name) {
+  theme = THEMES[name] ? name : "geral";
+  const T = THEMES[theme];
+  ({ A, B, C, D, E, R } = T);
+  TOTAL = A.length + B.length + C.length + D.length + E.length + R.length;
+  try { saved = JSON.parse(localStorage.getItem(themeKey()) || "{}"); } catch { saved = {}; }
+  results = saved.results || {};
+  ["exA", "exB", "exC", "exD", "exE", "exR"].forEach(id => document.getElementById(id).textContent = "");
+  buildChoice(document.getElementById("exA"), A, "A");
+  buildBlanks(document.getElementById("exB"), B, "B");
+  buildRewrite(document.getElementById("exC"), C, "C");
+  buildFind(document.getElementById("exD"));
+  buildOrder(document.getElementById("exE"));
+  buildBlanks(document.getElementById("exR"), R.map(([q, a, h]) => [q, a, h + " · past perfect", null]), "R");
+  document.getElementById("storyPrompt").textContent = T.story;
+  const st = document.getElementById("story"); st.value = saved.story || ""; st.placeholder = T.ph;
+  document.getElementById("aiOut").hidden = true;
+  document.querySelectorAll("#themes .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.theme === theme)));
+  document.getElementById("themeName").textContent = T.label;
+  updateScore();
+}
+const themeBox = document.getElementById("themes");
+Object.entries(THEMES).forEach(([k, t]) => {
+  const b = el("button", "chip", t.label); b.type = "button"; b.dataset.theme = k;
+  b.addEventListener("click", () => { if (k !== theme) { history.replaceState(null, "", k === "geral" ? location.pathname + location.search : "#" + k); applyTheme(k); } });
+  themeBox.appendChild(b);
+});
+document.getElementById("story").addEventListener("input", persist);
+document.getElementById("resetAll").addEventListener("click", () => {
+  try { localStorage.removeItem(themeKey()); } catch {}
+  applyTheme(theme); window.scrollTo({ top: 0 });
+});
+window.addEventListener("hashchange", () => applyTheme(location.hash.slice(1)));
+applyTheme(location.hash.slice(1));
+
+// ---------- correção opcional com IA do texto livre
+(async () => {
+  let sample = null;
+  try { sample = await window.claude?.use?.("sample"); } catch { sample = null; }
+  if (!sample) return;
+  const btn = document.getElementById("aiBtn"), out = document.getElementById("aiOut"), note = document.getElementById("aiNote");
+  btn.hidden = false; note.textContent = "Receba uma correção agora, ou mande o texto para Calú.";
+  btn.addEventListener("click", async () => {
+    const text = document.getElementById("story").value.trim();
+    if (text.length < 20) { note.textContent = "Escreva pelo menos duas frases antes de pedir correção."; return; }
+    btn.disabled = true; out.hidden = false; out.textContent = "Lendo seu texto…";
+    const prompt = `Você é professor(a) de inglês de um aluno brasileiro de nível C2 que está estudando inversão (Never have I…, Not only did…, Hardly had… when, No sooner had… than, Had I known…, Should you need…) e frases clivadas (What… is, It was… who/that). Corrija o texto abaixo em português do Brasil, com tom gentil e direto.
+Formato:
+1. Uma frase curta elogiando algo específico.
+2. Lista dos erros, um por linha, no formato: "frase original → frase corrigida (motivo curto)". No máximo 6. Priorize: auxiliar e ordem na inversão, verbo base depois de do/does/did/should, particípio depois de had, when × than, e excesso de inversão que deixa o texto artificial.
+3. A versão corrigida completa do texto.
+4. Uma sugestão de estilo para soar natural nesse registro.
+Não invente erros. Se estiver tudo certo, diga isso.
+
+Texto do aluno:
+"""${text.slice(0, 3000)}"""`;
+    try {
+      const r = await sample(prompt, { onText: ({ text }) => { out.textContent = text; }, modelTier: "quick", cache: false });
+      out.textContent = r.text;
+    } catch (e) {
+      out.textContent = e && e.code === "rate_limited" ? "Muitos pedidos agora. Tente de novo em alguns minutos." : "Não deu para corrigir agora. Mande o texto para Calú.";
+    } finally { btn.disabled = false; }
+  });
+})();
+</script>
+<!-- VOZ-CALU v1: velocidade, voz mais natural e pausas entre frases (vale para todos os botões de ouvir) -->
+<style id="voz-calu-css">
+.vz-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 50; font: 600 14px/1 var(--body, system-ui); }
+.vz-fab > button { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); box-shadow: 0 4px 14px rgba(0,0,0,.14); cursor: pointer; font: inherit; }
+.vz-fab > button b { color: var(--accent, #1f5fa8); }
+.vz-panel { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(300px, calc(100vw - 28px)); background: var(--surface, #fff); color: var(--ink, #142233); border: 1px solid var(--line, #d3dbe4); border-radius: 14px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); font-weight: 400; line-height: 1.4; }
+.vz-panel[hidden] { display: none; }
+.vz-panel h4 { margin: 0 0 4px; font: 700 15px/1.2 var(--display, system-ui); }
+.vz-panel p { margin: 0 0 10px; font-size: 13px; color: var(--muted, #586779); }
+.vz-panel label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
+.vz-speeds { display: flex; gap: 6px; }
+.vz-speeds button { flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--soft, #e3ebf5); color: var(--ink, #142233); font: 600 14px/1 var(--body, system-ui); cursor: pointer; }
+.vz-speeds button[aria-pressed="true"] { background: var(--accent, #1f5fa8); border-color: var(--accent, #1f5fa8); color: var(--accent-ink, #fff); }
+.vz-panel select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); font: 14px var(--body, system-ui); }
+.vz-check { display: flex !important; align-items: center; gap: 8px; font-weight: 400 !important; }
+.vz-test { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 0; background: var(--ink, #142233); color: var(--surface, #fff); font: 600 14px var(--body, system-ui); cursor: pointer; }
+@media print { .vz-fab { display: none; } }
+</style>
+<script id="voz-calu-js">
+(() => {
+  if (!("speechSynthesis" in window) || window.__VOZ_CALU) return;
+  window.__VOZ_CALU = true;
+  const SS = window.speechSynthesis, rawSpeak = SS.speak.bind(SS), rawCancel = SS.cancel.bind(SS);
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const cfg = { speed: parseFloat(get("calu-voz-vel", "0.8")) || 0.8, voice: get("calu-voz-nome", ""), pauses: get("calu-voz-pausa", "1") === "1" };
+
+  // só inglês americano; nunca voz em português. Ordem = do mais natural ao mais robótico.
+  const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+  const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Flo|Eddy|Reed|Sandy/i;
+  const RANK = [/(Natural|Neural)/i, /(Premium|Enhanced|Siri)/i, /Google US English/i, /Samantha|Ava|Allison|Susan|Evan|Zoe|Nicky|Tom|Alex/i, /Microsoft (Zira|David|Mark)/i];
+  const score = v => { const i = RANK.findIndex(r => r.test(v.name)); return i < 0 ? RANK.length : i; };
+  const usVoices = () => SS.getVoices().filter(v => isUS(v) && !NOVELTY.test(v.name)).sort((a, b) => score(a) - score(b));
+  const pick = () => { const list = usVoices(); return (cfg.voice && list.find(v => v.name === cfg.voice)) || list[0] || SS.getVoices().find(v => /^en[-_]/i.test(v.lang)) || null; };
+  window.bestVoice = pick; // as páginas passam a usar a mesma escolha
+
+  // fala em pedaços: uma frase por vez, com pausa entre elas
+  let token = 0, timer = null;
+  const chunks = t => { const s = String(t).replace(/\s+/g, " ").trim(); if (!cfg.pauses) return [s]; return s.split(/(?<=[.!?;:])\s+(?=\S)|\s+[—–]\s+/).map(x => x.trim()).filter(Boolean); };
+  SS.cancel = () => { token++; clearTimeout(timer); rawCancel(); };
+  SS.speak = u => {
+    const my = ++token, v = pick();
+    const base = u.rate && u.rate > 0 ? u.rate : 0.95;
+    const rate = Math.max(0.45, Math.min(1.3, base / 0.95 * cfg.speed));
+    const parts = chunks(u.text); if (!parts.length) return;
+    const gap = Math.round(420 / cfg.speed);
+    const next = i => {
+      if (my !== token) return;
+      if (i >= parts.length) { u.onend && u.onend(new Event("end")); return; }
+      const p = new SpeechSynthesisUtterance(parts[i]);
+      if (v) { p.voice = v; p.lang = v.lang; } else p.lang = "en-US";
+      p.rate = rate; p.pitch = u.pitch || 1; p.volume = u.volume ?? 1;
+      if (i === 0 && u.onstart) p.onstart = u.onstart;
+      p.onerror = e => { if (my === token && u.onerror) u.onerror(e); };
+      p.onend = () => { if (my !== token) return; timer = setTimeout(() => next(i + 1), i + 1 < parts.length ? gap : 0); };
+      rawSpeak(p);
+    };
+    next(0);
+  };
+
+  // controle flutuante
+  const fmt = s => String(s).replace(".", ",") + "x";
+  const SPEEDS = [0.6, 0.8, 1];
+  const box = document.createElement("div"); box.className = "vz-fab";
+  box.innerHTML = `<div class="vz-panel" id="vzPanel" hidden role="dialog" aria-label="Ajustes da voz">
+      <h4>Voz do áudio</h4><p>Vale para todos os botões ▶ Ouvir. Fica salvo neste aparelho.</p>
+      <label>Velocidade</label><div class="vz-speeds">${SPEEDS.map(s => `<button type="button" data-vz="${s}">${fmt(s)}</button>`).join("")}</div>
+      <label for="vzVoice">Voz (inglês americano)</label><select id="vzVoice"></select>
+      <label class="vz-check"><input type="checkbox" id="vzPause"> Pausa entre as frases</label>
+      <button type="button" class="vz-test" id="vzTest">▶ Testar a voz</button>
+    </div><button type="button" id="vzBtn" aria-expanded="false" aria-controls="vzPanel">🔊 Voz <b id="vzSpd"></b></button>`;
+  const mount = () => {
+    document.body.appendChild(box);
+    const $ = id => box.querySelector("#" + id), panel = $("vzPanel"), btn = $("vzBtn");
+    const paint = () => { $("vzSpd").textContent = fmt(cfg.speed); box.querySelectorAll("[data-vz]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.vz === cfg.speed)); $("vzPause").checked = cfg.pauses; };
+    const fill = () => { const list = usVoices(), sel = $("vzVoice"), cur = pick();
+      sel.innerHTML = `<option value="">Automática (a mais natural deste aparelho)</option>` + list.map(v => `<option value="${v.name.replace(/"/g, "&quot;")}">${v.name.replace(/\s*\(.*?\)\s*/g, " ").trim()}${RANK[0].test(v.name) || RANK[1].test(v.name) ? " ★" : ""}</option>`).join("");
+      sel.value = cfg.voice && list.some(v => v.name === cfg.voice) ? cfg.voice : "";
+      if (!list.length) sel.innerHTML = `<option value="">Nenhuma voz americana neste aparelho</option>`;
+      if (typeof window.voiceInfo === "function") try { window.voiceInfo(); } catch {} };
+    btn.onclick = () => { panel.hidden = !panel.hidden; btn.setAttribute("aria-expanded", !panel.hidden); if (!panel.hidden) fill(); };
+    document.addEventListener("click", e => { if (!box.contains(e.target)) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    box.querySelectorAll("[data-vz]").forEach(b => b.onclick = () => { cfg.speed = +b.dataset.vz; put("calu-voz-vel", cfg.speed); paint(); });
+    $("vzVoice").onchange = e => { cfg.voice = e.target.value; put("calu-voz-nome", cfg.voice); fill(); };
+    $("vzPause").onchange = e => { cfg.pauses = e.target.checked; put("calu-voz-pausa", cfg.pauses ? "1" : "0"); };
+    $("vzTest").onclick = () => { SS.cancel(); const t = new SpeechSynthesisUtterance("Hi! I worked at the port last year. Now I want to learn more."); t.rate = 0.95; SS.speak(t); };
+    SS.addEventListener && SS.addEventListener("voiceschanged", fill);
+    paint(); fill();
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();
+})();
+</script>
+
+</body>
+</html>
