@@ -1,0 +1,29 @@
+:root{--bg:#eef2f6;--surface:#fff;--ink:#142233;--muted:#586779;--line:#d3dbe4;--accent:#1f5fa8;--good:#1d7a4c;--good-bg:#e2f3ea;--bad:#a8322a;--bad-bg:#fbe9e7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1722;--surface:#172231;--ink:#e8eef5;--muted:#9aabbf;--line:#2a3a4e;--accent:#6fa8e8;--good:#5cc28e;--good-bg:#173527;--bad:#f08a80;--bad-bg:#3a1d1a}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:420px;margin:0 auto;padding:48px 20px}
+main.largo{max-width:860px}
+h1{font-size:1.6rem;margin:0 0 4px}
+p.sub{color:var(--muted);margin:0 0 24px}
+.cartao{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input{width:100%;padding:11px 12px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+button,.botao{display:inline-block;margin-top:16px;padding:11px 18px;font:inherit;font-weight:600;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none}
+button.leve{background:transparent;color:var(--accent);border:1px solid var(--line);margin:0;padding:6px 10px;font-size:.85rem}
+button.perigo{color:var(--bad)}
+button.cheio{width:100%}
+.aviso{padding:10px 12px;border-radius:10px;margin-bottom:14px;font-size:.95rem}
+.aviso.erro{background:var(--bad-bg);color:var(--bad)}
+.aviso.ok{background:var(--good-bg);color:var(--good)}
+.pequeno{font-size:.85rem;color:var(--muted)}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-weight:600}
+td.acoes{white-space:nowrap;text-align:right}
+td.acoes button{margin-left:4px}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:640px){.linha{grid-template-columns:1fr}table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:8px 0}td{border:0;padding:2px 0}td.acoes{text-align:left;margin-top:6px}td.acoes button{margin:0 4px 0 0}}
+.pausado{opacity:.55}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Estudantes · Apostila Calú</title>
+<link rel="stylesheet" href="/estilo-acesso.css">
+</head>
+<body>
+<main class="largo">
+  <h1>Estudantes</h1>
+  <p class="sub">Crie o acesso de cada estudante e mande o recado pronto pelo WhatsApp.</p>
+
+  <form class="cartao" id="nova">
+    <strong>Nova conta</strong>
+    <div class="linha">
+      <div><label for="nome">Nome</label><input id="nome" placeholder="Ex.: João Silva" required></div>
+      <div><label for="login">Login</label><input id="login" placeholder="Ex.: joao.silva" autocapitalize="none" spellcheck="false" required></div>
+    </div>
+    <label for="senha">Senha</label>
+    <input id="senha" autocomplete="off" minlength="8" required>
+    <p class="pequeno">O login pode ser um apelido (sem acento e sem espaço) ou o e-mail da pessoa. Nenhum e-mail é enviado.</p>
+    <button type="submit">Criar conta</button>
+  </form>
+
+  <div id="recado"></div>
+
+  <div class="cartao">
+    <strong id="total">Contas</strong>
+    <table>
+      <thead><tr><th>Nome</th><th>Login</th><th>Último acesso</th><th></th></tr></thead>
+      <tbody id="lista"><tr><td colspan="4" class="pequeno">Carregando…</td></tr></tbody>
+    </table>
+  </div>
+  <p><a href="/">Voltar para a apostila</a> · <a href="/conta">Minha conta</a> · <a href="/api/sair">Sair</a></p>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const data = (d) => (d ? new Date(d).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }) : "nunca");
+
+  function gerarSenha() {
+    const letras = "abcdefghjkmnpqrstuvwxyz", nums = "23456789";
+    const r = (s) => s[crypto.getRandomValues(new Uint32Array(1))[0] % s.length];
+    let p = ""; for (let i = 0; i < 6; i++) p += r(letras); for (let i = 0; i < 3; i++) p += r(nums);
+    return p;
+  }
+  $("senha").value = gerarSenha();
+  $("nome").addEventListener("input", () => {
+    if ($("login").dataset.mexido) return;
+    $("login").value = $("nome").value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim().replace(/[^a-z0-9]+/g, ".").replace(/^\.|\.$/g, "");
+  });
+  $("login").addEventListener("input", () => ($("login").dataset.mexido = "1"));
+
+  async function api(metodo, corpo, extra = "") {
+    const r = await fetch("/api/estudantes" + extra, {
+      method: metodo,
+      headers: { "Content-Type": "application/json", ...(metodo === "DELETE" ? { "X-Confirmar": "apagar" } : {}) },
+      body: corpo ? JSON.stringify(corpo) : undefined,
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.erro || "Algo deu errado.");
+    return d;
+  }
+
+  function mostrarRecado(nome, login, senha, titulo) {
+    const texto = `Oi, ${nome.split(" ")[0] || ""}! Seu acesso à Apostila Calú:\n${location.origin}\nLogin: ${login}\nSenha: ${senha}\nDepois de entrar, você pode trocar a senha em "Minha conta".`;
+    $("recado").innerHTML = `<div class="cartao"><div class="aviso ok">${esc(titulo)}</div>
+      <p class="pequeno">Recado pronto para mandar:</p><pre style="white-space:pre-wrap;font:inherit;margin:0">${esc(texto)}</pre>
+      <button id="copiar">Copiar recado</button> <a class="botao" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(texto)}">Abrir no WhatsApp</a></div>`;
+    $("copiar").onclick = () => navigator.clipboard.writeText(texto).then(() => ($("copiar").textContent = "Copiado!"));
+    $("recado").scrollIntoView({ behavior: "smooth" });
+  }
+
+  let estudantes = [];
+  async function carregar() {
+    try {
+      ({ estudantes } = await api("GET"));
+      $("total").textContent = `Contas (${estudantes.length})`;
+      $("lista").innerHTML = estudantes.length ? estudantes.map((e) => `
+        <tr class="${e.pausado ? "pausado" : ""}" data-id="${esc(e.id)}">
+          <td>${esc(e.nome) || "—"}${e.pausado ? ' <span class="pequeno">(pausada)</span>' : ""}</td>
+          <td>${esc(e.login)}</td>
+          <td>${data(e.ultimoAcesso)}</td>
+          <td class="acoes">
+            <button class="leve" data-acao="senha">Nova senha</button>
+            <button class="leve" data-acao="pausar">${e.pausado ? "Reativar" : "Pausar"}</button>
+            <button class="leve perigo" data-acao="apagar">Apagar</button>
+          </td></tr>`).join("") : '<tr><td colspan="4" class="pequeno">Nenhuma conta ainda.</td></tr>';
+    } catch (err) {
+      $("lista").innerHTML = `<tr><td colspan="4"><div class="aviso erro">${esc(err.message)}</div></td></tr>`;
+    }
+  }
+
+  $("nova").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const nome = $("nome").value.trim(), login = $("login").value.trim().toLowerCase(), senha = $("senha").value;
+    try {
+      await api("POST", { nome, login, senha });
+      mostrarRecado(nome, login, senha, `Conta de ${nome} criada.`);
+      ev.target.reset(); delete $("login").dataset.mexido; $("senha").value = gerarSenha();
+      carregar();
+    } catch (err) { $("recado").innerHTML = `<div class="aviso erro">${esc(err.message)}</div>`; }
+  });
+
+  $("lista").addEventListener("click", async (ev) => {
+    const b = ev.target.closest("button[data-acao]"); if (!b) return;
+    const id = b.closest("tr").dataset.id, e = estudantes.find((x) => x.id === id);
+    try {
+      if (b.dataset.acao === "senha") {
+        const senha = gerarSenha();
+        await api("PATCH", { id, senha });
+        mostrarRecado(e.nome, e.login, senha, `Nova senha de ${e.nome || e.login} criada.`);
+      } else if (b.dataset.acao === "pausar") {
+        await api("PATCH", { id, pausar: !e.pausado });
+      } else if (b.dataset.acao === "apagar") {
+        if (!confirm(`Apagar a conta de ${e.nome || e.login}? Isso não tem volta.`)) return;
+        await api("DELETE", null, `?id=${encodeURIComponent(id)}`);
+      }
+      carregar();
+    } catch (err) { $("recado").innerHTML = `<div class="aviso erro">${esc(err.message)}</div>`; }
+  });
+
+  carregar();
+</script>
+</body>
+</html>

@@ -8,12 +8,26 @@ Cópia fiel do app que estava publicado como artifact no claude.ai, agora como s
 
 A correção da escrita por IA não aparece fora do claude.ai: o botão só surge quando a IA está disponível. Ela volta na etapa 8, por uma função no servidor.
 
-## Site público (alunas e alunos)
+## Site com login (estudantes)
 
-O site é publicado no GitHub Pages a cada push na `main` (`.github/workflows/pages.yml`), em
-`https://calunarcizo.github.io/apostila-calu/`. Quem estuda abre o link direto, sem conta no Claude.
+O site fica no Cloudflare Pages e só abre com login e senha. Antes de qualquer página, o porteiro
+`functions/_middleware.js` confere o passe de login (Supabase Auth) guardado num cookie protegido.
+Sem passe válido, o servidor não entrega a página: vai para `/login`. Abertos ficam só `/login` e o
+teste de nivelamento (`/nivelamento`).
+
+- Só entra quem foi cadastrado pelo painel `/docente` (marca `papel: estudante`, gravada com a chave secreta)
+  ou a conta docente (`DOCENTE_EMAIL`). Um cadastro feito por fora do painel não entra.
+- `/docente`: Calú cria contas (login pode ser apelido ou e-mail; nenhum e-mail é enviado), gera nova senha,
+  pausa, reativa e apaga. O painel monta o recado com link, login e senha para mandar pelo WhatsApp.
+- `/conta`: a pessoa troca a própria senha.
+- `wrangler.toml` tem o endereço e a chave pública do Supabase. No painel do Cloudflare ficam, como *Secret*,
+  `SUPABASE_SECRET_KEY` (chave secreta do Supabase) e `DOCENTE_EMAIL`.
+
 O build (`npm run build`) roda `scripts/versao-publica.mjs`, que troca nomes reais de clientes usados
-como exemplo no writing por nomes fictícios. Nada de entrevistas, dados de estudantes ou chaves vai para o site.
+como exemplo no writing por nomes fictícios. Nada de entrevistas ou dados de estudantes vai para o site.
+
+Teste do login, com um Supabase de mentira (`tests/supabase-falso.mjs`):
+`npm run build && NODE_PATH=$(npm root -g) npm run test:login` (precisa de `wrangler` e Playwright instalados).
 
 ## Rodar localmente
 
