@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Apostila Calú</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,6 +84,11 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .theme .bar i { display: block; height: 100%; background: var(--good); }
 .theme small { color: var(--muted); font-variant-numeric: tabular-nums; }
 .theme.mine { border-color: var(--accent); }
+.feature { border: 2px solid var(--teal); background: color-mix(in srgb, var(--teal) 10%, var(--surface)); }
+.feature h2 { font-size: 1.1rem; }
+.checks { display: grid; gap: 6px; }
+.checks label { display: flex; gap: 8px; align-items: flex-start; font-size: .92rem; }
+.more summary { cursor: pointer; color: var(--accent); font-size: .9rem; }
 .btn { display: inline-block; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; cursor: pointer; font-size: .92rem; }
 .btn.ghost { background: transparent; color: var(--accent); }
 .review li { margin-bottom: 4px; }
@@ -117,7 +123,7 @@ nav.tabs a { white-space: nowrap; }
 
 <div class="wrap">
   <header style="display:grid;gap:8px">
-    <p class="eyebrow">Inglês com Calú</p>
+    <p class="eyebrow">Teacher Calú Narcizo</p>
     <h1>Sua apostila</h1>
     <p class="muted">Uma unidade por vez, no tema que tem a ver com a sua vida. Termine uma unidade com 60% ou mais para abrir a próxima.</p>
   </header>
@@ -141,14 +147,27 @@ nav.tabs a { white-space: nowrap; }
         <label for="nivel" class="small">Meu nível no teste:</label>
         <select id="nivel">
           <option value="0">ainda não fiz</option>
-          <option value="1">Nível 1 (A1)</option><option value="2">Nível 2 (A2)</option><option value="3">Nível 3 (B1)</option><option value="4">Nível 4 (B2)</option><option value="5">Nível 5 (C1)</option>
+          <option value="1">Nível 1 (A1)</option><option value="2">Nível 2 (A2)</option><option value="3">Nível 3 (B1)</option><option value="4">Nível 4 (B2)</option><option value="5">Nível 5 (C1)</option><option value="6">Nível 6 (C2)</option>
         </select>
-        <a class="btn ghost" href="https://claude.ai/artifact/AAN1Qhppp2vhtSXdG9UnK1" target="_blank" rel="noopener">Fazer o teste de nivelamento</a>
+        <a class="btn ghost" href="nivelamento.html">Fazer o teste de nivelamento</a>
       </div>
       <p class="small muted">Seu nível abre as unidades até ele. O resto você abre fazendo.</p>
-      <p class="small" style="font-weight:600">Seu tema favorito</p>
-      <div class="chips" id="temas" role="group" aria-label="Tema favorito"></div>
+      <div class="row">
+        <label for="area" class="small" style="font-weight:600">Minha área de trabalho:</label>
+        <select id="area"></select>
+      </div>
+      <div class="row">
+        <label for="temas" class="small" style="font-weight:600">Meu tema favorito:</label>
+        <select id="temas"></select>
+      </div>
+      <p class="small muted">O tema favorito é o vocabulário dos exercícios. Os outros temas ficam guardados em "ver outros temas", para revisar.</p>
+      <fieldset style="border:0;padding:0;margin:0;display:grid;gap:6px">
+        <legend class="small" style="font-weight:600;margin-bottom:6px">Trilhas extras que eu vou fazer:</legend>
+        <div class="checks" id="trilhas"></div>
+      </fieldset>
     </section>
+
+    <section class="card feature" id="areaCard" hidden aria-labelledby="h-area"></section>
 
     <div class="path" id="path"></div>
 
@@ -176,20 +195,24 @@ nav.tabs a { white-space: nowrap; }
 </div>
 
 <script>
-const THEMES = { geral: "Geral", porto: "Porto e logística", saude: "Saúde", terceiro: "Terceiro setor", viagem: "Viagem e hotelaria", tecnologia: "Tecnologia", academico: "Vida acadêmica", comex: "Comércio exterior", atendimento: "Atendimento e entrevista", clima: "Clima e território", cultura: "Séries, música e memes", politicas: "Políticas públicas" };
+const THEMES = { geral: "Geral", porto: "Porto e logística", saude: "Saúde", terceiro: "Terceiro setor", viagem: "Viagem e hotelaria", tecnologia: "Tecnologia", academico: "Vida acadêmica", comex: "Comércio exterior", atendimento: "Atendimento e entrevista", clima: "Clima e território", cultura: "Séries, música e memes", politicas: "Políticas públicas", pilates: "Pilates e massagem" };
 const AREAS = { ri: "Relações internacionais", saude: "Saúde e odontologia", clima: "Clima e meio ambiente", territorio: "Território e sociedade", gestao: "Administração e economia" };
 const UNITS = [
   { id: "u1", level: 1, short: "PR", name: "Presente simples", sub: "Rotina, hábitos e o que é sempre verdade", file: "u1.html", key: "calu-pr-u1-", themes: THEMES },
+  { id: "ap", level: 1, extra: true, short: "AP", name: "Apresentação pessoal", sub: "Se apresentar numa reunião, em 6 etapas", file: "apresentacao.html", key: "calu-ap-", themes: { trilha: "Trilha da apresentação" } },
   { id: "u3", level: 2, short: "FU", name: "Futuro: will ou going to?", sub: "Planos, previsões e decisões na hora", file: "u3.html", key: "calu-fu-u3-", themes: THEMES },
   { id: "u4", level: 2, short: "PS", name: "Passado simples", sub: "Contar o que aconteceu", file: "u4.html", key: "calu-ps-u4-", themes: THEMES },
   { id: "soon1", level: 2, short: "PC", name: "Passado contínuo", sub: "Em breve", soon: true },
   { id: "u5", level: 3, short: "PP", name: "Present perfect ou passado?", sub: "Experiências e o que continua até hoje", file: "u5.html", key: "calu-pp-u5-", themes: THEMES },
   { id: "u6", level: 4, short: "PF", name: "Past perfect", sub: "O passado antes do passado", file: "u6.html", key: "calu-pf-u6-", themes: THEMES },
+  { id: "c1", level: 5, short: "CA", name: "Condicionais e arrependimentos", sub: "If I had known…, I wish I had…, should have…", file: "c1.html", key: "calu-ca-c1-", themes: THEMES },
   { id: "wr", level: 5, extra: true, short: "WR", name: "Writing: cold emails", sub: "Escrever para quem ainda não conhece você", file: "writing.html", key: "calu-wr-", themes: { cold: "Cold emails" } },
-  { id: "ls", level: 6, extra: true, short: "LS", name: "Listening", sub: "Pronúncia, ditado e escuta por setor", file: "listening.html", key: "calu-ls-", themes: { terceiro: "Terceiro setor" } },
+  { id: "c2", level: 6, short: "IV", name: "Inversão e ênfase", sub: "Never have I…, Not only did…, Had I known…", file: "c2.html", key: "calu-iv-c2-", themes: THEMES },
+  { id: "ls", level: 7, extra: true, short: "LS", name: "Listening", sub: "Pronúncia, ditado e escuta por setor", file: "listening.html", key: "calu-ls-", themes: { terceiro: "Terceiro setor" } },
+  { id: "ts", level: 8, extra: true, short: "3S", name: "Trilha do terceiro setor", sub: "Do acolhimento de visitantes ao grant writing C2: 19 módulos com role-play", file: "terceiro.html", key: "calu-3s-", themes: { recepcao: "Receber visitantes", fazemos: "O que nós fazemos", voluntarios: "Voluntários e parceiros", eventos: "Viagens e eventos", pitch: "Pitch de 2 minutos", termos: "NGO, nonprofit ou charity?", raca: "Raça e território", reuniao: "Reunião internacional", pessoas: "Linguagem people-first", officer: "Program Officer", captacao: "Captação e prazos", politica: "Política brasileira", perfis: "Perfis e liderança", palestra: "Palestra (lecture)", grant: "Grant e logframe", contas: "Prestação de contas", c2escrita: "C2 · Escrita persuasiva", c2negocia: "C2 · Negociação", c2painel: "C2 · Painéis e advocacy" } },
   { id: "mes", level: 0, extra: true, short: "MS", name: "Trilha mestrado", sub: "Leitura para a prova de proficiência", file: "mestrado.html", key: "calu-mestrado-score-", themes: AREAS }
 ];
-const LEVELS = { 1: "Nível 1 · A1", 2: "Nível 2 · A2", 3: "Nível 3 · B1", 4: "Nível 4 · B2", 0: "Trilha extra · pós-graduação", 5: "Trilha extra · writing", 6: "Trilha extra · listening" };
+const LEVELS = { 1: "Nível 1 · A1", 2: "Nível 2 · A2", 3: "Nível 3 · B1", 4: "Nível 4 · B2", 0: "Trilha extra · pós-graduação", 5: "Nível 5 · C1", 6: "Nível 6 · C2", 7: "Trilha extra · listening", 8: "Trilha extra · terceiro setor" };
 const PASS = 0.6;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -221,10 +244,20 @@ let open = null;
 function render() {
   const nivel = +ls.get("calu-nivel", 0); $("nivel").value = String(nivel);
   const fav = ls.get("calu-tema", "geral");
-  $("temas").innerHTML = Object.entries(THEMES).map(([k, v]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === fav}">${esc(v)}</button>`).join("");
-  $("temas").querySelectorAll(".chip").forEach(b => b.onclick = () => { ls.set("calu-tema", b.dataset.k); render(); });
+  const area = ls.get("calu-area", "");
+  const trilhas = ls.get("calu-trilhas", null);
+  $("temas").innerHTML = Object.entries(THEMES).map(([k, v]) => `<option value="${k}" ${k === fav ? "selected" : ""}>${esc(v)}</option>`).join("");
+  $("area").innerHTML = `<option value="" ${!area ? "selected" : ""}>escolha</option>` + Object.entries(THEMES).filter(([k]) => k !== "geral" && k !== "cultura").map(([k, v]) => `<option value="${k}" ${k === area ? "selected" : ""}>${esc(v)}</option>`).join("") + `<option value="outra" ${area === "outra" ? "selected" : ""}>Outra área</option>`;
+  const extras = UNITS.filter(u => u.extra);
+  $("trilhas").innerHTML = extras.map(u => `<label><input type="checkbox" data-u="${u.id}" ${!trilhas || trilhas.includes(u.id) ? "checked" : ""}> <span><b>${esc(u.name)}</b> <span class="muted small">· ${esc(u.sub)}</span></span></label>`).join("");
+  $("trilhas").querySelectorAll("input").forEach(c => c.onchange = () => { ls.set("calu-trilhas", [...$("trilhas").querySelectorAll("input:checked")].map(x => x.dataset.u)); render(); });
+  const ts = UNITS.find(u => u.id === "ts"); const showTs = area === "terceiro";
+  $("areaCard").hidden = !showTs;
+  if (showTs) { const st = unitStats(ts); const keys = Object.keys(ts.themes); const next = keys.find(k => !st.list[k] || st.list[k].pct < PASS) || keys[0];
+    $("areaCard").innerHTML = `<p class="eyebrow">Sua área de trabalho</p><h2 id="h-area">Trilha do terceiro setor</h2><p class="small">${esc(ts.sub)}. ${st.done} de ${keys.length} módulos concluídos.</p><div class="row"><a class="btn" href="${ts.file}#${next}">${st.started ? "Continuar" : "Começar"}: ${esc(ts.themes[next])}</a><a class="btn ghost" href="${ts.file}#${keys[0]}">Ver todos os módulos</a></div>`; }
   let xp = 0, themesDone = 0, prevOk = true, current = null, lastLevel = null; const html = [], review = [];
   UNITS.forEach(u => {
+    if (u.extra && trilhas && !trilhas.includes(u.id)) return;
     const st = unitStats(u); xp += st.xp || 0; themesDone += st.done;
     const unlocked = u.extra || u.soon ? !u.soon : (prevOk || nivel >= u.level || st.started);
     if (!u.extra && !u.soon) prevOk = st.best >= PASS || nivel > u.level || (unlocked && UNITS.slice(UNITS.indexOf(u) + 1).some(x => x.key && unitStats(x).started));
@@ -233,7 +266,7 @@ function render() {
     if (u.level !== lastLevel) { html.push(`<div class="level"><span>${LEVELS[u.level]}</span></div>`); lastLevel = u.level; }
     const cls = ["node", u.extra ? "extra" : "", u.soon || !unlocked ? "locked" : "", finished ? "done" : ""].join(" ");
     const sub = u.soon ? "Em breve" : !unlocked ? "Termine a unidade anterior para abrir" :
-      `${st.done} de ${Object.keys(u.themes).length} ${u.id === "wr" || u.id === "ls" ? (Object.keys(u.themes).length > 1 ? "módulos" : "módulo") : u.extra ? "áreas" : "temas"} · melhor ${Math.round(st.best * 100)}%`;
+      `${st.done} de ${Object.keys(u.themes).length} ${u.id === "wr" || u.id === "ls" || u.id === "ap" || u.id === "ts" ? (Object.keys(u.themes).length > 1 ? "módulos" : "módulo") : u.extra ? "áreas" : "temas"} · melhor ${Math.round(st.best * 100)}%`;
     html.push(`<div class="${cls}" data-u="${u.id}" ${current === u.id ? 'aria-current="true"' : ""}>
       <button class="bubble" type="button" ${!unlocked ? "disabled" : ""} aria-expanded="${open === u.id}" aria-label="${esc(u.name)}">${ring(st.best, finished ? "var(--signal)" : "var(--good)")}<span class="core">${!unlocked ? '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>' : u.short}</span></button>
       <span class="name">${esc(u.name)}</span><span class="sub">${esc(u.extra ? u.sub : sub)}${u.extra ? "<br>" + esc(sub) : ""}</span></div>`);
@@ -249,15 +282,52 @@ function sheet(u, st, fav) {
   const keys = Object.keys(u.themes);
   const start = u.extra ? keys[0] : fav;
   return `<div class="card sheet"><div class="row" style="justify-content:space-between"><h3>${esc(u.name)}</h3><a class="btn" href="${u.file}#${start}">${st.list[start] ? "Continuar" : "Começar"} ${u.extra ? "" : "em " + esc(u.themes[start])}</a></div>
-    ${keys.length > 1 ? `<p class="small muted">A mesma aula em cada ${u.extra ? "área" : "tema"}. Faça no seu e, para revisar, repita em outro.</p>` : ""}
-    <div class="themes">${keys.map(t => { const s = st.list[t]; const pct = s ? Math.round(s.pct * 100) : 0;
-      return `<a class="theme ${t === fav && !u.extra ? "mine" : ""}" href="${u.file}#${t}"><span>${esc(u.themes[t])}</span><span class="bar"><i style="width:${pct}%"></i></span><small>${s ? pct + "% · " + s.right + " de " + s.total : "não começado"}</small></a>`; }).join("")}</div></div>`;
+    ${u.id === "ts" ? `<p class="small muted">Módulos do Nível 1 ao C2, com role-play de roteiro pronto. Comece pelo seu nível; todos ficam abertos.</p>` : ""}${keys.length > 1 && u.id !== "ts" ? `<p class="small muted">A mesma aula em cada ${u.extra ? "área" : "tema"}. Faça no seu e, para revisar, repita em outro.</p>` : ""}
+    ${(() => { const tile = t => { const s = st.list[t]; const pct = s ? Math.round(s.pct * 100) : 0;
+      return `<a class="theme ${t === fav && !u.extra ? "mine" : ""}" href="${u.file}#${t}"><span>${esc(u.themes[t])}</span><span class="bar"><i style="width:${pct}%"></i></span><small>${s ? pct + "% · " + s.right + " de " + s.total : "não começado"}</small></a>`; };
+      if (u.extra) return `<div class="themes">${keys.map(tile).join("")}</div>`;
+      const area = ls.get("calu-area", ""); const mine = [fav, area, ...keys.filter(t => st.list[t])].filter((t, i, a) => t && u.themes[t] && a.indexOf(t) === i); const rest = keys.filter(t => !mine.includes(t));
+      return `<div class="themes">${mine.map(tile).join("")}</div>${rest.length ? `<details class="more"><summary>Ver outros temas (${rest.length})</summary><div class="themes" style="margin-top:8px">${rest.map(tile).join("")}</div></details>` : ""}`; })()}</div>`;
 }
 $("nivel").onchange = () => { ls.set("calu-nivel", +$("nivel").value); render(); };
+$("temas").onchange = () => { ls.set("calu-tema", $("temas").value); render(); };
+$("area").onchange = () => { const a = $("area").value; ls.set("calu-area", a);
+  let hasFav = false; try { hasFav = localStorage.getItem("calu-tema") != null; } catch {}
+  if (a && THEMES[a] && !hasFav) ls.set("calu-tema", a);
+  const tr = ls.get("calu-trilhas", null); if (a === "terceiro" && tr && !tr.includes("ts")) ls.set("calu-trilhas", [...tr, "ts"]);
+  render(); };
 
 // ---------- índice remissivo
-const U = { u1: ["u1.html", "Presente simples"], u3: ["u3.html", "Futuro"], u4: ["u4.html", "Passado simples"], u5: ["u5.html", "Present perfect"], u6: ["u6.html", "Past perfect"], mes: ["mestrado.html", "Mestrado"], wr: ["writing.html", "Writing"], ls: ["listening.html", "Listening"], verbos: ["#verbos", "Irregulares"] };
+const U = { u1: ["u1.html", "Presente simples"], u3: ["u3.html", "Futuro"], u4: ["u4.html", "Passado simples"], u5: ["u5.html", "Present perfect"], u6: ["u6.html", "Past perfect"], mes: ["mestrado.html", "Mestrado"], wr: ["writing.html", "Writing"], ls: ["listening.html", "Listening"], ap: ["apresentacao.html", "Apresentação pessoal"], c1: ["c1.html", "Condicionais"], c2: ["c2.html", "Inversão e ênfase"], ts: ["terceiro.html", "Terceiro setor"], verbos: ["#verbos", "Irregulares"] };
 const IDX = [
+  ["third conditional (If I had known…)", "Passado que não aconteceu: If + had + particípio, would have + particípio. O would nunca vai do lado do if.", [["c1", "passos 0 a 5"]]],
+  ["condicional mista", "Passado → agora: If I had taken the job, I would live there now. Agora → passado: If I weren't so shy, I would have gone.", [["c1", "passos 0 e 1"]]],
+  ["wish / if only", "I wish I had (agora), I wish I had studied (arrependimento), I wish he would stop (algo que irrita).", [["c1", "passos 0 e 2"]]],
+  ["should have × must have", "Should have = deveria ter (conselho, crítica). Must have = com certeza fez (dedução). Devia ter feito = should have done.", [["c1", "passos 0, 1 e 3"]]],
+  ["might have / can't have", "Might / may / could have = talvez tenha feito. Can't / couldn't have = impossível que tenha feito.", [["c1", "passo 0"]]],
+  ["would've / should've (pronúncia)", "WU-dãv, CHU-dãv. Na escrita, nunca would of / should of.", [["c1", "passos 0 e 4"]]],
+  ["If I were × If I was", "Were é o padrão da escrita e das provas; was é comum na fala. As duas contam nos exercícios.", [["c1", "passo 0"]]],
+  ["circle back / piggyback / loop in", "Expressões de reunião internacional: retomar depois, aproveitar a ideia de alguém, incluir alguém.", [["ts", "Reunião internacional"]]],
+  ["people-first (linguagem)", "program participants em vez de beneficiaries; survivors em vez de victims; people experiencing homelessness.", [["ts", "Linguagem people-first"]]],
+  ["Program Officer", "Analista de portfólio da fundação: lê propostas, acompanha projetos e defende você para o conselho.", [["ts", "Program Officer"]]],
+  ["output × outcome × impact", "Logframe: output = entrega contável; outcome = mudança nas pessoas; impact = mudança de longo prazo.", [["ts", "Grant e logframe"]]],
+  ["cash match × in-kind", "Contrapartida em dinheiro × em bens, serviços, horas ou espaço.", [["ts", "Prestação de contas"]]],
+  ["DISC", "Perfis Dominance, Influence, Steadiness, Conscientiousness: como reconhecer e como falar com cada um.", [["ts", "Perfis e liderança"]]],
+  ["inversão (Never have I…)", "Expressão negativa ou restritiva no começo + auxiliar antes do sujeito: Never have I seen, Rarely do we meet. Registro formal e discurso.", [["c2", "passos 0 a 5"]]],
+  ["not only… but also", "Not only did she lead the project, but she also raised the funds. Inversão só na primeira parte.", [["c2", "passo 0"]]],
+  ["only when / only after", "A inversão vai na oração principal: Only after the test did we understand.", [["c2", "passo 0"]]],
+  ["not until", "Not until 2020 did the city act: só então, e não antes.", [["c2", "passo 0"]]],
+  ["little did I know", "Mal sabia eu que… Did + verbo base (know, não knew).", [["c2", "passos 0 e 4"]]],
+  ["hardly… when / no sooner… than", "Uma coisa logo depois da outra, com past perfect: Hardly had we started when… / No sooner had we started than…", [["c2", "passo 0"]]],
+  ["under no circumstances / at no time", "De jeito nenhum, em nenhum momento: Under no circumstances should you…", [["c2", "passo 0"]]],
+  ["condicional sem if (Had I known…)", "Had I known = If I had known; Should you need = If you need; Were it not for = If it weren't for.", [["c2", "passo 0"]]],
+  ["should you need / should you have any questions", "Fórmula formal de e-mail e aviso: = If you need / If you have any questions.", [["c2", "passo 0"]]],
+  ["frase clivada (What… is / It was… who)", "Põe o foco numa parte da frase: What we need is time. It was Ana who found it.", [["c2", "passo 0"]]],
+  ["so / such (ênfase)", "So high were the costs that… · Such was the demand that…", [["c2", "passo 0"]]],
+  ["apresentação pessoal", "Se apresentar numa reunião em 6 etapas: quem sou, o que faço, processo, trajetória, perguntas e apresentação final.", [["ap", "etapas 1 a 6"]]],
+  ["a / an", "a antes de som de consoante (a director), an antes de som de vogal (an audiovisual director, an hour).", [["ap", "jogo 3"]]],
+  ["adjetivo antes do substantivo", "Em inglês a característica vem antes: audiovisual director, project manager, private foundation.", [["ap", "jogo 4"]]],
+  ["frases de sobrevivência", "Could you repeat that, please? · What do you mean by…? · Let me think… · How do you say ___ in English?", [["ap", "jogos 19 e 20"]]],
   ["schwa", "O som fraco \"ã\" das sílabas sem força: about, support, community.", [["ls", "dicas"]]],
   ["magic -e", "O -e final faz a vogal dizer o próprio nome: plan × plane, not × note.", [["ls", "dicas e jogo 1"]]],
   ["linking sounds", "Palavras que se encostam na fala: reach out = ri-TCHAUT, a lot of = ã-LÓ-rãv.", [["ls", "dicas e jogo 4"]]],
@@ -265,7 +335,7 @@ const IDX = [
   ["cold email", "Email para quem ainda não conhece você: 7 blocos, até 150 palavras, um pedido pequeno.", [["wr", "jogos 1 a 8"]]],
   ["follow-up", "Retomar o contato 5 a 7 dias depois, no mesmo thread: Just following up on my note below.", [["wr", "jogo 7"]]],
   ["verbos irregulares (lista)", "Base, passado e particípio, com tradução. Lista geral e uma lista por setor, com modo treino.", [["verbos", "aba Irregulares"], ["u4", "passo 0"]]],
-  ["variações (Reino Unido × EUA)", "Cada unidade tem um quadro Variações. Nos exercícios, as duas formas contam como certas.", [["u1", "passo 0"], ["u3", "passo 0"], ["u4", "passo 0"], ["u5", "passo 0"], ["u6", "passo 0"]]],
+  ["variações (Reino Unido × EUA)", "Cada unidade tem um quadro Variações. Nos exercícios, as duas formas contam como certas.", [["u1", "passo 0"], ["u3", "passo 0"], ["u4", "passo 0"], ["u5", "passo 0"], ["u6", "passo 0"], ["c1", "passo 0"]]],
   ["at / on the weekend", "At the weekend no Reino Unido, on the weekend nos EUA. As duas estão certas.", [["u1", "passo 0"]]],
   ["have got × have", "Have you got…? (Reino Unido, informal) e Do you have…? (EUA e geral).", [["u1", "passo 0"]]],
   ["shall", "Shall I…? para oferecer ajuda: mais britânico e formal. Nos EUA, Should I…? ou Do you want me to…?", [["u3", "passo 0"]]],
@@ -305,7 +375,7 @@ const IDX = [
   ["just", "Acabou de. Também com past perfect (she'd just moved).", [["u6", "passo 0"]]],
   ["last (week, year…)", "Tempo terminado: passado simples.", [["u4", "passo 0"], ["u5", "passo 0"]]],
   ["never", "Nunca. I've never… / I'd never… before.", [["u5", "passo 0"], ["u6", "passo 0"]]],
-  ["particípios", "A 3ª coluna. 40 verbos nas unidades 5 e 6.", [["u5", "passo 3"], ["u6", "passo 3"]]],
+  ["particípios", "A 3ª coluna. 40 verbos nas unidades 5 e 6.", [["u5", "passo 3"], ["u6", "passo 3"], ["c1", "passo 6"]]],
   ["passado simples", "Ação terminada, com momento definido.", [["u4", "passo 0"], ["u5", "passo 0"]]],
   ["past perfect", "O passado antes de outro passado.", [["u6", "passo 0"]]],
   ["perguntas (montar)", "Ordem da pergunta: palavra de pergunta + auxiliar + pessoa + verbo.", [["u4", "passo 6"], ["u5", "passo 6"], ["u6", "passo 6"]]],
@@ -333,7 +403,7 @@ function renderIdx() {
   $("letters").innerHTML = Object.keys(groups).map(L => `<a href="#indice" data-l="${L}">${L}</a>`).join("");
   $("letters").querySelectorAll("a").forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById("L-" + a.dataset.l)?.scrollIntoView({ behavior: "smooth" }); });
   $("idx").innerHTML = Object.entries(groups).map(([L, list]) => `<section><h3 id="L-${L}">${L}</h3><dl>${list.map(([t, d, refs]) =>
-    `<div><dt>${esc(t)}</dt><dd><span>${esc(d)}</span><span class="refs">${refs.map(([u, where]) => `<a href="${u === "verbos" ? "#verbos" : U[u][0] + "#" + (u === "mes" ? "ri" : fav)}"><b>${esc(U[u][1])}</b> · ${esc(where)}</a>`).join("")}</span></dd></div>`).join("")}</dl></section>`).join("") || `<p class="muted">Nada encontrado. Tente outra palavra.</p>`;
+    `<div><dt>${esc(t)}</dt><dd><span>${esc(d)}</span><span class="refs">${refs.map(([u, where]) => `<a href="${u === "verbos" ? "#verbos" : U[u][0] + "#" + (u === "mes" ? "ri" : u === "ts" ? (Object.entries(UNITS.find(x => x.id === "ts").themes).find(([, n]) => n === where) || [""])[0] : fav)}"><b>${esc(U[u][1])}</b> · ${esc(where)}</a>`).join("")}</span></dd></div>`).join("")}</dl></section>`).join("") || `<p class="muted">Nada encontrado. Tente outra palavra.</p>`;
 }
 $("q").addEventListener("input", renderIdx);
 
@@ -467,7 +537,8 @@ comex: [["buy","The company *bought* raw materials from China."],["sell","We *so
 atendimento: [["tell","I *told* the customer about the delay."],["say","She *said* she was unhappy with the service."],["give","We *gave* him a refund."],["forget","I *forgot* to call him back."],["understand","I *understood* the problem right away."],["speak","I *spoke* to the manager."],["take","The waiter *took* our order."],["bring","He *brought* the wrong dish."],["hear","I *heard* the complaint calmly."],["keep","Sorry we *kept* you waiting."],["deal","I *dealt* with a difficult complaint."],["make","We *made* a mistake with your booking."]],
 clima: [["rise","The river *rose* two meters overnight."],["fall","Heavy rain *fell* all week."],["blow","A strong wind *blew* the roofs off."],["freeze","The lake *froze* in July."],["grow","The city *grew* without planning."],["burn","The fire *burned* for three days."],["spread","The flames *spread* across the forest."],["strike","Lightning *struck* a tree in the park."],["build","They *built* houses on the riverbank."],["lose","Many families *lost* their homes."],["bring","The storm *brought* floods to the south."]],
 cultura: [["sing","She *sang* the national anthem."],["see","I *saw* the whole series in one weekend."],["become","That video *became* a meme overnight."],["win","The film *won* an Oscar."],["shoot","They *shot* the film in Bahia."],["break","The song *broke* a streaming record."],["wear","She *wore* a vintage dress on stage."],["hear","I *heard* the new album yesterday."],["draw","A fan *drew* amazing fan art."],["fall","The two characters *fell* in love."],["forget","The singer *forgot* the lyrics."],["read","I *read* the book before the series."]],
-politicas: [["lead","The secretary *led* the health reform."],["make","The council *made* a difficult decision."],["spend","The city *spent* 30% of its budget on education."],["cut","The government *cut* taxes on food."],["set","The ministry *set* new targets for vaccination."],["hold","The country *held* elections in October."],["win","She *won* the election with 52% of the votes."],["lose","The mayor *lost* support after the scandal."],["rise","Unemployment *rose* in the first quarter."],["fall","Inflation *fell* to 4% last year."],["withdraw","The president *withdrew* the bill."],["meet","The program *met* its targets in 2024."]]
+politicas: [["lead","The secretary *led* the health reform."],["make","The council *made* a difficult decision."],["spend","The city *spent* 30% of its budget on education."],["cut","The government *cut* taxes on food."],["set","The ministry *set* new targets for vaccination."],["hold","The country *held* elections in October."],["win","She *won* the election with 52% of the votes."],["lose","The mayor *lost* support after the scandal."],["rise","Unemployment *rose* in the first quarter."],["fall","Inflation *fell* to 4% last year."],["withdraw","The president *withdrew* the bill."],["meet","The program *met* its targets in 2024."]],
+pilates: [["feel","The client *felt* much better after the session."],["hurt","He *hurt* his lower back at the gym."],["fall","She *fell* in the shower last week."],["sleep","I *slept* badly, so my neck was stiff."],["lie","The client *lay* on the table and relaxed."],["teach","I *taught* three Pilates classes on Monday."],["bring","I *brought* my massage table to his house."],["give","I *gave* him a deep tissue massage."],["pay","He *paid* for a package of ten sessions."],["take","She *took* a painkiller before the class."],["stand","He *stood* all day at work."],["build","We *built* a routine of strength training."]],
 };
 const VMAP = Object.fromEntries(VERBS.map(v => [v[0], v]));
 function renderVerbs() {
@@ -498,3 +569,5 @@ window.addEventListener("focus", () => { if (!$("view-trilha").hidden) render();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("view-trilha").hidden) render(); });
 route();
 </script>
+
+</body></html>

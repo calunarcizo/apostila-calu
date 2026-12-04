@@ -99,6 +99,12 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 .fb.ok { color: var(--good); }
 .sayit { font: inherit; font-size: .85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; justify-self: start; border: 1px solid var(--good); background: var(--good-bg); color: var(--good); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 .sayit .t { font-weight: 400; color: var(--ink); }
+details.tr { font-size: .85rem; color: var(--muted); }
+details.tr summary { cursor: pointer; display: inline-block; font-weight: 600; color: var(--muted); list-style: none; padding: 2px 0; }
+details.tr summary::-webkit-details-marker { display: none; }
+details.tr summary::before { content: "🇧🇷 Ver tradução"; }
+details.tr[open] summary::before { content: "🇧🇷 Esconder tradução"; }
+details.tr .t { display: block; color: var(--ink); font-style: italic; margin-top: 2px; }
 .fb.no { color: var(--bad); }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
 /* word order */
@@ -123,6 +129,31 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .scorebar .fill { transition: none; } }
 @media (max-width: 420px) { .pron { grid-template-columns: 1fr; } }
+.ref { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 6px 0 4px; }
+.ref th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.ref td { padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ref td:first-child { font-weight: 600; color: var(--accent); white-space: nowrap; width: 1%; }
+.ref td:last-child { white-space: nowrap; }
+.ref small { display: block; color: var(--muted); font-size: .8rem; }
+.ref .muted { font-size: .82rem; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 18px; }
+.vmatch { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 6px 0 10px; }
+.vm-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
+.vm-bar { flex: 1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.vm-bar i { display: block; height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.vm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vm-col { display: grid; gap: 8px; align-content: start; }
+.vm-card { font: inherit; font-size: .92rem; text-align: left; border: 1px solid var(--line); background: var(--paper, #fff); color: var(--ink); border-radius: 10px; padding: 9px 10px; cursor: pointer; min-height: 44px; }
+.vm-card.en { font-weight: 600; color: var(--accent); }
+.vm-card.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.vm-card.ok { border-color: var(--good); background: var(--good-bg); color: var(--good); cursor: default; }
+.vm-card.ok small { display: block; font-weight: 400; color: var(--ink); font-size: .78rem; }
+.vm-card.no { border-color: var(--bad); animation: vmshake .3s; }
+@keyframes vmshake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .vm-card.no { animation: none; } }
+.vm-msg { min-height: 1.4em; font-size: .88rem; margin-top: 10px; }
+.vm-msg.no { color: var(--bad); } .vm-msg.ok { color: var(--good); }
+.vm-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .vars { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .vars li { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: .92rem; }
 .vtag { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
@@ -133,7 +164,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 <div class="wrap">
   <a class="backlink" href="index.html">← Voltar à trilha</a>
   <header style="display:grid;gap:8px">
-    <span class="eyebrow">Inglês com Calú · Nível 2 (A2) · Unidade 3</span>
+    <span class="eyebrow">Teacher Calú Narcizo · Nível 2 (A2) · Unidade 3</span>
     <h1>Futuro: will ou going to?</h1>
     <p class="muted">Falar dos seus planos e das decisões que você toma na hora. Uns 20 minutos. Cada exercício corrige na hora.</p>
   </header>
@@ -268,6 +299,7 @@ const THEMES = {
   clima: {"label": "Clima e território", "A": [["The project is approved: we ___ plant 500 trees in May.", ["plant to", "are going to", "will to"], 1], ["The street is flooding! I ___ call the civil defense.", ["am going to", "call", "will"], 2], ["___ you join the cleanup, please?", ["Do", "Are", "Will"], 2], ["I think temperatures ___ keep rising.", ["will", "keep", "are going"], 0], ["The city ___ build a new drainage system. It's in the budget.", ["will to", "going to", "is going to"], 2], ["We promise we ___ stop fighting for the river.", ["aren't", "won't", "don't"], 1], ["When ___ the city going to clean the drains?", ["will", "does", "is"], 2], ["Look at the dark sky! There ___ be a storm.", ["is going to", "going", "will to"], 0]], "B": [["It's planned: we ___ (clean) the mangrove on Saturday.", ["are going to clean", "are gonna clean"]], ["The bin is full. I ___ (take) it out.", ["will take"]], ["The government has a plan: it ___ (protect) the forest.", ["is going to protect", "is gonna protect"]], ["I promise I ___ (not / use) plastic bags.", ["won't use", "will not use"]], ["The city ___ (not / build) the wall. It decided to wait.", ["isn't going to build", "is not going to build", "is not gonna build", "isn't gonna build"]], ["Maybe it ___ (rain) tonight.", ["will rain"]], ["___ you ___ (go) to COP?", ["are going to go", "are gonna go", "will go"]], ["I think the river ___ (flood) again.", ["will flood"]]], "C": [["The river will flood the houses.", "negativa", ["the river won't flood the houses", "the river will not flood the houses"]], ["We are going to plant native trees.", "negativa", ["we aren't going to plant native trees", "we are not going to plant native trees", "we are not gonna plant native trees", "we aren't gonna plant native trees"]], ["The city is going to clean the drains.", "negativa", ["the city isn't going to clean the drains", "the city is not going to clean the drains", "the city is not gonna clean the drains", "the city isn't gonna clean the drains"]], ["The storm will hit the coast.", "pergunta", ["will the storm hit the coast"]], ["You are going to join the collective.", "pergunta", ["are you going to join the collective", "are you gonna join the collective"]], ["The mayor is going to visit the area.", "pergunta", ["is the mayor going to visit the area", "is the mayor gonna visit the area"]]], "D": [["We will to plant trees tomorrow.", 2, "to → (tire o to: will + verbo)"], ["The mayor going to visit the area.", 2, "going → is going (falta o to be: the mayor is going to)"], ["We are going clean the river.", 3, "clean → to clean (going to + verbo)"], ["The river wills flood again.", 2, "wills → will (will não muda com he/she/it)"], ["Is the city go to build walls?", 3, "go → going (Is the city going to…?)"], ["The government don't will act.", 2, "don't → won't (a negativa de will é won't)"]], "E": [["when", "is", "the", "city", "going", "to", "act"], ["will", "you", "join", "the", "cleanup"], ["are", "you", "going", "to", "plant", "trees"], ["what", "is", "the", "collective", "going", "to", "do"]], "Eans": ["when is the city going to act", "will you join the cleanup", "are you going to plant trees", "what is the collective going to do"], "R": [["The river ___ (flood) every summer.", ["floods"], "presente simples"], ["We ___ (not / use) plastic bags.", ["don't use", "do not use"], "presente negativa"], ["The river ___ (rise) two meters last night.", ["rose"], "passado simples"], ["The city ___ (not / clean) the drains last year.", ["didn't clean", "did not clean"], "passado negativa"], ["___ the city ___ (collect) recycling here?", ["does collect"], "presente pergunta"], ["The residents ___ (plant) 300 trees last month.", ["planted"], "passado simples"]], "story": "Escreva, em 5 a 8 frases, <strong>os planos do seu coletivo ou bairro para o clima</strong> (going to) e as previsões que você faz (I think it will…).", "ph": "This year our collective is going to... I think the summer will..."},
   cultura: {"label": "Séries, música e memes", "A": [["I've bought the tickets: we ___ see the show on Friday.", ["will to", "see to", "are going to"], 2], ["You don't know this song? I ___ send you the link.", ["send", "am going to", "will"], 2], ["___ you be my plus one at the concert?", ["Do", "Will", "Are"], 1], ["I think this series ___ win an award.", ["wins", "is going", "will"], 2], ["The band ___ release a new album in March. It's announced.", ["will to", "going to", "is going to"], 2], ["I promise I ___ spoil the ending.", ["won't", "am not", "don't"], 0], ["What ___ you going to watch tonight?", ["will", "do", "are"], 2], ["Look at the views! This video ___ go viral.", ["is going to", "going", "will to"], 0]], "B": [["It's on my list: I ___ (watch) the new season this weekend.", ["am going to watch", "am gonna watch"]], ["You're bored? I ___ (show) you a funny meme.", ["will show"]], ["The singer has a plan: she ___ (tour) Brazil.", ["is going to tour", "is gonna tour"]], ["I promise I ___ (not / tell) you the ending.", ["won't tell", "will not tell"]], ["We ___ (not / go) to the festival. We decided to save money.", ["aren't going to go", "are not going to go", "are not gonna go", "aren't gonna go"]], ["Maybe the series ___ (have) a third season.", ["will have"]], ["___ you ___ (watch) the final tonight?", ["are going to watch", "are gonna watch", "will watch"]], ["I think you ___ (love) this movie.", ["will love"]]], "C": [["The band will play our song.", "negativa", ["the band won't play our song", "the band will not play our song"]], ["I am going to watch the finale.", "negativa", ["i am not going to watch the finale", "i 'm not going to watch the finale", "i 'm not gonna watch the finale", "i am not gonna watch the finale"]], ["They are going to release a new album.", "negativa", ["they aren't going to release a new album", "they are not going to release a new album", "they are not gonna release a new album", "they aren't gonna release a new album"]], ["The movie will win the Oscar.", "pergunta", ["will the movie win the oscar"]], ["You are going to go to the concert.", "pergunta", ["are you going to go to the concert", "are you gonna go to the concert"]], ["She is going to start a podcast.", "pergunta", ["is she going to start a podcast", "is she gonna start a podcast"]]], "D": [["I will to watch the movie tonight.", 2, "to → (tire o to: will + verbo)"], ["The singer going to tour Brazil.", 2, "going → is going (falta o to be: the singer is going to)"], ["We are going watch the finale.", 3, "watch → to watch (going to + verbo)"], ["The band wills play tonight.", 2, "wills → will (will não muda com he/she/it)"], ["Are you go to see the show?", 2, "go → going (Are you going to…?)"], ["I don't will forget this concert.", 1, "don't → won't (a negativa de will é won't)"]], "E": [["what", "are", "you", "going", "to", "watch", "tonight"], ["will", "you", "come", "to", "the", "concert"], ["is", "the", "band", "going", "to", "tour"], ["when", "is", "the", "new", "season", "going", "to", "come", "out"]], "Eans": ["what are you going to watch tonight", "will you come to the concert", "is the band going to tour", "when is the new season going to come out"], "R": [["My brother ___ (watch) anime every night.", ["watches"], "presente simples"], ["He ___ (not / like) horror movies.", ["doesn't like", "does not like"], "presente negativa"], ["We ___ (see) the new movie last night.", ["saw"], "passado simples"], ["I ___ (not / listen) to music yesterday.", ["didn't listen", "did not listen"], "passado negativa"], ["___ the series ___ (have) subtitles?", ["does have"], "presente pergunta"], ["The video ___ (go) viral last week.", ["went"], "passado simples"]], "story": "Escreva, em 5 a 8 frases, <strong>o que você vai assistir, ouvir ou ir ver nos próximos meses</strong> (going to) e suas previsões e promessas (I think this album will…, I won't spoil…).", "ph": "This month I'm going to watch... I think the new season will..."},
   politicas: {"label": "Políticas públicas", "A": [["The bill is approved: the city ___ build a new hospital.", ["is going to", "will to", "build to"], 0], ["You need the data? I ___ send it to you now.", ["am going to", "send", "will"], 2], ["___ you help me with the survey, please?", ["Do", "Are", "Will"], 2], ["I think the new law ___ reduce traffic deaths.", ["will", "is going", "reduces"], 0], ["The state ___ hire 500 teachers next year. It's in the budget.", ["will to", "going to", "is going to"], 2], ["We promise we ___ cut the health budget.", ["aren't", "won't", "don't"], 1], ["Who ___ going to present the policy brief?", ["does", "will", "is"], 2], ["Look at the polls! The mayor ___ lose the election.", ["going", "is going to", "will to"], 1]], "B": [["It's decided: the councilors ___ (vote) on Thursday.", ["are going to vote", "are gonna vote"]], ["The projector broke. I ___ (show) the data on my laptop.", ["will show"]], ["The ministry has a plan: it ___ (open) 100 new clinics.", ["is going to open", "is gonna open"]], ["I promise the report ___ (not / be) late.", ["won't be", "will not be"]], ["We ___ (not / run) the survey this year. We decided to wait.", ["aren't going to run", "are not going to run", "are not gonna run", "aren't gonna run"]], ["Maybe the governor ___ (visit) the school.", ["will visit"]], ["___ you ___ (take) the civil service exam?", ["are going to take", "are gonna take", "will take"]], ["I think the policy ___ (help) many families.", ["will help"]]], "C": [["The mayor will sign the bill.", "negativa", ["the mayor won't sign the bill", "the mayor will not sign the bill"]], ["We are going to publish the data.", "negativa", ["we aren't going to publish the data", "we are not going to publish the data", "we are not gonna publish the data", "we aren't gonna publish the data"]], ["She is going to lead the evaluation.", "negativa", ["she isn't going to lead the evaluation", "she is not going to lead the evaluation", "she is not gonna lead the evaluation", "she isn't gonna lead the evaluation"]], ["The citizens will join the hearing.", "pergunta", ["will the citizens join the hearing"]], ["You are going to present the report.", "pergunta", ["are you going to present the report", "are you gonna present the report"]], ["The city is going to expand the program.", "pergunta", ["is the city going to expand the program", "is the city gonna expand the program"]]], "D": [["The city will to build more bike lanes.", 3, "to → (tire o to: will + verbo)"], ["The secretary going to announce the plan.", 2, "going → is going (falta o to be: the secretary is going to)"], ["We are going publish the results.", 3, "publish → to publish (going to + verbo)"], ["The minister wills sign the decree.", 2, "wills → will (will não muda com he/she/it)"], ["Is she go to run for mayor?", 2, "go → going (Is she going to…?)"], ["They don't will raise taxes.", 1, "don't → won't (a negativa de will é won't)"]], "E": [["when", "are", "you", "going", "to", "publish", "the", "report"], ["will", "you", "help", "us"], ["who", "is", "going", "to", "lead", "the", "evaluation"], ["is", "the", "governor", "going", "to", "come"]], "Eans": ["when are you going to publish the report", "will you help us", "who is going to lead the evaluation", "is the governor going to come"], "R": [["The program ___ (help) three million families.", ["helps"], "presente simples"], ["Many towns ___ (not / have) a hospital.", ["don't have", "do not have"], "presente negativa"], ["The city ___ (approve) the plan last year.", ["approved"], "passado simples"], ["The mayor ___ (not / sign) the bill yesterday.", ["didn't sign", "did not sign"], "passado negativa"], ["___ the policy ___ (need) more money?", ["does need"], "presente pergunta"], ["The governor ___ (visit) the school last month.", ["visited"], "passado simples"]], "story": "Escreva, em 5 a 8 frases, <strong>os planos de uma política pública ou do seu órgão para o próximo ano</strong> (going to) e as promessas para a população (will).", "ph": "Next year the city is going to... We will always..."},
+  pilates: {"label": "Pilates e massagem", "A": [["The client booked the package: he ___ come twice a week.", ["will to", "come to", "is going to"], 2], ["You're cold? I ___ get you a blanket.", ["will", "am going to", "get"], 0], ["___ you lie on your back, please?", ["Do", "Will", "Are"], 1], ["I think the pain ___ get better in a few sessions.", ["is going", "will", "gets"], 1], ["I ___ travel to London in July. I have the ticket.", ["going to", "will to", "am going to"], 2], ["Don't worry, it ___ hurt.", ["doesn't will", "isn't", "won't"], 2], ["What ___ you going to work on today?", ["do", "are", "will"], 1], ["Look at his posture! He ___ have back pain.", ["is going to", "will to", "going"], 0]], "B": [["It's decided: I ___ (open) a studio next year.", ["am going to open", "am gonna open"]], ["Your neck is tight. I ___ (start) with the shoulders.", ["will start"]], ["She has a plan: she ___ (do) Pilates three times a week.", ["is going to do", "is gonna do"]], ["I promise the massage ___ (not / be) too strong.", ["won't be", "will not be"]], ["We ___ (not / train) today. You need to rest.", ["aren't going to train", "are not going to train", "are not gonna train", "aren't gonna train"]], ["Maybe your friend ___ (like) the massage too.", ["will like"]], ["___ you ___ (book) another package?", ["are going to book", "are gonna book", "will book"]], ["I think this exercise ___ (help) your posture.", ["will help"]]], "C": [["I will use more pressure.", "negativa", ["i won't use more pressure", "i will not use more pressure"]], ["We are going to work on your lower back.", "negativa", ["we aren't going to work on your lower back", "we are not going to work on your lower back", "we are not gonna work on your lower back", "we aren't gonna work on your lower back"]], ["She is going to book ten sessions.", "negativa", ["she isn't going to book ten sessions", "she is not going to book ten sessions", "she is not gonna book ten sessions", "she isn't gonna book ten sessions"]], ["The client will recommend my work.", "pergunta", ["will the client recommend my work"]], ["You are going to travel with your table.", "pergunta", ["are you going to travel with your table", "are you gonna travel with your table"]], ["He is going to start Pilates.", "pergunta", ["is he going to start pilates", "is he gonna start pilates"]]], "D": [["I will to press here now.", 2, "to → (tire o to: will + verbo)"], ["The client going to come on Friday.", 2, "going → is going (falta o to be: the client is going to)"], ["We are going stretch your back.", 3, "stretch → to stretch (going to + verbo)"], ["The session wills start at 10.", 2, "wills → will (will não muda com he/she/it)"], ["Is she go to book the package?", 2, "go → going (Is she going to…?)"], ["Don't worry, I don't will press too hard.", 3, "don't → won't (a negativa de will é won't)"]], "E": [["when", "are", "you", "going", "to", "come", "back"], ["will", "you", "turn", "over", "please"], ["how", "many", "sessions", "are", "you", "going", "to", "book"], ["is", "it", "going", "to", "hurt"]], "Eans": ["when are you going to come back", "will you turn over please", "how many sessions are you going to book", "is it going to hurt"], "R": [["I ___ (work) with Pilates and massage.", ["work"], "presente simples"], ["My client ___ (not / play) any sports.", ["doesn't play", "does not play"], "presente negativa"], ["He ___ (hurt) his back last year.", ["hurt"], "passado simples"], ["I ___ (not / sleep) well last night.", ["didn't sleep", "did not sleep"], "passado negativa"], ["___ it ___ (hurt) when you sit?", ["does hurt"], "presente pergunta"], ["She ___ (book) ten sessions last month.", ["booked"], "passado simples"]], "story": "Escreva, em 5 a 8 frases, <strong>o plano de tratamento de um cliente</strong> (going to) e as promessas que você faz para ele (will). Ex.: o que vocês vão trabalhar nas próximas 10 sessões.", "ph": "In the next ten sessions we are going to... I will always..."},
 };
 let A, B, C, D, E, Eans, R, theme, KEY, results = {}, TOTAL = 0;
 function themeKey() { return "calu-fu-u3-" + theme; }
@@ -509,6 +541,13 @@ function addSay(item, text) {
   b.append(document.createTextNode("▶ Ouvir"), el("span", "t", text)); b.onclick = () => speak(text);
   item.appendChild(b);
 }
+function addTr(container, sec) {
+  const tr = THEMES[theme].TR && THEMES[theme].TR[sec]; if (!tr) return;
+  [...container.children].filter(x => x.classList.contains("item")).forEach((item, i) => {
+    if (!tr[i]) return; const d = el("details", "tr"); d.appendChild(el("summary")); d.appendChild(el("span", "t", tr[i]));
+    item.insertBefore(d, item.children[1] || null);
+  });
+}
 // ---------- builders
 function buildChoice(container, list, prefix) {
   list.forEach(([q, opts, ans, ctx], i) => {
@@ -699,6 +738,7 @@ function applyTheme(name) {
   buildFind(document.getElementById("exD"));
   buildOrder(document.getElementById("exE"));
   buildTyped(document.getElementById("exR"), R, "R");
+  [["exA","A"],["exB","B"],["exC","C"],["exD","D"],["exE","E"],["exR","R"]].forEach(([c, k]) => addTr(document.getElementById(c), k));
   document.getElementById("storyPrompt").innerHTML = T.story;
   const st = document.getElementById("story"); st.value = saved.story || ""; st.placeholder = T.ph;
   document.getElementById("aiOut").hidden = true;
@@ -748,6 +788,149 @@ Texto do aluno:
       out.textContent = e && e.code === "rate_limited" ? "Muitos pedidos agora. Tente de novo em alguns minutos." : "Não deu para corrigir agora. Mande o texto para Calú.";
     } finally { btn.disabled = false; }
   });
+})();
+
+// ---------- verb match (unit 1 explanation)
+(function () {
+  const box = document.getElementById("vmatch"); if (!box) return;
+  let V; try { V = JSON.parse(box.dataset.verbs); } catch { return; }
+  const ROUND = 6, rounds = Math.ceil(V.length / ROUND);
+  let order = shuffle(V.map((_, i) => i)), r = 0, done = 0, misses = 0, firstTry = 0, pick = { en: null, pt: null };
+  const head = el("div", "vm-head"), lab = el("span"), bar = el("div", "vm-bar"), fill = el("i"); bar.appendChild(fill); head.append(lab, bar);
+  const cols = el("div", "vm-cols"), cEn = el("div", "vm-col"), cPt = el("div", "vm-col"); cols.append(cEn, cPt);
+  const msg = el("p", "vm-msg"), act = el("div", "vm-actions");
+  box.append(head, cols, msg, act);
+  const total = () => { fill.style.width = (100 * done / V.length) + "%"; lab.textContent = `Rodada ${Math.min(r + 1, rounds)} de ${rounds} · ${done} de ${V.length}`; };
+  function round() {
+    cEn.textContent = ""; cPt.textContent = ""; act.textContent = ""; msg.textContent = ""; msg.className = "vm-msg"; pick = { en: null, pt: null };
+    const ids = order.slice(r * ROUND, r * ROUND + ROUND); let left = ids.length; const missed = new Set();
+    const tryPair = () => {
+      if (!pick.en || !pick.pt) return;
+      const a = pick.en, b = pick.pt; pick = { en: null, pt: null };
+      if (a.dataset.i === b.dataset.i) {
+        const v = V[+a.dataset.i]; [a, b].forEach(x => { x.classList.remove("sel"); x.classList.add("ok"); x.disabled = true; });
+        a.textContent = v[0]; a.appendChild(el("small", null, "she " + v[2])); b.textContent = v[1];
+        const m = ids.length - left; cEn.insertBefore(a, cEn.children[m] || null); cPt.insertBefore(b, cPt.children[m] || null);
+        const h = Math.max(a.offsetHeight, b.offsetHeight); a.style.minHeight = b.style.minHeight = h + "px";
+        if (!missed.has(a.dataset.i)) firstTry++; done++; left--; total();
+        msg.className = "vm-msg ok"; msg.textContent = `Isso: ${v[0]} = ${v[1]}. Com he, she, it: ${v[2]}.`;
+        if (typeof speakUS === "function") speakUS(v[0], 0.9, () => {});
+        if (!left) next();
+      } else {
+        const va = V[+a.dataset.i], vb = V[+b.dataset.i]; missed.add(a.dataset.i); misses++;
+        [a, b].forEach(x => { x.classList.remove("sel"); x.classList.add("no"); setTimeout(() => x.classList.remove("no"), 400); });
+        msg.className = "vm-msg no"; msg.textContent = `Ainda não. ${va[0]} quer dizer outra coisa; “${vb[1]}” é ${vb[0]}. Tente outro par.`;
+      }
+    };
+    const mk = (side, i, text) => { const b = el("button", "vm-card " + side, text); b.type = "button"; b.dataset.i = i;
+      b.onclick = () => { if (b.disabled) return; const prev = pick[side]; if (prev) prev.classList.remove("sel"); if (prev === b) { pick[side] = null; return; } pick[side] = b; b.classList.add("sel"); tryPair(); }; return b; };
+    ids.forEach(i => cEn.appendChild(mk("en", i, V[i][0])));
+    shuffle(ids).forEach(i => cPt.appendChild(mk("pt", i, V[i][1])));
+    total();
+  }
+  function next() {
+    r++;
+    if (r < rounds) { const b = el("button", "btn small", "Próxima rodada →"); b.type = "button"; b.onclick = round; act.appendChild(b); return; }
+    total(); msg.className = "vm-msg ok";
+    msg.textContent = `Fechou os ${V.length} verbos! ${firstTry} de primeira${misses ? ", " + misses + (misses === 1 ? " troca" : " trocas") + " no caminho" : ""}.`;
+    const again = el("button", "btn small", "Jogar de novo (nova ordem)"); again.type = "button";
+    again.onclick = () => { order = shuffle(V.map((_, i) => i)); r = 0; done = 0; misses = 0; firstTry = 0; round(); };
+    act.appendChild(again);
+  }
+  round();
+})();
+</script>
+
+<!-- VOZ-CALU v1: velocidade, voz mais natural e pausas entre frases (vale para todos os botões de ouvir) -->
+<style id="voz-calu-css">
+.vz-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 50; font: 600 14px/1 var(--body, system-ui); }
+.vz-fab > button { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); box-shadow: 0 4px 14px rgba(0,0,0,.14); cursor: pointer; font: inherit; }
+.vz-fab > button b { color: var(--accent, #1f5fa8); }
+.vz-panel { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(300px, calc(100vw - 28px)); background: var(--surface, #fff); color: var(--ink, #142233); border: 1px solid var(--line, #d3dbe4); border-radius: 14px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); font-weight: 400; line-height: 1.4; }
+.vz-panel[hidden] { display: none; }
+.vz-panel h4 { margin: 0 0 4px; font: 700 15px/1.2 var(--display, system-ui); }
+.vz-panel p { margin: 0 0 10px; font-size: 13px; color: var(--muted, #586779); }
+.vz-panel label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
+.vz-speeds { display: flex; gap: 6px; }
+.vz-speeds button { flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--soft, #e3ebf5); color: var(--ink, #142233); font: 600 14px/1 var(--body, system-ui); cursor: pointer; }
+.vz-speeds button[aria-pressed="true"] { background: var(--accent, #1f5fa8); border-color: var(--accent, #1f5fa8); color: var(--accent-ink, #fff); }
+.vz-panel select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); font: 14px var(--body, system-ui); }
+.vz-check { display: flex !important; align-items: center; gap: 8px; font-weight: 400 !important; }
+.vz-test { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 0; background: var(--ink, #142233); color: var(--surface, #fff); font: 600 14px var(--body, system-ui); cursor: pointer; }
+@media print { .vz-fab { display: none; } }
+</style>
+<script id="voz-calu-js">
+(() => {
+  if (!("speechSynthesis" in window) || window.__VOZ_CALU) return;
+  window.__VOZ_CALU = true;
+  const SS = window.speechSynthesis, rawSpeak = SS.speak.bind(SS), rawCancel = SS.cancel.bind(SS);
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const cfg = { speed: parseFloat(get("calu-voz-vel", "0.8")) || 0.8, voice: get("calu-voz-nome", ""), pauses: get("calu-voz-pausa", "1") === "1" };
+
+  // só inglês americano; nunca voz em português. Ordem = do mais natural ao mais robótico.
+  const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+  const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Flo|Eddy|Reed|Sandy/i;
+  const RANK = [/(Natural|Neural)/i, /(Premium|Enhanced|Siri)/i, /Google US English/i, /Samantha|Ava|Allison|Susan|Evan|Zoe|Nicky|Tom|Alex/i, /Microsoft (Zira|David|Mark)/i];
+  const score = v => { const i = RANK.findIndex(r => r.test(v.name)); return i < 0 ? RANK.length : i; };
+  const usVoices = () => SS.getVoices().filter(v => isUS(v) && !NOVELTY.test(v.name)).sort((a, b) => score(a) - score(b));
+  const pick = () => { const list = usVoices(); return (cfg.voice && list.find(v => v.name === cfg.voice)) || list[0] || SS.getVoices().find(v => /^en[-_]/i.test(v.lang)) || null; };
+  window.bestVoice = pick; // as páginas passam a usar a mesma escolha
+
+  // fala em pedaços: uma frase por vez, com pausa entre elas
+  let token = 0, timer = null;
+  const chunks = t => { const s = String(t).replace(/\s+/g, " ").trim(); if (!cfg.pauses) return [s]; return s.split(/(?<=[.!?;:])\s+(?=\S)|\s+[—–]\s+/).map(x => x.trim()).filter(Boolean); };
+  SS.cancel = () => { token++; clearTimeout(timer); rawCancel(); };
+  SS.speak = u => {
+    const my = ++token, v = pick();
+    const base = u.rate && u.rate > 0 ? u.rate : 0.95;
+    const rate = Math.max(0.45, Math.min(1.3, base / 0.95 * cfg.speed));
+    const parts = chunks(u.text); if (!parts.length) return;
+    const gap = Math.round(420 / cfg.speed);
+    const next = i => {
+      if (my !== token) return;
+      if (i >= parts.length) { u.onend && u.onend(new Event("end")); return; }
+      const p = new SpeechSynthesisUtterance(parts[i]);
+      if (v) { p.voice = v; p.lang = v.lang; } else p.lang = "en-US";
+      p.rate = rate; p.pitch = u.pitch || 1; p.volume = u.volume ?? 1;
+      if (i === 0 && u.onstart) p.onstart = u.onstart;
+      p.onerror = e => { if (my === token && u.onerror) u.onerror(e); };
+      p.onend = () => { if (my !== token) return; timer = setTimeout(() => next(i + 1), i + 1 < parts.length ? gap : 0); };
+      rawSpeak(p);
+    };
+    next(0);
+  };
+
+  // controle flutuante
+  const fmt = s => String(s).replace(".", ",") + "x";
+  const SPEEDS = [0.6, 0.8, 1];
+  const box = document.createElement("div"); box.className = "vz-fab";
+  box.innerHTML = `<div class="vz-panel" id="vzPanel" hidden role="dialog" aria-label="Ajustes da voz">
+      <h4>Voz do áudio</h4><p>Vale para todos os botões ▶ Ouvir. Fica salvo neste aparelho.</p>
+      <label>Velocidade</label><div class="vz-speeds">${SPEEDS.map(s => `<button type="button" data-vz="${s}">${fmt(s)}</button>`).join("")}</div>
+      <label for="vzVoice">Voz (inglês americano)</label><select id="vzVoice"></select>
+      <label class="vz-check"><input type="checkbox" id="vzPause"> Pausa entre as frases</label>
+      <button type="button" class="vz-test" id="vzTest">▶ Testar a voz</button>
+    </div><button type="button" id="vzBtn" aria-expanded="false" aria-controls="vzPanel">🔊 Voz <b id="vzSpd"></b></button>`;
+  const mount = () => {
+    document.body.appendChild(box);
+    const $ = id => box.querySelector("#" + id), panel = $("vzPanel"), btn = $("vzBtn");
+    const paint = () => { $("vzSpd").textContent = fmt(cfg.speed); box.querySelectorAll("[data-vz]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.vz === cfg.speed)); $("vzPause").checked = cfg.pauses; };
+    const fill = () => { const list = usVoices(), sel = $("vzVoice"), cur = pick();
+      sel.innerHTML = `<option value="">Automática (a mais natural deste aparelho)</option>` + list.map(v => `<option value="${v.name.replace(/"/g, "&quot;")}">${v.name.replace(/\s*\(.*?\)\s*/g, " ").trim()}${RANK[0].test(v.name) || RANK[1].test(v.name) ? " ★" : ""}</option>`).join("");
+      sel.value = cfg.voice && list.some(v => v.name === cfg.voice) ? cfg.voice : "";
+      if (!list.length) sel.innerHTML = `<option value="">Nenhuma voz americana neste aparelho</option>`;
+      if (typeof window.voiceInfo === "function") try { window.voiceInfo(); } catch {} };
+    btn.onclick = () => { panel.hidden = !panel.hidden; btn.setAttribute("aria-expanded", !panel.hidden); if (!panel.hidden) fill(); };
+    document.addEventListener("click", e => { if (!box.contains(e.target)) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    box.querySelectorAll("[data-vz]").forEach(b => b.onclick = () => { cfg.speed = +b.dataset.vz; put("calu-voz-vel", cfg.speed); paint(); });
+    $("vzVoice").onchange = e => { cfg.voice = e.target.value; put("calu-voz-nome", cfg.voice); fill(); };
+    $("vzPause").onchange = e => { cfg.pauses = e.target.checked; put("calu-voz-pausa", cfg.pauses ? "1" : "0"); };
+    $("vzTest").onclick = () => { SS.cancel(); const t = new SpeechSynthesisUtterance("Hi! I worked at the port last year. Now I want to learn more."); t.rate = 0.95; SS.speak(t); };
+    SS.addEventListener && SS.addEventListener("voiceschanged", fill);
+    paint(); fill();
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();
 })();
 </script>
 

@@ -22,6 +22,11 @@ const checks = [
   ["/writing.html", "button, textarea", 3],
   ["/listening.html", "button", 3],
   ["/u4.html#politicas", "input, button", 20],
+  ["/c1.html#geral", "input, button", 20],
+  ["/c2.html#geral", "input, button", 20],
+  ["/terceiro.html", "button", 5],
+  ["/apresentacao.html", "button, textarea, input", 3],
+  ["/nivelamento.html", "button", 5],
 ];
 
 let failed = 0;
