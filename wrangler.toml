@@ -1,0 +1,11 @@
+# Configuração do site no Cloudflare Pages (com login).
+# As duas chaves secretas NÃO ficam aqui: SUPABASE_SECRET_KEY e DOCENTE_EMAIL são cadastradas
+# no painel do Cloudflare (Settings > Variables and Secrets), como "Secret".
+name = "apostila-calu"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[vars]
+SUPABASE_URL = "https://svtustblqazammfpbgdw.supabase.co"
+# Chave pública (publishable): pode ficar no código, ela não dá poder de administração.
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_VndBwKWZP0NS4SsP7qWNSw_Vas2Zdv9"

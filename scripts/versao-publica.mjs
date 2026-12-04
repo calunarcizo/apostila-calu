@@ -1,6 +1,6 @@
-// Roda depois do `vite build`: prepara o dist/ para o site público das alunas e alunos.
+// Roda depois do `vite build`: prepara o dist/ para o site das e dos estudantes.
 // Troca nomes reais de clientes que aparecem como exemplo no módulo de writing por nomes fictícios,
-// para que o link aberto não exponha ninguém. Os arquivos-fonte continuam iguais.
+// para que o site não exponha ninguém. Os arquivos-fonte continuam iguais.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const TROCAS = [

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entrar · Apostila Calú</title>
+<link rel="stylesheet" href="/estilo-acesso.css">
+</head>
+<body>
+<main>
+  <h1>Apostila Calú</h1>
+  <p class="sub">Entre com o login e a senha que Calú te passou.</p>
+  <div id="msg"></div>
+  <form class="cartao" method="post" action="/api/entrar">
+    <label for="login">Login</label>
+    <input id="login" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="senha">Senha</label>
+    <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+    <input type="hidden" name="volta" id="volta">
+    <button class="cheio" type="submit">Entrar</button>
+  </form>
+  <p class="pequeno">Esqueceu a senha? Fale com Calú, que cria uma nova para você.</p>
+  <p class="pequeno">Ainda não estuda com Calú? <a href="/nivelamento">Faça o teste de nivelamento</a>.</p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById("volta").value = q.get("volta") || "/";
+  const textos = {
+    senha: "Login ou senha não conferem. Confira e tente de novo.",
+    vazio: "Preencha login e senha.",
+    muitas: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.",
+    "sem-acesso": "Essa conta não tem acesso à apostila. Fale com Calú.",
+  };
+  const msg = document.getElementById("msg");
+  const erro = q.get("erro");
+  if (erro) msg.innerHTML = `<div class="aviso erro">${textos[erro] || textos.senha}</div>`;
+  else if (q.has("saiu")) msg.innerHTML = `<div class="aviso ok">Você saiu da sua conta.</div>`;
+</script>
+</body>
+</html>
