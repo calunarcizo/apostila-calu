@@ -2,9 +2,15 @@ import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
 // Cada página do app é uma entrada própria (multi-page).
-const pages = ["index", "u1", "u3", "u4", "u5", "u6", "mestrado", "writing", "listening"];
+const pages = [
+  "index", "nivelamento",
+  "u1", "u3", "u4", "u5", "u6", "c1", "c2",
+  "mestrado", "terceiro", "writing", "listening", "apresentacao",
+];
 
 export default defineConfig({
+  // Caminhos relativos: o site funciona em qualquer endereço (GitHub Pages, Vercel, Netlify).
+  base: "./",
   build: {
     rollupOptions: {
       input: Object.fromEntries(pages.map((p) => [p, resolve(import.meta.dirname, `${p}.html`)])),

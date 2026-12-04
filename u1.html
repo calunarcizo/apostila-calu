@@ -99,6 +99,12 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 .fb.ok { color: var(--good); }
 .sayit { font: inherit; font-size: .85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; justify-self: start; border: 1px solid var(--good); background: var(--good-bg); color: var(--good); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 .sayit .t { font-weight: 400; color: var(--ink); }
+details.tr { font-size: .85rem; color: var(--muted); }
+details.tr summary { cursor: pointer; display: inline-block; font-weight: 600; color: var(--muted); list-style: none; padding: 2px 0; }
+details.tr summary::-webkit-details-marker { display: none; }
+details.tr summary::before { content: "🇧🇷 Ver tradução"; }
+details.tr[open] summary::before { content: "🇧🇷 Esconder tradução"; }
+details.tr .t { display: block; color: var(--ink); font-style: italic; margin-top: 2px; }
 .fb.no { color: var(--bad); }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
 /* word order */
@@ -123,6 +129,31 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .scorebar .fill { transition: none; } }
 @media (max-width: 420px) { .pron { grid-template-columns: 1fr; } }
+.ref { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 6px 0 4px; }
+.ref th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.ref td { padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ref td:first-child { font-weight: 600; color: var(--accent); white-space: nowrap; width: 1%; }
+.ref td:last-child { white-space: nowrap; }
+.ref small { display: block; color: var(--muted); font-size: .8rem; }
+.ref .muted { font-size: .82rem; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 18px; }
+.vmatch { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 6px 0 10px; }
+.vm-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
+.vm-bar { flex: 1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.vm-bar i { display: block; height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.vm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vm-col { display: grid; gap: 8px; align-content: start; }
+.vm-card { font: inherit; font-size: .92rem; text-align: left; border: 1px solid var(--line); background: var(--paper, #fff); color: var(--ink); border-radius: 10px; padding: 9px 10px; cursor: pointer; min-height: 44px; }
+.vm-card.en { font-weight: 600; color: var(--accent); }
+.vm-card.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.vm-card.ok { border-color: var(--good); background: var(--good-bg); color: var(--good); cursor: default; }
+.vm-card.ok small { display: block; font-weight: 400; color: var(--ink); font-size: .78rem; }
+.vm-card.no { border-color: var(--bad); animation: vmshake .3s; }
+@keyframes vmshake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .vm-card.no { animation: none; } }
+.vm-msg { min-height: 1.4em; font-size: .88rem; margin-top: 10px; }
+.vm-msg.no { color: var(--bad); } .vm-msg.ok { color: var(--good); }
+.vm-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .vars { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .vars li { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: .92rem; }
 .vtag { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
@@ -133,7 +164,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 <div class="wrap">
   <a class="backlink" href="index.html">← Voltar à trilha</a>
   <header style="display:grid;gap:8px">
-    <span class="eyebrow">Inglês com Calú · Nível 1 (A1) · Unidade 1</span>
+    <span class="eyebrow">Teacher Calú Narcizo · Nível 1 (A1) · Unidade 1</span>
     <h1>Presente simples</h1>
     <p class="muted">Falar da sua rotina, do seu trabalho e de como as coisas funcionam. Uns 20 minutos. Cada exercício corrige na hora.</p>
   </header>
@@ -159,6 +190,14 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
       <div><span class="eyebrow">he / she / it</span><b>She works</b><b>She doesn't work</b><b>Does she work?</b><span class="muted" style="font-size:.85rem">-s no verbo só na afirmativa · com does / doesn't, verbo sem -s</span></div>
     </div>
     <p class="callout"><strong>A regra de ouro:</strong> com he, she, it o -s aparece uma vez só: no verbo (<span class="ex">she works</span>) ou no does (<span class="ex">does she work?</span>). E não use am/is/are antes de outro verbo: <span class="ex"><s>I am work.</s> I work.</span></p>
+    <h3>Os pronomes</h3>
+    <p class="muted" style="font-size:.9rem">Em inglês o pronome nunca some: em português dá pra dizer “trabalho”, em inglês é sempre <span class="ex">I work</span>. Para coisas e animais, use <span class="ex">it</span>.</p>
+    <table class="ref"><thead><tr><th>Pronome</th><th>Tradução</th><th>De quem é</th></tr></thead><tbody><tr><td>I</td><td>eu</td><td>my<small>meu, minha</small></td></tr><tr><td>you</td><td>você, vocês</td><td>your<small>seu, sua, de vocês</small></td></tr><tr><td>he</td><td>ele</td><td>his<small>dele</small></td></tr><tr><td>she</td><td>ela</td><td>her<small>dela</small></td></tr><tr><td>it</td><td>ele, ela (coisa, animal)</td><td>its<small>dele, dela</small></td></tr><tr><td>we</td><td>nós, a gente</td><td>our<small>nosso, nossa</small></td></tr><tr><td>they</td><td>eles, elas</td><td>their<small>deles, delas</small></td></tr></tbody></table>
+    <p class="muted" style="font-size:.9rem">Your vale para “seu, sua” e também para “de vocês”: <span class="ex">Do you like to connect with your spirituality?</span></p>
+    <h3>Os 30 verbos mais comuns</h3>
+    <p class="muted" style="font-size:.9rem">O verbo no dicionário vem com <span class="ex">to</span> (to work = trabalhar). Na frase, o to sai: <span class="ex">I work</span>. Ligue cada verbo à tradução: toque em um de cada lado. São 5 rodadas de 6.</p>
+    <div class="vmatch" id="vmatch" data-verbs='[["be", "ser, estar", "is"], ["have", "ter", "has"], ["do", "fazer", "does"], ["go", "ir", "goes"], ["work", "trabalhar", "works"], ["live", "morar, viver", "lives"], ["like", "gostar de", "likes"], ["want", "querer", "wants"], ["need", "precisar", "needs"], ["feel", "sentir", "feels"], ["hurt", "doer, machucar", "hurts"], ["help", "ajudar", "helps"], ["make", "fazer, fabricar", "makes"], ["take", "levar, tomar, pegar", "takes"], ["get", "conseguir, receber, ficar", "gets"], ["know", "saber, conhecer", "knows"], ["think", "pensar, achar", "thinks"], ["say", "dizer", "says"], ["talk", "conversar, falar", "talks"], ["speak", "falar (um idioma)", "speaks"], ["understand", "entender", "understands"], ["use", "usar", "uses"], ["start", "começar", "starts"], ["finish", "terminar", "finishes"], ["come", "vir", "comes"], ["sleep", "dormir", "sleeps"], ["eat", "comer", "eats"], ["study", "estudar", "studies"], ["practice", "praticar", "practices"], ["pay", "pagar", "pays"]]'></div>
+    <p class="muted" style="font-size:.9rem">Atenção: <span class="ex">be</span> é diferente de todos: <span class="ex">I am, you are, he/she/it is, we/they are</span>.</p>
     <h3>O som do -s</h3>
     <div class="pron">
       <div><span class="sound">/s/</span>works, helps, eats<small>depois de som surdo</small></div>
@@ -267,6 +306,7 @@ const THEMES = {
   clima: {"label": "Clima e território", "A": [["The river ___ every summer.", ["flood", "floods", "is flood"], 1], ["Trees ___ the city cooler.", ["are make", "make", "makes"], 1], ["___ the city collect recycling here?", ["Do", "Does", "Is"], 1], ["This neighborhood ___ have clean water.", ["isn't", "don't", "doesn't"], 2], ["It ___ a lot in March.", ["rain", "rains", "is rain"], 1], ["We ___ use plastic bags.", ["aren't", "don't", "doesn't"], 1], ["How often ___ the truck collect the trash?", ["does", "do", "is"], 0], ["The residents ___ the square on Sundays.", ["usually clean", "usually cleans", "clean usually"], 0]], "B": [["My neighbor ___ (plant) trees every month.", ["plants"]], ["We ___ (recycle) glass and paper.", ["recycle"]], ["The rain ___ (wash) the soil into the river.", ["washes"]], ["The heat ___ (dry) the crops.", ["dries"]], ["Many cities ___ (not / treat) their sewage.", ["don't treat", "do not treat"]], ["The mayor ___ (not / invest) enough.", ["doesn't invest", "does not invest"]], ["___ you ___ (separate) your trash?", ["do separate"]], ["Why ___ the street ___ (flood)?", ["does flood"]]], "C": [["The river floods the houses.", "negativa", ["the river doesn't flood the houses", "the river does not flood the houses"]], ["We plant native trees.", "negativa", ["we don't plant native trees", "we do not plant native trees"]], ["The city collects recycling.", "negativa", ["the city doesn't collect recycling", "the city does not collect recycling"]], ["The factory uses river water.", "pergunta", ["does the factory use river water"]], ["They live near the hill.", "pergunta", ["do they live near the hill"]], ["The project protects the mangrove.", "pergunta", ["does the project protect the mangrove"]]], "D": [["The river flood every year.", 2, "flood → floods (the river = it, pede -s)"], ["The city don't treat the sewage.", 2, "don't → doesn't (the city = it)"], ["Does it rains a lot here?", 2, "rains → rain (depois de does, verbo sem -s)"], ["We are plant trees on Saturdays.", 1, "are → (tire o are: We plant)"], ["The community haves a garden.", 2, "haves → has (have fica has com it)"], ["Where you live?", 1, "you → do you (Where do you live?)"]], "E": [["why", "does", "the", "street", "flood"], ["do", "you", "recycle", "at", "home"], ["how", "often", "does", "it", "rain", "here"], ["what", "does", "the", "collective", "do"]], "Eans": ["why does the street flood", "do you recycle at home", "how often does it rain here", "what does the collective do"], "R": [["The air ___ dry today.", ["is"], "verbo to be"], ["The rivers ___ polluted.", ["are"], "verbo to be"], ["I ___ (not) from this neighborhood.", ["am not", "'m not", "'m not", "am not"], "to be negativa"], ["___ the water safe?", ["is"], "to be pergunta"], ["The streets ___ (not) clean.", ["aren't", "are not"], "to be negativa"], ["The hill ___ a risk area.", ["is"], "verbo to be"]], "story": "Conte, em 5 a 8 frases, <strong>como é o clima e a vida no seu bairro ou território</strong>: o que acontece quando chove, o que a comunidade faz e o que a prefeitura não faz.", "ph": "In my neighborhood it rains a lot in... When it rains, the street... The community..."},
   cultura: {"label": "Séries, música e memes", "A": [["My sister ___ K-pop all day.", ["is listen to", "listen to", "listens to"], 2], ["My friends ___ memes all the time.", ["are send", "send", "sends"], 1], ["___ the series have a second season?", ["Do", "Is", "Does"], 2], ["He ___ like horror movies.", ["doesn't", "isn't", "don't"], 0], ["The singer ___ in English and Spanish.", ["is sing", "sings", "sing"], 1], ["We ___ watch TV on weekdays.", ["don't", "doesn't", "aren't"], 0], ["What kind of music ___ you like?", ["do", "does", "are"], 0], ["I ___ the subtitles in English.", ["always turns on", "turn on always", "always turn on"], 2]], "B": [["My brother ___ (watch) anime every night.", ["watches"]], ["I ___ (follow) this podcast.", ["follow"]], ["The DJ ___ (play) in São Paulo every year.", ["plays"]], ["The main character ___ (try) to save her family.", ["tries"]], ["My parents ___ (not / understand) memes.", ["don't understand", "do not understand"]], ["The movie ___ (not / have) subtitles.", ["doesn't have", "does not have"]], ["___ you ___ (play) any instrument?", ["do play"]], ["What ___ the song ___ (mean)?", ["does mean"]]], "C": [["The series shows a real story.", "negativa", ["the series doesn't show a real story", "the series does not show a real story"]], ["I listen to rock.", "negativa", ["i don't listen to rock", "i do not listen to rock"]], ["She plays the guitar.", "negativa", ["she doesn't play the guitar", "she does not play the guitar"]], ["The podcast comes out on Mondays.", "pergunta", ["does the podcast come out on mondays"]], ["They like reggaeton.", "pergunta", ["do they like reggaeton"]], ["The movie has a happy ending.", "pergunta", ["does the movie have a happy ending"]]], "D": [["My sister love this song.", 2, "love → loves (my sister = she, pede -s)"], ["He don't watch series.", 1, "don't → doesn't (he usa doesn't)"], ["Does she likes the new album?", 2, "likes → like (depois de does, verbo sem -s)"], ["I am listen to music at work.", 1, "am → (tire o am: I listen)"], ["The series haves five seasons.", 2, "haves → has (have fica has com it)"], ["What kind of music you like?", 4, "you → do you (What kind of music do you like?)"]], "E": [["what", "kind", "of", "music", "do", "you", "like"], ["does", "the", "series", "have", "subtitles"], ["who", "sings", "this", "song"], ["how", "often", "do", "you", "watch", "movies"]], "Eans": ["what kind of music do you like", "does the series have subtitles", "who sings this song", "how often do you watch movies"], "R": [["The new season ___ great.", ["is"], "verbo to be"], ["The actors ___ Korean.", ["are"], "verbo to be"], ["I ___ (not) a big fan of pop.", ["am not", "'m not", "'m not", "am not"], "to be negativa"], ["___ this song new?", ["is"], "to be pergunta"], ["The tickets ___ (not) expensive.", ["aren't", "are not"], "to be negativa"], ["My favorite band ___ from Bahia.", ["is"], "verbo to be"]], "story": "Conte, em 5 a 8 frases, <strong>o que você e as pessoas da sua casa costumam assistir e ouvir</strong>. Use always, usually e never, e fale de alguém (my brother watches…, my mother doesn't…).", "ph": "I usually watch series at night. My favorite is... My brother..."},
   politicas: {"label": "Políticas públicas", "A": [["The city ___ free buses for students.", ["offer", "is offer", "offers"], 2], ["Many cities ___ their budgets online.", ["publish", "publishes", "are publish"], 0], ["___ the program reach rural areas?", ["Do", "Does", "Is"], 1], ["The law ___ apply to small businesses.", ["doesn't", "don't", "isn't"], 0], ["The mayor ___ the secretaries every Tuesday.", ["meets", "meet", "is meet"], 0], ["We ___ charge for the vaccines.", ["aren't", "doesn't", "don't"], 2], ["Who ___ the health budget?", ["does controls", "control", "controls"], 2], ["The minister ___ to the press on Fridays.", ["usually talk", "talks usually", "usually talks"], 2]], "B": [["The policy analyst ___ (write) reports for the state.", ["writes"]], ["Brazilians ___ (vote) every two years.", ["vote"]], ["The program ___ (reach) two million families.", ["reaches"]], ["The secretary ___ (study) the data before each decision.", ["studies"]], ["Small towns ___ (not / have) enough doctors.", ["don't have", "do not have"]], ["The law ___ (not / protect) informal workers.", ["doesn't protect", "does not protect"]], ["___ you ___ (work) in the public sector?", ["do work"]], ["How ___ the city ___ (choose) its priorities?", ["does choose"]]], "C": [["The city invests in bike lanes.", "negativa", ["the city doesn't invest in bike lanes", "the city does not invest in bike lanes"]], ["We collect data from schools.", "negativa", ["we don't collect data from schools", "we do not collect data from schools"]], ["She reviews public spending.", "negativa", ["she doesn't review public spending", "she does not review public spending"]], ["The program helps low-income families.", "pergunta", ["does the program help low-income families"]], ["They monitor the results.", "pergunta", ["do they monitor the results"]], ["The agency has a new director.", "pergunta", ["does the agency have a new director"]]], "D": [["The program help women in the countryside.", 2, "help → helps (the program = it, pede -s)"], ["The mayor don't answer journalists.", 2, "don't → doesn't (the mayor = he/she)"], ["Does the policy works in small towns?", 3, "works → work (depois de does, verbo sem -s)"], ["We are monitor the results every month.", 1, "are → (tire o are: We monitor)"], ["The state haves a new housing plan.", 2, "haves → has (have fica has com it)"], ["How many schools you visit every month?", 3, "you → do you (How many schools do you visit…?)"]], "E": [["how", "often", "do", "the", "councilors", "meet"], ["who", "pays", "for", "the", "program"], ["do", "you", "work", "in", "the", "public", "sector"], ["what", "does", "the", "agency", "do"]], "Eans": ["how often do the councilors meet", "who pays for the program", "do you work in the public sector", "what does the agency do"], "R": [["The policy ___ very popular.", ["is"], "verbo to be"], ["The councilors ___ in Brasília this week.", ["are"], "verbo to be"], ["I ___ (not) a public servant.", ["am not", "'m not", "'m not", "am not"], "to be negativa"], ["___ the report public?", ["is"], "to be pergunta"], ["The results ___ (not) ready yet.", ["aren't", "are not"], "to be negativa"], ["Our secretary ___ at a conference today.", ["is"], "verbo to be"]], "story": "Conte, em 5 a 8 frases, <strong>como funciona uma política pública que você conhece</strong>: quem ela atende, o que o governo faz toda semana ou todo mês e quem faz o quê.", "ph": "The program helps... Every month the city... The secretary..."},
+  pilates: {"label": "Pilates e massagem", "A": [["The client ___ lower back pain.", ["is have", "have", "has"], 2], ["I ___ deep tissue massage and myofascial release.", ["am offer", "offers", "offer"], 2], ["___ you spend a lot of time sitting at work?", ["Do", "Are", "Does"], 0], ["___ it hurt here?", ["Does", "Do", "Is"], 0], ["My client ___ play any sports.", ["don't", "doesn't", "isn't"], 1], ["We ___ work on Sundays.", ["aren't", "don't", "doesn't"], 1], ["How ___ this feel?", ["does", "do", "is"], 0], ["She ___ to Pilates on Mondays and Thursdays.", ["usually come", "comes usually", "usually comes"], 2]], "B": [["I ___ (work) as a massage therapist.", ["work"]], ["The session ___ (take) one hour.", ["takes"]], ["My client ___ (live) in London.", ["lives"]], ["He ___ (study) English with an app.", ["studies"]], ["I ___ (not / use) oil on the face.", ["don't use", "do not use"]], ["The package ___ (not / include) the first assessment.", ["doesn't include", "does not include"]], ["___ you ___ (sleep) well?", ["do sleep"]], ["Where ___ it ___ (hurt)?", ["does hurt"]]], "C": [["I work on weekends.", "negativa", ["i don't work on weekends", "i do not work on weekends"]], ["The client feels pain in the morning.", "negativa", ["the client doesn't feel pain in the morning", "the client does not feel pain in the morning"]], ["We use hot stones.", "negativa", ["we don't use hot stones", "we do not use hot stones"]], ["You play any sports.", "pergunta", ["do you play any sports"]], ["She sits at work all day.", "pergunta", ["does she sit at work all day"]], ["The package includes ten sessions.", "pergunta", ["does the package include ten sessions"]]], "D": [["The client feel pain in his neck.", 2, "feel → feels (the client = he/she, pede -s)"], ["She don't sleep well.", 1, "don't → doesn't (she pede doesn't)"], ["Does it hurts when you move?", 2, "hurts → hurt (depois de does, verbo sem -s)"], ["I am work with Pilates and massage.", 1, "am → (tire o am: I work)"], ["My client haves a desk job.", 2, "haves → has (have fica has com he/she)"], ["How often you exercise?", 2, "you → do you (How often do you exercise?)"]], "E": [["do", "you", "play", "any", "sports"], ["where", "does", "it", "hurt"], ["how", "does", "this", "feel"], ["what", "kind", "of", "work", "do", "you", "do"]], "Eans": ["do you play any sports", "where does it hurt", "how does this feel", "what kind of work do you do"], "R": [["This massage ___ very relaxing.", ["is"], "verbo to be"], ["My hands ___ warm.", ["are"], "verbo to be"], ["I ___ (not) a doctor. I'm a massage therapist.", ["am not", "'m not", "'m not", "am not"], "to be negativa"], ["___ the pressure OK?", ["is"], "to be pergunta"], ["The sessions ___ (not) expensive.", ["aren't", "are not"], "to be negativa"], ["___ you comfortable?", ["are"], "to be pergunta"]], "story": "Conte, em 5 a 8 frases, <strong>como é o seu trabalho e o que o cliente recebe</strong>: o que você faz, para quem, quando e onde atende, e como é uma sessão.", "ph": "I am a Pilates instructor and massage therapist. I help people with... A session takes..."},
 };
 let A, B, C, D, E, Eans, R, theme, KEY, results = {}, TOTAL = 0;
 function themeKey() { return "calu-pr-u1-" + theme; }
@@ -508,6 +548,13 @@ function addSay(item, text) {
   b.append(document.createTextNode("▶ Ouvir"), el("span", "t", text)); b.onclick = () => speak(text);
   item.appendChild(b);
 }
+function addTr(container, sec) {
+  const tr = THEMES[theme].TR && THEMES[theme].TR[sec]; if (!tr) return;
+  [...container.children].filter(x => x.classList.contains("item")).forEach((item, i) => {
+    if (!tr[i]) return; const d = el("details", "tr"); d.appendChild(el("summary")); d.appendChild(el("span", "t", tr[i]));
+    item.insertBefore(d, item.children[1] || null);
+  });
+}
 // ---------- builders
 function buildChoice(container, list, prefix) {
   list.forEach(([q, opts, ans, ctx], i) => {
@@ -698,6 +745,7 @@ function applyTheme(name) {
   buildFind(document.getElementById("exD"));
   buildOrder(document.getElementById("exE"));
   buildTyped(document.getElementById("exR"), R, "R");
+  [["exA","A"],["exB","B"],["exC","C"],["exD","D"],["exE","E"],["exR","R"]].forEach(([c, k]) => addTr(document.getElementById(c), k));
   document.getElementById("storyPrompt").innerHTML = T.story;
   const st = document.getElementById("story"); st.value = saved.story || ""; st.placeholder = T.ph;
   document.getElementById("aiOut").hidden = true;
@@ -747,6 +795,149 @@ Texto do aluno:
       out.textContent = e && e.code === "rate_limited" ? "Muitos pedidos agora. Tente de novo em alguns minutos." : "Não deu para corrigir agora. Mande o texto para Calú.";
     } finally { btn.disabled = false; }
   });
+})();
+
+// ---------- verb match (unit 1 explanation)
+(function () {
+  const box = document.getElementById("vmatch"); if (!box) return;
+  let V; try { V = JSON.parse(box.dataset.verbs); } catch { return; }
+  const ROUND = 6, rounds = Math.ceil(V.length / ROUND);
+  let order = shuffle(V.map((_, i) => i)), r = 0, done = 0, misses = 0, firstTry = 0, pick = { en: null, pt: null };
+  const head = el("div", "vm-head"), lab = el("span"), bar = el("div", "vm-bar"), fill = el("i"); bar.appendChild(fill); head.append(lab, bar);
+  const cols = el("div", "vm-cols"), cEn = el("div", "vm-col"), cPt = el("div", "vm-col"); cols.append(cEn, cPt);
+  const msg = el("p", "vm-msg"), act = el("div", "vm-actions");
+  box.append(head, cols, msg, act);
+  const total = () => { fill.style.width = (100 * done / V.length) + "%"; lab.textContent = `Rodada ${Math.min(r + 1, rounds)} de ${rounds} · ${done} de ${V.length}`; };
+  function round() {
+    cEn.textContent = ""; cPt.textContent = ""; act.textContent = ""; msg.textContent = ""; msg.className = "vm-msg"; pick = { en: null, pt: null };
+    const ids = order.slice(r * ROUND, r * ROUND + ROUND); let left = ids.length; const missed = new Set();
+    const tryPair = () => {
+      if (!pick.en || !pick.pt) return;
+      const a = pick.en, b = pick.pt; pick = { en: null, pt: null };
+      if (a.dataset.i === b.dataset.i) {
+        const v = V[+a.dataset.i]; [a, b].forEach(x => { x.classList.remove("sel"); x.classList.add("ok"); x.disabled = true; });
+        a.textContent = v[0]; a.appendChild(el("small", null, "she " + v[2])); b.textContent = v[1];
+        const m = ids.length - left; cEn.insertBefore(a, cEn.children[m] || null); cPt.insertBefore(b, cPt.children[m] || null);
+        const h = Math.max(a.offsetHeight, b.offsetHeight); a.style.minHeight = b.style.minHeight = h + "px";
+        if (!missed.has(a.dataset.i)) firstTry++; done++; left--; total();
+        msg.className = "vm-msg ok"; msg.textContent = `Isso: ${v[0]} = ${v[1]}. Com he, she, it: ${v[2]}.`;
+        if (typeof speakUS === "function") speakUS(v[0], 0.9, () => {});
+        if (!left) next();
+      } else {
+        const va = V[+a.dataset.i], vb = V[+b.dataset.i]; missed.add(a.dataset.i); misses++;
+        [a, b].forEach(x => { x.classList.remove("sel"); x.classList.add("no"); setTimeout(() => x.classList.remove("no"), 400); });
+        msg.className = "vm-msg no"; msg.textContent = `Ainda não. ${va[0]} quer dizer outra coisa; “${vb[1]}” é ${vb[0]}. Tente outro par.`;
+      }
+    };
+    const mk = (side, i, text) => { const b = el("button", "vm-card " + side, text); b.type = "button"; b.dataset.i = i;
+      b.onclick = () => { if (b.disabled) return; const prev = pick[side]; if (prev) prev.classList.remove("sel"); if (prev === b) { pick[side] = null; return; } pick[side] = b; b.classList.add("sel"); tryPair(); }; return b; };
+    ids.forEach(i => cEn.appendChild(mk("en", i, V[i][0])));
+    shuffle(ids).forEach(i => cPt.appendChild(mk("pt", i, V[i][1])));
+    total();
+  }
+  function next() {
+    r++;
+    if (r < rounds) { const b = el("button", "btn small", "Próxima rodada →"); b.type = "button"; b.onclick = round; act.appendChild(b); return; }
+    total(); msg.className = "vm-msg ok";
+    msg.textContent = `Fechou os ${V.length} verbos! ${firstTry} de primeira${misses ? ", " + misses + (misses === 1 ? " troca" : " trocas") + " no caminho" : ""}.`;
+    const again = el("button", "btn small", "Jogar de novo (nova ordem)"); again.type = "button";
+    again.onclick = () => { order = shuffle(V.map((_, i) => i)); r = 0; done = 0; misses = 0; firstTry = 0; round(); };
+    act.appendChild(again);
+  }
+  round();
+})();
+</script>
+
+<!-- VOZ-CALU v1: velocidade, voz mais natural e pausas entre frases (vale para todos os botões de ouvir) -->
+<style id="voz-calu-css">
+.vz-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 50; font: 600 14px/1 var(--body, system-ui); }
+.vz-fab > button { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); box-shadow: 0 4px 14px rgba(0,0,0,.14); cursor: pointer; font: inherit; }
+.vz-fab > button b { color: var(--accent, #1f5fa8); }
+.vz-panel { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(300px, calc(100vw - 28px)); background: var(--surface, #fff); color: var(--ink, #142233); border: 1px solid var(--line, #d3dbe4); border-radius: 14px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); font-weight: 400; line-height: 1.4; }
+.vz-panel[hidden] { display: none; }
+.vz-panel h4 { margin: 0 0 4px; font: 700 15px/1.2 var(--display, system-ui); }
+.vz-panel p { margin: 0 0 10px; font-size: 13px; color: var(--muted, #586779); }
+.vz-panel label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
+.vz-speeds { display: flex; gap: 6px; }
+.vz-speeds button { flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--soft, #e3ebf5); color: var(--ink, #142233); font: 600 14px/1 var(--body, system-ui); cursor: pointer; }
+.vz-speeds button[aria-pressed="true"] { background: var(--accent, #1f5fa8); border-color: var(--accent, #1f5fa8); color: var(--accent-ink, #fff); }
+.vz-panel select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); font: 14px var(--body, system-ui); }
+.vz-check { display: flex !important; align-items: center; gap: 8px; font-weight: 400 !important; }
+.vz-test { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 0; background: var(--ink, #142233); color: var(--surface, #fff); font: 600 14px var(--body, system-ui); cursor: pointer; }
+@media print { .vz-fab { display: none; } }
+</style>
+<script id="voz-calu-js">
+(() => {
+  if (!("speechSynthesis" in window) || window.__VOZ_CALU) return;
+  window.__VOZ_CALU = true;
+  const SS = window.speechSynthesis, rawSpeak = SS.speak.bind(SS), rawCancel = SS.cancel.bind(SS);
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const cfg = { speed: parseFloat(get("calu-voz-vel", "0.8")) || 0.8, voice: get("calu-voz-nome", ""), pauses: get("calu-voz-pausa", "1") === "1" };
+
+  // só inglês americano; nunca voz em português. Ordem = do mais natural ao mais robótico.
+  const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+  const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Flo|Eddy|Reed|Sandy/i;
+  const RANK = [/(Natural|Neural)/i, /(Premium|Enhanced|Siri)/i, /Google US English/i, /Samantha|Ava|Allison|Susan|Evan|Zoe|Nicky|Tom|Alex/i, /Microsoft (Zira|David|Mark)/i];
+  const score = v => { const i = RANK.findIndex(r => r.test(v.name)); return i < 0 ? RANK.length : i; };
+  const usVoices = () => SS.getVoices().filter(v => isUS(v) && !NOVELTY.test(v.name)).sort((a, b) => score(a) - score(b));
+  const pick = () => { const list = usVoices(); return (cfg.voice && list.find(v => v.name === cfg.voice)) || list[0] || SS.getVoices().find(v => /^en[-_]/i.test(v.lang)) || null; };
+  window.bestVoice = pick; // as páginas passam a usar a mesma escolha
+
+  // fala em pedaços: uma frase por vez, com pausa entre elas
+  let token = 0, timer = null;
+  const chunks = t => { const s = String(t).replace(/\s+/g, " ").trim(); if (!cfg.pauses) return [s]; return s.split(/(?<=[.!?;:])\s+(?=\S)|\s+[—–]\s+/).map(x => x.trim()).filter(Boolean); };
+  SS.cancel = () => { token++; clearTimeout(timer); rawCancel(); };
+  SS.speak = u => {
+    const my = ++token, v = pick();
+    const base = u.rate && u.rate > 0 ? u.rate : 0.95;
+    const rate = Math.max(0.45, Math.min(1.3, base / 0.95 * cfg.speed));
+    const parts = chunks(u.text); if (!parts.length) return;
+    const gap = Math.round(420 / cfg.speed);
+    const next = i => {
+      if (my !== token) return;
+      if (i >= parts.length) { u.onend && u.onend(new Event("end")); return; }
+      const p = new SpeechSynthesisUtterance(parts[i]);
+      if (v) { p.voice = v; p.lang = v.lang; } else p.lang = "en-US";
+      p.rate = rate; p.pitch = u.pitch || 1; p.volume = u.volume ?? 1;
+      if (i === 0 && u.onstart) p.onstart = u.onstart;
+      p.onerror = e => { if (my === token && u.onerror) u.onerror(e); };
+      p.onend = () => { if (my !== token) return; timer = setTimeout(() => next(i + 1), i + 1 < parts.length ? gap : 0); };
+      rawSpeak(p);
+    };
+    next(0);
+  };
+
+  // controle flutuante
+  const fmt = s => String(s).replace(".", ",") + "x";
+  const SPEEDS = [0.6, 0.8, 1];
+  const box = document.createElement("div"); box.className = "vz-fab";
+  box.innerHTML = `<div class="vz-panel" id="vzPanel" hidden role="dialog" aria-label="Ajustes da voz">
+      <h4>Voz do áudio</h4><p>Vale para todos os botões ▶ Ouvir. Fica salvo neste aparelho.</p>
+      <label>Velocidade</label><div class="vz-speeds">${SPEEDS.map(s => `<button type="button" data-vz="${s}">${fmt(s)}</button>`).join("")}</div>
+      <label for="vzVoice">Voz (inglês americano)</label><select id="vzVoice"></select>
+      <label class="vz-check"><input type="checkbox" id="vzPause"> Pausa entre as frases</label>
+      <button type="button" class="vz-test" id="vzTest">▶ Testar a voz</button>
+    </div><button type="button" id="vzBtn" aria-expanded="false" aria-controls="vzPanel">🔊 Voz <b id="vzSpd"></b></button>`;
+  const mount = () => {
+    document.body.appendChild(box);
+    const $ = id => box.querySelector("#" + id), panel = $("vzPanel"), btn = $("vzBtn");
+    const paint = () => { $("vzSpd").textContent = fmt(cfg.speed); box.querySelectorAll("[data-vz]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.vz === cfg.speed)); $("vzPause").checked = cfg.pauses; };
+    const fill = () => { const list = usVoices(), sel = $("vzVoice"), cur = pick();
+      sel.innerHTML = `<option value="">Automática (a mais natural deste aparelho)</option>` + list.map(v => `<option value="${v.name.replace(/"/g, "&quot;")}">${v.name.replace(/\s*\(.*?\)\s*/g, " ").trim()}${RANK[0].test(v.name) || RANK[1].test(v.name) ? " ★" : ""}</option>`).join("");
+      sel.value = cfg.voice && list.some(v => v.name === cfg.voice) ? cfg.voice : "";
+      if (!list.length) sel.innerHTML = `<option value="">Nenhuma voz americana neste aparelho</option>`;
+      if (typeof window.voiceInfo === "function") try { window.voiceInfo(); } catch {} };
+    btn.onclick = () => { panel.hidden = !panel.hidden; btn.setAttribute("aria-expanded", !panel.hidden); if (!panel.hidden) fill(); };
+    document.addEventListener("click", e => { if (!box.contains(e.target)) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    box.querySelectorAll("[data-vz]").forEach(b => b.onclick = () => { cfg.speed = +b.dataset.vz; put("calu-voz-vel", cfg.speed); paint(); });
+    $("vzVoice").onchange = e => { cfg.voice = e.target.value; put("calu-voz-nome", cfg.voice); fill(); };
+    $("vzPause").onchange = e => { cfg.pauses = e.target.checked; put("calu-voz-pausa", cfg.pauses ? "1" : "0"); };
+    $("vzTest").onclick = () => { SS.cancel(); const t = new SpeechSynthesisUtterance("Hi! I worked at the port last year. Now I want to learn more."); t.rate = 0.95; SS.speak(t); };
+    SS.addEventListener && SS.addEventListener("voiceschanged", fill);
+    paint(); fill();
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();
 })();
 </script>
 

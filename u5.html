@@ -99,6 +99,12 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 .fb.ok { color: var(--good); }
 .sayit { font: inherit; font-size: .85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; justify-self: start; border: 1px solid var(--good); background: var(--good-bg); color: var(--good); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 .sayit .t { font-weight: 400; color: var(--ink); }
+details.tr { font-size: .85rem; color: var(--muted); }
+details.tr summary { cursor: pointer; display: inline-block; font-weight: 600; color: var(--muted); list-style: none; padding: 2px 0; }
+details.tr summary::-webkit-details-marker { display: none; }
+details.tr summary::before { content: "🇧🇷 Ver tradução"; }
+details.tr[open] summary::before { content: "🇧🇷 Esconder tradução"; }
+details.tr .t { display: block; color: var(--ink); font-style: italic; margin-top: 2px; }
 .fb.no { color: var(--bad); }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
 /* word order */
@@ -123,6 +129,31 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .scorebar .fill { transition: none; } }
 @media (max-width: 420px) { .pron { grid-template-columns: 1fr; } }
+.ref { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 6px 0 4px; }
+.ref th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.ref td { padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ref td:first-child { font-weight: 600; color: var(--accent); white-space: nowrap; width: 1%; }
+.ref td:last-child { white-space: nowrap; }
+.ref small { display: block; color: var(--muted); font-size: .8rem; }
+.ref .muted { font-size: .82rem; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 18px; }
+.vmatch { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 6px 0 10px; }
+.vm-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
+.vm-bar { flex: 1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.vm-bar i { display: block; height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.vm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vm-col { display: grid; gap: 8px; align-content: start; }
+.vm-card { font: inherit; font-size: .92rem; text-align: left; border: 1px solid var(--line); background: var(--paper, #fff); color: var(--ink); border-radius: 10px; padding: 9px 10px; cursor: pointer; min-height: 44px; }
+.vm-card.en { font-weight: 600; color: var(--accent); }
+.vm-card.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.vm-card.ok { border-color: var(--good); background: var(--good-bg); color: var(--good); cursor: default; }
+.vm-card.ok small { display: block; font-weight: 400; color: var(--ink); font-size: .78rem; }
+.vm-card.no { border-color: var(--bad); animation: vmshake .3s; }
+@keyframes vmshake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .vm-card.no { animation: none; } }
+.vm-msg { min-height: 1.4em; font-size: .88rem; margin-top: 10px; }
+.vm-msg.no { color: var(--bad); } .vm-msg.ok { color: var(--good); }
+.vm-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .vars { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .vars li { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: .92rem; }
 .vtag { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
@@ -133,7 +164,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 <div class="wrap">
   <a class="backlink" href="index.html">← Voltar à trilha</a>
   <header style="display:grid;gap:8px">
-    <span class="eyebrow">Inglês com Calú · Nível 3 (B1) · Unidade 5</span>
+    <span class="eyebrow">Teacher Calú Narcizo · Nível 3 (B1) · Unidade 5</span>
     <h1>Present perfect ou passado simples?</h1>
     <p class="muted">Falar de experiências e do que continua até hoje, sem confundir com o que já terminou. Uns 25 minutos. Cada exercício corrige na hora.</p>
   </header>
@@ -269,6 +300,7 @@ const THEMES = {
   clima: {"label": "Clima e território", "A": [["Our collective ___ in Rio das Pedras since 2015.", ["has worked", "works", "worked"], 0], ["The heavy rain ___ the neighborhood last summer.", ["floods", "has flooded", "flooded"], 2], ["___ at an international panel?", ["Did you ever speak", "Have you ever spoke", "Have you ever spoken"], 2], ["The city ___ the sewage system yet.", ["hasn't fixed", "doesn't fix", "hasn't fix"], 0], ["In 2024 we ___ 2,000 trees.", ["have planted", "plant", "planted"], 2], ["The mayor has just ___ a new plan.", ["announced", "announce", "announcing"], 0], ["How long ___ with climate justice?", ["did you work", "have you worked", "do you work"], 1], ["When ___ the flood happen?", ["have", "did", "has"], 1]], "B": [["Temperatures ___ (rise) a lot in the last decades.", ["have risen"]], ["The river ___ (rise) two meters last night.", ["rose"]], ["___ the city ___ (invest) in sanitation yet?", ["has invested"]], ["The storm ___ (destroy) the bridge two weeks ago.", ["destroyed"]], ["We ___ (already / map) the risk areas.", ["have already mapped"]], ["She ___ (be) an activist since she was 16.", ["has been"]], ["They ___ (go) to COP30 in Belém in 2025.", ["went"]], ["I ___ (never / speak) at the G20.", ["have never spoken"]]], "C": [["The government has kept its promise.", "negativa", ["the government hasn't kept its promise", "the government has not kept its promise"]], ["We have received the report.", "negativa", ["we haven't received the report", "we have not received the report"]], ["The project has reached its goal.", "negativa", ["the project hasn't reached its goal", "the project has not reached its goal"]], ["You have visited the community.", "pergunta", ["have you visited the community"]], ["The city has cleaned the river.", "pergunta", ["has the city cleaned the river"]], ["They have measured the air quality.", "pergunta", ["have they measured the air quality"]]], "D": [["The river has flooded last week.", 2, "has → (tire o has: last week pede passado simples)"], ["We have grew vegetables here.", 2, "grew → grown (present perfect usa o particípio)"], ["I live in this territory since I was born.", 1, "live → have lived (since pede present perfect)"], ["Did you ever been to a COP?", 0, "Did → Have (Have you ever been…?)"], ["They have built the garden two years ago.", 1, "have → (tire o have: ago pede passado simples)"], ["The city hasn't answer yet.", 3, "answer → answered (has/hasn't + particípio)"]], "E": [["have", "you", "ever", "been", "to", "a", "COP"], ["how", "long", "has", "the", "collective", "worked", "here"], ["when", "did", "the", "flood", "happen"], ["has", "the", "city", "invested", "in", "sanitation"]], "Eans": ["have you ever been to a COP", "how long has the collective worked here", "when did the flood happen", "has the city invested in sanitation"], "R": [["Last year the rainy season ___ (start) in November.", ["started"], "passado simples"], ["We ___ (not / travel) for work last month.", ["didn't travel", "did not travel"], "passado negativa"], ["Every year the rainy season ___ (start) in December.", ["starts"], "presente"], ["___ the streets full of water?", ["were"], "to be passado"], ["What ___ the residents say?", ["did"], "pergunta no passado"], ["The city ___ (not / collect) the garbage here.", ["doesn't collect", "does not collect"], "presente negativa"]], "story": "Conte, em 5 a 8 frases, <strong>a história do seu trabalho no território</strong>: há quanto tempo atua, o que já conquistou, o que ainda não mudou (present perfect). Depois conte um evento ou enchente específica (simple past).", "ph": "Our collective has worked in... since... We have... Last year..."},
   cultura: {"label": "Séries, música e memes", "A": [["I ___ The Office three times.", ["watched", "watch", "have watched"], 2], ["We ___ the new movie last night.", ["have seen", "saw", "see"], 1], ["___ to a concert abroad?", ["Have you ever went", "Have you ever been", "Did you ever be"], 1], ["I ___ the last season yet.", ["haven't seen", "don't see", "haven't saw"], 0], ["In 2019 the band ___ in São Paulo.", ["has played", "play", "played"], 2], ["She has just ___ a funny meme.", ["send", "sended", "sent"], 2], ["How long ___ this band?", ["have you liked", "did you like", "do you like"], 0], ["When ___ the series start?", ["has", "did", "have"], 1]], "B": [["I ___ (love) this song since I was a teenager.", ["have loved"]], ["She ___ (win) an Oscar in 2023.", ["won"]], ["___ you ___ (hear) the new album yet?", ["have heard"]], ["The video ___ (become) a meme two days ago.", ["became"]], ["We ___ (already / watch) the first episode.", ["have already watched"]], ["He ___ (be) my favorite rapper for years.", ["has been"]], ["They ___ (sing) karaoke last Saturday.", ["sang"]], ["I ___ (never / read) the book.", ["have never read"]]], "C": [["I have seen this movie.", "negativa", ["i haven't seen this movie", "i have not seen this movie"]], ["She has finished the series.", "negativa", ["she hasn't finished the series", "she has not finished the series"]], ["We have heard the new song.", "negativa", ["we haven't heard the new song", "we have not heard the new song"]], ["You have read the book.", "pergunta", ["have you read the book"]], ["He has watched the finale.", "pergunta", ["has he watched the finale"]], ["They have released the trailer.", "pergunta", ["have they released the trailer"]]], "D": [["I have watched the finale yesterday.", 1, "have → (tire o have: yesterday pede passado simples)"], ["She has saw this movie twice.", 2, "saw → seen (present perfect usa o particípio)"], ["I like this band since 2010.", 1, "like → have liked (since pede present perfect)"], ["Did you ever seen Friends?", 0, "Did → Have (Have you ever seen…?)"], ["We have gone to the concert two weeks ago.", 1, "have → (tire o have: ago pede passado simples)"], ["The trailer hasn't came out yet.", 3, "came → come (o particípio de come é come)"]], "E": [["have", "you", "ever", "seen", "The", "Office"], ["how", "long", "have", "you", "liked", "this", "band"], ["what", "did", "you", "watch", "last", "night"], ["has", "she", "finished", "the", "series"]], "Eans": ["have you ever seen The Office", "how long have you liked this band", "what did you watch last night", "has she finished the series"], "R": [["Last night my sister ___ (watch) a horror movie.", ["watched"], "passado simples"], ["I ___ (not / listen) to music yesterday.", ["didn't listen", "did not listen"], "passado negativa"], ["Every night my sister ___ (watch) a series.", ["watches"], "presente"], ["___ the tickets expensive?", ["were"], "to be passado"], ["Who ___ you see at the concert?", ["did"], "pergunta no passado"], ["My brother ___ (not / like) rap.", ["doesn't like", "does not like"], "presente negativa"]], "story": "Conte, em 5 a 8 frases, <strong>a sua relação com séries, filmes ou música</strong>: o que já viu ou ouviu muitas vezes, o que nunca viu (present perfect). Depois conte um show, um filme ou um episódio específico (simple past).", "ph": "I have watched... many times. I have never seen... Last weekend I..."},
   politicas: {"label": "Políticas públicas", "A": [["The program ___ since 2003.", ["has existed", "exists", "existed"], 0], ["We ___ the secretary last Tuesday.", ["meet", "have met", "met"], 2], ["___ a policy brief in English?", ["Did you ever wrote", "Have you ever wrote", "Have you ever written"], 2], ["The ministry ___ the data yet.", ["hasn't published", "hasn't publish", "doesn't publish"], 0], ["In 2022 the city ___ 5,000 houses.", ["has built", "build", "built"], 2], ["The mayor has just ___ the new budget.", ["approve", "approving", "approved"], 2], ["How long ___ in the public sector? Since 2018?", ["have you worked", "did you work", "do you work"], 0], ["When ___ the program?", ["the city started", "has the city started", "did the city start"], 2]], "B": [["We ___ (know) this mayor for five years.", ["have known"]], ["She ___ (write) the evaluation report last month.", ["wrote"]], ["___ you ___ (read) the new decree yet?", ["have read"]], ["The new law ___ (come) into force two weeks ago.", ["came"]], ["The state ___ (already / hire) 300 nurses this year.", ["has already hired"]], ["He ___ (be) the health secretary since 2021.", ["has been"]], ["They ___ (hold) a public hearing last Saturday.", ["held"]], ["I ___ (never / speak) at a city council meeting.", ["have never spoken"]]], "C": [["We have received the funds.", "negativa", ["we haven't received the funds", "we have not received the funds"]], ["She has sent the proposal to the mayor.", "negativa", ["she hasn't sent the proposal to the mayor", "she has not sent the proposal to the mayor"]], ["The program has reached its goal.", "negativa", ["the program hasn't reached its goal", "the program has not reached its goal"]], ["You have read the new law.", "pergunta", ["have you read the new law"]], ["The minister has signed the decree.", "pergunta", ["has the minister signed the decree"]], ["They have published the data.", "pergunta", ["have they published the data"]]], "D": [["We have met the mayor last week.", 1, "have → (tire o have: last week pede passado simples)"], ["She has wrote the policy brief.", 2, "wrote → written (present perfect usa o particípio)"], ["I work here since 2020.", 1, "work → have worked (since pede present perfect)"], ["Have you ever spoke at a public hearing?", 3, "spoke → spoken (have + particípio)"], ["They have approved the bill three months ago.", 1, "have → (tire o have: ago pede passado simples)"], ["The mayor hasn't answer yet.", 3, "answer → answered (has/hasn't + particípio)"]], "E": [["have", "you", "ever", "worked", "in", "the", "public", "sector"], ["how", "long", "has", "the", "program", "existed"], ["when", "did", "the", "law", "change"], ["has", "the", "city", "published", "the", "data"]], "Eans": ["have you ever worked in the public sector", "how long has the program existed", "when did the law change", "has the city published the data"], "R": [["Last month the city ___ (send) two reports.", ["sent"], "passado simples"], ["We ___ (not / get) the funds last year.", ["didn't get", "did not get"], "passado negativa"], ["Every year the city ___ (organize) a public hearing.", ["organizes"], "presente"], ["___ the citizens happy last Saturday?", ["were"], "to be passado"], ["What ___ the mayor say yesterday?", ["did"], "pergunta no passado"], ["The program ___ (not / cover) rural areas.", ["doesn't cover", "does not cover"], "presente negativa"]], "story": "Conte, em 5 a 8 frases, <strong>a trajetória de uma política pública ou do seu órgão</strong>: há quanto tempo existe, o que já conquistou, o que ainda não fez (present perfect). Depois conte uma decisão ou reunião específica (simple past).", "ph": "The program has existed since... It has helped... Last year..."},
+  pilates: {"label": "Pilates e massagem", "A": [["I ___ as a massage therapist since 2015.", ["worked", "have worked", "work"], 1], ["He ___ his back at the gym last week.", ["hurts", "hurt", "has hurt"], 1], ["___ a deep tissue massage?", ["Did you ever had", "Have you ever had", "Have you ever have"], 1], ["The pain ___ yet.", ["doesn't go away", "hasn't go away", "hasn't gone away"], 2], ["In 2019 I ___ a course in myofascial release.", ["took", "take", "have taken"], 0], ["She has just ___ her first Pilates class.", ["finished", "finishing", "finish"], 0], ["How long ___ this pain? Since January?", ["did you have", "do you have", "have you had"], 2], ["When ___ the pain?", ["did the pain start", "has the pain started", "the pain started"], 0]], "B": [["I ___ (know) this client for five years.", ["have known"]], ["She ___ (fall) off her bike last month.", ["fell"]], ["___ you ___ (try) Pilates before?", ["have tried"]], ["The pain ___ (start) two weeks ago.", ["started"]], ["He ___ (already / book) ten sessions.", ["has already booked"]], ["My neck ___ (be) stiff since Monday.", ["has been"]], ["We ___ (do) a long session last Saturday.", ["did"]], ["I ___ (never / work) in London.", ["have never worked"]]], "C": [["You have had an injury.", "negativa", ["you haven't had an injury", "you have not had an injury"]], ["She has taken the medicine.", "negativa", ["she hasn't taken the medicine", "she has not taken the medicine"]], ["The pain has gone away.", "negativa", ["the pain hasn't gone away", "the pain has not gone away"]], ["You have had surgery.", "pergunta", ["have you had surgery"]], ["He has done Pilates before.", "pergunta", ["has he done pilates before"]], ["They have booked the package.", "pergunta", ["have they booked the package"]]], "D": [["I have hurt my knee last year.", 1, "have → (tire o have: last year pede passado simples)"], ["She has went to a physiotherapist.", 2, "went → gone (present perfect usa o particípio)"], ["I teach Pilates since 2018.", 1, "teach → have taught (since pede present perfect)"], ["Have you ever broke a bone?", 3, "broke → broken (have + particípio)"], ["He has started the treatment two weeks ago.", 1, "has → (tire o has: ago pede passado simples)"], ["The swelling hasn't improve yet.", 3, "improve → improved (has/hasn't + particípio)"]], "E": [["have", "you", "ever", "had", "an", "injury"], ["how", "long", "have", "you", "had", "this", "pain"], ["when", "did", "the", "pain", "start"], ["have", "you", "ever", "done", "Pilates"]], "Eans": ["have you ever had an injury", "how long have you had this pain", "when did the pain start", "have you ever done Pilates"], "R": [["Last week I ___ (give) six massages.", ["gave"], "passado simples"], ["He ___ (not / sleep) well last night.", ["didn't sleep", "did not sleep"], "passado negativa"], ["Every Monday she ___ (come) to Pilates.", ["comes"], "presente"], ["___ you tired after the session yesterday?", ["were"], "to be passado"], ["When ___ you fall?", ["did"], "pergunta no passado"], ["My client ___ (not / play) any sports.", ["doesn't play", "does not play"], "presente negativa"]], "story": "Conte, em 5 a 8 frases, <strong>a sua trajetória com Pilates e massagem</strong>: há quanto tempo trabalha, que cursos já fez, quem já atendeu (present perfect). Depois conte um atendimento específico (simple past).", "ph": "I have worked as a massage therapist since... I have helped... Last month..."},
 };
 let A, B, C, D, E, Eans, R, theme, KEY, results = {}, TOTAL = 0;
 function themeKey() { return "calu-pp-u5-" + theme; }
@@ -510,6 +542,13 @@ function addSay(item, text) {
   b.append(document.createTextNode("▶ Ouvir"), el("span", "t", text)); b.onclick = () => speak(text);
   item.appendChild(b);
 }
+function addTr(container, sec) {
+  const tr = THEMES[theme].TR && THEMES[theme].TR[sec]; if (!tr) return;
+  [...container.children].filter(x => x.classList.contains("item")).forEach((item, i) => {
+    if (!tr[i]) return; const d = el("details", "tr"); d.appendChild(el("summary")); d.appendChild(el("span", "t", tr[i]));
+    item.insertBefore(d, item.children[1] || null);
+  });
+}
 // ---------- builders
 function buildChoice(container, list, prefix) {
   list.forEach(([q, opts, ans, ctx], i) => {
@@ -700,6 +739,7 @@ function applyTheme(name) {
   buildFind(document.getElementById("exD"));
   buildOrder(document.getElementById("exE"));
   buildTyped(document.getElementById("exR"), R, "R");
+  [["exA","A"],["exB","B"],["exC","C"],["exD","D"],["exE","E"],["exR","R"]].forEach(([c, k]) => addTr(document.getElementById(c), k));
   document.getElementById("storyPrompt").innerHTML = T.story;
   const st = document.getElementById("story"); st.value = saved.story || ""; st.placeholder = T.ph;
   document.getElementById("aiOut").hidden = true;
@@ -749,6 +789,149 @@ Texto do aluno:
       out.textContent = e && e.code === "rate_limited" ? "Muitos pedidos agora. Tente de novo em alguns minutos." : "Não deu para corrigir agora. Mande o texto para Calú.";
     } finally { btn.disabled = false; }
   });
+})();
+
+// ---------- verb match (unit 1 explanation)
+(function () {
+  const box = document.getElementById("vmatch"); if (!box) return;
+  let V; try { V = JSON.parse(box.dataset.verbs); } catch { return; }
+  const ROUND = 6, rounds = Math.ceil(V.length / ROUND);
+  let order = shuffle(V.map((_, i) => i)), r = 0, done = 0, misses = 0, firstTry = 0, pick = { en: null, pt: null };
+  const head = el("div", "vm-head"), lab = el("span"), bar = el("div", "vm-bar"), fill = el("i"); bar.appendChild(fill); head.append(lab, bar);
+  const cols = el("div", "vm-cols"), cEn = el("div", "vm-col"), cPt = el("div", "vm-col"); cols.append(cEn, cPt);
+  const msg = el("p", "vm-msg"), act = el("div", "vm-actions");
+  box.append(head, cols, msg, act);
+  const total = () => { fill.style.width = (100 * done / V.length) + "%"; lab.textContent = `Rodada ${Math.min(r + 1, rounds)} de ${rounds} · ${done} de ${V.length}`; };
+  function round() {
+    cEn.textContent = ""; cPt.textContent = ""; act.textContent = ""; msg.textContent = ""; msg.className = "vm-msg"; pick = { en: null, pt: null };
+    const ids = order.slice(r * ROUND, r * ROUND + ROUND); let left = ids.length; const missed = new Set();
+    const tryPair = () => {
+      if (!pick.en || !pick.pt) return;
+      const a = pick.en, b = pick.pt; pick = { en: null, pt: null };
+      if (a.dataset.i === b.dataset.i) {
+        const v = V[+a.dataset.i]; [a, b].forEach(x => { x.classList.remove("sel"); x.classList.add("ok"); x.disabled = true; });
+        a.textContent = v[0]; a.appendChild(el("small", null, "she " + v[2])); b.textContent = v[1];
+        const m = ids.length - left; cEn.insertBefore(a, cEn.children[m] || null); cPt.insertBefore(b, cPt.children[m] || null);
+        const h = Math.max(a.offsetHeight, b.offsetHeight); a.style.minHeight = b.style.minHeight = h + "px";
+        if (!missed.has(a.dataset.i)) firstTry++; done++; left--; total();
+        msg.className = "vm-msg ok"; msg.textContent = `Isso: ${v[0]} = ${v[1]}. Com he, she, it: ${v[2]}.`;
+        if (typeof speakUS === "function") speakUS(v[0], 0.9, () => {});
+        if (!left) next();
+      } else {
+        const va = V[+a.dataset.i], vb = V[+b.dataset.i]; missed.add(a.dataset.i); misses++;
+        [a, b].forEach(x => { x.classList.remove("sel"); x.classList.add("no"); setTimeout(() => x.classList.remove("no"), 400); });
+        msg.className = "vm-msg no"; msg.textContent = `Ainda não. ${va[0]} quer dizer outra coisa; “${vb[1]}” é ${vb[0]}. Tente outro par.`;
+      }
+    };
+    const mk = (side, i, text) => { const b = el("button", "vm-card " + side, text); b.type = "button"; b.dataset.i = i;
+      b.onclick = () => { if (b.disabled) return; const prev = pick[side]; if (prev) prev.classList.remove("sel"); if (prev === b) { pick[side] = null; return; } pick[side] = b; b.classList.add("sel"); tryPair(); }; return b; };
+    ids.forEach(i => cEn.appendChild(mk("en", i, V[i][0])));
+    shuffle(ids).forEach(i => cPt.appendChild(mk("pt", i, V[i][1])));
+    total();
+  }
+  function next() {
+    r++;
+    if (r < rounds) { const b = el("button", "btn small", "Próxima rodada →"); b.type = "button"; b.onclick = round; act.appendChild(b); return; }
+    total(); msg.className = "vm-msg ok";
+    msg.textContent = `Fechou os ${V.length} verbos! ${firstTry} de primeira${misses ? ", " + misses + (misses === 1 ? " troca" : " trocas") + " no caminho" : ""}.`;
+    const again = el("button", "btn small", "Jogar de novo (nova ordem)"); again.type = "button";
+    again.onclick = () => { order = shuffle(V.map((_, i) => i)); r = 0; done = 0; misses = 0; firstTry = 0; round(); };
+    act.appendChild(again);
+  }
+  round();
+})();
+</script>
+
+<!-- VOZ-CALU v1: velocidade, voz mais natural e pausas entre frases (vale para todos os botões de ouvir) -->
+<style id="voz-calu-css">
+.vz-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 50; font: 600 14px/1 var(--body, system-ui); }
+.vz-fab > button { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); box-shadow: 0 4px 14px rgba(0,0,0,.14); cursor: pointer; font: inherit; }
+.vz-fab > button b { color: var(--accent, #1f5fa8); }
+.vz-panel { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(300px, calc(100vw - 28px)); background: var(--surface, #fff); color: var(--ink, #142233); border: 1px solid var(--line, #d3dbe4); border-radius: 14px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); font-weight: 400; line-height: 1.4; }
+.vz-panel[hidden] { display: none; }
+.vz-panel h4 { margin: 0 0 4px; font: 700 15px/1.2 var(--display, system-ui); }
+.vz-panel p { margin: 0 0 10px; font-size: 13px; color: var(--muted, #586779); }
+.vz-panel label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
+.vz-speeds { display: flex; gap: 6px; }
+.vz-speeds button { flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--soft, #e3ebf5); color: var(--ink, #142233); font: 600 14px/1 var(--body, system-ui); cursor: pointer; }
+.vz-speeds button[aria-pressed="true"] { background: var(--accent, #1f5fa8); border-color: var(--accent, #1f5fa8); color: var(--accent-ink, #fff); }
+.vz-panel select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); font: 14px var(--body, system-ui); }
+.vz-check { display: flex !important; align-items: center; gap: 8px; font-weight: 400 !important; }
+.vz-test { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 0; background: var(--ink, #142233); color: var(--surface, #fff); font: 600 14px var(--body, system-ui); cursor: pointer; }
+@media print { .vz-fab { display: none; } }
+</style>
+<script id="voz-calu-js">
+(() => {
+  if (!("speechSynthesis" in window) || window.__VOZ_CALU) return;
+  window.__VOZ_CALU = true;
+  const SS = window.speechSynthesis, rawSpeak = SS.speak.bind(SS), rawCancel = SS.cancel.bind(SS);
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const cfg = { speed: parseFloat(get("calu-voz-vel", "0.8")) || 0.8, voice: get("calu-voz-nome", ""), pauses: get("calu-voz-pausa", "1") === "1" };
+
+  // só inglês americano; nunca voz em português. Ordem = do mais natural ao mais robótico.
+  const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+  const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Flo|Eddy|Reed|Sandy/i;
+  const RANK = [/(Natural|Neural)/i, /(Premium|Enhanced|Siri)/i, /Google US English/i, /Samantha|Ava|Allison|Susan|Evan|Zoe|Nicky|Tom|Alex/i, /Microsoft (Zira|David|Mark)/i];
+  const score = v => { const i = RANK.findIndex(r => r.test(v.name)); return i < 0 ? RANK.length : i; };
+  const usVoices = () => SS.getVoices().filter(v => isUS(v) && !NOVELTY.test(v.name)).sort((a, b) => score(a) - score(b));
+  const pick = () => { const list = usVoices(); return (cfg.voice && list.find(v => v.name === cfg.voice)) || list[0] || SS.getVoices().find(v => /^en[-_]/i.test(v.lang)) || null; };
+  window.bestVoice = pick; // as páginas passam a usar a mesma escolha
+
+  // fala em pedaços: uma frase por vez, com pausa entre elas
+  let token = 0, timer = null;
+  const chunks = t => { const s = String(t).replace(/\s+/g, " ").trim(); if (!cfg.pauses) return [s]; return s.split(/(?<=[.!?;:])\s+(?=\S)|\s+[—–]\s+/).map(x => x.trim()).filter(Boolean); };
+  SS.cancel = () => { token++; clearTimeout(timer); rawCancel(); };
+  SS.speak = u => {
+    const my = ++token, v = pick();
+    const base = u.rate && u.rate > 0 ? u.rate : 0.95;
+    const rate = Math.max(0.45, Math.min(1.3, base / 0.95 * cfg.speed));
+    const parts = chunks(u.text); if (!parts.length) return;
+    const gap = Math.round(420 / cfg.speed);
+    const next = i => {
+      if (my !== token) return;
+      if (i >= parts.length) { u.onend && u.onend(new Event("end")); return; }
+      const p = new SpeechSynthesisUtterance(parts[i]);
+      if (v) { p.voice = v; p.lang = v.lang; } else p.lang = "en-US";
+      p.rate = rate; p.pitch = u.pitch || 1; p.volume = u.volume ?? 1;
+      if (i === 0 && u.onstart) p.onstart = u.onstart;
+      p.onerror = e => { if (my === token && u.onerror) u.onerror(e); };
+      p.onend = () => { if (my !== token) return; timer = setTimeout(() => next(i + 1), i + 1 < parts.length ? gap : 0); };
+      rawSpeak(p);
+    };
+    next(0);
+  };
+
+  // controle flutuante
+  const fmt = s => String(s).replace(".", ",") + "x";
+  const SPEEDS = [0.6, 0.8, 1];
+  const box = document.createElement("div"); box.className = "vz-fab";
+  box.innerHTML = `<div class="vz-panel" id="vzPanel" hidden role="dialog" aria-label="Ajustes da voz">
+      <h4>Voz do áudio</h4><p>Vale para todos os botões ▶ Ouvir. Fica salvo neste aparelho.</p>
+      <label>Velocidade</label><div class="vz-speeds">${SPEEDS.map(s => `<button type="button" data-vz="${s}">${fmt(s)}</button>`).join("")}</div>
+      <label for="vzVoice">Voz (inglês americano)</label><select id="vzVoice"></select>
+      <label class="vz-check"><input type="checkbox" id="vzPause"> Pausa entre as frases</label>
+      <button type="button" class="vz-test" id="vzTest">▶ Testar a voz</button>
+    </div><button type="button" id="vzBtn" aria-expanded="false" aria-controls="vzPanel">🔊 Voz <b id="vzSpd"></b></button>`;
+  const mount = () => {
+    document.body.appendChild(box);
+    const $ = id => box.querySelector("#" + id), panel = $("vzPanel"), btn = $("vzBtn");
+    const paint = () => { $("vzSpd").textContent = fmt(cfg.speed); box.querySelectorAll("[data-vz]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.vz === cfg.speed)); $("vzPause").checked = cfg.pauses; };
+    const fill = () => { const list = usVoices(), sel = $("vzVoice"), cur = pick();
+      sel.innerHTML = `<option value="">Automática (a mais natural deste aparelho)</option>` + list.map(v => `<option value="${v.name.replace(/"/g, "&quot;")}">${v.name.replace(/\s*\(.*?\)\s*/g, " ").trim()}${RANK[0].test(v.name) || RANK[1].test(v.name) ? " ★" : ""}</option>`).join("");
+      sel.value = cfg.voice && list.some(v => v.name === cfg.voice) ? cfg.voice : "";
+      if (!list.length) sel.innerHTML = `<option value="">Nenhuma voz americana neste aparelho</option>`;
+      if (typeof window.voiceInfo === "function") try { window.voiceInfo(); } catch {} };
+    btn.onclick = () => { panel.hidden = !panel.hidden; btn.setAttribute("aria-expanded", !panel.hidden); if (!panel.hidden) fill(); };
+    document.addEventListener("click", e => { if (!box.contains(e.target)) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    box.querySelectorAll("[data-vz]").forEach(b => b.onclick = () => { cfg.speed = +b.dataset.vz; put("calu-voz-vel", cfg.speed); paint(); });
+    $("vzVoice").onchange = e => { cfg.voice = e.target.value; put("calu-voz-nome", cfg.voice); fill(); };
+    $("vzPause").onchange = e => { cfg.pauses = e.target.checked; put("calu-voz-pausa", cfg.pauses ? "1" : "0"); };
+    $("vzTest").onclick = () => { SS.cancel(); const t = new SpeechSynthesisUtterance("Hi! I worked at the port last year. Now I want to learn more."); t.rate = 0.95; SS.speak(t); };
+    SS.addEventListener && SS.addEventListener("voiceschanged", fill);
+    paint(); fill();
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();
 })();
 </script>
 

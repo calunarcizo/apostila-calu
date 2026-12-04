@@ -1,0 +1,362 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Teste de nivelamento · Teacher Calú Narcizo</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one centered column; one question card at a time, a level ladder shows progress through Níveis 1–5 */
+:root {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --ink: #142233;
+  --muted: #586779;
+  --line: #d3dbe4;
+  --accent: #1f5fa8;
+  --accent-ink: #ffffff;
+  --signal: #f2b632;
+  --good: #1d7a4c;
+  --bad: #b3362b;
+  --soft: #e3ebf5;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1722; --surface: #172231; --ink: #e8eef5; --muted: #9aabbf; --line: #2a3a4e;
+  --accent: #6aa5ec; --accent-ink: #0b1420; --signal: #f2c051; --good: #5fcf94; --bad: #f08075; --soft: #1e2d40;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1722; --surface: #172231; --ink: #e8eef5; --muted: #9aabbf; --line: #2a3a4e;
+  --accent: #6aa5ec; --accent-ink: #0b1420; --signal: #f2c051; --good: #5fcf94; --bad: #f08075; --soft: #1e2d40;
+  color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 680px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); }
+h2 { font-size: 1.4rem; }
+p { margin: 0; }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 16px; min-width: 0; }
+.muted { color: var(--muted); }
+label { font-weight: 600; font-size: .95rem; }
+input[type=text], textarea { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+textarea { min-height: 140px; resize: vertical; }
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.field { display: grid; gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: .9rem; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 12px 20px; cursor: pointer; background: var(--accent); color: var(--accent-ink); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+/* level ladder */
+.ladder { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.rung { height: 8px; border-radius: 4px; background: var(--line); position: relative; overflow: hidden; }
+.rung > i { position: absolute; inset: 0 auto 0 0; background: var(--accent); width: 0; transition: width .25s; }
+.ladder-labels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; font-size: .72rem; color: var(--muted); letter-spacing: .04em; }
+.q-text { font-size: 1.25rem; font-weight: 500; }
+.q-text .blank { display: inline-block; min-width: 3.2em; border-bottom: 2px solid var(--signal); }
+.options { display: grid; gap: 8px; }
+.opt { text-align: left; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+.opt:hover { border-color: var(--accent); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.opt.idk { color: var(--muted); font-style: italic; }
+/* result */
+.level-badge { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.level-num { font-family: var(--display); font-size: 3.4rem; font-weight: 700; line-height: 1; color: var(--accent); }
+.bars { display: grid; gap: 8px; }
+.bar { display: grid; grid-template-columns: 72px 1fr 44px; gap: 10px; align-items: center; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.bar .track { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--accent); }
+.bar .fill.pass { background: var(--good); }
+.summary { white-space: pre-wrap; font-size: .85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; max-height: 260px; overflow: auto; }
+.note { font-size: .88rem; color: var(--muted); }
+.ok { color: var(--good); }
+.err { color: var(--bad); }
+/* teacher panel */
+.tabs { display: flex; gap: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+details summary { cursor: pointer; color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .rung > i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:6px">
+    <a class="backlink" href="index.html" style="color:var(--accent);text-decoration:none;font-weight:600">← Voltar à trilha</a>
+    <span class="eyebrow">Teacher Calú Narcizo</span>
+    <h1>Teste de nivelamento</h1>
+  </header>
+
+  <!-- INTRO -->
+  <section class="card" id="stepIntro">
+    <p>São 30 perguntas curtas, do mais fácil ao mais difícil, e uma pergunta de escrita no final. Leva uns 15 minutos. <strong>Se não souber, marque “Não sei”</strong>: chutar atrapalha o resultado.</p>
+    <div class="field">
+      <label for="studentName">Seu nome</label>
+      <input type="text" id="studentName" autocomplete="name" placeholder="Ex.: Mariana Souza">
+    </div>
+    <div class="field">
+      <label>Para que você quer o inglês? <span class="muted" style="font-weight:400">(pode marcar mais de um)</span></label>
+      <div class="chips" id="goals"></div>
+    </div>
+    <div class="field">
+      <label>Como você se sente falando inglês hoje?</label>
+      <div class="chips" id="comfort"></div>
+    </div>
+    <div class="row">
+      <span class="note" id="introHint">Escreva seu nome para começar.</span>
+      <button class="btn" id="startBtn" disabled>Começar</button>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section class="card" id="stepQuiz" hidden>
+    <div style="display:grid;gap:6px">
+      <div class="ladder" id="ladder"></div>
+      <div class="ladder-labels"><span>Nível 1</span><span>Nível 2</span><span>Nível 3</span><span>Nível 4</span><span>Nível 5</span></div>
+    </div>
+    <div class="row"><span class="eyebrow" id="qCount"></span></div>
+    <p class="q-text" id="qText"></p>
+    <div class="options" id="qOptions"></div>
+    <div class="row">
+      <button class="btn ghost" id="backBtn">Voltar</button>
+      <button class="btn" id="nextBtn" disabled>Próxima</button>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section class="card" id="stepWriting" hidden>
+    <span class="eyebrow">Última parte</span>
+    <h2>Escreva em inglês</h2>
+    <p>Conte sobre o seu último fim de semana: o que você fez, onde foi, com quem. Escreva o quanto conseguir, mesmo que sejam duas frases. Não use tradutor: Calú quer ver o seu inglês de verdade.</p>
+    <div class="field">
+      <label for="writing">Your last weekend</label>
+      <textarea id="writing" placeholder="Last weekend I..."></textarea>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="writingBack">Voltar</button>
+      <button class="btn" id="finishBtn">Ver meu resultado</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="card" id="stepResult" hidden>
+    <span class="eyebrow">Seu resultado</span>
+    <div class="level-badge">
+      <span class="level-num" id="resNum"></span>
+      <div style="display:grid;gap:4px;min-width:0">
+        <h2 id="resTitle"></h2>
+        <p class="muted" id="resCefr"></p>
+      </div>
+    </div>
+    <p id="resText"></p>
+    <div class="bars" id="resBars"></div>
+    <p class="note" id="saveStatus"></p>
+    <div class="field">
+      <label>Resumo para mandar para Calú</label>
+      <div class="summary" id="summary"></div>
+      <div class="row">
+        <a class="btn ghost" id="waBtn" href="https://wa.me/" target="_blank" rel="noopener" style="text-decoration:none">Enviar pelo WhatsApp</a>
+        <button class="btn" id="copyBtn">Copiar resumo</button>
+      </div>
+    </div>
+    <button class="btn ghost" id="restartBtn">Refazer o teste</button>
+  </section>
+</div>
+
+<script>
+const LEVELS = [
+  { n: 1, cefr: "A1", name: "Básico" },
+  { n: 2, cefr: "A2", name: "Pré-intermediário" },
+  { n: 3, cefr: "B1", name: "Intermediário" },
+  { n: 4, cefr: "B2", name: "Intermediário avançado" },
+  { n: 5, cefr: "C1", name: "Avançado" },
+];
+// [level, topic, sentence with ___, options, index of correct]
+const Q = [
+  [1,"Verbo to be","My name ___ Ana.",["is","am","are","be"],0],
+  [1,"Verbo to be (pergunta)","___ you from Brazil?",["Do","Are","Is","Does"],1],
+  [1,"Presente simples (he/she)","She ___ at the port every day.",["work","works","working","is work"],1],
+  [1,"Presente simples (negativa)","I ___ like coffee.",["don't","doesn't","not","no"],0],
+  [1,"There is / there are","There ___ two ships in the harbor.",["is","are","be","has"],1],
+  [1,"Números","How do you write 15?",["fifty","fifteen","fiveteen","fifthteen"],1],
+  [2,"Passado simples (irregular)","Yesterday I ___ to the dentist.",["go","went","goed","gone"],1],
+  [2,"Passado simples (pergunta)","___ you finish the report last week?",["Did","Do","Were","Have"],0],
+  [2,"Passado simples (negativa)","We didn't ___ the email.",["send","sent","sended","sending"],0],
+  [2,"Futuro (going to)","I'm ___ to travel to London next month.",["go","going","will","went"],1],
+  [2,"Comparativos","This hotel is ___ than the other one.",["more cheap","cheaper","cheapest","the cheaper"],1],
+  [2,"Pedidos (can)","Can you ___ me with my luggage, please?",["help","helping","to help","helps"],0],
+  [3,"Present perfect (since/for)","I ___ at this company since 2019.",["work","worked","have worked","am working"],2],
+  [3,"Primeira condicional","If it rains tomorrow, we ___ the meeting.",["will cancel","would cancel","cancelled","cancelling"],0],
+  [3,"Passado contínuo","While I ___ the report, my boss called.",["wrote","was writing","have written","write"],1],
+  [3,"Voz passiva","The containers ___ every morning.",["are inspected","inspect","are inspecting","inspected"],0],
+  [3,"Modais (obrigação)","You ___ wear a helmet in this area. It's the rule.",["must","can","might","would"],0],
+  [3,"Present perfect (experiência)","Have you ever ___ to Canada?",["went","been","go","be"],1],
+  [4,"Segunda condicional","If I ___ more time, I would study every day.",["have","had","will have","would have"],1],
+  [4,"Verbo + to / -ing","The funder asked us ___ the budget by Friday.",["send","to send","sending","sent"],1],
+  [4,"Past perfect","By the time we arrived, the ship ___.",["left","had left","has left","was leaving"],1],
+  [4,"Be used to + -ing","I'm not used to ___ in English in meetings.",["speak","speaking","spoke","be speaking"],1],
+  [4,"Verbo + to / -ing","She suggested ___ the presentation.",["to postpone","postponing","postpone","postponed"],1],
+  [4,"Pronomes relativos","We need someone ___ can speak Spanish.",["which","who","whose","whom"],1],
+  [5,"Terceira condicional","Had I known about the delay, I ___ the client.",["would have warned","would warn","had warned","will warn"],0],
+  [5,"Inversão","Not only ___ late, but he also forgot the documents.",["he arrived","did he arrive","he did arrive","arrived he"],1],
+  [5,"Conectivos de contraste","The project was a success, ___ the limited budget.",["despite","although","even though","in spite"],0],
+  [5,"It's (high) time + passado","It's high time we ___ a decision.",["make","made","will make","are making"],1],
+  [5,"Future perfect","The meeting ___ by the time you get there, so don't hurry.",["will have finished","will finish","has finished","finishes"],0],
+  [5,"Would rather + passado","I'd rather you ___ this between us.",["kept","keep","will keep","to keep"],0],
+];
+const GOALS = ["Trabalho","Reuniões","Viagem","Entrevista de emprego","Perder a trava","Prova ou certificado","Ler e escrever e-mails","Outro"];
+const COMFORT = ["Travo totalmente","Travo bastante","Me viro","Falo com alguma segurança","Falo com tranquilidade"];
+const IDK = -1;
+
+const $ = id => document.getElementById(id);
+const state = { name: "", goals: [], comfort: "", answers: Array(Q.length).fill(null), i: 0, writing: "" };
+
+// ---- intro chips
+function chipGroup(el, items, multi, onChange) {
+  items.forEach(t => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = t; b.setAttribute("aria-pressed","false");
+    b.addEventListener("click", () => {
+      if (!multi) el.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+      onChange([...el.querySelectorAll('.chip[aria-pressed="true"]')].map(c => c.textContent));
+    });
+    el.appendChild(b);
+  });
+}
+chipGroup($("goals"), GOALS, true, v => state.goals = v);
+chipGroup($("comfort"), COMFORT, false, v => state.comfort = v[0] || "");
+$("studentName").addEventListener("input", e => {
+  state.name = e.target.value.trim();
+  $("startBtn").disabled = !state.name;
+  $("introHint").textContent = state.name ? "Tudo pronto." : "Escreva seu nome para começar.";
+});
+
+function show(step) {
+  ["stepIntro","stepQuiz","stepWriting","stepResult"].forEach(s => $(s).hidden = s !== step);
+  window.scrollTo({ top: 0 });
+}
+$("startBtn").addEventListener("click", () => { state.i = 0; renderQ(); show("stepQuiz"); });
+
+// ---- quiz
+const ladder = $("ladder");
+LEVELS.forEach(() => { const r = document.createElement("div"); r.className = "rung"; r.appendChild(document.createElement("i")); ladder.appendChild(r); });
+function renderQ() {
+  const [lvl, , text, opts] = Q[state.i];
+  $("qCount").textContent = `Pergunta ${state.i + 1} de ${Q.length} · Nível ${lvl}`;
+  const qt = $("qText"); qt.textContent = "";
+  text.split("___").forEach((part, k, arr) => {
+    qt.appendChild(document.createTextNode(part));
+    if (k < arr.length - 1) { const s = document.createElement("span"); s.className = "blank"; s.innerHTML = "&nbsp;"; qt.appendChild(s); }
+  });
+  const box = $("qOptions"); box.textContent = "";
+  [...opts.map((o, k) => [o, k]), ["Não sei", IDK]].forEach(([label, k]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt" + (k === IDK ? " idk" : ""); b.textContent = label;
+    b.setAttribute("aria-pressed", String(state.answers[state.i] === k));
+    b.addEventListener("click", () => {
+      state.answers[state.i] = k;
+      box.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");
+      $("nextBtn").disabled = false;
+    });
+    box.appendChild(b);
+  });
+  $("nextBtn").disabled = state.answers[state.i] === null;
+  $("nextBtn").textContent = state.i === Q.length - 1 ? "Ir para a escrita" : "Próxima";
+  // ladder fill: share of each level answered
+  LEVELS.forEach((L, li) => {
+    const idx = Q.map((q, k) => q[0] === L.n ? k : -1).filter(k => k >= 0);
+    const done = idx.filter(k => state.answers[k] !== null).length;
+    ladder.children[li].firstChild.style.width = (done / idx.length * 100) + "%";
+  });
+}
+$("nextBtn").addEventListener("click", () => {
+  if (state.i < Q.length - 1) { state.i++; renderQ(); }
+  else show("stepWriting");
+});
+$("backBtn").addEventListener("click", () => {
+  if (state.i > 0) { state.i--; renderQ(); } else show("stepIntro");
+});
+$("writingBack").addEventListener("click", () => { state.i = Q.length - 1; renderQ(); show("stepQuiz"); });
+
+// ---- scoring: a level counts as passed with 4 of 6 right, climbing from Nível 1
+function score() {
+  const per = LEVELS.map(L => {
+    const idx = Q.map((q, k) => q[0] === L.n ? k : -1).filter(k => k >= 0);
+    const right = idx.filter(k => state.answers[k] === Q[k][4]).length;
+    return { ...L, right, total: idx.length, pass: right >= 4 };
+  });
+  let passed = 0;
+  for (const p of per) { if (p.pass) passed = p.n; else break; }
+  const total = per.reduce((s, p) => s + p.right, 0);
+  const wrongTopics = [...new Set(Q.filter((q, k) => state.answers[k] !== q[4]).map(q => q[1]))];
+  return { per, passed, total, wrongTopics };
+}
+function placement(passed) {
+  if (passed === 0) return { badge: "1", title: "Começar do Nível 1", cefr: "Iniciante (abaixo de A1)",
+    text: "Você vai começar pela base: verbo to be, presente e frases do dia a dia. É o ponto certo para construir sem buracos." };
+  const cur = LEVELS[passed - 1];
+  if (passed === 5) return { badge: "5", title: "Nível 5: " + cur.name, cefr: "Você já domina o " + cur.cefr,
+    text: "Seu foco agora é fluência, vocabulário específico da sua área e naturalidade ao falar." };
+  const next = LEVELS[passed];
+  return { badge: String(next.n), title: "Começar do Nível " + next.n, cefr: `Você já domina o ${cur.cefr} · próximo passo: ${next.cefr} (${next.name})`,
+    text: `Você acertou o suficiente até o Nível ${cur.n}. Sua apostila começa no Nível ${next.n}, com revisão do que ainda escapa.` };
+}
+
+let result = null;
+$("finishBtn").addEventListener("click", async () => {
+  state.writing = $("writing").value.trim();
+  const s = score(); const p = placement(s.passed);
+  result = { s, p };
+  $("resNum").textContent = p.badge;
+  $("resTitle").textContent = p.title;
+  $("resCefr").textContent = p.cefr;
+  $("resText").textContent = p.text;
+  const bars = $("resBars"); bars.textContent = "";
+  s.per.forEach(l => {
+    const row = document.createElement("div"); row.className = "bar";
+    row.innerHTML = `<span>Nível ${l.n}</span><div class="track"><div class="fill${l.pass ? " pass" : ""}" style="width:${l.right / l.total * 100}%"></div></div><span>${l.right}/${l.total}</span>`;
+    bars.appendChild(row);
+  });
+  $("summary").textContent = buildSummary(s, p);
+  show("stepResult");
+  await saveResult(s, p);
+});
+function buildSummary(s, p) {
+  return [
+    `Teste de nivelamento · ${state.name}`,
+    `Resultado: ${p.title} (${p.cefr})`,
+    `Acertos: ${s.total}/${Q.length} · ` + s.per.map(l => `N${l.n} ${l.right}/${l.total}`).join(", "),
+    `Objetivos: ${state.goals.join(", ") || "não informado"}`,
+    `Como se sente falando: ${state.comfort || "não informado"}`,
+    `Temas com erro: ${s.wrongTopics.join("; ") || "nenhum"}`,
+    ``,
+    `Escrita (último fim de semana):`,
+    state.writing || "(em branco)",
+  ].join("\n");
+}
+$("copyBtn").addEventListener("click", async () => {
+  const text = $("summary").textContent;
+  try { await navigator.clipboard.writeText(text); $("copyBtn").textContent = "Copiado"; }
+  catch { const r = document.createRange(); r.selectNodeContents($("summary")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $("copyBtn").textContent = "Texto selecionado: copie"; }
+  setTimeout(() => $("copyBtn").textContent = "Copiar resumo", 2500);
+});
+$("restartBtn").addEventListener("click", () => {
+  state.answers = Array(Q.length).fill(null); state.i = 0; $("writing").value = ""; show("stepIntro");
+});
+
+// ---- envio: o site não guarda nada; o resumo vai por WhatsApp ou cópia
+function saveResult() {
+  const st = $("saveStatus");
+  st.className = "note";
+  st.textContent = "Este resultado fica só no seu aparelho. Mande o resumo para Calú pelo WhatsApp ou copie e cole na conversa.";
+  $("waBtn").href = "https://wa.me/?text=" + encodeURIComponent($("summary").textContent);
+}
+</script>
+
+</body></html>

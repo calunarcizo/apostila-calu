@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/versao-publica.mjs",
     "preview": "vite preview",
     "test:e2e": "node tests/smoke.mjs"
   },

@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+.backlink{display:inline-flex;align-items:center;gap:6px;font:600 .9rem Inter,system-ui,sans-serif;text-decoration:none;color:var(--accent);justify-self:start}
+</style>
+<title>Condicionais e arrependimentos · Nível 5</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column; a sticky score strip; each exercise is a numbered step (the order is the learning sequence: controlled to free) */
+:root {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --ink: #142233;
+  --muted: #586779;
+  --line: #d3dbe4;
+  --accent: #1f5fa8;
+  --accent-ink: #ffffff;
+  --signal: #f2b632;
+  --good: #1d7a4c;
+  --good-bg: #e2f3ea;
+  --bad: #b3362b;
+  --bad-bg: #f8e4e1;
+  --soft: #e3ebf5;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1722; --surface: #172231; --ink: #e8eef5; --muted: #9aabbf; --line: #2a3a4e;
+  --accent: #6aa5ec; --accent-ink: #0b1420; --signal: #f2c051; --good: #5fcf94; --good-bg: #173527; --bad: #f08075; --bad-bg: #3a1f1d; --soft: #1e2d40;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1722; --surface: #172231; --ink: #e8eef5; --muted: #9aabbf; --line: #2a3a4e;
+  --accent: #6aa5ec; --accent-ink: #0b1420; --signal: #f2c051; --good: #5fcf94; --good-bg: #173527; --bad: #f08075; --bad-bg: #3a1f1d; --soft: #1e2d40;
+  color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 24px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.muted { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 14px; min-width: 0; }
+.scorebar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.scorebar .track { flex: 1 1 160px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.scorebar .fill { height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.scorebar span { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.step-head { display: flex; gap: 12px; align-items: baseline; }
+.step-num { font-family: var(--display); font-weight: 700; color: var(--accent); font-size: 1.4rem; min-width: 1.6em; }
+/* explanation */
+.rule { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.rule > div { background: var(--soft); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; min-width: 0; }
+.rule b { font-family: var(--mono); font-weight: 500; font-size: .92rem; }
+.ex { font-family: var(--mono); font-size: .88rem; }
+.callout { border-left: 4px solid var(--signal); padding: 8px 14px; background: var(--soft); border-radius: 0 10px 10px 0; }
+.pron { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pron div { border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; min-width: 0; }
+.pron .sound { display: block; font-family: var(--mono); font-size: 1.1rem; color: var(--accent); margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.pron small { display: block; color: var(--muted); font-size: .8rem; }
+/* items */
+.items { display: grid; gap: 12px; counter-reset: it; }
+.item { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.item:last-child { border-bottom: 0; padding-bottom: 0; }
+.prompt { font-size: 1.02rem; }
+.prompt .ctx { display: block; font-size: .8rem; color: var(--muted); }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.right { background: var(--good-bg); border-color: var(--good); color: var(--good); font-weight: 600; }
+.opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.opt:disabled { cursor: default; }
+.inline-input { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+input[type=text], textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-width: 0; }
+input[type=text] { flex: 1 1 200px; }
+input.right { border-color: var(--good); background: var(--good-bg); }
+.prompt.blanks { line-height: 2.4; }
+input.slot { width: 7.5em; flex: none; display: inline-block; margin: 0 4px; padding: 2px 6px; border: 0; border-bottom: 2px solid var(--muted); border-radius: 4px 4px 0 0; background: var(--soft); text-align: center; vertical-align: baseline; }
+input.slot.right { border-bottom-color: var(--good); background: var(--good-bg); }
+input.slot.wrong { border-bottom-color: var(--bad); background: var(--bad-bg); }
+input.wrong { border-color: var(--bad); background: var(--bad-bg); }
+textarea { width: 100%; min-height: 150px; resize: vertical; }
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.btn { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer; background: var(--accent); color: var(--accent-ink); }
+.btn.small { padding: 7px 12px; font-size: .9rem; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.fb { font-size: .9rem; }
+.fb.ok { color: var(--good); }
+.sayit { font: inherit; font-size: .85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; justify-self: start; border: 1px solid var(--good); background: var(--good-bg); color: var(--good); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.sayit .t { font-weight: 400; color: var(--ink); }
+details.tr { font-size: .85rem; color: var(--muted); }
+details.tr summary { cursor: pointer; display: inline-block; font-weight: 600; color: var(--muted); list-style: none; padding: 2px 0; }
+details.tr summary::-webkit-details-marker { display: none; }
+details.tr summary::before { content: "🇧🇷 Ver tradução"; }
+details.tr[open] summary::before { content: "🇧🇷 Esconder tradução"; }
+details.tr .t { display: block; color: var(--ink); font-style: italic; margin-top: 2px; }
+.fb.no { color: var(--bad); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+/* word order */
+.bank, .built { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; padding: 6px; border-radius: 10px; }
+.built { border: 1px dashed var(--line); }
+.tile { font: inherit; font-family: var(--mono); font-size: .9rem; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+/* flashcards */
+.verbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.verb { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 4px; min-width: 0; }
+.verb label { font-family: var(--mono); font-size: .88rem; }
+.verb label small { color: var(--muted); font-family: var(--body); }
+.verb input { width: 100%; padding: 6px 8px; }
+.checklist { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.checklist li { display: flex; gap: 8px; align-items: flex-start; }
+.checklist input { margin-top: 5px; }
+.ai { white-space: pre-wrap; background: var(--soft); border-radius: 10px; padding: 12px 14px; font-size: .95rem; }
+.final { text-align: center; }
+.final .big { font-family: var(--display); font-size: 3rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.themes-box { display: grid; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: .9rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .scorebar .fill { transition: none; } }
+@media (max-width: 420px) { .pron { grid-template-columns: 1fr; } }
+.ref { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 6px 0 4px; }
+.ref th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.ref td { padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ref td:first-child { font-weight: 600; color: var(--accent); white-space: nowrap; width: 1%; }
+.ref td:last-child { white-space: nowrap; }
+.ref small { display: block; color: var(--muted); font-size: .8rem; }
+.ref .muted { font-size: .82rem; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 18px; }
+.vmatch { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 6px 0 10px; }
+.vm-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
+.vm-bar { flex: 1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.vm-bar i { display: block; height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.vm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vm-col { display: grid; gap: 8px; align-content: start; }
+.vm-card { font: inherit; font-size: .92rem; text-align: left; border: 1px solid var(--line); background: var(--paper, #fff); color: var(--ink); border-radius: 10px; padding: 9px 10px; cursor: pointer; min-height: 44px; }
+.vm-card.en { font-weight: 600; color: var(--accent); }
+.vm-card.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.vm-card.ok { border-color: var(--good); background: var(--good-bg); color: var(--good); cursor: default; }
+.vm-card.ok small { display: block; font-weight: 400; color: var(--ink); font-size: .78rem; }
+.vm-card.no { border-color: var(--bad); animation: vmshake .3s; }
+@keyframes vmshake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .vm-card.no { animation: none; } }
+.vm-msg { min-height: 1.4em; font-size: .88rem; margin-top: 10px; }
+.vm-msg.no { color: var(--bad); } .vm-msg.ok { color: var(--good); }
+.vm-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.vars { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.vars li { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: .92rem; }
+.vtag { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.ref td { white-space: normal !important; word-break: break-word; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <a class="backlink" href="index.html">← Voltar à trilha</a>
+  <header style="display:grid;gap:8px">
+    <span class="eyebrow">Teacher Calú Narcizo · Nível 5 (C1) · Unidade 7</span>
+    <h1>Condicionais e arrependimentos</h1>
+    <p class="muted">If I had known…, If I had taken that job, I would be…, I wish I had…, You should have…, It must have…: falar do que poderia ter sido, do que você mudaria e do que deve ter acontecido. Uns 30 minutos. Cada exercício corrige na hora.</p>
+  </header>
+
+  <section class="themes-box">
+    <span class="eyebrow">Tema do vocabulário</span>
+    <div class="chips" id="themes"></div>
+    <p class="muted" style="font-size:.88rem">Mesma aula, mesmos exercícios: só muda o vocabulário. Para mandar um tema direto ao aluno, copie o link com ele já escolhido.</p>
+  </section>
+
+  <div class="scorebar" aria-live="polite">
+    <div class="track"><div class="fill" id="scoreFill"></div></div>
+    <span id="scoreText">0 de 0 acertos</span><span id="themeName" class="muted"></span>
+    <button class="btn ghost small" id="resetAll">Recomeçar</button>
+  </div>
+
+  <!-- 0 EXPLICAÇÃO -->
+  <section class="card">
+    <div class="step-head"><span class="step-num">0</span><h2>Como funciona</h2></div>
+    <p>No C1 você já conhece o past perfect (had + particípio). Agora ele vira ferramenta para <strong>imaginar outro passado</strong>: o que teria acontecido, o que você mudaria, o que deveria ter sido feito. São quatro famílias de frase, e todas usam a mesma peça: <strong>have + particípio</strong>.</p>
+
+    <h3>1. Condicional no passado (third conditional)</h3>
+    <div class="rule">
+      <div><span class="eyebrow">Lado do if</span><b>If + had + particípio</b><span class="muted" style="font-size:.85rem">If I had known…</span></div>
+      <div><span class="eyebrow">Lado do resultado</span><b>would have + particípio</b><span class="muted" style="font-size:.85rem">…I would have helped.</span></div>
+      <div><span class="eyebrow">Em português</span><b>Se eu tivesse sabido, eu teria ajudado.</b><span class="muted" style="font-size:.85rem">tivesse = had · teria = would have</span></div>
+    </div>
+    <p class="callout"><strong>A regra de ouro:</strong> o <strong>would fica fora do if</strong>. O erro mais comum de quem fala português é traduzir o "teria" para os dois lados. No lugar de would have, também dá para usar <span class="ex">could have</span> (poderia ter) e <span class="ex">might have</span> (talvez tivesse).</p>
+
+    <h3>2. Condicional mista: passado e agora na mesma frase</h3>
+    <div class="rule">
+      <div><span class="eyebrow">Passado → agora</span><b>If I had taken that job, I would live in London now.</b><span class="muted" style="font-size:.85rem">if com had + particípio; resultado com would + verbo base</span></div>
+      <div><span class="eyebrow">Agora → passado</span><b>If I weren't so shy, I would have gone to the party.</b><span class="muted" style="font-size:.85rem">if com passado simples (sou assim sempre); resultado com would have + particípio</span></div>
+    </div>
+    <p class="muted" style="font-size:.9rem">A pista está no fim da frase: <span class="ex">now</span>, <span class="ex">today</span>, <span class="ex">these days</span> pedem would + verbo base. <span class="ex">yesterday</span>, <span class="ex">last year</span> pedem would have + particípio.</p>
+
+    <h3>3. Wish e If only</h3>
+    <table class="ref" style="table-layout:fixed">
+      <colgroup><col style="width:34%"><col></colgroup><thead><tr><th>Quando</th><th>Forma e exemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Queria que agora fosse diferente</td><td>wish + passado: I wish I had more time. I wish it were cheaper.<small>o passado aqui é distância da realidade, não tempo</small></td></tr>
+        <tr><td>Arrependimento</td><td>wish + had + particípio: I wish I had studied more.<small>queria ter estudado mais</small></td></tr>
+        <tr><td>Outra pessoa faz algo que irrita</td><td>wish + would: I wish my neighbors would stop shouting.<small>não se usa com I: no lugar de I wish I would, diga I wish I could</small></td></tr>
+        <tr><td>Desejo mais forte</td><td>If only I had listened!<small>mesma gramática do wish, com mais emoção</small></td></tr>
+      </tbody>
+    </table>
+
+    <h3>4. Modais no passado: modal + have + particípio</h3>
+    <table class="ref" style="table-layout:fixed">
+      <colgroup><col style="width:34%"><col></colgroup><thead><tr><th>Forma</th><th>Sentido e exemplo</th></tr></thead>
+      <tbody>
+        <tr><td>should have / shouldn't have</td><td>Deveria ter (e não fez) / não deveria ter (e fez): You should have called me.<small>conselho ou crítica sobre o passado</small></td></tr>
+        <tr><td>must have</td><td>Com certeza fez, deve ter feito: The lights are off. They must have gone out.<small>dedução, não obrigação</small></td></tr>
+        <tr><td>might / may / could have</td><td>Talvez tenha feito: She might have missed the bus.</td></tr>
+        <tr><td>can't / couldn't have</td><td>É impossível que tenha feito: He can't have read my CV.<small>o contrário de must have</small></td></tr>
+        <tr><td>could have</td><td>Poderia ter (e não fez): We could have won.<small>chance que passou</small></td></tr>
+      </tbody>
+    </table>
+    <p class="callout"><strong>Armadilha de quem fala português:</strong> "devia ter feito" é <span class="ex">should have done</span>, não <span class="ex">must have done</span>. Must have quer dizer "com certeza fez". E depois de have vem sempre o <strong>particípio</strong>: should have gone (não went), must have taken (não took).</p>
+
+    <h3>Como soa</h3>
+    <div class="pron">
+      <div><span class="sound">would've</span>WU-dãv<small>I would've come = I'd've come na fala rápida</small></div>
+      <div><span class="sound">should've</span>CHU-dãv<small>na escrita, nunca should of</small></div>
+      <div><span class="sound">If I'd known</span>if-AID-NÔUN<small>I'd = I had (no if) ou I would (no resultado)</small></div>
+    </div>
+
+    <h3>Variações</h3>
+    <p class="muted" style="font-size:.9rem">Nos exercícios, as formas indicadas abaixo contam como certas.</p>
+    <ul class="vars">
+      <li><span class="vtag">were × was</span><span class="ex">If I were you</span>, <span class="ex">I wish it were</span> é o padrão da escrita e das provas. <span class="ex">If I was</span>, <span class="ex">I wish it was</span> é muito comum na fala, nos EUA e no Reino Unido.</li>
+      <li><span class="vtag">Fala informal nos EUA</span>Você vai ouvir <span class="ex">If I would have known</span> e <span class="ex">I wish I would have</span> de falantes nativos. Na escrita, no trabalho e nas provas, a forma padrão é <span class="ex">If I had known</span> e <span class="ex">I wish I had</span>. É ela que a unidade pede.</li>
+      <li><span class="vtag">Contrações</span><span class="ex">wouldn't have</span>, <span class="ex">shouldn't have</span>, <span class="ex">can't have</span>, <span class="ex">hadn't</span> valem nos exercícios. Na fala, would've e should've; na escrita formal, a forma completa.</li>
+      <li><span class="vtag">Reino Unido × EUA</span><span class="ex">got</span> × <span class="ex">gotten</span>, <span class="ex">learnt</span> × <span class="ex">learned</span>, <span class="ex">apologise</span> × <span class="ex">apologize</span>, <span class="ex">travelled</span> × <span class="ex">traveled</span>. As duas contam como certas.</li>
+    </ul>
+  </section>
+
+  <!-- 1 ESCOLHA -->
+  <section class="card" data-ex="A">
+    <div class="step-head"><span class="step-num">1</span><h2>Escolha a forma certa</h2></div>
+    <p class="muted">Toque na opção correta. Olhe as pistas de tempo: now, yesterday, last year.</p>
+    <div class="items" id="exA"></div>
+  </section>
+
+  <!-- 2 COMPLETE -->
+  <section class="card" data-ex="B">
+    <div class="step-head"><span class="step-num">2</span><h2>Complete a frase</h2></div>
+    <p class="muted">Uma palavra em cada espaço (contração conta como uma palavra, e pode sobrar espaço). A dica diz o verbo e o que a frase pede.</p>
+    <div class="items" id="exB"></div>
+  </section>
+
+  <!-- 3 REESCREVA -->
+  <section class="card" data-ex="C">
+    <div class="step-head"><span class="step-num">3</span><h2>Reescreva</h2></div>
+    <p class="muted">Escreva a frase inteira começando pelas palavras indicadas. O sentido continua o mesmo.</p>
+    <div class="items" id="exC"></div>
+  </section>
+
+  <!-- 4 CORRIJA -->
+  <section class="card" data-ex="D">
+    <div class="step-head"><span class="step-num">4</span><h2>Ache o erro</h2></div>
+    <p class="muted">Cada frase tem uma palavra errada. Toque nela.</p>
+    <div class="items" id="exD"></div>
+  </section>
+
+  <!-- 5 ORDENE -->
+  <section class="card" data-ex="E">
+    <div class="step-head"><span class="step-num">5</span><h2>Monte a frase</h2></div>
+    <p class="muted">Toque nas palavras na ordem certa. Toque de novo para tirar.</p>
+    <div class="items" id="exE"></div>
+  </section>
+
+  <!-- 6 REVISÃO -->
+  <section class="card" data-ex="R">
+    <div class="step-head"><span class="step-num">6</span><h2>Revisão: particípios</h2></div>
+    <p class="muted">Toda frase desta unidade depende do particípio (would have <strong>gone</strong>, should have <strong>taken</strong>). Uma passada rápida pelos irregulares. Uma palavra em cada espaço. A lista completa está na <a href="index.html#verbos">aba Irregulares</a>.</p>
+    <div class="items" id="exR"></div>
+  </section>
+
+  <!-- 7 PRODUÇÃO -->
+  <section class="card" id="prod">
+    <div class="step-head"><span class="step-num">7</span><h2>Agora é com você</h2></div>
+    <p id="storyPrompt"></p>
+    <textarea id="story" placeholder=""></textarea>
+    <ul class="checklist" id="selfCheck">
+      <li><input type="checkbox" id="c1"><label for="c1">Usei uma condicional no passado (If + had + particípio, would have + particípio)</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">Usei uma condicional mista (com now ou com yesterday / last year)</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">Usei wish ou If only (agora, arrependimento ou would)</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">Usei should have, must have, might have ou can't have</label></li>
+      <li><input type="checkbox" id="c5"><label for="c5">Conferi: nenhum would do lado do if, e particípio depois de have e had</label></li>
+      <li><input type="checkbox" id="c6"><label for="c6">Li em voz alta com as formas da fala: would've (WU-dãv), should've (CHU-dãv)</label></li>
+    </ul>
+    <div class="row">
+      <span class="fb muted" id="aiNote">Mande o texto para Calú na próxima aula.</span>
+      <button class="btn" id="aiBtn" hidden>Pedir correção</button>
+    </div>
+    <div class="ai" id="aiOut" hidden></div>
+  </section>
+
+  <section class="card final" id="finalCard">
+    <span class="eyebrow">Seu resultado nesta unidade</span>
+    <span class="big" id="finalPct">0%</span>
+    <p id="finalMsg" class="muted">Faça os exercícios para ver seu resultado.</p>
+  </section>
+</div>
+
+<script>
+const THEMES = {
+geral: { label: "Geral",
+  A: [["If I ___ about the traffic, I would have left earlier.", ["had known", "knew", "would know"], 0, "third"],
+      ["If I had taken that job in London, I ___ there now.", ["would live", "would have lived", "will live"], 0, "mixed_past"],
+      ["I wish I ___ more money right now.", ["had", "have", "would have"], 0, "wishpres"],
+      ["You look exhausted. You ___ to bed earlier last night.", ["should have gone", "should went", "must have gone"], 0, "should"],
+      ["The lights are off. They ___ out.", ["must have gone", "must go", "must went"], 0, "must"],
+      ["If she weren't so shy, she ___ to the party last night.", ["would have come", "would come", "had come"], 0, "mixed_pres"]],
+  B: [["If we ___ earlier, we wouldn't have missed the bus.", ["had left"], "we / leave", "third"],
+      ["I wish I ___ to my mother's advice.", ["had listened"], "listen · arrependimento", "wishpast"],
+      ["If I had saved more money, I ___ worried now.", ["would not be", "wouldn't be"], "not be · agora", "mixed_past"],
+      ["You ___ me! I would have helped.", ["should have told"], "tell · faltou fazer", "should"],
+      ["My keys aren't in my bag. I ___ them at the office.", ["must have left", "might have left", "may have left", "could have left"], "leave · dedução", "must"],
+      ["I wish my neighbors ___ playing loud music every night.", ["would stop"], "stop · algo que irrita", "wishwould"]],
+  C: [["I didn't study, so I failed the test.", "If", ["If I had studied, I would have passed the test.", "If I had studied, I would not have failed the test."], "third"],
+      ["I'm sad that I didn't travel more when I was young.", "I wish", ["I wish I had traveled more when I was young."], "wishpast"],
+      ["It was a mistake to buy that car.", "I shouldn't", ["I should not have bought that car."], "should"],
+      ["I'm sure he forgot about the meeting.", "He must", ["He must have forgotten about the meeting."], "must"]],
+  D: [["If I had knew about the party, I would have gone.", 3, "If I had known about the party, I would have gone.", "part"],
+      ["You should have went to the doctor.", 3, "You should have gone to the doctor.", "part"],
+      ["I wish I can speak French fluently.", 3, "I wish I could speak French fluently.", "wishpres"],
+      ["She must has forgotten my birthday.", 2, "She must have forgotten my birthday.", "modalhave"]],
+  E: ["if I had known you were coming I would have cooked", "I wish I had taken more photos", "she must have missed the bus"],
+  R: [["I have never ___ a horse.", ["ridden"], "ride"],
+      ["Have you ___ the news?", ["heard"], "hear"],
+      ["She has ___ three books.", ["written"], "write"]],
+  story: "Escreva um parágrafo sobre uma decisão da sua vida que você tomaria diferente. Use uma condicional no passado (If I had…, I would have…), uma condicional mista (If I had…, I would be… now), uma frase com I wish e uma com should have ou must have.",
+  ph: "If I had studied abroad, I would speak better English now. I wish I had…" },
+
+porto: { label: "Porto e logística",
+  A: [["If the broker ___ the documents on time, the cargo would have been released.", ["had sent", "sent", "would send"], 0, "third"],
+      ["If we had bought a second crane last year, we ___ these delays now.", ["wouldn't have", "wouldn't have had", "won't have"], 0, "mixed_past"],
+      ["I wish the terminal ___ open 24 hours. Trucks wait all night.", ["were", "is", "has been"], 0, "wishpres"],
+      ["The operator ___ the hook before lifting the container, but he didn't.", ["should have checked", "should checked", "must have checked"], 0, "should"],
+      ["The ship isn't at the berth. It ___ already.", ["must have left", "must leave", "must left"], 0, "must"],
+      ["If the port weren't so congested, the ship ___ yesterday.", ["would have docked", "would dock", "had docked"], 0, "mixed_pres"]],
+  B: [["If the driver ___ the seal, he would have seen the damage.", ["had checked"], "the driver / check", "third"],
+      ["I wish we ___ a bigger warehouse. We have no space.", ["had"], "have · agora", "wishpres"],
+      ["The truck isn't here. The driver ___ the wrong gate.", ["must have taken", "might have taken", "may have taken", "could have taken"], "take · dedução", "must"],
+      ["We ___ the client earlier. Now they are angry.", ["should have called"], "call · faltou fazer", "should"],
+      ["If the customs system worked better, the cargo ___ last week.", ["would have arrived"], "arrive · resultado no passado", "mixed_pres"],
+      ["I wish the inspectors ___ faster. We wait every day.", ["would work"], "work · algo que irrita", "wishwould"]],
+  C: [["We didn't book the slot, so the ship waited three days.", "If", ["If we had booked the slot, the ship would not have waited three days."], "third"],
+      ["I regret not learning more about customs rules.", "I wish", ["I wish I had learned more about customs rules.", "I wish I had learnt more about customs rules."], "wishpast"],
+      ["It was a mistake to stack the containers so high.", "We shouldn't", ["We should not have stacked the containers so high."], "should"],
+      ["I'm sure the pilot saw the warning.", "The pilot must", ["The pilot must have seen the warning."], "must"]],
+  D: [["If the gate had opened earlier, the trucks would have leave on time.", 10, "If the gate had opened earlier, the trucks would have left on time.", "part"],
+      ["The ship can't have arrive yet.", 4, "The ship can't have arrived yet.", "part"],
+      ["I wish the port has more cranes.", 4, "I wish the port had more cranes.", "wishpres"],
+      ["We should of called the agent.", 2, "We should have called the agent.", "of"]],
+  E: ["if the cranes had worked we would have finished on time", "I wish we had checked the cargo", "the ship must have left at dawn"],
+  R: [["Has the truck ___ yet?", ["left"], "leave"],
+      ["We have ___ all the containers.", ["sent"], "send"],
+      ["The crane has ___ down again.", ["broken"], "break"]],
+  story: "Escreva um relatório curto sobre um problema real no porto ou na logística: o que aconteceu, o que deveria ter sido feito e o que você mudaria. Use uma condicional no passado (If we had…, we would have…), uma condicional mista (…, we wouldn't be… now), uma frase com I wish e uma com should have ou must have.",
+  ph: "If we had checked the documents, the cargo wouldn't have been held. I wish…" },
+
+saude: { label: "Saúde",
+  A: [["If the patient ___ the antibiotic, the infection would have cleared.", ["had taken", "took", "would take"], 0, "third"],
+      ["If she had brushed her teeth properly as a child, she ___ so many fillings now.", ["wouldn't have", "wouldn't have had", "won't have"], 0, "mixed_past"],
+      ["I wish I ___ afraid of the dentist. I'm so nervous.", ["weren't", "am not", "won't be"], 0, "wishpres"],
+      ["Your tooth is infected. You ___ the dentist months ago.", ["should have seen", "should saw", "must have seen"], 0, "should"],
+      ["He's very calm and sleepy. The nurse ___ him a sedative.", ["must have given", "must give", "must gave"], 0, "must"],
+      ["If he weren't allergic to penicillin, the doctor ___ it yesterday.", ["would have prescribed", "would prescribe", "had prescribed"], 0, "mixed_pres"]],
+  B: [["If we ___ the problem earlier, the treatment would have been simpler.", ["had found"], "we / find", "third"],
+      ["I wish I ___ a check-up last year.", ["had had"], "have · arrependimento", "wishpast"],
+      ["He ___ his arm. He just bruised it.", ["can't have broken", "cannot have broken", "couldn't have broken"], "break · impossível", "cant"],
+      ["You ___ so much ibuprofen. It's bad for your stomach.", ["should not have taken", "shouldn't have taken"], "not take · crítica", "should"],
+      ["If I were a nurse, I ___ what to do yesterday.", ["would have known"], "know · resultado no passado", "mixed_pres"],
+      ["I wish patients ___ on time. We always run late.", ["would arrive"], "arrive · algo que irrita", "wishwould"]],
+  C: [["She didn't wear a mask, so she got sick.", "If", ["If she had worn a mask, she would not have gotten sick.", "If she had worn a mask, she would not have got sick."], "third"],
+      ["I'm sorry I didn't follow the doctor's advice.", "I wish", ["I wish I had followed the doctor's advice."], "wishpast"],
+      ["It was a mistake to skip the follow-up appointment.", "He shouldn't", ["He should not have skipped the follow-up appointment.", "He should not have skipped the follow up appointment."], "should"],
+      ["I'm sure she didn't take the wrong dose.", "She can't", ["She cannot have taken the wrong dose."], "cant"]],
+  D: [["If the dentist had took an X-ray, she would have seen the cavity.", 4, "If the dentist had taken an X-ray, she would have seen the cavity.", "part"],
+      ["You should have came to the clinic sooner.", 3, "You should have come to the clinic sooner.", "part"],
+      ["I wish my clinic has more nurses.", 4, "I wish my clinic had more nurses.", "wishpres"],
+      ["The patient must have forget his card.", 4, "The patient must have forgotten his card.", "part"]],
+  E: ["if he had taken the medicine he would have felt better", "I wish I had gone to the dentist sooner", "she must have hurt her back at the gym"],
+  R: [["The patient has ___ the medicine.", ["taken"], "take"],
+      ["Have you ever ___ a bone?", ["broken"], "break"],
+      ["The nurse has ___ him an injection.", ["given"], "give"]],
+  story: "Escreva sobre um caso (real ou inventado) em que um problema de saúde poderia ter sido evitado. Use uma condicional no passado (If the patient had…, …would have…), uma condicional mista (…, she wouldn't have… now), uma frase com I wish e uma com should have, must have ou can't have.",
+  ph: "If the patient had come earlier, we would have treated the cavity. He should have…" },
+
+terceiro: { label: "Terceiro setor",
+  A: [["If we ___ the proposal earlier, we would have gotten the grant.", ["had submitted", "submitted", "would submit"], 0, "third"],
+      ["If the foundation had renewed our grant, we ___ more staff now.", ["would have", "would have had", "will have"], 0, "mixed_past"],
+      ["I wish more people ___ about our work. We need visibility.", ["knew", "know", "have known"], 0, "wishpres"],
+      ["We missed the deadline. We ___ the calendar more carefully.", ["should have checked", "should checked", "must have checked"], 0, "should"],
+      ["The volunteers aren't here yet. They ___ the address.", ["might have lost", "might lost", "might losing"], 0, "might"],
+      ["If our director spoke English, she ___ at the conference last month.", ["would have presented", "would present", "had presented"], 0, "mixed_pres"]],
+  B: [["If the donor ___ the report, she would have renewed the grant.", ["had read"], "the donor / read", "third"],
+      ["I wish we ___ more volunteers last year.", ["had recruited"], "recruit · arrependimento", "wishpast"],
+      ["If we had registered the NGO in 2020, we ___ eligible for this grant now.", ["would be"], "be · agora", "mixed_past"],
+      ["The funds haven't arrived. The bank ___ the transfer.", ["must have delayed", "might have delayed", "may have delayed", "could have delayed"], "delay · dedução", "must"],
+      ["We ___ the photos without permission. That was a mistake.", ["should not have posted", "shouldn't have posted"], "not post · crítica", "should"],
+      ["I wish the city council ___ to our emails.", ["would reply", "would answer", "would respond"], "reply · algo que irrita", "wishwould"]],
+  C: [["We didn't measure the impact, so we couldn't prove our results.", "If", ["If we had measured the impact, we could have proved our results.", "If we had measured the impact, we could have proven our results.", "If we had measured the impact, we would have been able to prove our results."], "third"],
+      ["I regret not inviting the community to the meeting.", "I wish", ["I wish I had invited the community to the meeting.", "I wish we had invited the community to the meeting."], "wishpast"],
+      ["It was a mistake to promise so much in the proposal.", "We shouldn't", ["We should not have promised so much in the proposal."], "should"],
+      ["I'm sure the coordinator sent the report.", "The coordinator must", ["The coordinator must have sent the report."], "must"]],
+  D: [["If we had wrote a better budget, we would have won.", 3, "If we had written a better budget, we would have won.", "part"],
+      ["The volunteers must has left early.", 3, "The volunteers must have left early.", "modalhave"],
+      ["I wish we have more donors.", 3, "I wish we had more donors.", "wishpres"],
+      ["We could of reached more families.", 2, "We could have reached more families.", "of"]],
+  E: ["if we had listened to the community the project would have worked", "I wish we had applied for that grant", "the donor might have missed our email"],
+  R: [["We have ___ the report to the funder.", ["sent"], "send"],
+      ["The project has ___ 200 families this year.", ["fed"], "feed"],
+      ["Have you ___ the new volunteers?", ["met"], "meet"]],
+  story: "Escreva um parágrafo de lições aprendidas (lessons learned) para um relatório a um financiador. Use uma condicional no passado (If we had…, we would have…), uma condicional mista (…, we would be… now), uma frase com I wish ou We wish e uma com should have.",
+  ph: "If we had involved the community from the start, the project would have reached more families. We should have…" },
+
+viagem: { label: "Viagem e hotelaria",
+  A: [["If we ___ the hotel in advance, we would have paid less.", ["had booked", "booked", "would book"], 0, "third"],
+      ["If I had renewed my passport, I ___ in Lisbon right now.", ["would be", "would have been", "will be"], 0, "mixed_past"],
+      ["I wish I ___ Spanish. Everyone here speaks it.", ["spoke", "speak", "have spoken"], 0, "wishpres"],
+      ["We missed the flight. We ___ a taxi.", ["should have taken", "should took", "must have taken"], 0, "should"],
+      ["The room is spotless. The staff ___ it this morning.", ["must have cleaned", "must clean", "must cleaning"], 0, "must"],
+      ["If I weren't so afraid of flying, I ___ to Japan last year.", ["would have gone", "would go", "had gone"], 0, "mixed_pres"]],
+  B: [["If the guest ___ the check-in time, he wouldn't have waited.", ["had checked"], "the guest / check", "third"],
+      ["I wish I ___ travel insurance before the trip.", ["had bought"], "buy · arrependimento", "wishpast"],
+      ["If we had chosen the other hotel, we ___ near the beach now.", ["would be"], "be · agora", "mixed_past"],
+      ["My suitcase isn't here. The airline ___ it.", ["must have lost", "might have lost", "may have lost", "could have lost"], "lose · dedução", "must"],
+      ["You ___ your passport in the car. Now it's gone.", ["should not have left", "shouldn't have left"], "not leave · crítica", "should"],
+      ["I wish the guests in room 12 ___ shouting at night.", ["would stop"], "stop · algo que irrita", "wishwould"]],
+  C: [["I didn't check the weather, so I didn't bring a coat.", "If", ["If I had checked the weather, I would have brought a coat."], "third"],
+      ["I regret not visiting the museum.", "I wish", ["I wish I had visited the museum."], "wishpast"],
+      ["It was a mistake to book such a cheap hostel.", "We shouldn't", ["We should not have booked such a cheap hostel."], "should"],
+      ["I'm sure the receptionist gave us the wrong key.", "The receptionist must", ["The receptionist must have given us the wrong key."], "must"]],
+  D: [["If we had flew direct, we would have saved time.", 3, "If we had flown direct, we would have saved time.", "part"],
+      ["I wish I can stay here forever.", 3, "I wish I could stay here forever.", "wishpres"],
+      ["The bus should have arrive at nine.", 4, "The bus should have arrived at nine.", "part"],
+      ["They must has missed the connection.", 2, "They must have missed the connection.", "modalhave"]],
+  E: ["if the flight had been on time we would have caught the train", "I wish I had packed lighter", "they must have forgotten our reservation"],
+  R: [["Have you ever ___ to Europe?", ["been"], "be"],
+      ["We have ___ all the money.", ["spent"], "spend"],
+      ["The plane has ___ off.", ["taken"], "take"]],
+  story: "Escreva sobre uma viagem em que algo deu errado (ou um atendimento de hotel que poderia ter sido melhor). Use uma condicional no passado (If we had…, we would have…), uma condicional mista (…, I would be… now), uma frase com I wish e uma com should have ou must have.",
+  ph: "If I had checked the dates, I wouldn't have missed the flight. I wish…" },
+
+tecnologia: { label: "Tecnologia",
+  A: [["If I ___ a backup, I wouldn't have lost my files.", ["had made", "made", "would make"], 0, "third"],
+      ["If we had hired a security expert, we ___ this problem now.", ["wouldn't have", "wouldn't have had", "won't have"], 0, "mixed_past"],
+      ["I wish this laptop ___ faster. It takes ages to start.", ["were", "is", "has been"], 0, "wishpres"],
+      ["The site crashed. We ___ the update on a test server first.", ["should have tested", "should tested", "must have tested"], 0, "should"],
+      ["The server is down. Someone ___ the cable.", ["must have unplugged", "must unplug", "must unplugged"], 0, "must"],
+      ["If I were better at coding, I ___ that bug yesterday.", ["would have fixed", "would fix", "had fixed"], 0, "mixed_pres"]],
+  B: [["If the team ___ the code, they would have found the bug.", ["had reviewed"], "the team / review", "third"],
+      ["I wish I ___ programming when I was younger.", ["had learned", "had learnt"], "learn · arrependimento", "wishpast"],
+      ["If we had chosen a better cloud provider, we ___ so much now.", ["would not pay", "wouldn't pay"], "not pay · agora", "mixed_past"],
+      ["The email didn't arrive. It ___ to the spam folder.", ["might have gone", "may have gone", "could have gone", "must have gone"], "go · dedução", "might"],
+      ["You ___ your password with him.", ["should not have shared", "shouldn't have shared"], "not share · crítica", "should"],
+      ["I wish my computer ___ restarting during meetings.", ["would stop"], "stop · algo que irrita", "wishwould"]],
+  C: [["We didn't update the app, so hackers got in.", "If", ["If we had updated the app, hackers would not have got in.", "If we had updated the app, hackers would not have gotten in.", "If we had updated the app, the hackers would not have got in.", "If we had updated the app, the hackers would not have gotten in."], "third"],
+      ["I'm sorry I didn't save the document.", "I wish", ["I wish I had saved the document."], "wishpast"],
+      ["It was a mistake to click on that link.", "I shouldn't", ["I should not have clicked on that link."], "should"],
+      ["I'm sure the update caused the error.", "The update must", ["The update must have caused the error."], "must"]],
+  D: [["If we had chose a better server, the site wouldn't have crashed.", 3, "If we had chosen a better server, the site wouldn't have crashed.", "part"],
+      ["You should have wrote better tests.", 3, "You should have written better tests.", "part"],
+      ["I wish I understand this code.", 3, "I wish I understood this code.", "wishpres"],
+      ["The system can't has failed.", 3, "The system can't have failed.", "modalhave"]],
+  E: ["if we had tested the app the users would not have complained", "I wish I had saved a copy", "someone must have changed the password"],
+  R: [["I have ___ the email.", ["sent"], "send"],
+      ["Have you ___ the new version?", ["seen"], "see"],
+      ["The app has ___ again.", ["frozen"], "freeze"]],
+  story: "Escreva um post-mortem curto de um problema técnico (site fora do ar, arquivo perdido, ataque). Use uma condicional no passado (If we had…, we wouldn't have…), uma condicional mista (…, we wouldn't have this problem now), uma frase com I wish e uma com should have ou must have.",
+  ph: "If we had tested the update, the site wouldn't have crashed. We should have…" },
+
+academico: { label: "Vida acadêmica",
+  A: [["If I ___ harder, I would have passed the exam.", ["had studied", "studied", "would study"], 0, "third"],
+      ["If I had chosen medicine, I ___ a doctor now.", ["would be", "would have been", "will be"], 0, "mixed_past"],
+      ["I wish I ___ more time to finish my thesis.", ["had", "have", "would have"], 0, "wishpres"],
+      ["My grade was low. I ___ the instructions more carefully.", ["should have followed", "should followed", "must have followed"], 0, "should"],
+      ["The professor hasn't replied. She ___ my email.", ["can't have seen", "can't saw", "can't seeing"], 0, "cant"],
+      ["If my English were better, I ___ for that scholarship last year.", ["would have applied", "would apply", "had applied"], 0, "mixed_pres"]],
+  B: [["If I ___ the sources, the professor wouldn't have rejected my paper.", ["had cited"], "I / cite", "third"],
+      ["I wish I ___ my research earlier.", ["had started"], "start · arrependimento", "wishpast"],
+      ["If I had finished the master's, I ___ at a university now.", ["would teach"], "teach · agora", "mixed_past"],
+      ["The library is closed. They ___ the hours.", ["must have changed", "might have changed", "may have changed", "could have changed"], "change · dedução", "must"],
+      ["You ___ the article without reading it.", ["should not have cited", "shouldn't have cited"], "not cite · crítica", "should"],
+      ["I wish my classmates ___ to group meetings on time.", ["would come"], "come · algo que irrita", "wishwould"]],
+  C: [["I didn't read the article, so I couldn't answer the question.", "If", ["If I had read the article, I could have answered the question.", "If I had read the article, I would have been able to answer the question."], "third"],
+      ["I regret not asking my advisor for help.", "I wish", ["I wish I had asked my advisor for help."], "wishpast"],
+      ["It was a mistake to leave the essay to the last minute.", "I shouldn't", ["I should not have left the essay to the last minute.", "I should not have left the essay until the last minute."], "should"],
+      ["I'm sure the committee liked your project.", "The committee must", ["The committee must have liked your project."], "must"]],
+  D: [["If I had spoke to my advisor, I would have changed the topic.", 3, "If I had spoken to my advisor, I would have changed the topic.", "part"],
+      ["I wish I know more about statistics.", 3, "I wish I knew more about statistics.", "wishpres"],
+      ["She must have finish her thesis already.", 3, "She must have finished her thesis already.", "part"],
+      ["We should of read the instructions.", 2, "We should have read the instructions.", "of"]],
+  E: ["if I had known the rules I would have written a shorter abstract", "I wish I had studied abroad", "the professor must have read my email"],
+  R: [["I have ___ my thesis.", ["written"], "write"],
+      ["Have you ___ the article?", ["read"], "read"],
+      ["She has ___ a scholarship.", ["won"], "win"]],
+  story: "Escreva sobre sua trajetória acadêmica: uma escolha que você faria diferente e o que teria mudado. Use uma condicional no passado (If I had…, I would have…), uma condicional mista (…, I would be… now), uma frase com I wish e uma com should have ou must have.",
+  ph: "If I had started my research earlier, I would have finished on time. I wish…" },
+
+comex: { label: "Comércio exterior",
+  A: [["If we ___ the contract in dollars, we would have lost less money.", ["had signed", "signed", "would sign"], 0, "third"],
+      ["If we had diversified our suppliers, we ___ this shortage now.", ["wouldn't face", "wouldn't have faced", "won't face"], 0, "mixed_past"],
+      ["I wish our products ___ cheaper to export.", ["were", "are", "have been"], 0, "wishpres"],
+      ["The goods were held at customs. We ___ the correct HS code.", ["should have used", "should used", "must have used"], 0, "should"],
+      ["The buyer hasn't paid. He ___ the invoice.", ["might not have received", "might not received", "might not receive"], 0, "might"],
+      ["If the importer spoke Portuguese, he ___ the contract clause last month.", ["would have understood", "would understand", "had understood"], 0, "mixed_pres"]],
+  B: [["If the supplier ___ on time, we wouldn't have paid a penalty.", ["had delivered"], "the supplier / deliver", "third"],
+      ["I wish we ___ a contract with that distributor.", ["had signed"], "sign · arrependimento", "wishpast"],
+      ["If we had opened an office in China, we ___ more now.", ["would sell"], "sell · agora", "mixed_past"],
+      ["The container is late. The shipping line ___ the route.", ["must have changed", "might have changed", "may have changed", "could have changed"], "change · dedução", "must"],
+      ["We ___ the goods before the payment.", ["should not have shipped", "shouldn't have shipped"], "not ship · crítica", "should"],
+      ["I wish the buyer ___ the price every week.", ["would not change", "wouldn't change"], "not change · algo que irrita", "wishwould"]],
+  C: [["We didn't read the Incoterm, so we paid the freight.", "If", ["If we had read the Incoterm, we would not have paid the freight."], "third"],
+      ["I regret not learning Mandarin.", "I wish", ["I wish I had learned Mandarin.", "I wish I had learnt Mandarin."], "wishpast"],
+      ["It was a mistake to accept payment in 90 days.", "We shouldn't", ["We should not have accepted payment in 90 days."], "should"],
+      ["I'm sure the agent made a mistake in the declaration.", "The agent must", ["The agent must have made a mistake in the declaration."], "must"]],
+  D: [["If we had sold in euros, we would have earn more.", 9, "If we had sold in euros, we would have earned more.", "part"],
+      ["The buyer must has paid by now.", 3, "The buyer must have paid by now.", "modalhave"],
+      ["I wish the freight is cheaper.", 4, "I wish the freight were cheaper.", "wishpres"],
+      ["We could have went to the trade fair.", 3, "We could have gone to the trade fair.", "part"]],
+  E: ["if we had hired a broker we would have saved money", "I wish we had insured the cargo", "the buyer might have changed his mind"],
+  R: [["We have ___ 500 units.", ["sold"], "sell"],
+      ["Prices have ___ this year.", ["risen"], "rise"],
+      ["We have ___ a new market.", ["found"], "find"]],
+  story: "Escreva um e-mail interno analisando uma negociação ou embarque que deu errado. Use uma condicional no passado (If we had…, we would have…), uma condicional mista (…, we wouldn't face… now), uma frase com I wish e uma com should have ou might have.",
+  ph: "If we had checked the Incoterm, we wouldn't have paid the freight. We should have…" },
+
+atendimento: { label: "Atendimento e entrevista",
+  A: [["If I ___ more about the company, I would have done better in the interview.", ["had researched", "researched", "would research"], 0, "third"],
+      ["If I had accepted that offer, I ___ in São Paulo now.", ["would work", "would have worked", "will work"], 0, "mixed_past"],
+      ["I wish I ___ more confident in interviews.", ["were", "am", "will be"], 0, "wishpres"],
+      ["The customer was angry. I ___ sooner.", ["should have apologized", "should apologized", "must have apologized"], 0, "should"],
+      ["The interviewer smiled a lot. She ___ my answers.", ["must have liked", "must liked", "must liking"], 0, "must"],
+      ["If I weren't so nervous, I ___ that question better yesterday.", ["would have answered", "would answer", "had answered"], 0, "mixed_pres"]],
+  B: [["If the agent ___ the order, the customer wouldn't have complained.", ["had confirmed"], "the agent / confirm", "third"],
+      ["I wish I ___ a question at the end of the interview.", ["had asked"], "ask · arrependimento", "wishpast"],
+      ["If I had prepared better, I ___ so nervous now.", ["would not feel", "wouldn't feel"], "not feel · agora", "mixed_past"],
+      ["They haven't called back. They ___ someone else.", ["must have hired", "might have hired", "may have hired", "could have hired"], "hire · dedução", "must"],
+      ["You ___ the customer. That was rude.", ["should not have interrupted", "shouldn't have interrupted"], "not interrupt · crítica", "should"],
+      ["I wish customers ___ so loudly on the phone.", ["would not shout", "wouldn't shout"], "not shout · algo que irrita", "wishwould"]],
+  C: [["I didn't arrive on time, so I didn't get the job.", "If", ["If I had arrived on time, I would have gotten the job.", "If I had arrived on time, I would have got the job.", "If I had arrived on time, I might have gotten the job.", "If I had arrived on time, I might have got the job."], "third"],
+      ["I regret not negotiating my salary.", "I wish", ["I wish I had negotiated my salary."], "wishpast"],
+      ["It was a mistake to promise a refund.", "I shouldn't", ["I should not have promised a refund."], "should"],
+      ["I'm sure he didn't read my CV.", "He can't", ["He cannot have read my CV."], "cant"]],
+  D: [["If I had gave a clearer answer, I would have passed.", 3, "If I had given a clearer answer, I would have passed.", "part"],
+      ["I wish my boss listens to me.", 4, "I wish my boss listened to me.", "wishpres"],
+      ["You should have send the email yesterday.", 3, "You should have sent the email yesterday.", "part"],
+      ["The client might has called.", 3, "The client might have called.", "modalhave"]],
+  E: ["if I had listened to the customer I would have solved the problem", "I wish I had smiled more in the interview", "the manager must have read my email"],
+  R: [["I have ___ three interviews this week.", ["had"], "have"],
+      ["The customer has ___ a complaint.", ["made"], "make"],
+      ["I have ___ my boss about the problem.", ["told"], "tell"]],
+  story: "Escreva sobre uma entrevista ou um atendimento que poderia ter sido melhor. Use uma condicional no passado (If I had…, I would have…), uma condicional mista (…, I would work… now), uma frase com I wish e uma com should have ou must have.",
+  ph: "If I had researched the company, I would have answered better. I wish…" },
+
+clima: { label: "Clima e território",
+  A: [["If the city ___ the drains, the streets wouldn't have flooded.", ["had cleaned", "cleaned", "would clean"], 0, "third"],
+      ["If we had protected the forest, the river ___ so dry now.", ["wouldn't be", "wouldn't have been", "won't be"], 0, "mixed_past"],
+      ["I wish it ___ so hot in the summer.", ["weren't", "isn't", "won't be"], 0, "wishpres"],
+      ["The hill collapsed. They ___ houses there.", ["shouldn't have built", "shouldn't built", "mustn't built"], 0, "should"],
+      ["The ground is wet. It ___ last night.", ["must have rained", "must rain", "must rained"], 0, "must"],
+      ["If our city weren't on the coast, the storm ___ so much damage last week.", ["wouldn't have caused", "wouldn't cause", "hadn't caused"], 0, "mixed_pres"]],
+  B: [["If the authorities ___ the warning seriously, fewer people would have lost their homes.", ["had taken"], "the authorities / take", "third"],
+      ["I wish we ___ more trees in the neighborhood ten years ago.", ["had planted"], "plant · arrependimento", "wishpast"],
+      ["If the city had invested in public transport, there ___ less pollution now.", ["would be"], "be · agora", "mixed_past"],
+      ["The fish died. Someone ___ chemicals into the river.", ["must have dumped", "might have dumped", "may have dumped", "could have dumped"], "dump · dedução", "must"],
+      ["They ___ the mangrove to build the port.", ["should not have destroyed", "shouldn't have destroyed"], "not destroy · crítica", "should"],
+      ["I wish people ___ trash in the canal.", ["would not throw", "wouldn't throw"], "not throw · algo que irrita", "wishwould"]],
+  C: [["The city didn't have a plan, so the flood caused chaos.", "If", ["If the city had had a plan, the flood would not have caused chaos."], "third"],
+      ["I regret not joining the climate protest.", "I wish", ["I wish I had joined the climate protest."], "wishpast"],
+      ["It was a mistake to cut down the trees.", "We shouldn't", ["We should not have cut down the trees.", "We should not have cut the trees down."], "should"],
+      ["I'm sure the drought affected the harvest.", "The drought must", ["The drought must have affected the harvest."], "must"]],
+  D: [["If the dam had broke, the town would have disappeared.", 4, "If the dam had broken, the town would have disappeared.", "part"],
+      ["I wish the air is cleaner here.", 4, "I wish the air were cleaner here.", "wishpres"],
+      ["The storm must have destroy the bridge.", 4, "The storm must have destroyed the bridge.", "part"],
+      ["They might has seen the warning.", 2, "They might have seen the warning.", "modalhave"]],
+  E: ["if they had listened to the scientists the city would have been ready", "I wish we had protected the river", "the heat must have killed the plants"],
+  R: [["The river has ___ dry.", ["run"], "run"],
+      ["Many trees have ___ down.", ["fallen"], "fall"],
+      ["The forest has ___ a lot.", ["shrunk"], "shrink"]],
+  story: "Escreva sobre um desastre climático ou um problema do seu território: o que poderia ter sido feito e o que ainda dá para mudar. Use uma condicional no passado (If the city had…, …would have…), uma condicional mista (…, the river wouldn't be… now), uma frase com I wish e uma com should have ou must have.",
+  ph: "If the city had cleaned the drains, the streets wouldn't have flooded. I wish…" },
+
+cultura: { label: "Séries, música e memes",
+  A: [["If I ___ the first season, I would have understood the ending.", ["had watched", "watched", "would watch"], 0, "third"],
+      ["If I had learned guitar as a kid, I ___ in a band now.", ["would play", "would have played", "will play"], 0, "mixed_past"],
+      ["I wish this show ___ more seasons.", ["had", "has", "would have"], 0, "wishpres"],
+      ["Everyone spoiled the ending. I ___ it on the first day.", ["should have watched", "should watched", "must have watched"], 0, "should"],
+      ["That meme is everywhere. Millions of people ___ it.", ["must have shared", "must share", "must shared"], 0, "must"],
+      ["If I weren't so busy, I ___ to the concert last night.", ["would have gone", "would go", "had gone"], 0, "mixed_pres"]],
+  B: [["If the singer ___ the lyrics, the crowd wouldn't have laughed.", ["had not forgotten", "hadn't forgotten"], "the singer / not forget", "third"],
+      ["I wish I ___ tickets for that show.", ["had gotten", "had got"], "get · arrependimento", "wishpast"],
+      ["If the band hadn't broken up, they ___ famous now.", ["would be"], "be · agora", "mixed_past"],
+      ["The video has ten million views. It ___ viral overnight.", ["must have gone"], "go · dedução", "must"],
+      ["The writers ___ the main character. Fans are furious.", ["should not have killed", "shouldn't have killed"], "not kill · crítica", "should"],
+      ["I wish my neighbor ___ the same song all day.", ["would not play", "wouldn't play"], "not play · algo que irrita", "wishwould"]],
+  C: [["I didn't read the book, so I didn't understand the movie.", "If", ["If I had read the book, I would have understood the movie."], "third"],
+      ["I regret not going to that festival.", "I wish", ["I wish I had gone to that festival."], "wishpast"],
+      ["It was a mistake to post that meme.", "I shouldn't", ["I should not have posted that meme."], "should"],
+      ["I'm sure the actor used a stunt double.", "The actor must", ["The actor must have used a stunt double."], "must"]],
+  D: [["If the show had began on time, we would have stayed.", 4, "If the show had begun on time, we would have stayed.", "part"],
+      ["I wish this series is longer.", 4, "I wish this series were longer.", "wishpres"],
+      ["They should have chose a better actor.", 3, "They should have chosen a better actor.", "part"],
+      ["The singer must has been tired.", 3, "The singer must have been tired.", "modalhave"]],
+  E: ["if the series had ended earlier the fans would have been happier", "I wish I had seen that concert", "she must have practiced for years"],
+  R: [["I have ___ this movie three times.", ["seen"], "see"],
+      ["She has ___ a new song.", ["sung"], "sing"],
+      ["That meme has ___ viral.", ["gone"], "go"]],
+  story: "Escreva uma crítica curta de um final de série, filme ou álbum que decepcionou. Use uma condicional no passado (If the writers had…, the ending would have…), uma condicional mista (…, the show would be… now), uma frase com I wish e uma com should have ou must have.",
+  ph: "If the writers had planned the last season, the ending would have made sense. They should have…" },
+
+politicas: { label: "Políticas públicas",
+  A: [["If the city ___ the community, the policy would have worked better.", ["had consulted", "consulted", "would consult"], 0, "third"],
+      ["If Congress had approved the bill, families ___ the benefit now.", ["would receive", "would have received", "will receive"], 0, "mixed_past"],
+      ["I wish the budget ___ bigger this year.", ["were", "is", "has been"], 0, "wishpres"],
+      ["The program failed. The ministry ___ the data before launching it.", ["should have analyzed", "should analyzed", "must have analyzed"], 0, "should"],
+      ["The vote changed overnight. Someone ___ the deputies.", ["must have pressured", "must pressure", "must pressured"], 0, "must"],
+      ["If the program were better designed, it ___ more people last year.", ["would have reached", "would reach", "had reached"], 0, "mixed_pres"]],
+  B: [["If the mayor ___ the plan, the neighborhood would have received funding.", ["had signed"], "the mayor / sign", "third"],
+      ["I wish we ___ the indicators from the start.", ["had measured"], "measure · arrependimento", "wishpast"],
+      ["If the state had built more schools, fewer children ___ out of school now.", ["would be"], "be · agora", "mixed_past"],
+      ["The report isn't online. They ___ it yet.", ["can't have published", "cannot have published", "couldn't have published"], "publish · impossível", "cant"],
+      ["The government ___ the program without a pilot.", ["should not have launched", "shouldn't have launched"], "not launch · crítica", "should"],
+      ["I wish politicians ___ promises they can't keep.", ["would not make", "wouldn't make"], "not make · algo que irrita", "wishwould"]],
+  C: [["The council didn't listen to residents, so the project failed.", "If", ["If the council had listened to residents, the project would not have failed.", "If the council had listened to the residents, the project would not have failed."], "third"],
+      ["I regret not voting in the last election.", "I wish", ["I wish I had voted in the last election."], "wishpast"],
+      ["It was a mistake to cut the health budget.", "They shouldn't", ["They should not have cut the health budget."], "should"],
+      ["I'm sure the minister knew about the problem.", "The minister must", ["The minister must have known about the problem."], "must"]],
+  D: [["If the city had spended more on transport, traffic would be better now.", 4, "If the city had spent more on transport, traffic would be better now.", "part"],
+      ["I wish the law protects everyone.", 4, "I wish the law protected everyone.", "wishpres"],
+      ["The bill should have pass last year.", 4, "The bill should have passed last year.", "part"],
+      ["The data could of been wrong.", 3, "The data could have been wrong.", "of"]],
+  E: ["if the policy had included women it would have been more effective", "I wish we had collected better data", "the committee must have ignored the report"],
+  R: [["The government has ___ a new law.", ["made"], "make"],
+      ["Have you ___ the new report?", ["read"], "read"],
+      ["Inequality has ___ in the last decade.", ["grown"], "grow"]],
+  story: "Escreva uma análise curta de uma política pública que não deu o resultado esperado. Use uma condicional no passado (If the government had…, the program would have…), uma condicional mista (…, more families would have… now), uma frase com I wish e uma com should have ou must have.",
+  ph: "If the city had consulted residents, the project would have worked. The government should have…" },
+
+pilates: { label: "Pilates e massagem",
+  A: [["If I ___ up properly, I wouldn't have hurt my back.", ["had warmed", "warmed", "would warm"], 0, "third"],
+      ["If I had started Pilates years ago, I ___ back pain now.", ["wouldn't have", "wouldn't have had", "won't have"], 0, "mixed_past"],
+      ["I wish I ___ more flexible.", ["were", "am", "will be"], 0, "wishpres"],
+      ["My neck hurts. I ___ that pillow.", ["shouldn't have used", "shouldn't used", "mustn't used"], 0, "should"],
+      ["Your shoulders are so relaxed. The massage ___ well.", ["must have worked", "must work", "must worked"], 0, "must"],
+      ["If my client weren't so tense, the massage ___ less painful yesterday.", ["would have been", "would be", "had been"], 0, "mixed_pres"]],
+  B: [["If the client ___ me about the injury, I would have changed the exercise.", ["had told"], "the client / tell", "third"],
+      ["I wish I ___ my posture when I was younger.", ["had corrected"], "correct · arrependimento", "wishpast"],
+      ["If she had done the exercises at home, she ___ stronger now.", ["would be"], "be · agora", "mixed_past"],
+      ["Her knee is swollen. She ___ it during the class.", ["must have twisted", "might have twisted", "may have twisted", "could have twisted"], "twist · dedução", "must"],
+      ["You ___ so much weight on the reformer.", ["should not have put", "shouldn't have put"], "not put · crítica", "should"],
+      ["I wish clients ___ their phones in class.", ["would not check", "wouldn't check"], "not check · algo que irrita", "wishwould"]],
+  C: [["She didn't breathe correctly, so she felt dizzy.", "If", ["If she had breathed correctly, she would not have felt dizzy."], "third"],
+      ["I regret not taking the massage course earlier.", "I wish", ["I wish I had taken the massage course earlier.", "I wish I had done the massage course earlier."], "wishpast"],
+      ["It was a mistake to skip the warm-up.", "I shouldn't", ["I should not have skipped the warm-up.", "I should not have skipped the warm up."], "should"],
+      ["I'm sure he pulled a muscle.", "He must", ["He must have pulled a muscle."], "must"]],
+  D: [["If I had stretched more, I wouldn't have feel pain.", 8, "If I had stretched more, I wouldn't have felt pain.", "part"],
+      ["I wish my back doesn't hurt so much.", 4, "I wish my back didn't hurt so much.", "wishpres"],
+      ["She should have drank more water.", 3, "She should have drunk more water.", "part"],
+      ["He must has strained his neck.", 2, "He must have strained his neck.", "modalhave"]],
+  E: ["if I had known about your injury I would have chosen another exercise", "I wish I had learned this technique earlier", "you must have slept in a bad position"],
+  R: [["I have ___ Pilates for two years.", ["done"], "do"],
+      ["My back has ___ a lot better since then.", ["felt"], "feel"],
+      ["Have you ever ___ a massage?", ["had"], "have"]],
+  story: "Escreva sobre um aluno ou cliente (real ou inventado) que se machucou ou demorou a melhorar: o que aconteceu e o que poderia ter sido diferente. Use uma condicional no passado (If she had…, she wouldn't have…), uma condicional mista (…, she would be… now), uma frase com I wish e uma com should have ou must have.",
+  ph: "If she had warmed up, she wouldn't have hurt her back. She should have…" }
+};
+// ---------- explicações por estrutura (aparecem quando a resposta não serve)
+const TAG = {
+  third: "Passado que não aconteceu: If + had + particípio, e na outra parte would have + particípio (If I had known, I would have helped). O would nunca vai do lado do if, e só had sozinho não basta do outro lado.",
+  mixed_past: "Condicional mista: o if fala do passado (had + particípio) e o resultado é agora (would + verbo base). A pista é now, right now, these days: If I had taken the job, I would live there now. Would have + particípio aqui falaria do passado, não do agora.",
+  mixed_pres: "Condicional mista ao contrário: o if fala de algo que é assim sempre (passado simples ou were: If I weren't so shy) e o resultado foi no passado (would have + particípio). A pista é yesterday, last week, last year.",
+  wishpres: "Wish sobre o agora: wish + passado (I wish I had, I wish it were, I wish I could). O passado aqui não é tempo, é distância da realidade. Com to be, were (was também se ouve na fala).",
+  wishpast: "Wish sobre o passado, o arrependimento: wish + had + particípio (I wish I had studied). Sem o had, a frase fala do agora.",
+  wishwould: "Wish + would é para o que outra pessoa (ou coisa) faz e irrita você, e que você queria que mudasse: I wish he would stop. Depois de would, verbo na forma base.",
+  should: "Should have + particípio = deveria ter (e não fez). Shouldn't have + particípio = não deveria ter (e fez). Must have não serve: é dedução (\"com certeza fez\"), não conselho. E depois de should, nunca o passado (should went): é should have gone.",
+  must: "Dedução sobre o passado: must have + particípio = com certeza fez (deve ter feito). Might / may / could have = talvez tenha feito. Para falar do passado, o modal sozinho (must go, must went) não serve: precisa de have + particípio.",
+  cant: "Can't have / couldn't have + particípio = é impossível que tenha acontecido. É o contrário de must have. Depois de have, o particípio.",
+  might: "Might / may / could have + particípio = talvez tenha acontecido. Might not have = talvez não tenha. Depois de have, sempre o particípio.",
+  part: "Depois de have e had vem o particípio (taken, gone, written, chosen), nunca o passado (took, went, wrote) nem o verbo base. Na dúvida, confira a aba Irregulares.",
+  modalhave: "Depois de must, should, could, might e would, o have nunca muda: must have, nunca must has, mesmo com he, she, it.",
+  of: "Should of, could of e would of são erro de escrita: soam igual a should've, could've, would've, mas a forma certa é have."
+};
+let A, B, C, D, E, R, theme, results = {}, TOTAL = 0;
+function themeKey() { return "calu-ca-c1-" + theme; }
+
+// ---------- state & scoring
+let saved = {};
+function persist() {
+  try { localStorage.setItem(themeKey(), JSON.stringify({ results, story: document.getElementById("story").value, total: TOTAL, t: Date.now() })); } catch {}
+  try { const d = new Date().toLocaleDateString("sv"); const days = JSON.parse(localStorage.getItem("calu-days") || "[]"); if (!days.includes(d)) { days.push(d); localStorage.setItem("calu-days", JSON.stringify(days.slice(-400))); } } catch {}
+}
+function mark(id, ok) { if (!(id in results)) results[id] = ok; else if (ok) results[id] = results[id] || false; updateScore(); persist(); }
+function miss(id) { if (!(id in results)) { results[id] = false; updateScore(); persist(); } }
+function updateScore() {
+  const done = Object.keys(results).length;
+  const right = Object.values(results).filter(Boolean).length;
+  document.getElementById("scoreText").textContent = `${right} de ${done} acertos · ${TOTAL - done} faltando`;
+  document.getElementById("scoreFill").style.width = (done / TOTAL * 100) + "%";
+  const pct = done ? Math.round(right / TOTAL * 100) : 0;
+  document.getElementById("finalPct").textContent = pct + "%";
+  document.getElementById("finalMsg").textContent =
+    done < TOTAL ? `Você respondeu ${done} de ${TOTAL}. Termine para ver o resultado completo.` :
+    pct >= 85 ? "Excelente. Agora use uma condicional mista e um should have na próxima conversa ou texto de verdade." :
+    pct >= 65 ? "Bom caminho. Refaça os passos 1 e 4 amanhã, e faça a unidade em outro tema." :
+    "Vale refazer com calma. Releia o passo 0 e preste atenção em duas coisas: had do lado do if, e have + particípio depois de would, should e must.";
+}
+const norm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/[.?!,;:]+/g, " ").replace(/\s+/g, " ").trim();
+const canon = s => norm(s).replace(/\brealis/g, "realiz").replace(/\borganis/g, "organiz").replace(/\bapologis/g, "apologiz").replace(/\banalys/g, "analyz").replace(/travell/g, "travel").replace(/\b(would|should|could|had|might|must|do|was|were)n't\b/g, "$1 not").replace(/\bcan't\b/g, "cannot").replace(/\bcan not\b/g, "cannot").replace(/\b(would|should|could|must|might)'ve\b/g, "$1 have").replace(/\bwon't\b/g, "will not");
+const VARIANTS = [
+  [/\b(realis|organis|apologis|analys)/, "Grafia britânica, com s. Nos EUA: realize, organize, analyze."],
+  [/travell/, "Grafia britânica, com ll. Nos EUA: traveled."],
+  [/\b(have|had) got\b/, "Forma britânica. Nos EUA: have gotten / had gotten."],
+  [/\blearnt\b/, "Forma britânica. Nos EUA: learned."]];
+const variantNote = raw => { const v = norm(raw); const hit = VARIANTS.find(([re]) => re.test(v)); return hit ? " " + hit[1] : ""; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+// ---------- ouvir a frase depois do acerto (só voz americana)
+const TTS = "speechSynthesis" in window;
+const VPREF = [/Samantha/i, /Google US English/i, /(Ava|Aria|Jenny|Emma|Andrew|Brian|Guy|Michelle).*(Natural|Online|Premium|Enhanced)/i, /(Ava|Allison|Susan|Tom|Alex|Nicky|Evan|Zoe)/i, /Microsoft (Zira|David|Mark)/i];
+const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+function bestVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const all = speechSynthesis.getVoices(), us = all.filter(isUS);
+  for (const r of VPREF) { const v = us.find(x => r.test(x.name)); if (v) return v; }
+  return us[0] || all.find(v => /^en[-_]/i.test(v.lang)) || null;
+}
+let VOICE_READY = !("speechSynthesis" in window) || speechSynthesis.getVoices().length > 0;
+if (!VOICE_READY) { speechSynthesis.addEventListener("voiceschanged", () => { VOICE_READY = true; }); speechSynthesis.getVoices(); setTimeout(() => { VOICE_READY = true; }, 2000); }
+function speakUS(text, rate, onFail) {
+  if (!("speechSynthesis" in window)) { onFail && onFail(); return; }
+  const go = () => { const v = bestVoice(); if (!v) { onFail && onFail(); return; }
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang || "en-US"; u.rate = rate || 0.95; speechSynthesis.speak(u); };
+  if (VOICE_READY || speechSynthesis.getVoices().length) go(); else { let done = false; const once = () => { if (!done) { done = true; go(); } }; speechSynthesis.addEventListener("voiceschanged", once, { once: true }); setTimeout(once, 1200); }
+}
+const tidy = s => { s = s.replace(/\s+/g, " ").replace(/\s+([.,?!])/g, "$1").trim(); s = cap(s); return /[.?!]$/.test(s) ? s : s + "."; };
+function addSay(item, text) {
+  if (!TTS) return; item.querySelector(".sayit")?.remove();
+  const b = el("button", "sayit"); b.type = "button"; b.setAttribute("aria-label", "Ouvir: " + text);
+  b.append(document.createTextNode("▶ Ouvir"), el("span", "t", text)); b.onclick = () => speakUS(text, 0.92);
+  item.appendChild(b);
+}
+
+// ---------- builders
+function buildChoice(container, list, prefix) {
+  list.forEach(([q, opts, ans, tag], i) => {
+    const id = prefix + i, item = el("div", "item");
+    const p = el("p", "prompt"); p.appendChild(document.createTextNode(q.replace("___", "_____")));
+    const row = el("div", "opts"), fb = el("span", "fb");
+    shuffle(opts.map((o, k) => [o, k])).forEach(([o, k]) => {
+      const b = el("button", "opt", o); b.type = "button";
+      b.addEventListener("click", () => {
+        row.querySelectorAll("button").forEach(x => x.classList.remove("right", "wrong"));
+        if (k === ans) { b.classList.add("right"); fb.className = "fb ok"; fb.textContent = "Isso." + (row.dataset.solved ? "" : " Se quiser, toque nas outras opções para ver por que não servem."); row.dataset.solved = "1"; mark(id, !row.dataset.missed); addSay(item, tidy(q.replace("___", opts[ans]))); }
+        else { b.classList.add("wrong"); if (!row.dataset.solved) row.dataset.missed = "1"; fb.className = "fb no"; fb.textContent = (row.dataset.solved ? "Essa não serve. " : "Ainda não. ") + TAG[tag] + (row.dataset.solved ? "" : " Tente de novo."); miss(id); }
+      });
+      row.appendChild(b);
+    });
+    item.append(p, row, fb); container.appendChild(item);
+  });
+}
+// one blank line per word of the answer ("Rarely ___ ___ ___" for "do we have")
+function buildBlanks(container, list, prefix) {
+  list.forEach(([q, answers, hint, tag], i) => {
+    const id = prefix + i, item = el("div", "item");
+    const p = el("p", "prompt blanks"); p.appendChild(el("span", "ctx", hint));
+    const n = answers[0].trim().split(/\s+/).length, [before, after] = q.split("___"), slots = [];
+    if (before) p.appendChild(document.createTextNode(before));
+    for (let m = 0; m < n; m++) { const x = el("input", "slot"); x.type = "text"; x.autocomplete = "off"; x.spellcheck = false; x.setAttribute("autocapitalize", "off"); x.setAttribute("aria-label", "Palavra " + (m + 1)); slots.push(x); p.appendChild(x); }
+    p.appendChild(document.createTextNode(after || ""));
+    const wrap = el("div", "inline-input"), btn = el("button", "btn small", "Conferir"), fb = el("span", "fb"); btn.type = "button";
+    const check = () => {
+      const raw = slots.map(f => f.value.trim()).filter(Boolean).join(" "); if (!raw) return;
+      const ok = answers.map(canon).includes(canon(raw));
+      slots.forEach(f => { f.classList.toggle("right", ok); f.classList.toggle("wrong", !ok); });
+      if (ok) { fb.className = "fb ok"; fb.textContent = "Isso." + variantNote(raw); item.dataset.solved = "1"; mark(id, !item.dataset.missed); addSay(item, tidy(q.replace("___", raw))); }
+      else {
+        fb.className = "fb no"; const ex = (tag ? TAG[tag] : "") || "";
+        if (item.dataset.solved) fb.textContent = "Essa não serve. " + ex;
+        else if (item.dataset.missed) fb.textContent = "Resposta: " + answers[0] + ". " + ex;
+        else fb.textContent = "Ainda não. " + ex + " Tente mais uma vez.";
+        if (!item.dataset.solved) item.dataset.missed = "1"; miss(id);
+      }
+    };
+    btn.addEventListener("click", check); slots.forEach(f => f.addEventListener("keydown", e => { if (e.key === "Enter") check(); }));
+    wrap.append(btn); item.append(p, wrap, fb); container.appendChild(item);
+  });
+}
+function buildRewrite(container, list, prefix) {
+  list.forEach(([orig, start, answers, tag], i) => {
+    const id = prefix + i, item = el("div", "item");
+    const p = el("p", "prompt"); p.appendChild(el("span", "ctx", "Comece com: " + start + "…")); p.appendChild(document.createTextNode(orig));
+    const wrap = el("div", "inline-input"), inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("aria-label", "Frase reescrita"); inp.placeholder = start + " …";
+    const btn = el("button", "btn small", "Conferir"), fb = el("span", "fb"); btn.type = "button";
+    const check = () => {
+      const raw = inp.value.trim(); if (!raw) return;
+      const ok = answers.map(canon).includes(canon(raw));
+      inp.classList.toggle("right", ok); inp.classList.toggle("wrong", !ok);
+      if (ok) { fb.className = "fb ok"; fb.textContent = "Isso." + variantNote(raw); item.dataset.solved = "1"; mark(id, !item.dataset.missed); addSay(item, tidy(raw)); }
+      else {
+        fb.className = "fb no"; let ex = TAG[tag];
+        if (!canon(raw).startsWith(canon(start))) ex = `Comece exatamente com “${start}”. ` + ex;
+        if (item.dataset.solved) fb.textContent = "Essa não serve. " + ex;
+        else if (item.dataset.missed) fb.textContent = "Resposta: " + answers[0] + " " + ex;
+        else fb.textContent = "Ainda não. " + ex + " Tente mais uma vez.";
+        if (!item.dataset.solved) item.dataset.missed = "1"; miss(id);
+      }
+    };
+    btn.addEventListener("click", check); inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+    wrap.append(inp, btn); item.append(p, wrap, fb); container.appendChild(item);
+  });
+}
+function buildFind(container) {
+  D.forEach(([s, wrongIdx, fixedS, tag], i) => {
+    const id = "D" + i, item = el("div", "item"), row = el("div", "opts"), fb = el("span", "fb");
+    const fw = fixedS.split(" ");
+    s.split(" ").forEach((w, k) => {
+      const b = el("button", "opt", w); b.type = "button";
+      b.addEventListener("click", () => {
+        row.querySelectorAll("button").forEach(x => x.classList.remove("right", "wrong"));
+        if (k === wrongIdx) { b.classList.add("right"); row.dataset.solved = "1"; fb.className = "fb ok"; fb.textContent = `Isso: ${w.replace(/[.,]$/, "")} → ${fw[k].replace(/[.,]$/, "")}. ${TAG[tag]}`; mark(id, !row.dataset.missed); addSay(item, fixedS); }
+        else { b.classList.add("wrong"); if (!row.dataset.solved) row.dataset.missed = "1"; fb.className = "fb no"; fb.textContent = `“${w.replace(/[.,]$/, "")}” está certa aqui. O erro está ${k < wrongIdx ? "depois" : "antes"} dessa palavra. Olhe a forma do verbo depois de have e had, o tempo depois de wish e o have depois de must, should, could e might.`; miss(id); }
+      });
+      row.appendChild(b);
+    });
+    item.append(row, fb); container.appendChild(item);
+  });
+}
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+const MODW = /^(would|should|must|might|may|could|can't|couldn't|wouldn't|shouldn't)$/;
+function buildOrder(container) {
+  E.forEach((ans, i) => {
+    const id = "E" + i, item = el("div", "item"), words = ans.split(" ");
+    const built = el("div", "built"), bank = el("div", "bank"), fb = el("span", "fb");
+    const actions = el("div", "row"); const btn = el("button", "btn small", "Conferir"); btn.type = "button";
+    const refresh = () => { btn.disabled = bank.children.length > 0; };
+    let mix = shuffle(words); while (words.length > 2 && mix.join(" ") === ans) mix = shuffle(words);
+    mix.forEach(w => { const t = el("button", "tile", w); t.type = "button"; t.addEventListener("click", () => { (t.parentElement === bank ? built : bank).appendChild(t); refresh(); }); bank.appendChild(t); });
+    btn.addEventListener("click", () => {
+      const got = [...built.children].map(t => t.textContent), v = got.join(" ");
+      if (v === ans) { fb.className = "fb ok"; fb.textContent = "Isso: " + tidy(v); item.dataset.done = "1"; mark(id, !item.dataset.missed); addSay(item, tidy(v)); }
+      else {
+        let k = 0; while (k < words.length && got[k] === words[k]) k++;
+        const head = k ? `Até “${got.slice(0, k).join(" ")}” está certo. ` : "";
+        const tip = k === 0 ? "A frase começa com If, I wish ou com o sujeito da dedução (she, the ship, someone…)." : words[k] === "have" && MODW.test(words[k - 1]) ? "Depois de would, should, must ou might vem have." : words[k - 1] === "have" || words[k - 1] === "had" ? "Depois de have ou had vem o particípio." : words[k] === "had" ? "Depois do sujeito vem had (ou o have do modal), e só então o particípio." : words[k] === "would" || words[k] === "could" ? "Agora começa o resultado: sujeito + would have + particípio." : "Confira a ordem do resto da frase.";
+        fb.className = "fb no"; fb.textContent = (item.dataset.done ? "Essa ordem não serve. " : "Ainda não. ") + head + tip; if (!item.dataset.done) item.dataset.missed = "1"; miss(id);
+      }
+    });
+    refresh(); actions.append(fb, btn);
+    item.append(built, bank, actions); container.appendChild(item);
+  });
+}
+
+function applyTheme(name) {
+  theme = THEMES[name] ? name : "geral";
+  const T = THEMES[theme];
+  ({ A, B, C, D, E, R } = T);
+  TOTAL = A.length + B.length + C.length + D.length + E.length + R.length;
+  try { saved = JSON.parse(localStorage.getItem(themeKey()) || "{}"); } catch { saved = {}; }
+  results = saved.results || {};
+  ["exA", "exB", "exC", "exD", "exE", "exR"].forEach(id => document.getElementById(id).textContent = "");
+  buildChoice(document.getElementById("exA"), A, "A");
+  buildBlanks(document.getElementById("exB"), B, "B");
+  buildRewrite(document.getElementById("exC"), C, "C");
+  buildFind(document.getElementById("exD"));
+  buildOrder(document.getElementById("exE"));
+  buildBlanks(document.getElementById("exR"), R.map(([q, a, h]) => [q, a, h + " · particípio", null]), "R");
+  document.getElementById("storyPrompt").textContent = T.story;
+  const st = document.getElementById("story"); st.value = saved.story || ""; st.placeholder = T.ph;
+  document.getElementById("aiOut").hidden = true;
+  document.querySelectorAll("#themes .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.theme === theme)));
+  document.getElementById("themeName").textContent = T.label;
+  updateScore();
+}
+const themeBox = document.getElementById("themes");
+Object.entries(THEMES).forEach(([k, t]) => {
+  const b = el("button", "chip", t.label); b.type = "button"; b.dataset.theme = k;
+  b.addEventListener("click", () => { if (k !== theme) { history.replaceState(null, "", k === "geral" ? location.pathname + location.search : "#" + k); applyTheme(k); } });
+  themeBox.appendChild(b);
+});
+document.getElementById("story").addEventListener("input", persist);
+document.getElementById("resetAll").addEventListener("click", () => {
+  try { localStorage.removeItem(themeKey()); } catch {}
+  applyTheme(theme); window.scrollTo({ top: 0 });
+});
+window.addEventListener("hashchange", () => applyTheme(location.hash.slice(1)));
+applyTheme(location.hash.slice(1));
+
+// ---------- correção opcional com IA do texto livre
+(async () => {
+  let sample = null;
+  try { sample = await window.claude?.use?.("sample"); } catch { sample = null; }
+  if (!sample) return;
+  const btn = document.getElementById("aiBtn"), out = document.getElementById("aiOut"), note = document.getElementById("aiNote");
+  btn.hidden = false; note.textContent = "Receba uma correção agora, ou mande o texto para Calú.";
+  btn.addEventListener("click", async () => {
+    const text = document.getElementById("story").value.trim();
+    if (text.length < 20) { note.textContent = "Escreva pelo menos duas frases antes de pedir correção."; return; }
+    btn.disabled = true; out.hidden = false; out.textContent = "Lendo seu texto…";
+    const prompt = `Você é professor(a) de inglês de um aluno brasileiro de nível C1 que está estudando condicionais no passado (If I had known, I would have…), condicionais mistas (If I had…, I would be… now / If I weren't…, I would have…), wish (I wish I had…, I wish I were…, I wish he would…) e modais no passado (should have, must have, might have, can't have). Corrija o texto abaixo em português do Brasil, com tom gentil e direto.
+Formato:
+1. Uma frase curta elogiando algo específico.
+2. Lista dos erros, um por linha, no formato: "frase original → frase corrigida (motivo curto)". No máximo 6. Priorize: would do lado do if, particípio depois de have/had, should have × must have (conselho × dedução), wish + tempo certo, e condicional mista com now/yesterday.
+3. A versão corrigida completa do texto.
+4. Uma sugestão para soar mais natural (por exemplo, contrações como I'd, wouldn't have, should've na fala).
+Não invente erros. If I was e I wish I was são aceitáveis na fala; não marque como erro. Se estiver tudo certo, diga isso.
+
+Texto do aluno:
+"""${text.slice(0, 3000)}"""`;
+    try {
+      const r = await sample(prompt, { onText: ({ text }) => { out.textContent = text; }, modelTier: "quick", cache: false });
+      out.textContent = r.text;
+    } catch (e) {
+      out.textContent = e && e.code === "rate_limited" ? "Muitos pedidos agora. Tente de novo em alguns minutos." : "Não deu para corrigir agora. Mande o texto para Calú.";
+    } finally { btn.disabled = false; }
+  });
+})();
+</script>
+<!-- VOZ-CALU v1: velocidade, voz mais natural e pausas entre frases (vale para todos os botões de ouvir) -->
+<style id="voz-calu-css">
+.vz-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 50; font: 600 14px/1 var(--body, system-ui); }
+.vz-fab > button { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); box-shadow: 0 4px 14px rgba(0,0,0,.14); cursor: pointer; font: inherit; }
+.vz-fab > button b { color: var(--accent, #1f5fa8); }
+.vz-panel { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(300px, calc(100vw - 28px)); background: var(--surface, #fff); color: var(--ink, #142233); border: 1px solid var(--line, #d3dbe4); border-radius: 14px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); font-weight: 400; line-height: 1.4; }
+.vz-panel[hidden] { display: none; }
+.vz-panel h4 { margin: 0 0 4px; font: 700 15px/1.2 var(--display, system-ui); }
+.vz-panel p { margin: 0 0 10px; font-size: 13px; color: var(--muted, #586779); }
+.vz-panel label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
+.vz-speeds { display: flex; gap: 6px; }
+.vz-speeds button { flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--soft, #e3ebf5); color: var(--ink, #142233); font: 600 14px/1 var(--body, system-ui); cursor: pointer; }
+.vz-speeds button[aria-pressed="true"] { background: var(--accent, #1f5fa8); border-color: var(--accent, #1f5fa8); color: var(--accent-ink, #fff); }
+.vz-panel select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); font: 14px var(--body, system-ui); }
+.vz-check { display: flex !important; align-items: center; gap: 8px; font-weight: 400 !important; }
+.vz-test { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 0; background: var(--ink, #142233); color: var(--surface, #fff); font: 600 14px var(--body, system-ui); cursor: pointer; }
+@media print { .vz-fab { display: none; } }
+</style>
+<script id="voz-calu-js">
+(() => {
+  if (!("speechSynthesis" in window) || window.__VOZ_CALU) return;
+  window.__VOZ_CALU = true;
+  const SS = window.speechSynthesis, rawSpeak = SS.speak.bind(SS), rawCancel = SS.cancel.bind(SS);
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const cfg = { speed: parseFloat(get("calu-voz-vel", "0.8")) || 0.8, voice: get("calu-voz-nome", ""), pauses: get("calu-voz-pausa", "1") === "1" };
+
+  // só inglês americano; nunca voz em português. Ordem = do mais natural ao mais robótico.
+  const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+  const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Flo|Eddy|Reed|Sandy/i;
+  const RANK = [/(Natural|Neural)/i, /(Premium|Enhanced|Siri)/i, /Google US English/i, /Samantha|Ava|Allison|Susan|Evan|Zoe|Nicky|Tom|Alex/i, /Microsoft (Zira|David|Mark)/i];
+  const score = v => { const i = RANK.findIndex(r => r.test(v.name)); return i < 0 ? RANK.length : i; };
+  const usVoices = () => SS.getVoices().filter(v => isUS(v) && !NOVELTY.test(v.name)).sort((a, b) => score(a) - score(b));
+  const pick = () => { const list = usVoices(); return (cfg.voice && list.find(v => v.name === cfg.voice)) || list[0] || SS.getVoices().find(v => /^en[-_]/i.test(v.lang)) || null; };
+  window.bestVoice = pick; // as páginas passam a usar a mesma escolha
+
+  // fala em pedaços: uma frase por vez, com pausa entre elas
+  let token = 0, timer = null;
+  const chunks = t => { const s = String(t).replace(/\s+/g, " ").trim(); if (!cfg.pauses) return [s]; return s.split(/(?<=[.!?;:])\s+(?=\S)|\s+[—–]\s+/).map(x => x.trim()).filter(Boolean); };
+  SS.cancel = () => { token++; clearTimeout(timer); rawCancel(); };
+  SS.speak = u => {
+    const my = ++token, v = pick();
+    const base = u.rate && u.rate > 0 ? u.rate : 0.95;
+    const rate = Math.max(0.45, Math.min(1.3, base / 0.95 * cfg.speed));
+    const parts = chunks(u.text); if (!parts.length) return;
+    const gap = Math.round(420 / cfg.speed);
+    const next = i => {
+      if (my !== token) return;
+      if (i >= parts.length) { u.onend && u.onend(new Event("end")); return; }
+      const p = new SpeechSynthesisUtterance(parts[i]);
+      if (v) { p.voice = v; p.lang = v.lang; } else p.lang = "en-US";
+      p.rate = rate; p.pitch = u.pitch || 1; p.volume = u.volume ?? 1;
+      if (i === 0 && u.onstart) p.onstart = u.onstart;
+      p.onerror = e => { if (my === token && u.onerror) u.onerror(e); };
+      p.onend = () => { if (my !== token) return; timer = setTimeout(() => next(i + 1), i + 1 < parts.length ? gap : 0); };
+      rawSpeak(p);
+    };
+    next(0);
+  };
+
+  // controle flutuante
+  const fmt = s => String(s).replace(".", ",") + "x";
+  const SPEEDS = [0.6, 0.8, 1];
+  const box = document.createElement("div"); box.className = "vz-fab";
+  box.innerHTML = `<div class="vz-panel" id="vzPanel" hidden role="dialog" aria-label="Ajustes da voz">
+      <h4>Voz do áudio</h4><p>Vale para todos os botões ▶ Ouvir. Fica salvo neste aparelho.</p>
+      <label>Velocidade</label><div class="vz-speeds">${SPEEDS.map(s => `<button type="button" data-vz="${s}">${fmt(s)}</button>`).join("")}</div>
+      <label for="vzVoice">Voz (inglês americano)</label><select id="vzVoice"></select>
+      <label class="vz-check"><input type="checkbox" id="vzPause"> Pausa entre as frases</label>
+      <button type="button" class="vz-test" id="vzTest">▶ Testar a voz</button>
+    </div><button type="button" id="vzBtn" aria-expanded="false" aria-controls="vzPanel">🔊 Voz <b id="vzSpd"></b></button>`;
+  const mount = () => {
+    document.body.appendChild(box);
+    const $ = id => box.querySelector("#" + id), panel = $("vzPanel"), btn = $("vzBtn");
+    const paint = () => { $("vzSpd").textContent = fmt(cfg.speed); box.querySelectorAll("[data-vz]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.vz === cfg.speed)); $("vzPause").checked = cfg.pauses; };
+    const fill = () => { const list = usVoices(), sel = $("vzVoice"), cur = pick();
+      sel.innerHTML = `<option value="">Automática (a mais natural deste aparelho)</option>` + list.map(v => `<option value="${v.name.replace(/"/g, "&quot;")}">${v.name.replace(/\s*\(.*?\)\s*/g, " ").trim()}${RANK[0].test(v.name) || RANK[1].test(v.name) ? " ★" : ""}</option>`).join("");
+      sel.value = cfg.voice && list.some(v => v.name === cfg.voice) ? cfg.voice : "";
+      if (!list.length) sel.innerHTML = `<option value="">Nenhuma voz americana neste aparelho</option>`;
+      if (typeof window.voiceInfo === "function") try { window.voiceInfo(); } catch {} };
+    btn.onclick = () => { panel.hidden = !panel.hidden; btn.setAttribute("aria-expanded", !panel.hidden); if (!panel.hidden) fill(); };
+    document.addEventListener("click", e => { if (!box.contains(e.target)) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    box.querySelectorAll("[data-vz]").forEach(b => b.onclick = () => { cfg.speed = +b.dataset.vz; put("calu-voz-vel", cfg.speed); paint(); });
+    $("vzVoice").onchange = e => { cfg.voice = e.target.value; put("calu-voz-nome", cfg.voice); fill(); };
+    $("vzPause").onchange = e => { cfg.pauses = e.target.checked; put("calu-voz-pausa", cfg.pauses ? "1" : "0"); };
+    $("vzTest").onclick = () => { SS.cancel(); const t = new SpeechSynthesisUtterance("Hi! I worked at the port last year. Now I want to learn more."); t.rate = 0.95; SS.speak(t); };
+    SS.addEventListener && SS.addEventListener("voiceschanged", fill);
+    paint(); fill();
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();
+})();
+</script>
+
+</body>
+</html>
