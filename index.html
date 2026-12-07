@@ -92,6 +92,11 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .btn { display: inline-block; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; cursor: pointer; font-size: .92rem; }
 .btn.ghost { background: transparent; color: var(--accent); }
 .review li { margin-bottom: 4px; }
+.next { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.next .btn.main { font-size: 1rem; padding: 12px 18px; text-align: center; }
+.next .alt { font-size: .92rem; }
+.foot { text-align: center; border-top: 1px solid var(--line); padding-top: 14px; }
+@media (max-width: 560px) { .next .btn.main { display: block; width: 100%; } }
 /* index */
 .search { width: 100%; font: 400 1rem var(--body); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
 .letters { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -111,7 +116,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .vforms b { color: var(--accent); }
 .vforms span { overflow-wrap: anywhere; }
 .vhead { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-inline: 13px; }
-.vhide { font: 700 .85rem var(--mono); min-width: 44px; padding: 2px 10px; border-radius: 6px; border: 1px dashed var(--accent); background: var(--soft); color: var(--accent); cursor: pointer; }
+.vhide { font: 700 .85rem var(--mono); min-width: 44px; min-height: 44px; padding: 2px 10px; border-radius: 6px; border: 1px dashed var(--accent); background: var(--soft); color: var(--accent); cursor: pointer; }
 .vex { font-size: .92rem; }
 .vex mark { background: color-mix(in srgb, var(--signal) 35%, transparent); color: var(--ink); padding: 0 3px; border-radius: 4px; font-weight: 600; }
 nav.tabs { overflow-x: auto; }
@@ -123,9 +128,9 @@ nav.tabs a { white-space: nowrap; }
 
 <div class="wrap">
   <header style="display:grid;gap:8px">
-    <p class="eyebrow">Teacher Calú Narcizo</p>
+    <p class="eyebrow">Calú Narcizo</p>
     <h1>Sua apostila</h1>
-    <p class="muted">Uma unidade por vez, no tema que tem a ver com a sua vida. Termine uma unidade com 60% ou mais para abrir a próxima.</p>
+    <p class="muted">Prática rápida no contexto da sua vida e trabalho. Faça 60% na unidade para liberar a próxima.</p>
   </header>
 
   <nav class="tabs" aria-label="Seções">
@@ -135,11 +140,14 @@ nav.tabs a { white-space: nowrap; }
   </nav>
 
   <main id="view-trilha" style="display:grid;gap:20px">
-    <div class="stats">
-      <div class="stat streak"><b id="sStreak">0</b><span>dias seguidos</span></div>
+    <p class="card small muted" id="welcome">👋 Boas-vindas! Seu painel de progresso aparece aqui depois da primeira atividade.</p>
+    <div class="stats" id="statsBar" hidden>
+      <div class="stat streak"><b id="sStreak">0</b><span>dias ativos</span></div>
       <div class="stat"><b id="sXP">0</b><span>pontos (acertos)</span></div>
       <div class="stat"><b id="sThemes">0</b><span>temas concluídos</span></div>
     </div>
+
+    <section class="card next" id="nextCard" aria-labelledby="h-next"></section>
 
     <section class="card" aria-labelledby="h-me">
       <h2 id="h-me">Seu ponto de partida</h2>
@@ -157,12 +165,12 @@ nav.tabs a { white-space: nowrap; }
         <select id="area"></select>
       </div>
       <div class="row">
-        <label for="temas" class="small" style="font-weight:600">Meu tema favorito:</label>
+        <label for="temas" class="small" style="font-weight:600">Meu tema ativo:</label>
         <select id="temas"></select>
       </div>
-      <p class="small muted">O tema favorito é o vocabulário dos exercícios. Os outros temas ficam guardados em "ver outros temas", para revisar.</p>
+      <p class="small muted">Seu tema ativo define o vocabulário das atividades. Quer variar ou revisar? É só trocar o tema aqui em cima.</p>
       <fieldset style="border:0;padding:0;margin:0;display:grid;gap:6px">
-        <legend class="small" style="font-weight:600;margin-bottom:6px">Trilhas extras que eu vou fazer:</legend>
+        <legend class="small" style="font-weight:600;margin-bottom:6px">Trilhas extras <span class="muted" style="font-weight:400">• Conteúdos complementares selecionados por Calú</span></legend>
         <div class="checks" id="trilhas"></div>
       </fieldset>
     </section>
@@ -175,11 +183,10 @@ nav.tabs a { white-space: nowrap; }
       <h2 id="h-rev">Para revisar</h2>
       <ul class="review small" id="review" style="margin:0;padding-left:18px"></ul>
     </section>
-    <p class="small muted">Seu progresso fica salvo neste navegador. Em outro celular ou computador a trilha começa do zero.</p>
   </main>
 
   <main id="view-verbos" hidden style="display:grid;gap:14px">
-    <p class="small muted">Base, passado e particípio. Escolha a lista geral ou o seu setor: cada verbo de setor vem com uma frase no passado. No modo treino, tente lembrar e toque no ? para conferir.</p>
+    <p class="small muted">No Modo treino, toque no ? para testar sua memória antes de revelar. Escolha o seu setor (marcado com ★) para ver exemplos aplicados ao seu trabalho.</p>
     <input class="search" id="vq" type="search" placeholder="Procure: bought, levar, swollen…" aria-label="Procurar verbo">
     <div class="chips" id="vtemas" role="group" aria-label="Lista de verbos"></div>
     <div class="row" style="justify-content:space-between"><span class="small muted" id="vcount"></span><button class="chip" id="vquiz" aria-pressed="false">Modo treino</button></div>
@@ -192,6 +199,8 @@ nav.tabs a { white-space: nowrap; }
     <div class="letters" id="letters"></div>
     <div class="idx" id="idx"></div>
   </main>
+
+  <footer class="small muted foot" id="syncNote">💾 Progresso salvo neste aparelho. Em outro celular ou computador, a trilha começa do zero.</footer>
 </div>
 
 <script>
@@ -230,6 +239,7 @@ function unitStats(u) {
   for (const t of Object.keys(u.themes)) { const s = themeStats(u, t); if (!s) continue; const pct = s.right / s.total; list[t] = { ...s, pct }; best = Math.max(best, pct); if (pct >= PASS) done++; xp += s.right; }
   return { best, done, list, xp, started: Object.keys(list).length > 0 };
 }
+function activeDays() { return new Set(ls.get("calu-days", [])).size; }
 function streak() {
   const days = new Set(ls.get("calu-days", [])); let n = 0; const d = new Date();
   if (!days.has(d.toLocaleDateString("sv"))) d.setDate(d.getDate() - 1);
@@ -275,8 +285,42 @@ function render() {
   });
   $("path").innerHTML = html.join("");
   $("path").querySelectorAll(".bubble:not([disabled])").forEach(b => b.onclick = () => { const id = b.closest(".node").dataset.u; open = open === id ? null : id; render(); });
-  $("sXP").textContent = xp; $("sThemes").textContent = themesDone; $("sStreak").textContent = streak();
+  $("sXP").textContent = xp; $("sThemes").textContent = themesDone; $("sStreak").textContent = activeDays();
+  const hasProgress = xp > 0 || themesDone > 0;
+  $("statsBar").hidden = !hasProgress; $("welcome").hidden = hasProgress;
+  renderNext(nivel, fav, trilhas, current);
   $("review").innerHTML = review.join("") || "<li>Nada pendente. Quando você terminar um tema com menos de 70%, ele aparece aqui.</li>";
+}
+// Card de ação principal: nivelamento no primeiro acesso, "continuar de onde parei" depois.
+function renderNext(nivel, fav, trilhas, current) {
+  const visible = UNITS.filter(u => !u.soon && (!u.extra || !trilhas || trilhas.includes(u.id)));
+  const startOf = u => u.extra ? Object.keys(u.themes)[0] : (u.themes[fav] ? fav : Object.keys(u.themes)[0]);
+  let last = null;
+  for (const u of visible) for (const [t, s] of Object.entries(unitStats(u).list))
+    if (s.done < s.total && (!last || s.t > last.s.t)) last = { u, t, s };
+  const anyStarted = visible.some(u => unitStats(u).started);
+  let h;
+  if (!nivel && !anyStarted) {
+    const u1 = UNITS.find(u => u.id === "u1");
+    h = `<p class="eyebrow">Comece por aqui</p><h2 id="h-next">Descubra seu nível primeiro</h2>
+      <p class="small">O teste mostra de onde partir e já abre as unidades até o seu nível.</p>
+      <a class="btn main" href="nivelamento.html">Fazer teste de nivelamento (15 min)</a>
+      <a class="alt" href="${u1.file}#${startOf(u1)}">Prefiro começar pela Unidade 1 (${esc(u1.name)})</a>`;
+  } else {
+    let u, t, info;
+    if (last) { u = last.u; t = last.t; info = `${last.s.done} de ${last.s.total} respondidas · ${esc(u.themes[t])}`; }
+    else {
+      const id = !anyStarted && nivel ? (UNITS.find(x => !x.extra && !x.soon && x.level >= nivel) || {}).id : current;
+      u = UNITS.find(x => x.id === id);
+      if (u) { t = startOf(u); info = `${anyStarted ? "Próxima unidade" : "Primeira unidade do seu nível"} · ${esc(u.themes[t])}`; }
+    }
+    h = u ? `<p class="eyebrow">${anyStarted ? "Continuar de onde parei" : "Seu próximo passo"}</p><h2 id="h-next">${esc(u.name)}</h2>
+      <p class="small muted">${info}</p>
+      <a class="btn main" href="${u.file}#${t}">${last ? "Continuar" : "Começar"}</a>`
+      : `<p class="eyebrow">Trilha completa</p><h2 id="h-next">Você concluiu todas as unidades abertas</h2>
+      <p class="small muted">Revise os temas com menos de 70% ou faça uma unidade em outro tema.</p>`;
+  }
+  $("nextCard").innerHTML = h;
 }
 function sheet(u, st, fav) {
   const keys = Object.keys(u.themes);
@@ -564,6 +608,16 @@ function route() {
   ["trilha", "verbos", "indice"].forEach(k => { $("view-" + k).hidden = v !== k; $("tab-" + k).setAttribute("aria-current", v === k ? "page" : "false"); });
   if (v === "indice") renderIdx(); else if (v === "verbos") renderVerbs(); else render();
 }
+// Aviso de sincronização no rodapé. SYNC_NUVEM = true só quando o progresso for de fato salvo no Supabase.
+const SYNC_NUVEM = false;
+(async () => {
+  let logado = false;
+  try { const r = await fetch("/api/senha", { credentials: "same-origin", headers: { Accept: "application/json" } });
+    if (r.ok && (r.headers.get("Content-Type") || "").includes("json")) logado = !!(await r.json()).login; } catch {}
+  $("syncNote").textContent = SYNC_NUVEM
+    ? (logado ? "☁️ Progresso sincronizado na sua conta." : "💾 Progresso salvo neste aparelho. Entre na sua conta para sincronizar em outros dispositivos.")
+    : (logado ? "💾 Progresso salvo neste aparelho. A sincronização com a sua conta em outros dispositivos está chegando." : "💾 Progresso salvo neste aparelho. Em outro celular ou computador, a trilha começa do zero.");
+})();
 window.addEventListener("hashchange", route);
 window.addEventListener("focus", () => { if (!$("view-trilha").hidden) render(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("view-trilha").hidden) render(); });
