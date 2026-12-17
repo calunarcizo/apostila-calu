@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR" data-acesso="docente" class="trava">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel docente · Apostila Calú</title>
+<style>html.trava body{visibility:hidden}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./acesso/acesso.css">
+<script type="module" src="./acesso/porteiro.js"></script>
+<style>
+.wrap{max-width:760px}
+form.add{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+@media (max-width:620px){form.add{grid-template-columns:1fr}}
+ul.lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.lista li{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+ul.lista li.off{opacity:.6}
+ul.lista .acoes{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+ul.lista .acoes .btn{min-height:36px;padding:4px 12px;font-size:14px}
+ul.lista .quem{min-width:0;overflow-wrap:anywhere}
+@media (max-width:620px){ul.lista li{grid-template-columns:1fr}ul.lista .acoes{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header style="display:grid;gap:8px">
+    <p class="eyebrow">Painel docente</p>
+    <h1>Quem pode entrar</h1>
+    <p class="muted">Cadastre o Gmail de cada estudante. Só esses e-mails abrem a apostila. O teste de nivelamento continua aberto para todo mundo.</p>
+  </header>
+
+  <section class="card">
+    <h2>Liberar estudante</h2>
+    <form class="add" id="form">
+      <label>Nome<input id="nome" autocomplete="off" placeholder="Ex.: Richard"></label>
+      <label>Gmail<input id="email" type="email" required autocomplete="off" placeholder="nome@gmail.com"></label>
+      <button class="btn prim" type="submit">Liberar</button>
+    </form>
+    <p class="aviso" id="msg" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2>Estudantes (<span id="total">0</span>)</h2>
+    <ul class="lista" id="lista"><li class="muted">Carregando…</li></ul>
+  </section>
+
+  <p><a href="index.html">← Voltar à apostila</a></p>
+</main>
+<script type="module">
+import { cliente } from "./acesso/config.js";
+
+const $ = (id) => document.getElementById(id);
+const linkSite = new URL("./", location.href).href;
+function aviso(texto, ruim) { $("msg").textContent = texto; $("msg").className = "aviso" + (ruim ? " ruim" : ""); $("msg").hidden = !texto; }
+function recado(p) {
+  return `Oi${p.nome ? ", " + p.nome : ""}! Sua apostila de inglês está liberada: ${linkSite}\nEntre com o botão "Entrar com Google" usando a conta ${p.email}.`;
+}
+
+async function carregar() {
+  const { data, error } = await cliente.from("acessos").select("*").order("criado_em", { ascending: false });
+  if (error) { $("lista").innerHTML = '<li class="muted">Não deu para carregar a lista.</li>'; return; }
+  $("total").textContent = data.length;
+  $("lista").replaceChildren(...data.map(linha));
+  if (!data.length) $("lista").innerHTML = '<li class="muted">Ninguém liberado ainda.</li>';
+}
+
+function botao(texto, fn) { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = texto; b.onclick = fn; return b; }
+
+function linha(p) {
+  const li = document.createElement("li");
+  if (!p.ativo) li.className = "off";
+  const quem = document.createElement("div");
+  quem.className = "quem";
+  quem.innerHTML = "<b></b><br><span class='muted small'></span>";
+  quem.querySelector("b").textContent = (p.nome || "(sem nome)") + (p.ativo ? "" : " · pausado");
+  quem.querySelector("span").textContent = p.email;
+  const acoes = document.createElement("div");
+  acoes.className = "acoes";
+  acoes.append(
+    botao("WhatsApp", () => window.open("https://wa.me/?text=" + encodeURIComponent(recado(p)), "_blank", "noopener")),
+    botao(p.ativo ? "Pausar" : "Reativar", async () => {
+      const { error } = await cliente.from("acessos").update({ ativo: !p.ativo }).eq("email", p.email);
+      if (error) aviso("Não deu para salvar: " + error.message, true); else carregar();
+    }),
+    botao("Remover", async () => {
+      if (!confirm(`Remover ${p.email}? A pessoa deixa de entrar na apostila.`)) return;
+      const { error } = await cliente.from("acessos").delete().eq("email", p.email);
+      if (error) aviso("Não deu para remover: " + error.message, true); else carregar();
+    }),
+  );
+  li.append(quem, acoes);
+  return li;
+}
+
+$("form").onsubmit = async (e) => {
+  e.preventDefault();
+  const email = $("email").value.trim().toLowerCase();
+  const nome = $("nome").value.trim();
+  const { error } = await cliente.from("acessos").upsert({ email, nome, ativo: true });
+  if (error) return aviso("Não deu para liberar: " + error.message, true);
+  aviso(`${email} liberado. Use o botão WhatsApp na lista para mandar o link.`, false);
+  $("form").reset();
+  carregar();
+};
+
+carregar();
+</script>
+</body>
+</html>

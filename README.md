@@ -15,6 +15,21 @@ O site é publicado no GitHub Pages a cada push na `main` (`.github/workflows/pa
 O build (`npm run build`) roda `scripts/versao-publica.mjs`, que troca nomes reais de clientes usados
 como exemplo no writing por nomes fictícios. Nada de entrevistas, dados de estudantes ou chaves vai para o site.
 
+## Login com Google
+
+As páginas da apostila só abrem para quem entrou com uma conta Google liberada por Calú.
+Abertos para todo mundo: `entrar.html` e o teste de nivelamento.
+
+- `acesso/porteiro.js` roda em cada página: sem sessão do Supabase, manda para `entrar.html`;
+  com sessão, pergunta `minha_situacao()` ao Supabase e só abre para `docente` ou `estudante`.
+- `docente.html`: Calú cadastra o Gmail de cada estudante, pausa, reativa, remove e manda o link pelo WhatsApp.
+- `supabase/acesso.sql`: tabelas `acessos` e `docentes`, regras (RLS) e a função `minha_situacao()`.
+- `acesso/config.js`: endereço e chave pública do Supabase. `LOGIN_OBRIGATORIO = false` abre o site sem login.
+- A trava é na tela: o site continua estático no GitHub Pages, então quem souber mexer no código ainda acha as páginas.
+  Para trava no servidor, ver o PR do Cloudflare.
+
+Teste (Supabase de mentira): `npm run build && NODE_PATH=$(npm root -g) npm run test:login`.
+
 ## Rodar localmente
 
 ```bash
