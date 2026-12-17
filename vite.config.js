@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 
 // Cada página do app é uma entrada própria (multi-page).
 const pages = [
-  "index", "nivelamento",
+  "index", "nivelamento", "entrar", "docente",
   "u1", "u3", "u4", "u5", "u6", "c1", "c2",
   "mestrado", "terceiro", "writing", "listening", "apresentacao",
 ];

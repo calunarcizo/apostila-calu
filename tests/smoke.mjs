@@ -2,6 +2,7 @@
 // e que a trilha e as unidades mostram o conteúdo principal.
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
+import { prepararSupabase } from "./supabase-mock.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright"); // usa o Playwright instalado na máquina
 
 const PORT = 4179;
@@ -27,11 +28,15 @@ const checks = [
   ["/terceiro.html", "button", 5],
   ["/apresentacao.html", "button, textarea, input", 3],
   ["/nivelamento.html", "button", 5],
+  ["/entrar.html", "button", 1],
 ];
 
 let failed = 0;
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+// As páginas pedem login: entra como estudante liberada num Supabase de mentira.
+const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+await prepararSupabase(context, { email: "teste@gmail.com", situacao: "estudante" });
+const page = await context.newPage();
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 for (const [path, sel, min] of checks) {

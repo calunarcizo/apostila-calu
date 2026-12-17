@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar · Apostila Calú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./acesso/acesso.css">
+</head>
+<body>
+<main class="wrap">
+  <header style="display:grid;gap:8px">
+    <p class="eyebrow">Calú Narcizo</p>
+    <h1>Sua apostila</h1>
+  </header>
+
+  <p class="aviso" id="msg" hidden></p>
+
+  <section class="card" id="boxEntrar" hidden>
+    <h2>Entre com sua conta Google</h2>
+    <p class="muted small">Use o mesmo Gmail que você passou para Calú. Seu progresso fica ligado a essa conta.</p>
+    <button class="btn prim" id="btnGoogle" type="button">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      Entrar com Google
+    </button>
+  </section>
+
+  <section class="card" id="boxSemAcesso" hidden>
+    <h2 id="tSemAcesso">Falta liberar sua conta</h2>
+    <p>Você entrou como <b id="emailAtual"></b>, mas esse e-mail ainda não está na lista de Calú.</p>
+    <p class="muted small">Mande esse e-mail para Calú liberar. Depois é só entrar de novo.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn prim" id="btnWa" target="_blank" rel="noopener">Mandar pelo WhatsApp</a>
+      <button class="btn" id="btnOutra" type="button">Usar outra conta</button>
+    </div>
+  </section>
+
+  <p class="muted small">Ainda não é estudante? <a href="nivelamento.html">Faça o teste de nivelamento</a> (15 min, sem login).</p>
+</main>
+<script type="module">
+import { cliente, minhaSituacao, PODE_ENTRAR, lembrar, esquecer } from "./acesso/config.js";
+
+const $ = (id) => document.getElementById(id);
+const motivo = new URLSearchParams(location.search).get("motivo");
+const TEXTOS = {
+  saiu: "Você saiu da sua conta.",
+  erro: "Não deu para conferir seu acesso agora. Confira a internet e tente de novo.",
+  "so-docente": "Essa página é só para Calú.",
+};
+function aviso(texto, ruim) { $("msg").textContent = texto; $("msg").className = "aviso" + (ruim ? " ruim" : ""); $("msg").hidden = !texto; }
+
+// Só volta para páginas da própria apostila.
+function destino() {
+  const v = sessionStorage.getItem("calu-volta") || "";
+  return /^[a-z0-9-]+\.html(#[\w-]*)?$/i.test(v) ? v : "index.html";
+}
+
+$("btnGoogle").onclick = async () => {
+  $("btnGoogle").disabled = true;
+  const { error } = await cliente.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: "select_account" } },
+  });
+  if (error) { $("btnGoogle").disabled = false; aviso("O Google não respondeu. Tente de novo em instantes.", true); }
+};
+$("btnOutra").onclick = async () => { esquecer(); await cliente.auth.signOut(); location.replace("entrar.html"); };
+
+async function iniciar() {
+  if (motivo && TEXTOS[motivo]) aviso(TEXTOS[motivo], motivo !== "saiu");
+  const erroGoogle = new URLSearchParams(location.search).get("error_description");
+  if (erroGoogle) aviso("O login não terminou: " + erroGoogle, true);
+
+  const { data: { session } } = await cliente.auth.getSession();
+  if (!session) { $("boxEntrar").hidden = false; return; }
+  history.replaceState(null, "", location.pathname + (motivo ? "?motivo=" + motivo : ""));
+
+  let situacao;
+  try { situacao = await minhaSituacao(); }
+  catch { aviso(TEXTOS.erro, true); $("boxEntrar").hidden = false; return; }
+  lembrar(session.user.email, situacao);
+
+  if (PODE_ENTRAR.has(situacao) && motivo !== "so-docente") { location.replace(destino()); return; }
+  if (PODE_ENTRAR.has(situacao)) { aviso(TEXTOS["so-docente"], true); $("boxEntrar").hidden = false; return; }
+
+  $("emailAtual").textContent = session.user.email;
+  if (situacao === "pausado") {
+    $("tSemAcesso").textContent = "Seu acesso está pausado";
+    $("boxSemAcesso").querySelector("p").innerHTML = 'Sua conta <b></b> está pausada no momento.';
+    $("boxSemAcesso").querySelector("p b").textContent = session.user.email;
+    aviso("", false);
+  }
+  $("btnWa").href = "https://wa.me/?text=" + encodeURIComponent(`Oi, Calú! Pode liberar a apostila para o meu e-mail ${session.user.email}?`);
+  $("boxSemAcesso").hidden = false;
+}
+iniciar();
+</script>
+</body>
+</html>
