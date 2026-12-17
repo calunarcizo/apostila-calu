@@ -959,7 +959,13 @@ Texto do aluno:
 
   // fala em pedaços: uma frase por vez, com pausa entre elas
   let token = 0, timer = null;
-  const chunks = t => { const s = String(t).replace(/\s+/g, " ").trim(); if (!cfg.pauses) return [s]; return s.split(/(?<=[.!?;:])\s+(?=\S)|\s+[—–]\s+/).map(x => x.trim()).filter(Boolean); };
+  // pronúncia: "live" verbo (morar, viver) = /lɪv/, não /laɪv/ (ao vivo)
+  const NOUN_LIVES = /\b(?:the|their|our|my|his|her|your|its|of|save|saves|saved|saving|many|whose|\d[\d,.]*)\s+$/i;
+  const ADJ_LIVE = /\b(?:went|go|goes|going|gone|is|are|was|were|be|been|being)\s+$/i;
+  const pron = s => s
+    .replace(/\blive\b(?!\s+(?:music|show|shows|stream|streaming|event|events|broadcast|chat|session|audience|performance|tv|on air)\b)/gi, (m, i, str) => ADJ_LIVE.test(str.slice(0, i)) ? m : (m[0] === "L" ? "Liv" : "liv"))
+    .replace(/\blives\b/gi, (m, i, str) => NOUN_LIVES.test(str.slice(0, i)) ? m : (m[0] === "L" ? "Livs" : "livs"));
+  const chunks = t => { const s = pron(String(t).replace(/\s+/g, " ").trim()); if (!cfg.pauses) return [s]; return s.split(/(?<=[.!?;:])\s+(?=\S)|\s+[—–]\s+/).map(x => x.trim()).filter(Boolean); };
   SS.cancel = () => { token++; clearTimeout(timer); rawCancel(); };
   SS.speak = u => {
     const my = ++token, v = pick();
