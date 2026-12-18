@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Teste de nível de leitura · Calú Narcizo English School</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* Teste de leitura A1–C2: um parágrafo por nível, 3 perguntas de múltipla escolha, uma por vez.
+   Identidade Calú: marrom, verde-limão, rosa, creme. Mobile primeiro, tema claro e escuro. */
+:root {
+  --brown: #5A3A2A; --lime: #B5CC3A; --pink: #E58FB0; --cream: #F6EFE3;
+  --bg: var(--cream);
+  --surface: #FFFBF4;
+  --ink: #3B2519;
+  --muted: #7A5E4F;
+  --line: #E4D6C3;
+  --accent: var(--brown);
+  --btn: var(--lime); --btn-ink: #2E1D14;
+  --soft: #F0E6D6;
+  --good: #4F6B12; --bad: #A33A5C;
+  --display: "DM Serif Display", Georgia, serif;
+  --body: "Poppins", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1F1510; --surface: #2B1E17; --ink: #F6EFE3; --muted: #C9B6A6; --line: #47342A;
+  --accent: #E58FB0; --soft: #36261D; --good: #C6DC5A; --bad: #F0A2C0; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1F1510; --surface: #2B1E17; --ink: #F6EFE3; --muted: #C9B6A6; --line: #47342A;
+  --accent: #E58FB0; --soft: #36261D; --good: #C6DC5A; --bad: #F0A2C0; color-scheme: dark }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+.wrap { max-width: 640px; margin: 0 auto; padding-block: max(20px, env(safe-area-inset-top, 0px)) 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+h1, h2 { font-family: var(--display); font-style: italic; font-weight: 400; margin: 0; line-height: 1.15; text-wrap: balance; color: var(--accent); }
+h1 { font-size: clamp(1.9rem, 7vw, 2.5rem); }
+h2 { font-size: 1.5rem; }
+p { margin: 0; }
+.back { color: var(--accent); font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; justify-self: start; }
+.eyebrow { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 16px; min-width: 0; }
+.muted { color: var(--muted); }
+.rules { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+label { font-weight: 600; font-size: .95rem; }
+input[type=text] { width: 100%; min-height: 48px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.field { display: grid; gap: 6px; }
+.btn { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 12px 20px; min-height: 48px; cursor: pointer;
+  background: var(--btn); color: var(--btn-ink); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+.btn.wide { width: 100%; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+/* progresso por nível */
+.steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.steps span { display: grid; place-items: center; height: 30px; border-radius: 8px; font-size: .78rem; font-weight: 600; background: var(--soft); color: var(--muted); }
+.steps span.on { background: var(--pink); color: #2E1D14; }
+.steps span.done { background: var(--lime); color: #2E1D14; }
+.steps span.fail { background: transparent; border: 1px dashed var(--bad); color: var(--bad); }
+/* texto em inglês */
+.passage { font-size: 1.08rem; line-height: 1.75; background: var(--bg); border-left: 4px solid var(--lime); border-radius: 4px 12px 12px 4px; padding: 14px 16px; }
+details.again { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+details.again summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 44px; display: flex; align-items: center; padding: 0 14px; list-style: none; }
+details.again summary::-webkit-details-marker { display: none; }
+details.again summary::before { content: "▸"; margin-right: 8px; transition: transform .15s; }
+details.again[open] summary::before { transform: rotate(90deg); }
+details.again .passage { margin: 0 12px 12px; }
+/* perguntas */
+.q { font-size: 1.12rem; font-weight: 500; }
+.options { display: grid; gap: 8px; }
+.opt { text-align: left; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-height: 48px; cursor: pointer; }
+.opt[aria-pressed="true"] { border-color: var(--pink); background: var(--soft); box-shadow: inset 0 0 0 2px var(--pink); }
+/* resultado */
+.big { font-family: var(--display); font-style: italic; font-size: 3.4rem; line-height: 1; color: var(--accent); }
+.badge { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--line); }
+th { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ok { color: var(--good); font-weight: 600; }
+.no { color: var(--bad); font-weight: 600; }
+.mapa { display: flex; gap: 12px; align-items: center; background: var(--soft); border-radius: 12px; padding: 12px 14px; }
+.mapa b { font-family: var(--display); font-style: italic; font-size: 2rem; font-weight: 400; color: var(--accent); line-height: 1; }
+.note { font-size: .88rem; color: var(--muted); }
+.summary { white-space: pre-wrap; font-size: .85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+@media (prefers-reduced-motion: reduce) { details.again summary::before { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:grid;gap:4px">
+    <a class="back" href="index.html">← Voltar à trilha</a>
+    <span class="eyebrow">Calú Narcizo English School · English Workbook 2027</span>
+    <h1>Teste de nível de leitura</h1>
+  </header>
+
+  <!-- INÍCIO -->
+  <section class="card" id="stepIntro">
+    <p>Você vai ler até seis parágrafos curtos em inglês, do mais fácil (A1) ao mais difícil (C2). Depois de cada um, responde três perguntas em português.</p>
+    <ul class="rules">
+      <li>Sem dicionário e sem tradutor.</li>
+      <li>Se travar numa palavra, siga em frente.</li>
+      <li>Leia no seu ritmo: o tempo de leitura é anotado, mas não conta pontos.</li>
+    </ul>
+    <div class="field">
+      <label for="studentName">Seu nome</label>
+      <input type="text" id="studentName" autocomplete="name" placeholder="Ex.: Mariana Souza">
+    </div>
+    <button class="btn wide" id="startBtn" disabled>Começar</button>
+  </section>
+
+  <!-- PROGRESSO -->
+  <div class="steps" id="steps" hidden aria-hidden="true"></div>
+
+  <!-- PARÁGRAFO -->
+  <section class="card" id="stepRead" hidden>
+    <span class="eyebrow" id="readLabel"></span>
+    <p class="passage" id="passage" lang="en"></p>
+    <button class="btn wide" id="readBtn">Já li. Ver as perguntas</button>
+  </section>
+
+  <!-- PERGUNTAS -->
+  <section class="card" id="stepQuiz" hidden>
+    <span class="eyebrow" id="qLabel"></span>
+    <details class="again" id="again">
+      <summary>Ver o texto de novo</summary>
+      <p class="passage" id="passageAgain" lang="en"></p>
+    </details>
+    <p class="q" id="qText"></p>
+    <div class="options" id="qOptions"></div>
+    <button class="btn wide" id="nextBtn" disabled>Próximo</button>
+  </section>
+
+  <!-- RESULTADO -->
+  <section class="card" id="stepResult" hidden>
+    <span class="eyebrow">Resultado · <span id="resName"></span></span>
+    <div class="badge">
+      <span class="big" id="resLevel"></span>
+      <p id="resText" style="flex:1;min-width:12em"></p>
+    </div>
+    <table>
+      <thead><tr><th>Nível</th><th>Acertos</th><th>Tempo</th><th>Passou?</th></tr></thead>
+      <tbody id="resTable"></tbody>
+    </table>
+    <div class="mapa">
+      <b id="resMapa"></b>
+      <p><strong>Sugestão para a Leitura no Mapa da Língua</strong><br><span class="note">numa escala de 0 a 4</span></p>
+    </div>
+    <p class="note">Este teste é um indicador. Calú confirma a leitura nas aulas.</p>
+    <details class="again">
+      <summary>Ver o texto do resultado</summary>
+      <div class="summary" id="summary" style="margin:0 12px 12px"></div>
+    </details>
+    <p class="note" id="saveStatus"></p>
+    <button class="btn wide" id="copyBtn">Copiar resultado</button>
+    <button class="btn ghost wide" id="restartBtn">Refazer o teste</button>
+  </section>
+</div>
+
+<script>
+// Conteúdo de Calú: [nível, texto, [[pergunta, [opções], índice da certa], ...]]
+const LEVELS = [
+  ["A1", "My name is Sam. I live in a small house with my sister. Every morning I drink tea and eat bread. Then I take the bus to work. My office is near the park. I like my job because my friends work there too. On Sundays we play football.", [
+    ["Como Sam vai ao trabalho?", ["De ônibus", "A pé", "De carro"], 0],
+    ["Com quem Sam mora?", ["Com os amigos", "Com a irmã", "Sozinho"], 1],
+    ["O que Sam faz aos domingos?", ["Vai ao parque", "Trabalha", "Joga futebol com os amigos"], 2],
+  ]],
+  ["A2", "Last weekend, Maria visited her grandmother in a small town. The trip by train took two hours, so she read a book. In the town, they cooked soup and walked by the river. Maria wants to go back next month because the weather is nicer in spring. She is also going to bring her camera to take photos of the old houses.", [
+    ["Quanto tempo durou a viagem?", ["Duas horas", "Uma hora", "Dois dias"], 0],
+    ["O que Maria fez no trem?", ["Dormiu", "Cozinhou", "Leu um livro"], 2],
+    ["Por que ela quer voltar no mês que vem?", ["O clima fica melhor na primavera", "Ela tem férias", "A avó pediu"], 0],
+  ]],
+  ["B1", "Many people say that working from home is easier, but my experience has been different. Although I save time because I don't travel, I find it hard to switch off in the evening. Since I started working remotely, I have often answered emails late at night. Last year my manager suggested setting fixed hours, and that has helped a lot. Now I try to finish at six, and I feel less tired.", [
+    ["Qual é a ideia principal?", ["Trabalhar em casa é sempre mais fácil", "Trabalhar em casa tem vantagens, mas é difícil se desconectar", "O gerente não gosta de trabalho remoto"], 1],
+    ["O que ajudou o autor?", ["Horários fixos sugeridos pelo gerente", "Responder e-mails à noite", "Viajar menos"], 0],
+    ["“Switch off” (no texto) significa mais ou menos:", ["ligar o computador", "parar de pensar no trabalho", "sair de casa"], 1],
+  ]],
+  ["B2", "Urban planners have long argued that cities designed around cars discourage people from walking, which in turn affects public health. Recent studies suggest that adding even a modest number of bike lanes can reduce traffic, though the results vary widely depending on how the lanes are connected. Critics point out that such projects are often implemented without consulting local businesses, whose sales may be temporarily affected. Nevertheless, most researchers agree that the long-term benefits outweigh the initial disruption, provided that residents are involved early in the process.", [
+    ["Qual é a posição da maioria dos pesquisadores?", ["As ciclovias não funcionam", "Os benefícios de longo prazo compensam a perturbação inicial", "Só comerciantes devem decidir"], 1],
+    ["O que os críticos apontam?", ["Os projetos costumam ser feitos sem consultar os comércios locais", "As ciclovias aumentam o trânsito", "As cidades têm poucos carros"], 0],
+    ["“Provided that” significa mais ou menos:", ["embora", "desde que", "porque"], 1],
+  ]],
+  ["C1", "The notion that technological progress inevitably leads to greater equality has been challenged repeatedly. While new tools can lower barriers to information, their benefits tend to accrue disproportionately to those already equipped to exploit them. A farmer with a smartphone, for instance, gains little if there is no reliable network, and no amount of enthusiasm can compensate for that deficit. It would be naive, therefore, to treat access as a purely technical matter; it is bound up with infrastructure, education and, ultimately, political choices. Only when these dimensions are addressed in tandem can the promise of digital inclusion be said to have been fulfilled.", [
+    ["Qual é o argumento central do texto?", ["A tecnologia gera igualdade automaticamente", "O acesso depende também de infraestrutura, educação e escolhas políticas", "Os smartphones são caros demais"], 1],
+    ["Por que o texto cita o agricultor com smartphone?", ["Para mostrar que um aparelho sozinho não basta sem rede", "Para criticar o uso de celulares", "Para elogiar a tecnologia no campo"], 0],
+    ["“Accrue disproportionately” indica que os benefícios:", ["se distribuem igualmente", "vão em maior parte para quem já tem condições de aproveitá-los", "desaparecem com o tempo"], 1],
+  ]],
+  ["C2", "There is a certain irony in the fact that the more fluently one speaks a language, the less one tends to notice how much of its meaning resides in what remains unsaid. Native speakers navigate innuendo, understatement and allusion with an ease that seems almost instinctive, yet these are precisely the registers in which learners, however accomplished, most often falter. A remark such as “that’s an interesting idea” may, in the right context, signal polite dismissal rather than genuine curiosity. To mistake the former for the latter is not a failure of vocabulary but of attunement, a sensitivity to implication that no grammar book can wholly convey.", [
+    ["O que o autor sugere sobre “that's an interesting idea”?", ["Sempre indica curiosidade genuína", "Pode ser uma recusa educada, dependendo do contexto", "É uma frase gramaticalmente errada"], 1],
+    ["Qual é a afirmação central do texto?", ["Quem fala fluentemente entende tudo", "Entender o que fica implícito exige uma sensibilidade que vai além de vocabulário e gramática", "Aprendizes não precisam estudar gramática"], 1],
+    ["“Falter” significa mais ou menos:", ["hesitar ou tropeçar", "melhorar", "desistir de vez"], 0],
+  ]],
+];
+// Sugestão para a coluna Leitura do Mapa da Língua (0 a 4)
+const MAPA = { "": 0, A1: 1, A2: 1, B1: 2, B2: 3, C1: 4, C2: 4 };
+const PASSA = 2;
+
+const $ = (id) => document.getElementById(id);
+let st;
+function reset() { st = { name: "", lv: 0, q: 0, t0: 0, opts: [], pick: null, results: [] }; }
+reset();
+
+function show(step) {
+  ["stepIntro", "stepRead", "stepQuiz", "stepResult"].forEach((s) => ($(s).hidden = s !== step));
+  $("steps").hidden = step === "stepIntro" || step === "stepResult";
+  window.scrollTo({ top: 0 });
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function fmtTempo(s) { s = Math.round(s); return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`; }
+
+// progresso: um quadradinho por nível
+LEVELS.forEach(([lv]) => { const s = document.createElement("span"); s.textContent = lv; $("steps").appendChild(s); });
+function paintSteps() {
+  [...$("steps").children].forEach((el, i) => {
+    const r = st.results[i];
+    el.className = r ? (r.passou ? "done" : "fail") : i === st.lv ? "on" : "";
+  });
+}
+
+$("studentName").addEventListener("input", (e) => { st.name = e.target.value.trim(); $("startBtn").disabled = !st.name; });
+$("studentName").addEventListener("keydown", (e) => { if (e.key === "Enter" && st.name) $("startBtn").click(); });
+$("startBtn").addEventListener("click", () => { st.lv = 0; st.results = []; showPassage(); });
+
+function showPassage() {
+  const [lv, text] = LEVELS[st.lv];
+  $("readLabel").textContent = `Texto ${st.lv + 1} de ${LEVELS.length} · ${lv}`;
+  $("passage").textContent = text;
+  $("passageAgain").textContent = text;
+  st.acertos = 0;
+  paintSteps();
+  show("stepRead");
+  st.t0 = performance.now(); // o tempo começa quando o parágrafo aparece
+}
+$("readBtn").addEventListener("click", () => {
+  st.segundos = (performance.now() - st.t0) / 1000;
+  st.q = 0;
+  $("again").open = false;
+  showQuestion();
+  show("stepQuiz");
+});
+
+function showQuestion() {
+  const [lv, , qs] = LEVELS[st.lv];
+  const [text, opts, right] = qs[st.q];
+  $("qLabel").textContent = `${lv} · Pergunta ${st.q + 1} de ${qs.length}`;
+  $("qText").textContent = text;
+  st.pick = null;
+  st.opts = shuffle(opts.map((o, i) => ({ o, ok: i === right })));
+  const box = $("qOptions"); box.textContent = "";
+  st.opts.forEach((it, k) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt"; b.textContent = it.o; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      st.pick = k;
+      box.querySelectorAll(".opt").forEach((x) => x.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+      $("nextBtn").disabled = false;
+    });
+    box.appendChild(b);
+  });
+  $("nextBtn").disabled = true;
+  $("nextBtn").textContent = st.q === qs.length - 1 ? (st.lv === LEVELS.length - 1 ? "Ver resultado" : "Próximo") : "Próximo";
+}
+$("nextBtn").addEventListener("click", () => {
+  if (st.pick === null) return;
+  if (st.opts[st.pick].ok) st.acertos++;
+  const qs = LEVELS[st.lv][2];
+  if (st.q < qs.length - 1) { st.q++; showQuestion(); window.scrollTo({ top: 0 }); return; }
+  // fim do nível
+  const passou = st.acertos >= PASSA;
+  st.results.push({ nivel: LEVELS[st.lv][0], acertos: st.acertos, segundos: Math.round(st.segundos), passou });
+  if (passou && st.lv < LEVELS.length - 1) { st.lv++; showPassage(); }
+  else finish();
+});
+
+function finish() {
+  const passados = st.results.filter((r) => r.passou);
+  const ultimo = passados.length ? passados[passados.length - 1].nivel : "";
+  const mapa = MAPA[ultimo];
+  $("resName").textContent = st.name;
+  $("resLevel").textContent = ultimo || "—";
+  $("resText").textContent = ultimo
+    ? `Último nível com 2 ou 3 acertos: ${ultimo}.` + (ultimo === "C2" ? " Você chegou ao fim do teste." : "")
+    : "Nenhum nível com 2 ou 3 acertos ainda. Tudo bem: é por aqui que a leitura começa.";
+  const tb = $("resTable"); tb.textContent = "";
+  st.results.forEach((r) => {
+    const tr = document.createElement("tr");
+    [[r.nivel, ""], [`${r.acertos}/3`, "num"], [fmtTempo(r.segundos), "num"], [r.passou ? "Sim" : "Não", r.passou ? "ok" : "no"]].forEach(([v, c]) => {
+      const td = document.createElement("td"); td.textContent = v; if (c) td.className = c; tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  $("resMapa").textContent = String(mapa);
+  $("summary").textContent = [
+    `Teste de leitura · ${st.name}`,
+    `Último nível com 2 ou 3 acertos: ${ultimo || "nenhum"}`,
+    ...st.results.map((r) => `${r.nivel}: ${r.acertos}/3, leitura em ${fmtTempo(r.segundos)}`),
+    `Sugestão para o Mapa (Leitura): ${mapa} de 4`,
+  ].join("\n");
+  save(ultimo, mapa);
+  show("stepResult");
+}
+
+// Guarda no mesmo lugar do progresso da apostila (localStorage deste navegador).
+// Ainda não vai para a nuvem: o resultado chega a Calú pelo botão de copiar.
+function save(ultimo, mapa) {
+  let ok = false;
+  try {
+    const item = { data: new Date().toISOString(), nome: st.name, nivel: ultimo || null, mapa, porNivel: st.results };
+    localStorage.setItem("calu-leitura", JSON.stringify(item));
+    const hist = JSON.parse(localStorage.getItem("calu-leitura-historico") || "[]");
+    hist.push(item);
+    localStorage.setItem("calu-leitura-historico", JSON.stringify(hist.slice(-20)));
+    ok = true;
+  } catch {}
+  $("saveStatus").textContent = ok
+    ? "O resultado ficou guardado neste aparelho, junto com o seu progresso no English Workbook. Para Calú ver, copie e mande na conversa."
+    : "Não deu para guardar neste navegador. Copie o resultado e mande para Calú.";
+}
+
+$("copyBtn").addEventListener("click", async () => {
+  const text = $("summary").textContent;
+  try { await navigator.clipboard.writeText(text); $("copyBtn").textContent = "Copiado ✓"; }
+  catch {
+    $("summary").closest("details").open = true;
+    const r = document.createRange(); r.selectNodeContents($("summary"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    $("copyBtn").textContent = "Texto selecionado: copie";
+  }
+  setTimeout(() => ($("copyBtn").textContent = "Copiar resultado"), 2500);
+});
+$("restartBtn").addEventListener("click", () => {
+  const name = st.name; reset(); st.name = name;
+  $("studentName").value = name; $("startBtn").disabled = !name;
+  show("stepIntro");
+});
+</script>
+</body>
+</html>

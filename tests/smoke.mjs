@@ -28,6 +28,7 @@ const checks = [
   ["/terceiro.html", "button", 5],
   ["/apresentacao.html", "button, textarea, input", 3],
   ["/nivelamento.html", "button", 5],
+  ["/leitura.html", "button", 3],
   ["/entrar.html", "button", 1],
 ];
 
