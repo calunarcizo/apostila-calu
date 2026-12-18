@@ -17,6 +17,8 @@ const checks = [
   ["/u1.html#porto", "input, button", 20],
   ["/u3.html#viagem", "input, button", 20],
   ["/u4.html#porto", "input, button", 20],
+  ["/u4b.html#porto", "input, button", 20],
+  ["/u4b.html#pilates", "input, button", 20],
   ["/u5.html#saude", "input, button", 20],
   ["/u6.html#geral", "input, button", 20],
   ["/mestrado.html#ri", "button", 5],
