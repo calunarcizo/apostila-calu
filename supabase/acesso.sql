@@ -40,6 +40,10 @@ revoke all on function public.minha_situacao() from public, anon;
 grant execute on function public.sou_docente()    to authenticated;
 grant execute on function public.minha_situacao() to authenticated;
 
+-- Projetos novos do Supabase não dão acesso às tabelas automaticamente: as regras abaixo decidem quem faz o quê.
+grant select, insert, update, delete on public.acessos to authenticated;
+revoke all on public.acessos, public.docentes from anon;
+
 drop policy if exists "ver acessos"      on public.acessos;
 drop policy if exists "docente cadastra" on public.acessos;
 drop policy if exists "docente altera"   on public.acessos;
