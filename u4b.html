@@ -1,0 +1,1759 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+.backlink{display:inline-flex;align-items:center;gap:6px;font:600 .9rem Inter,system-ui,sans-serif;text-decoration:none;color:var(--accent);justify-self:start}
+</style>
+<title>Passado Contínuo · Nível 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column; a sticky score strip; each exercise is a numbered step (the order is the learning sequence: controlled to free) */
+:root {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --ink: #142233;
+  --muted: #586779;
+  --line: #d3dbe4;
+  --accent: #1f5fa8;
+  --accent-ink: #ffffff;
+  --signal: #f2b632;
+  --good: #1d7a4c;
+  --good-bg: #e2f3ea;
+  --bad: #b3362b;
+  --bad-bg: #f8e4e1;
+  --soft: #e3ebf5;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1722; --surface: #172231; --ink: #e8eef5; --muted: #9aabbf; --line: #2a3a4e;
+  --accent: #6aa5ec; --accent-ink: #0b1420; --signal: #f2c051; --good: #5fcf94; --good-bg: #173527; --bad: #f08075; --bad-bg: #3a1f1d; --soft: #1e2d40;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1722; --surface: #172231; --ink: #e8eef5; --muted: #9aabbf; --line: #2a3a4e;
+  --accent: #6aa5ec; --accent-ink: #0b1420; --signal: #f2c051; --good: #5fcf94; --good-bg: #173527; --bad: #f08075; --bad-bg: #3a1f1d; --soft: #1e2d40;
+  color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 24px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.muted { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 14px; min-width: 0; }
+.scorebar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.scorebar .track { flex: 1 1 160px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.scorebar .fill { height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.scorebar span { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.step-head { display: flex; gap: 12px; align-items: baseline; }
+.step-num { font-family: var(--display); font-weight: 700; color: var(--accent); font-size: 1.4rem; min-width: 1.6em; }
+/* explanation */
+.rule { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.rule > div { background: var(--soft); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; min-width: 0; }
+.rule b { font-family: var(--mono); font-weight: 500; font-size: .92rem; }
+.ex { font-family: var(--mono); font-size: .88rem; }
+.callout { border-left: 4px solid var(--signal); padding: 8px 14px; background: var(--soft); border-radius: 0 10px 10px 0; }
+.pron { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pron div { border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; min-width: 0; }
+.pron .sound { display: block; font-family: var(--mono); font-size: 1.1rem; color: var(--accent); margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.pron small { display: block; color: var(--muted); font-size: .8rem; }
+/* items */
+.items { display: grid; gap: 12px; counter-reset: it; }
+.item { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.item:last-child { border-bottom: 0; padding-bottom: 0; }
+.prompt { font-size: 1.02rem; }
+.prompt .ctx { display: block; font-size: .8rem; color: var(--muted); }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.right { background: var(--good-bg); border-color: var(--good); color: var(--good); font-weight: 600; }
+.opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.opt:disabled { cursor: default; }
+.inline-input { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+input[type=text], textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-width: 0; }
+input[type=text] { flex: 1 1 200px; }
+input.right { border-color: var(--good); background: var(--good-bg); }
+.prompt.blanks { line-height: 2.4; }
+input.slot { width: 7.5em; flex: none; display: inline-block; margin: 0 4px; padding: 2px 6px; border: 0; border-bottom: 2px solid var(--muted); border-radius: 4px 4px 0 0; background: var(--soft); text-align: center; vertical-align: baseline; }
+input.slot.right { border-bottom-color: var(--good); background: var(--good-bg); }
+input.slot.wrong { border-bottom-color: var(--bad); background: var(--bad-bg); }
+input.wrong { border-color: var(--bad); background: var(--bad-bg); }
+textarea { width: 100%; min-height: 150px; resize: vertical; }
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.btn { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer; background: var(--accent); color: var(--accent-ink); }
+.btn.small { padding: 7px 12px; font-size: .9rem; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.fb { font-size: .9rem; }
+.fb.ok { color: var(--good); }
+.sayit { font: inherit; font-size: .85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; justify-self: start; border: 1px solid var(--good); background: var(--good-bg); color: var(--good); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.sayit .t { font-weight: 400; color: var(--ink); }
+details.tr { font-size: .85rem; color: var(--muted); }
+details.tr summary { cursor: pointer; display: inline-block; font-weight: 600; color: var(--muted); list-style: none; padding: 2px 0; }
+details.tr summary::-webkit-details-marker { display: none; }
+details.tr summary::before { content: "🇧🇷 Ver tradução"; }
+details.tr[open] summary::before { content: "🇧🇷 Esconder tradução"; }
+details.tr .t { display: block; color: var(--ink); font-style: italic; margin-top: 2px; }
+.fb.no { color: var(--bad); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+/* word order */
+.bank, .built { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; padding: 6px; border-radius: 10px; }
+.built { border: 1px dashed var(--line); }
+.tile { font: inherit; font-family: var(--mono); font-size: .9rem; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+/* flashcards */
+.verbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.verb { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 4px; min-width: 0; }
+.verb label { font-family: var(--mono); font-size: .88rem; }
+.verb label small { color: var(--muted); font-family: var(--body); }
+.verb input { width: 100%; padding: 6px 8px; }
+.checklist { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.checklist li { display: flex; gap: 8px; align-items: flex-start; }
+.checklist input { margin-top: 5px; }
+.ai { white-space: pre-wrap; background: var(--soft); border-radius: 10px; padding: 12px 14px; font-size: .95rem; }
+.final { text-align: center; }
+.final .big { font-family: var(--display); font-size: 3rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.themes-box { display: grid; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: .9rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .scorebar .fill { transition: none; } }
+@media (max-width: 420px) { .pron { grid-template-columns: 1fr; } }
+.ref { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 6px 0 4px; }
+.ref th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.ref td { padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ref td:first-child { font-weight: 600; color: var(--accent); white-space: nowrap; width: 1%; }
+.ref td:last-child { white-space: nowrap; }
+.ref small { display: block; color: var(--muted); font-size: .8rem; }
+.ref .muted { font-size: .82rem; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 18px; }
+.vmatch { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 6px 0 10px; }
+.vm-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
+.vm-bar { flex: 1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.vm-bar i { display: block; height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.vm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vm-col { display: grid; gap: 8px; align-content: start; }
+.vm-card { font: inherit; font-size: .92rem; text-align: left; border: 1px solid var(--line); background: var(--paper, #fff); color: var(--ink); border-radius: 10px; padding: 9px 10px; cursor: pointer; min-height: 44px; }
+.vm-card.en { font-weight: 600; color: var(--accent); }
+.vm-card.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.vm-card.ok { border-color: var(--good); background: var(--good-bg); color: var(--good); cursor: default; }
+.vm-card.ok small { display: block; font-weight: 400; color: var(--ink); font-size: .78rem; }
+.vm-card.no { border-color: var(--bad); animation: vmshake .3s; }
+@keyframes vmshake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .vm-card.no { animation: none; } }
+.vm-msg { min-height: 1.4em; font-size: .88rem; margin-top: 10px; }
+.vm-msg.no { color: var(--bad); } .vm-msg.ok { color: var(--good); }
+.vm-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.vars { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.vars li { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: .92rem; }
+.vtag { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+</style>
+
+<style>html.trava body{visibility:hidden}</style><script>document.documentElement.classList.add("trava")</script><script type="module" src="./acesso/porteiro.js"></script></head>
+<body>
+<div class="wrap">
+  <a class="backlink" href="index.html">← Voltar à trilha</a>
+  <header style="display:grid;gap:8px">
+    <span class="eyebrow">Calú Narcizo English School · Nível 2 (A2) · Unidade 4B</span>
+    <h1>Passado contínuo</h1>
+    <p class="muted">Contar o que estava acontecendo: o pano de fundo da história e o que interrompeu. Uns 20 minutos. Cada exercício corrige na hora.</p>
+  </header>
+
+  <section class="themes-box">
+    <span class="eyebrow">Tema do vocabulário</span>
+    <div class="chips" id="themes"></div>
+    <p class="muted" style="font-size:.88rem">Mesma aula, mesmos exercícios: só muda o vocabulário. Para mandar um tema direto ao aluno, copie o link com ele já escolhido.</p>
+  </section>
+
+  <div class="scorebar" aria-live="polite">
+    <div class="track"><div class="fill" id="scoreFill"></div></div>
+    <span id="scoreText">0 de 0 acertos</span><span id="themeName" class="muted"></span>
+    <button class="btn ghost small" id="resetAll">Recomeçar</button>
+  </div>
+
+  <!-- 0 EXPLICAÇÃO -->
+  <section class="card">
+    <div class="step-head"><span class="step-num">0</span><h2>Como funciona</h2></div>
+    <p>O passado contínuo mostra uma ação que <strong>estava acontecendo</strong> num momento do passado: estava no meio, em andamento. É o “estava fazendo” do português: <span class="ex">At 8 p.m. I was working.</span> (Às 8 da noite eu estava trabalhando.)</p>
+    <div class="rule">
+      <div><span class="eyebrow">Afirmativa</span><b>I was working</b><b>They were working</b><span class="muted" style="font-size:.85rem">was/were + verbo com -ing</span></div>
+      <div><span class="eyebrow">Negativa</span><b>I wasn't working</b><b>They weren't working</b><span class="muted" style="font-size:.85rem">wasn't/weren't + verbo com -ing</span></div>
+      <div><span class="eyebrow">Pergunta</span><b>Was she working?</b><b>Were you working?</b><span class="muted" style="font-size:.85rem">Was/Were + pessoa + verbo com -ing</span></div>
+    </div>
+    <p class="callout"><strong>Was ou were?</strong> <span class="ex">was</span> com I, he, she, it e nomes no singular. <span class="ex">were</span> com you, we, they e plurais. O <span class="ex">did</span> não entra: <span class="ex"><s>Did you working?</s> Were you working?</span></p>
+    <h3>Junto com o passado simples: when e while</h3>
+    <p>A ação longa, que estava em andamento, vai no passado contínuo. A ação curta, que acontece no meio dela e interrompe, vai no passado simples.</p>
+    <div class="rule">
+      <div><span class="eyebrow">when + ação curta</span><b>I was cooking when the phone rang.</b><span class="muted" style="font-size:.85rem">eu estava cozinhando quando o telefone tocou</span></div>
+      <div><span class="eyebrow">while + ação em andamento</span><b>While I was cooking, the phone rang.</b><span class="muted" style="font-size:.85rem">enquanto eu cozinhava, o telefone tocou</span></div>
+    </div>
+    <p class="callout"><strong>Compare:</strong> <span class="ex">When the guests arrived, Jane was cooking.</span> = Jane já estava cozinhando quando chegaram. <span class="ex">When the guests arrived, Jane cooked.</span> = chegaram, e aí ela foi cozinhar.</p>
+    <h3>Como escrever o -ing</h3>
+    <div class="pron">
+      <div><span class="sound">make → making</span>write → writing<small>termina em -e: tira o e</small></div>
+      <div><span class="sound">stop → stopping</span>run → running<small>consoante + vogal + consoante, sílaba forte: dobra a última</small></div>
+      <div><span class="sound">lie → lying</span>die → dying<small>termina em -ie: vira y</small></div>
+    </div>
+    <p class="muted" style="font-size:.9rem">Verbos de estado (know, need, want, like, believe) normalmente não vão para -ing. Use o passado simples: <span class="ex">I knew the answer.</span> <span class="ex">I really needed a break.</span></p>
+  </section>
+
+  <!-- 1 ESCOLHA -->
+  <section class="card" data-ex="A">
+    <div class="step-head"><span class="step-num">1</span><h2>Escolha a forma certa</h2></div>
+    <p class="muted">Toque na opção correta.</p>
+    <div class="items" id="exA"></div>
+  </section>
+
+  <!-- 2 COMPLETE -->
+  <section class="card" data-ex="B">
+    <div class="step-head"><span class="step-num">2</span><h2>Complete com was/were + -ing</h2></div>
+    <p class="muted">Uma palavra em cada espaço. Na negativa, use wasn't ou weren't. Aperte Enter ou “Conferir”.</p>
+    <div class="items" id="exB"></div>
+  </section>
+
+  <!-- 3 FORMA -ING -->
+  <section class="card" data-ex="F">
+    <div class="step-head"><span class="step-num">3</span><h2>A forma -ing de 20 verbos</h2></div>
+    <p class="muted">Escreva cada verbo com -ing e confira tudo de uma vez. Olhe as regras do passo 0: make → making, stop → stopping, lie → lying.</p>
+    <div class="verbs" id="exF"></div>
+    <div class="row"><span class="fb" id="exFfb"></span><button class="btn" id="exFcheck">Conferir os 20</button></div>
+  </section>
+
+  <!-- 4 TRANSFORME -->
+  <section class="card" data-ex="C">
+    <div class="step-head"><span class="step-num">4</span><h2>Transforme a frase</h2></div>
+    <p class="muted">Escreva a frase inteira na forma pedida. Pode usar <span class="ex">wasn't</span> ou <span class="ex">was not</span>.</p>
+    <div class="items" id="exC"></div>
+  </section>
+
+  <!-- 5 CORRIJA -->
+  <section class="card" data-ex="D">
+    <div class="step-head"><span class="step-num">5</span><h2>Ache o erro</h2></div>
+    <p class="muted">Cada frase tem uma palavra errada. Toque nela.</p>
+    <div class="items" id="exD"></div>
+  </section>
+
+  <!-- 6 ORDENE -->
+  <section class="card" data-ex="E">
+    <div class="step-head"><span class="step-num">6</span><h2>Monte a pergunta</h2></div>
+    <p class="muted">Toque nas palavras na ordem certa. Toque de novo para tirar.</p>
+    <div class="items" id="exE"></div>
+  </section>
+
+  <!-- 7 CONTÍNUO × SIMPLES -->
+  <section class="card" data-ex="W">
+    <div class="step-head"><span class="step-num">7</span><h2>Em andamento ou ação curta?</h2></div>
+    <p class="muted">Cada frase tem dois verbos. O que estava em andamento vai com was/were + -ing; o que interrompe (a ação curta) vai no passado simples. Uma palavra em cada espaço.</p>
+    <div class="items" id="exW"></div>
+  </section>
+
+  <!-- 8 REVISÃO -->
+  <section class="card" data-ex="R">
+    <div class="step-head"><span class="step-num">8</span><h2>Revisão das unidades anteriores</h2></div>
+    <p class="muted">Presente simples, futuro e passado simples, misturados. É assim que a gente fixa.</p>
+    <div class="items" id="exR"></div>
+  </section>
+
+  <!-- 9 PRODUÇÃO -->
+  <section class="card" id="prod">
+    <div class="step-head"><span class="step-num">9</span><h2>Agora é com você</h2></div>
+    <p id="storyPrompt"></p>
+    <textarea id="story" placeholder="Last Saturday I was cooking dinner when..."></textarea>
+    <ul class="checklist" id="selfCheck">
+      <li><input type="checkbox" id="c1"><label for="c1">Usei was ou were + verbo com -ing pelo menos 3 vezes</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">Usei when com uma ação curta no passado simples (when the phone rang)</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">Usei while com uma ação em andamento (while I was working)</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">Escrevi uma negativa com wasn't ou weren't + verbo com -ing</label></li>
+      <li><input type="checkbox" id="c5"><label for="c5">Li em voz alta</label></li>
+    </ul>
+    </ul>
+    <div class="row">
+      <span class="fb muted" id="aiNote">Mande o texto para Calú na próxima aula.</span>
+      <button class="btn" id="aiBtn" hidden>Pedir correção</button>
+    </div>
+    <div class="ai" id="aiOut" hidden></div>
+  </section>
+
+  <section class="card final" id="finalCard">
+    <span class="eyebrow">Seu resultado nesta unidade</span>
+    <span class="big" id="finalPct">0%</span>
+    <p id="finalMsg" class="muted">Faça os exercícios para ver seu resultado.</p>
+  </section>
+</div>
+
+<script>
+// ---------- data (passado contínuo)
+// A escolha · B was/were + -ing · F forma -ing · C transforme · D ache o erro · E monte a pergunta · W passado contínuo × simples · R revisão
+const F = [
+  ["work",["working"]],["make",["making"]],["stop",["stopping"]],["run",["running"]],["sit",["sitting"]],
+  ["write",["writing"]],["study",["studying"]],["travel",["traveling","travelling"]],["swim",["swimming"]],["take",["taking"]],
+  ["plan",["planning"]],["come",["coming"]],["lie",["lying"]],["die",["dying"]],["have",["having"]],
+  ["get",["getting"]],["begin",["beginning"]],["drive",["driving"]],["shop",["shopping"]],["listen",["listening"]],
+].map(v => ({ base: v[0], ans: v[1] }));
+
+const NEG = (s) => [s.replace(/\b(was|were) /, "$1n't "), s.replace(/\b(was|were) /, "$1 not ")];
+
+const THEMES = {
+  geral: { label: "Geral",
+    A: [
+      ["I ___ dinner when you called.", ["was cooking","were cooking","was cook"], 0],
+      ["My friends ___ for me at the bus stop.", ["was waiting","were waiting","did waiting"], 1],
+      ["What ___ you doing at 8 p.m. yesterday?", ["was","were","did"], 1],
+      ["She ___ listening to the teacher.", ["wasn't","weren't","didn't"], 0],
+      ["When the phone ___, I was taking a shower.", ["rang","ring","was ring"], 0],
+      ["While we ___ TV, the lights went out.", ["were watching","was watching","were watch"], 0],
+      ["The kids were ___ in the pool.", ["swimming","swiming","swimeing"], 0],
+      ["At 10 p.m. yesterday he ___ an email.", ["was writing","was write","were writing"], 0],
+    ],
+    B: [
+      ["At 7 a.m. I ___ (drive) to work.", ["was driving"]],
+      ["It ___ (rain) when we left the house.", ["was raining"]],
+      ["My parents ___ (have) lunch when I arrived.", ["were having"]],
+      ["She ___ (not / sleep) when I called.", ["wasn't sleeping","was not sleeping"]],
+      ["We ___ (talk) about you yesterday!", ["were talking"]],
+      ["___ you ___ (work) at 6 p.m.?", ["were working"]],
+      ["The baby ___ (cry) all night.", ["was crying"]],
+      ["They ___ (not / listen) to the radio.", ["weren't listening","were not listening"]],
+    ],
+    C: [
+      ["I was sleeping at midnight.", "negativa", NEG("i was sleeping at midnight")],
+      ["She was working yesterday afternoon.", "pergunta", ["was she working yesterday afternoon"]],
+      ["They were watching the game.", "negativa", NEG("they were watching the game")],
+      ["You were talking to the manager.", "pergunta", ["were you talking to the manager"]],
+      ["We were waiting for the bus.", "negativa", NEG("we were waiting for the bus")],
+      ["He was driving too fast.", "pergunta", ["was he driving too fast"]],
+    ],
+    D: [
+      ["I was work when you called.", 2, "work → working (was/were + verbo com -ing)"],
+      ["They was waiting outside.", 1, "was → were (they usa were)"],
+      ["She were cooking dinner at 7.", 1, "were → was (she usa was)"],
+      ["While I was drive home, I saw an accident.", 3, "drive → driving (was + verbo com -ing)"],
+      ["We were makeing a cake for the party.", 2, "makeing → making (verbo com -e perde o e)"],
+      ["Were he sleeping when you arrived?", 0, "Were → Was (he usa was)"],
+    ],
+    E: [["were","you","what","doing","at","eight"],["she","was","working","yesterday"],["were","where","they","going"],["the","baby","why","was","crying"]],
+    Eans: ["what were you doing at eight","was she working yesterday","where were they going","why was the baby crying"],
+    W: [
+      ["I ___ (cook) dinner when the phone ___ (ring).", ["was cooking | rang"], "cook = em andamento · ring = interrompe"],
+      ["When I ___ (arrive), they ___ (have) lunch.", ["arrived | were having"], "arrive = ação curta · have = em andamento"],
+      ["While she ___ (drive) to work, she ___ (see) an accident.", ["was driving | saw"], "drive = em andamento · see = ação curta"],
+      ["We ___ (watch) TV when the lights ___ (go) out.", ["were watching | went"], "watch = em andamento · go out = interrompe"],
+      ["He ___ (fall) while he ___ (run) in the park.", ["fell | was running"], "fall = ação curta · run = em andamento"],
+      ["The kids ___ (play) outside when it ___ (start) to rain.", ["were playing | started"], "play = em andamento · start = interrompe"],
+    ],
+    R: [
+      ["Every day she ___ (go) to work by bus.", ["goes"], "presente: she + s"],
+      ["Yesterday she ___ (go) to work by car.", ["went"], "passado simples"],
+      ["Last Friday I ___ (not / have) lunch.", ["didn't have","did not have"], "passado simples, negativa"],
+      ["We bought the tickets: next month we ___ (travel) to Recife.", ["are going to travel","will travel"], "futuro: plano"],
+      ["Where ___ you last night?", ["were"], "to be no passado"],
+      ["He usually ___ (not / work) on Sundays.", ["doesn't work","does not work"], "presente, negativa"],
+    ],
+    story: "Conte, em 5 a 8 frases, sobre <strong>um dia em que algo inesperado aconteceu</strong>. Onde você estava? O que você e as outras pessoas estavam fazendo? O que aconteceu de repente?",
+    ph: "Last Saturday I was cooking dinner when..." },
+
+  porto: { label: "Porto e logística",
+    A: [
+      ["I ___ the containers when the alarm went off.", ["was checking","were checking","was check"], 0],
+      ["The trucks ___ at the gate for two hours.", ["was waiting","were waiting","did waiting"], 1],
+      ["What ___ the dockers doing at 5 a.m.?", ["was","were","did"], 1],
+      ["The crane ___ working during the storm.", ["wasn't","weren't","didn't"], 0],
+      ["When the ship ___, we were loading the trucks.", ["arrived","arrive","was arrive"], 0],
+      ["While we ___ the cargo, a box fell.", ["were unloading","was unloading","were unload"], 0],
+      ["The pilot was ___ the ship into the channel.", ["bringing","bringging","bringeing"], 0],
+      ["At 6 a.m. the inspector ___ the documents.", ["was checking","was check","were checking"], 0],
+    ],
+    B: [
+      ["At midnight we ___ (load) the vessel.", ["were loading"]],
+      ["It ___ (rain) when the ship arrived.", ["was raining"]],
+      ["The dockers ___ (take) a break when the truck came.", ["were taking"]],
+      ["The crane ___ (not / work) yesterday morning.", ["wasn't working","was not working"]],
+      ["I ___ (talk) to the agent when you called.", ["was talking"]],
+      ["___ the ship ___ (wait) at the anchorage?", ["was waiting"]],
+      ["The pilot ___ (bring) the ship into the port.", ["was bringing"]],
+      ["The trucks ___ (not / move) because of the strike.", ["weren't moving","were not moving"]],
+    ],
+    C: [
+      ["The crane was working at night.", "negativa", NEG("the crane was working at night")],
+      ["The ship was waiting outside the port.", "pergunta", ["was the ship waiting outside the port"]],
+      ["They were unloading the containers.", "negativa", NEG("they were unloading the containers")],
+      ["You were working on the night shift.", "pergunta", ["were you working on the night shift"]],
+      ["We were waiting for the customs inspection.", "negativa", NEG("we were waiting for the customs inspection")],
+      ["The agent was sending the documents.", "pergunta", ["was the agent sending the documents"]],
+    ],
+    D: [
+      ["The ship was wait outside the port.", 3, "wait → waiting (was + verbo com -ing)"],
+      ["The trucks was blocking the gate.", 2, "was → were (plural usa were)"],
+      ["I were checking the cargo list.", 1, "were → was (I usa was)"],
+      ["While we were load the ship, it started to rain.", 3, "load → loading (were + verbo com -ing)"],
+      ["The crane was stoping every ten minutes.", 3, "stoping → stopping (stop dobra o p)"],
+      ["Were the captain talking to the agent?", 0, "Were → Was (the captain é singular)"],
+    ],
+    E: [["were","they","what","unloading"],["the","was","ship","waiting","outside"],["was","where","the","truck","going"],["the","why","were","trucks","waiting"]],
+    Eans: ["what were they unloading","was the ship waiting outside","where was the truck going","why were the trucks waiting"],
+    W: [
+      ["We ___ (load) the ship when the storm ___ (start).", ["were loading | started"], "load = em andamento · start = interrompe"],
+      ["When the inspector ___ (arrive), I ___ (check) the containers.", ["arrived | was checking"], "arrive = ação curta · check = em andamento"],
+      ["While the crane ___ (move) a container, the cable ___ (break).", ["was moving | broke"], "move = em andamento · break = ação curta"],
+      ["The ship ___ (wait) outside when the pilot ___ (call).", ["was waiting | called"], "wait = em andamento · call = interrompe"],
+      ["A box ___ (fall) while they ___ (unload) the truck.", ["fell | were unloading"], "fall = ação curta · unload = em andamento"],
+      ["The trucks ___ (block) the gate when the police ___ (come).", ["were blocking | came"], "block = em andamento · come = interrompe"],
+    ],
+    R: [
+      ["Every day the ferry ___ (leave) at 8 a.m.", ["leaves"], "presente: it + s"],
+      ["Yesterday the ferry ___ (leave) at 10 a.m.", ["left"], "passado simples"],
+      ["Last Sunday we ___ (not / work).", ["didn't work","did not work"], "passado simples, negativa"],
+      ["I already decided: next year I ___ (study) logistics.", ["am going to study","will study"], "futuro: plano"],
+      ["The containers ___ in the warehouse last night.", ["were"], "to be no passado"],
+      ["The port usually ___ (not / close) on holidays.", ["doesn't close","does not close"], "presente, negativa"],
+    ],
+    story: "Conte, em 5 a 8 frases, sobre <strong>um turno no porto em que algo inesperado aconteceu</strong>. O que vocês estavam fazendo? Como estava o tempo? O que aconteceu de repente? Como resolveram?",
+    ph: "Last winter we were loading a ship when..." },
+
+  saude: { label: "Saúde",
+    A: [
+      ["I ___ the patient's teeth when the power went out.", ["was cleaning","were cleaning","was clean"], 0],
+      ["The patients ___ in the waiting room.", ["was waiting","were waiting","did waiting"], 1],
+      ["What ___ you feeling before the surgery?", ["was","were","did"], 1],
+      ["The patient ___ breathing well.", ["wasn't","weren't","didn't"], 0],
+      ["When the nurse ___ in, the doctor was examining the patient.", ["came","come","was come"], 0],
+      ["While she ___ the X-ray, the patient moved.", ["was taking","were taking","was take"], 0],
+      ["The patient was ___ on the bed.", ["lying","lieing","lyeing"], 0],
+      ["At 9 a.m. the dentist ___ a root canal.", ["was doing","was do","were doing"], 0],
+    ],
+    B: [
+      ["At 8 a.m. I ___ (see) my first patient.", ["was seeing"]],
+      ["The patient ___ (bleed) when he arrived.", ["was bleeding"]],
+      ["The nurses ___ (prepare) the room for the surgery.", ["were preparing"]],
+      ["Last month she ___ (not / take) her medicine.", ["wasn't taking","was not taking"]],
+      ["We ___ (discuss) the case at the meeting.", ["were discussing"]],
+      ["___ you ___ (feel) any pain during the procedure?", ["were feeling"]],
+      ["The patient ___ (sleep) when the doctor came in.", ["was sleeping"]],
+      ["At that time, the children ___ (not / brush) their teeth every day.", ["weren't brushing","were not brushing"]],
+    ],
+    C: [
+      ["The patient was taking antibiotics.", "negativa", NEG("the patient was taking antibiotics")],
+      ["She was feeling dizzy.", "pergunta", ["was she feeling dizzy"]],
+      ["The researchers were collecting samples.", "negativa", NEG("the researchers were collecting samples")],
+      ["You were working at the clinic in 2020.", "pergunta", ["were you working at the clinic in 2020"]],
+      ["We were using a new anesthetic.", "negativa", NEG("we were using a new anesthetic")],
+      ["The tooth was hurting.", "pergunta", ["was the tooth hurting"]],
+    ],
+    D: [
+      ["The patient was complain about pain.", 3, "complain → complaining (was + verbo com -ing)"],
+      ["The nurses was checking the patients.", 2, "was → were (plural usa were)"],
+      ["I were reading the article when you called.", 1, "were → was (I usa was)"],
+      ["While the dentist was work, the patient fell asleep.", 4, "work → working (was + verbo com -ing)"],
+      ["The patient was lieing on the bed.", 3, "lieing → lying (lie vira lying)"],
+      ["Were the patient sleeping when you arrived?", 0, "Were → Was (the patient é singular)"],
+    ],
+    E: [["was","what","the","patient","taking"],["you","were","feeling","dizzy"],["was","why","the","baby","crying"],["were","where","the","nurses","working"]],
+    Eans: ["what was the patient taking","were you feeling dizzy","why was the baby crying","where were the nurses working"],
+    W: [
+      ["I ___ (examine) the patient when she ___ (faint).", ["was examining | fainted"], "examine = em andamento · faint = interrompe"],
+      ["When the doctor ___ (come) in, the patient ___ (sleep).", ["came | was sleeping"], "come in = ação curta · sleep = em andamento"],
+      ["While the nurse ___ (take) his blood pressure, he ___ (start) to cough.", ["was taking | started"], "take = em andamento · start = ação curta"],
+      ["The dentist ___ (drill) the tooth when the power ___ (go) out.", ["was drilling | went"], "drill = em andamento · go out = interrompe"],
+      ["She ___ (break) her arm while she ___ (play) volleyball.", ["broke | was playing"], "break = ação curta · play = em andamento"],
+      ["We ___ (discuss) the results when the professor ___ (arrive).", ["were discussing | arrived"], "discuss = em andamento · arrive = interrompe"],
+    ],
+    R: [
+      ["Every morning she ___ (see) ten patients.", ["sees"], "presente: she + s"],
+      ["Yesterday she ___ (see) fifteen patients.", ["saw"], "passado simples"],
+      ["Last night I ___ (not / read) the article.", ["didn't read","did not read"], "passado simples, negativa"],
+      ["It's on my calendar: next week I ___ (start) a new course.", ["am going to start","will start"], "futuro: plano"],
+      ["The patients ___ calm yesterday.", ["were"], "to be no passado"],
+      ["The clinic ___ (not / open) on Sundays.", ["doesn't open","does not open"], "presente, negativa"],
+    ],
+    story: "Conte, em 5 a 8 frases, sobre <strong>um atendimento em que algo inesperado aconteceu</strong>. O que você estava fazendo? Como o paciente estava? O que aconteceu de repente? Como você reagiu?",
+    ph: "I was examining a patient when..." },
+
+  terceiro: { label: "Terceiro setor",
+    A: [
+      ["I ___ the report when the funder called.", ["was writing","were writing","was write"], 0],
+      ["The volunteers ___ meals when the rain started.", ["was serving","were serving","did serving"], 1],
+      ["What ___ you doing at the event?", ["was","were","did"], 1],
+      ["The director ___ feeling well that day.", ["wasn't","weren't","didn't"], 0],
+      ["When the mayor ___, we were setting up the room.", ["arrived","arrive","was arrive"], 0],
+      ["While she ___ the project, the projector stopped.", ["was presenting","were presenting","was present"], 0],
+      ["We were ___ a workshop for the community.", ["planning","planing","planeing"], 0],
+      ["At 3 p.m. the coordinator ___ the volunteers.", ["was training","was train","were training"], 0],
+    ],
+    B: [
+      ["At 10 a.m. we ___ (meet) the funders.", ["were meeting"]],
+      ["I ___ (write) the proposal when the deadline changed.", ["was writing"]],
+      ["The volunteers ___ (paint) the school when the journalists arrived.", ["were painting"]],
+      ["In 2022 she ___ (not / work) at the NGO.", ["wasn't working","was not working"]],
+      ["We ___ (raise) money for the new library.", ["were raising"]],
+      ["___ you ___ (lead) the project at that time?", ["were leading"]],
+      ["The kids ___ (read) books in the library.", ["were reading"]],
+      ["They ___ (not / listen) to the community.", ["weren't listening","were not listening"]],
+    ],
+    C: [
+      ["We were waiting for the grant.", "negativa", NEG("we were waiting for the grant")],
+      ["She was coordinating the volunteers.", "pergunta", ["was she coordinating the volunteers"]],
+      ["The donors were asking for more data.", "negativa", NEG("the donors were asking for more data")],
+      ["You were working with the community.", "pergunta", ["were you working with the community"]],
+      ["I was preparing the impact report.", "negativa", NEG("i was preparing the impact report")],
+      ["The project was growing fast.", "pergunta", ["was the project growing fast"]],
+    ],
+    D: [
+      ["The volunteers was helping the families.", 2, "was → were (plural usa were)"],
+      ["We were plan the event when the funder called.", 2, "plan → planning (were + verbo com -ing)"],
+      ["I were writing the budget at 9 p.m.", 1, "were → was (I usa was)"],
+      ["While she was present the project, the lights went out.", 3, "present → presenting (was + verbo com -ing)"],
+      ["The kids were runing in the yard.", 3, "runing → running (run dobra o n)"],
+      ["Were the director talking to the donors?", 0, "Were → Was (the director é singular)"],
+    ],
+    E: [["were","you","what","doing","at","the","event"],["she","was","leading","the","project"],["were","who","you","talking","to"],["the","why","were","volunteers","waiting"]],
+    Eans: ["what were you doing at the event","was she leading the project","who were you talking to","why were the volunteers waiting"],
+    W: [
+      ["We ___ (prepare) the room when the guests ___ (arrive).", ["were preparing | arrived"], "prepare = em andamento · arrive = interrompe"],
+      ["When the funder ___ (call), I ___ (write) the report.", ["called | was writing"], "call = ação curta · write = em andamento"],
+      ["While the volunteers ___ (serve) lunch, it ___ (start) to rain.", ["were serving | started"], "serve = em andamento · start = ação curta"],
+      ["She ___ (present) the project when the projector ___ (stop).", ["was presenting | stopped"], "present = em andamento · stop = interrompe"],
+      ["I ___ (meet) my best partner while I ___ (work) at the NGO.", ["met | was working"], "meet = ação curta · work = em andamento"],
+      ["The kids ___ (play) when the photographer ___ (take) the picture.", ["were playing | took"], "play = em andamento · take = ação curta"],
+    ],
+    R: [
+      ["Every month the NGO ___ (send) a newsletter.", ["sends"], "presente: it + s"],
+      ["Last month the NGO ___ (send) two newsletters.", ["sent"], "passado simples"],
+      ["Last Friday we ___ (not / have) a meeting.", ["didn't have","did not have"], "passado simples, negativa"],
+      ["The board approved it: next year we ___ (open) a new center.", ["are going to open","will open"], "futuro: plano"],
+      ["The volunteers ___ very tired after the event.", ["were"], "to be no passado"],
+      ["The director ___ (not / work) on Fridays.", ["doesn't work","does not work"], "presente, negativa"],
+    ],
+    story: "Conte, em 5 a 8 frases, sobre <strong>um evento ou uma ação da sua organização em que algo inesperado aconteceu</strong>. O que vocês estavam fazendo? Quem estava lá? O que aconteceu? Como resolveram?",
+    ph: "We were preparing the event when..." },
+
+  viagem: { label: "Viagem e hotelaria",
+    A: [
+      ["I ___ for my flight when I lost my passport.", ["was waiting","were waiting","was wait"], 0],
+      ["The guests ___ breakfast at 8 a.m.", ["was having","were having","did having"], 1],
+      ["Where ___ you staying in Lisbon?", ["was","were","did"], 1],
+      ["The elevator ___ working that day.", ["wasn't","weren't","didn't"], 0],
+      ["When we ___ at the hotel, it was raining.", ["arrived","arrive","was arrive"], 0],
+      ["While I ___ through immigration, my phone rang.", ["was going","were going","was go"], 0],
+      ["The kids were ___ on the beach.", ["running","runing","runeing"], 0],
+      ["At midnight the receptionist ___ a book.", ["was reading","was read","were reading"], 0],
+    ],
+    B: [
+      ["At 9 p.m. we ___ (eat) at a seafood restaurant.", ["were eating"]],
+      ["It ___ (snow) when we landed in Chicago.", ["was snowing"]],
+      ["The tourists ___ (take) pictures of the bridge.", ["were taking"]],
+      ["The air conditioning ___ (not / work) in our room.", ["wasn't working","was not working"]],
+      ["In July I ___ (travel) around Europe with my sister.", ["was traveling","was travelling"]],
+      ["___ you ___ (stay) at the hotel near the beach?", ["were staying"]],
+      ["The guide ___ (explain) the history of the castle.", ["was explaining"]],
+      ["The guests ___ (not / enjoy) the music.", ["weren't enjoying","were not enjoying"]],
+    ],
+    C: [
+      ["We were staying at a hostel.", "negativa", NEG("we were staying at a hostel")],
+      ["She was flying to Orlando.", "pergunta", ["was she flying to orlando"]],
+      ["The guests were complaining about the noise.", "negativa", NEG("the guests were complaining about the noise")],
+      ["You were driving to the airport.", "pergunta", ["were you driving to the airport"]],
+      ["I was looking for the bus stop.", "negativa", NEG("i was looking for the bus stop")],
+      ["The receptionist was talking on the phone.", "pergunta", ["was the receptionist talking on the phone"]],
+    ],
+    D: [
+      ["We was walking on the beach at sunset.", 1, "was → were (we usa were)"],
+      ["I was look for my passport.", 2, "look → looking (was + verbo com -ing)"],
+      ["The guests were swiming in the pool.", 3, "swiming → swimming (swim dobra o m)"],
+      ["She were waiting at the gate.", 1, "were → was (she usa was)"],
+      ["While we were drive to the hotel, the car broke down.", 3, "drive → driving (were + verbo com -ing)"],
+      ["Were the waiter bringing our food?", 0, "Were → Was (the waiter é singular)"],
+    ],
+    E: [["were","you","where","staying"],["it","was","raining","in","the","morning"],["were","what","the","guests","eating"],["the","why","was","receptionist","laughing"]],
+    Eans: ["where were you staying","was it raining in the morning","what were the guests eating","why was the receptionist laughing"],
+    W: [
+      ["I ___ (sleep) when the fire alarm ___ (go) off.", ["was sleeping | went"], "sleep = em andamento · go off = interrompe"],
+      ["When we ___ (get) to the airport, it ___ (rain).", ["got | was raining"], "get = ação curta · rain = em andamento"],
+      ["While we ___ (walk) on the beach, we ___ (find) a turtle.", ["were walking | found"], "walk = em andamento · find = ação curta"],
+      ["She ___ (check) in when the system ___ (crash).", ["was checking | crashed"], "check in = em andamento · crash = interrompe"],
+      ["I ___ (lose) my wallet while I ___ (shop) at the market.", ["lost | was shopping"], "lose = ação curta · shop = em andamento"],
+      ["The guests ___ (dance) when the music ___ (stop).", ["were dancing | stopped"], "dance = em andamento · stop = interrompe"],
+    ],
+    R: [
+      ["Every summer my family ___ (travel) to the beach.", ["travels"], "presente: it + s"],
+      ["Last summer my family ___ (travel) to Portugal.", ["traveled","travelled"], "passado simples"],
+      ["Yesterday I ___ (not / take) a taxi.", ["didn't take","did not take"], "passado simples, negativa"],
+      ["We booked the hotel: in May we ___ (visit) Lisbon.", ["are going to visit","will visit"], "futuro: plano"],
+      ["Where ___ you last night?", ["were"], "to be no passado"],
+      ["The hotel ___ (not / serve) dinner.", ["doesn't serve","does not serve"], "presente, negativa"],
+    ],
+    story: "Conte, em 5 a 8 frases, sobre <strong>uma viagem em que algo inesperado aconteceu</strong> (ou um hóspede que teve um problema). Onde vocês estavam? O que estavam fazendo? O que aconteceu de repente?",
+    ph: "We were walking around the city when..." },
+
+  tecnologia: { label: "Tecnologia",
+    A: [
+      ["I ___ the code when the server crashed.", ["was testing","were testing","was test"], 0],
+      ["The users ___ about the new update.", ["was complaining","were complaining","did complaining"], 1],
+      ["What ___ you working on last week?", ["was","were","did"], 1],
+      ["The website ___ loading this morning.", ["wasn't","weren't","didn't"], 0],
+      ["When the bug ___, we were deploying the app.", ["appeared","appear","was appear"], 0],
+      ["While she ___ the database, the power went out.", ["was updating","were updating","was update"], 0],
+      ["The system was ___ every five minutes.", ["stopping","stoping","stopeing"], 0],
+      ["At 2 a.m. the developer ___ the logs.", ["was reading","was read","were reading"], 0],
+    ],
+    B: [
+      ["At 11 p.m. I ___ (fix) a bug.", ["was fixing"]],
+      ["The server ___ (run) slowly all day.", ["was running"]],
+      ["The developers ___ (test) the new feature.", ["were testing"]],
+      ["The app ___ (not / respond) after the update.", ["wasn't responding","was not responding"]],
+      ["We ___ (plan) the next release when the client called.", ["were planning"]],
+      ["___ you ___ (use) the old version?", ["were using"]],
+      ["The hacker ___ (try) to steal passwords.", ["was trying"]],
+      ["The tests ___ (not / pass) on Android.", ["weren't passing","were not passing"]],
+    ],
+    C: [
+      ["The server was running.", "negativa", NEG("the server was running")],
+      ["She was writing the documentation.", "pergunta", ["was she writing the documentation"]],
+      ["They were using the new framework.", "negativa", NEG("they were using the new framework")],
+      ["You were working from home.", "pergunta", ["were you working from home"]],
+      ["We were losing data.", "negativa", NEG("we were losing data")],
+      ["The app was crashing.", "pergunta", ["was the app crashing"]],
+    ],
+    D: [
+      ["The servers was running slowly.", 2, "was → were (plural usa were)"],
+      ["I was debug the code at midnight.", 2, "debug → debugging (was + verbo com -ing)"],
+      ["She were reviewing my pull request.", 1, "were → was (she usa was)"],
+      ["While we were deploy the app, the database crashed.", 3, "deploy → deploying (were + verbo com -ing)"],
+      ["The users were geting error messages.", 3, "geting → getting (get dobra o t)"],
+      ["Were the system working last night?", 0, "Were → Was (the system é singular)"],
+    ],
+    E: [["were","you","what","testing"],["the","was","server","running"],["was","why","the","app","crashing"],["were","who","you","calling"]],
+    Eans: ["what were you testing","was the server running","why was the app crashing","who were you calling"],
+    W: [
+      ["I ___ (write) code when my computer ___ (freeze).", ["was writing | froze"], "write = em andamento · freeze = interrompe"],
+      ["When the alert ___ (come), we ___ (sleep).", ["came | were sleeping"], "come = ação curta · sleep = em andamento"],
+      ["While she ___ (update) the system, the internet ___ (go) down.", ["was updating | went"], "update = em andamento · go down = ação curta"],
+      ["We ___ (deploy) the app when we ___ (find) the bug.", ["were deploying | found"], "deploy = em andamento · find = interrompe"],
+      ["The client ___ (call) while I ___ (fix) the server.", ["called | was fixing"], "call = ação curta · fix = em andamento"],
+      ["The users ___ (log) in when the site ___ (crash).", ["were logging | crashed"], "log in = em andamento · crash = interrompe"],
+    ],
+    R: [
+      ["Every day he ___ (check) the logs.", ["checks"], "presente: he + s"],
+      ["Yesterday he ___ (check) the logs twice.", ["checked"], "passado simples"],
+      ["Last Friday we ___ (not / deploy).", ["didn't deploy","did not deploy"], "passado simples, negativa"],
+      ["It's in the roadmap: next month we ___ (launch) the app.", ["are going to launch","will launch"], "futuro: plano"],
+      ["The servers ___ down last night.", ["were"], "to be no passado"],
+      ["The app ___ (not / work) offline.", ["doesn't work","does not work"], "presente, negativa"],
+    ],
+    story: "Conte, em 5 a 8 frases, sobre <strong>um dia em que um sistema caiu ou um bug apareceu</strong>. O que você estava fazendo? O que aconteceu? Quem estava trabalhando? Como resolveram?",
+    ph: "I was working on a new feature when..." },
+
+  academico: { label: "Vida acadêmica",
+    A: [
+      ["I ___ my thesis when my computer died.", ["was writing","were writing","was write"], 0],
+      ["The students ___ notes during the lecture.", ["was taking","were taking","did taking"], 1],
+      ["What ___ you researching in 2023?", ["was","were","did"], 1],
+      ["My advisor ___ answering my emails.", ["wasn't","weren't","didn't"], 0],
+      ["When the professor ___, we were discussing the article.", ["arrived","arrive","was arrive"], 0],
+      ["While I ___ the data, I found an error.", ["was analyzing","were analyzing","was analyze"], 0],
+      ["We were ___ for the proficiency exam.", ["studying","studing","studieing"], 0],
+      ["At 9 a.m. the speaker ___ her research.", ["was presenting","was present","were presenting"], 0],
+    ],
+    B: [
+      ["At midnight I ___ (read) articles for my review.", ["was reading"]],
+      ["The researchers ___ (collect) data in the Amazon.", ["were collecting"]],
+      ["My advisor ___ (travel) when I sent the chapter.", ["was traveling","was travelling"]],
+      ["The students ___ (not / pay) attention.", ["weren't paying","were not paying"]],
+      ["I ___ (prepare) my presentation when the email arrived.", ["was preparing"]],
+      ["___ you ___ (study) at USP in 2022?", ["were studying"]],
+      ["She ___ (write) her dissertation in Portugal.", ["was writing"]],
+      ["The software ___ (not / work) on my laptop.", ["wasn't working","was not working"]],
+    ],
+    C: [
+      ["She was writing her thesis.", "negativa", NEG("she was writing her thesis")],
+      ["They were interviewing the participants.", "pergunta", ["were they interviewing the participants"]],
+      ["I was studying for the exam.", "negativa", NEG("i was studying for the exam")],
+      ["You were presenting at the conference.", "pergunta", ["were you presenting at the conference"]],
+      ["The authors were using a survey.", "negativa", NEG("the authors were using a survey")],
+      ["The professor was giving a lecture.", "pergunta", ["was the professor giving a lecture"]],
+    ],
+    D: [
+      ["The participants was answering the survey.", 2, "was → were (plural usa were)"],
+      ["I was write my thesis at 3 a.m.", 2, "write → writing (was + verbo com -ing)"],
+      ["She were giving a talk in Lisbon.", 1, "were → was (she usa was)"],
+      ["While we were collect the data, it started to rain.", 3, "collect → collecting (were + verbo com -ing)"],
+      ["I was writeing the abstract when you called.", 2, "writeing → writing (verbo com -e perde o e)"],
+      ["Were your advisor reading the chapter?", 0, "Were → Was (your advisor é singular)"],
+    ],
+    E: [["were","you","what","reading"],["she","was","writing","her","thesis"],["were","where","they","collecting","data"],["the","why","were","students","laughing"]],
+    Eans: ["what were you reading","was she writing her thesis","where were they collecting data","why were the students laughing"],
+    W: [
+      ["I ___ (present) my research when the projector ___ (stop).", ["was presenting | stopped"], "present = em andamento · stop = interrompe"],
+      ["When my advisor ___ (call), I ___ (write) the conclusion.", ["called | was writing"], "call = ação curta · write = em andamento"],
+      ["While we ___ (analyze) the data, we ___ (notice) a mistake.", ["were analyzing | noticed"], "analyze = em andamento · notice = ação curta"],
+      ["She ___ (do) her fieldwork when the pandemic ___ (start).", ["was doing | started"], "do = em andamento · start = interrompe"],
+      ["I ___ (meet) my co-author while I ___ (study) in Coimbra.", ["met | was studying"], "meet = ação curta · study = em andamento"],
+      ["The students ___ (take) the exam when the fire alarm ___ (ring).", ["were taking | rang"], "take = em andamento · ring = interrompe"],
+    ],
+    R: [
+      ["Every week my advisor ___ (discuss) an article with us.", ["discusses"], "presente: he/she + es"],
+      ["Last week we ___ (discuss) two articles.", ["discussed"], "passado simples"],
+      ["Last night I ___ (not / write) anything.", ["didn't write","did not write"], "passado simples, negativa"],
+      ["I already registered: in June I ___ (present) at the congress.", ["am going to present","will present"], "futuro: plano"],
+      ["Last year the results ___ surprising.", ["were"], "to be no passado"],
+      ["My advisor ___ (not / answer) emails on weekends.", ["doesn't answer","does not answer"], "presente, negativa"],
+    ],
+    story: "Conte, em 5 a 8 frases, sobre <strong>um momento da sua pesquisa ou de um congresso</strong> em que algo inesperado aconteceu. O que você estava fazendo? Onde estava? O que aconteceu?",
+    ph: "I was collecting data when..." },
+
+  comex: { label: "Comércio exterior",
+    A: [
+      ["I ___ the invoice when the supplier called.", ["was checking","were checking","was check"], 0],
+      ["The prices ___ going up every month.", ["was","were","did"], 1],
+      ["What ___ you importing from China?", ["was","were","did"], 1],
+      ["The tracking system ___ working yesterday.", ["wasn't","weren't","didn't"], 0],
+      ["When the cargo ___, we were preparing the documents.", ["arrived","arrive","was arrive"], 0],
+      ["While the broker ___ the taxes, the system went down.", ["was paying","were paying","was pay"], 0],
+      ["We were ___ the goods to Argentina.", ["shipping","shiping","shipeing"], 0],
+      ["At 4 p.m. the client ___ about the delay.", ["was complaining","was complain","were complaining"], 0],
+    ],
+    B: [
+      ["At 10 a.m. I ___ (negotiate) with the supplier.", ["was negotiating"]],
+      ["The dollar ___ (rise) fast that week.", ["was rising"]],
+      ["The containers ___ (wait) at the port.", ["were waiting"]],
+      ["The supplier ___ (not / answer) our emails.", ["wasn't answering","was not answering"]],
+      ["In 2023 we ___ (import) parts from Germany.", ["were importing"]],
+      ["___ you ___ (talk) to the customs broker?", ["were talking"]],
+      ["The client ___ (ask) for a discount.", ["was asking"]],
+      ["The trucks ___ (not / move) at the border.", ["weren't moving","were not moving"]],
+    ],
+    C: [
+      ["The supplier was sending the samples.", "negativa", NEG("the supplier was sending the samples")],
+      ["They were exporting coffee.", "pergunta", ["were they exporting coffee"]],
+      ["We were paying high freight costs.", "negativa", NEG("we were paying high freight costs")],
+      ["You were working with the Chinese supplier.", "pergunta", ["were you working with the chinese supplier"]],
+      ["The prices were falling.", "negativa", NEG("the prices were falling")],
+      ["The cargo was waiting at customs.", "pergunta", ["was the cargo waiting at customs"]],
+    ],
+    D: [
+      ["The containers was waiting at the port.", 2, "was → were (plural usa were)"],
+      ["I was negotiate the price with the supplier.", 2, "negotiate → negotiating (was + verbo com -ing)"],
+      ["She were checking the AWB.", 1, "were → was (she usa was)"],
+      ["While we were prepare the documents, the client called.", 3, "prepare → preparing (were + verbo com -ing)"],
+      ["The prices were geting higher.", 3, "geting → getting (get dobra o t)"],
+      ["Were the shipment waiting at customs?", 0, "Were → Was (the shipment é singular)"],
+    ],
+    E: [["were","they","what","importing"],["the","was","cargo","waiting","at","customs"],["was","why","the","client","complaining"],["were","where","the","containers","going"]],
+    Eans: ["what were they importing","was the cargo waiting at customs","why was the client complaining","where were the containers going"],
+    W: [
+      ["We ___ (load) the truck when the inspector ___ (arrive).", ["were loading | arrived"], "load = em andamento · arrive = interrompe"],
+      ["When the supplier ___ (call), I ___ (check) the invoice.", ["called | was checking"], "call = ação curta · check = em andamento"],
+      ["While the ship ___ (cross) the ocean, the prices ___ (go) up.", ["was crossing | went"], "cross = em andamento · go up = ação curta"],
+      ["I ___ (prepare) the documents when the system ___ (crash).", ["was preparing | crashed"], "prepare = em andamento · crash = interrompe"],
+      ["The client ___ (cancel) the order while we ___ (pack) the goods.", ["canceled | were packing", "cancelled | were packing"], "cancel = ação curta · pack = em andamento"],
+      ["The broker ___ (pay) the taxes when the bank ___ (block) the account.", ["was paying | blocked"], "pay = em andamento · block = interrompe"],
+    ],
+    R: [
+      ["Every week the company ___ (import) parts from China.", ["imports"], "presente: it + s"],
+      ["Last week the company ___ (import) two tons of parts.", ["imported"], "passado simples"],
+      ["Last month we ___ (not / ship) by air.", ["didn't ship","did not ship"], "passado simples, negativa"],
+      ["The contract is signed: next month we ___ (export) to Chile.", ["are going to export","will export"], "futuro: plano"],
+      ["Yesterday the boxes ___ at the airport.", ["were"], "to be no passado"],
+      ["The supplier ___ (not / accept) credit cards.", ["doesn't accept","does not accept"], "presente, negativa"],
+    ],
+    story: "Conte, em 5 a 8 frases, sobre <strong>uma importação ou exportação em que algo deu errado no caminho</strong>. O que vocês estavam fazendo? Onde estava a carga? O que aconteceu?",
+    ph: "We were waiting for the cargo when..." },
+
+  atendimento: { label: "Atendimento e entrevista",
+    A: [
+      ["I ___ a customer when my boss called me.", ["was helping","were helping","was help"], 0],
+      ["The customers ___ in line for an hour.", ["was waiting","were waiting","did waiting"], 1],
+      ["What ___ you doing in your last job?", ["was","were","did"], 1],
+      ["The card machine ___ working.", ["wasn't","weren't","didn't"], 0],
+      ["When the client ___, I was answering another call.", ["called","call","was call"], 0],
+      ["While I ___ the order, the customer changed her mind.", ["was taking","were taking","was take"], 0],
+      ["The waiter was ___ the table.", ["setting","seting","setteing"], 0],
+      ["At 5 p.m. the manager ___ the new staff.", ["was training","was train","were training"], 0],
+    ],
+    B: [
+      ["In 2021 I ___ (work) as a receptionist.", ["was working"]],
+      ["The phone ___ (ring) when I arrived.", ["was ringing"]],
+      ["The guests ___ (wait) for their table.", ["were waiting"]],
+      ["The client ___ (not / listen) to my explanation.", ["wasn't listening","was not listening"]],
+      ["At that time I ___ (study) at night.", ["was studying"]],
+      ["___ you ___ (work) with customers at that time?", ["were working"]],
+      ["The manager ___ (interview) a candidate.", ["was interviewing"]],
+      ["The customers ___ (not / get) good service.", ["weren't getting","were not getting"]],
+    ],
+    C: [
+      ["The customer was shouting.", "negativa", NEG("the customer was shouting")],
+      ["She was working at the front desk.", "pergunta", ["was she working at the front desk"]],
+      ["They were hiring new staff.", "negativa", NEG("they were hiring new staff")],
+      ["You were answering the phone.", "pergunta", ["were you answering the phone"]],
+      ["I was looking for a new job.", "negativa", NEG("i was looking for a new job")],
+      ["The manager was talking to the client.", "pergunta", ["was the manager talking to the client"]],
+    ],
+    D: [
+      ["The customers was waiting outside.", 2, "was → were (plural usa were)"],
+      ["I was answer the phone when she came in.", 2, "answer → answering (was + verbo com -ing)"],
+      ["She were serving the customers.", 1, "were → was (she usa was)"],
+      ["While I was help a customer, the system crashed.", 3, "help → helping (was + verbo com -ing)"],
+      ["The waiter was comeing to our table.", 3, "comeing → coming (verbo com -e perde o e)"],
+      ["Were the client waiting for you?", 0, "Were → Was (the client é singular)"],
+    ],
+    E: [["were","you","what","doing","in","2020"],["she","was","working","at","the","hotel"],["was","why","the","customer","shouting"],["were","who","you","helping"]],
+    Eans: ["what were you doing in 2020","was she working at the hotel","why was the customer shouting","who were you helping"],
+    W: [
+      ["I ___ (serve) a table when a customer ___ (fall).", ["was serving | fell"], "serve = em andamento · fall = interrompe"],
+      ["When the manager ___ (come) in, we ___ (talk).", ["came | were talking"], "come in = ação curta · talk = em andamento"],
+      ["While I ___ (work) at the hotel, I ___ (meet) people from all over the world.", ["was working | met"], "work = em andamento · meet = ação curta"],
+      ["The customer ___ (wait) when the system ___ (crash).", ["was waiting | crashed"], "wait = em andamento · crash = interrompe"],
+      ["I ___ (get) the job offer while I ___ (travel).", ["got | was traveling", "got | was travelling"], "get = ação curta · travel = em andamento"],
+      ["The phone ___ (ring) while I ___ (talk) to a customer.", ["rang | was talking"], "ring = ação curta · talk = em andamento"],
+    ],
+    R: [
+      ["Every day she ___ (answer) 50 calls.", ["answers"], "presente: she + s"],
+      ["Yesterday she ___ (answer) 80 calls.", ["answered"], "passado simples"],
+      ["Last night I ___ (not / work).", ["didn't work","did not work"], "passado simples, negativa"],
+      ["I already applied: next week I ___ (have) an interview.", ["am going to have","will have","am having"], "futuro: plano"],
+      ["Where ___ you yesterday afternoon?", ["were"], "to be no passado"],
+      ["The store ___ (not / open) on Sundays.", ["doesn't open","does not open"], "presente, negativa"],
+    ],
+    story: "Conte, em 5 a 8 frases, como numa entrevista, sobre <strong>um atendimento difícil</strong>. O que você estava fazendo? O que o cliente estava pedindo? O que aconteceu? Como você resolveu?",
+    ph: "I was working at the front desk when..." },
+
+  clima: { label: "Clima e território",
+    A: [
+      ["We ___ in the community when the flood started.", ["were working","was working","were work"], 0],
+      ["The residents ___ for help on the roofs.", ["was waiting","were waiting","did waiting"], 1],
+      ["What ___ you doing at the climate summit?", ["was","were","did"], 1],
+      ["The city ___ cleaning the drains.", ["wasn't","weren't","didn't"], 0],
+      ["When the storm ___, we were planting trees.", ["started","start","was start"], 0],
+      ["While she ___ at the panel, the activists arrived.", ["was speaking","were speaking","was speak"], 0],
+      ["The river was ___ very fast.", ["rising","riseing","rissing"], 0],
+      ["At 6 a.m. the engineer ___ the risk areas.", ["was mapping","was map","were mapping"], 0],
+    ],
+    B: [
+      ["At 3 a.m. it ___ (rain) very hard.", ["was raining"]],
+      ["The families ___ (leave) their homes when the firefighters arrived.", ["were leaving"]],
+      ["In the 2010s the temperature ___ (rise) every year.", ["was rising"]],
+      ["The mayor ___ (not / listen) to the residents.", ["wasn't listening","was not listening"]],
+      ["We ___ (plant) trees by the river.", ["were planting"]],
+      ["___ you ___ (live) in Petrópolis in 2022?", ["were living"]],
+      ["The activist ___ (speak) about climate justice.", ["was speaking"]],
+      ["The pumps ___ (not / work) during the flood.", ["weren't working","were not working"]],
+    ],
+    C: [
+      ["The river was rising.", "negativa", NEG("the river was rising")],
+      ["They were cleaning the beach.", "pergunta", ["were they cleaning the beach"]],
+      ["We were mapping the risk areas.", "negativa", NEG("we were mapping the risk areas")],
+      ["You were living near the river.", "pergunta", ["were you living near the river"]],
+      ["The residents were leaving the area.", "negativa", NEG("the residents were leaving the area")],
+      ["The mayor was visiting the community.", "pergunta", ["was the mayor visiting the community"]],
+    ],
+    D: [
+      ["The residents was cleaning the streets.", 2, "was → were (plural usa were)"],
+      ["It was rain when we arrived.", 2, "rain → raining (was + verbo com -ing)"],
+      ["She were speaking at the panel.", 1, "were → was (she usa was)"],
+      ["While we were plant trees, it started to rain.", 3, "plant → planting (were + verbo com -ing)"],
+      ["The water was comeing into the houses.", 3, "comeing → coming (verbo com -e perde o e)"],
+      ["Were the river rising last night?", 0, "Were → Was (the river é singular)"],
+    ],
+    E: [["were","you","what","doing","at","the","summit"],["the","was","river","rising"],["were","why","the","families","leaving"],["was","who","speaking","at","the","panel"]],
+    Eans: ["what were you doing at the summit","was the river rising","why were the families leaving","who was speaking at the panel"],
+    W: [
+      ["We ___ (plant) trees when the storm ___ (start).", ["were planting | started"], "plant = em andamento · start = interrompe"],
+      ["When the flood ___ (come), the families ___ (sleep).", ["came | were sleeping"], "come = ação curta · sleep = em andamento"],
+      ["While the river ___ (rise), the firefighters ___ (rescue) a dog.", ["was rising | rescued"], "rise = em andamento · rescue = ação curta"],
+      ["I ___ (speak) at the panel when the microphone ___ (stop).", ["was speaking | stopped"], "speak = em andamento · stop = interrompe"],
+      ["A tree ___ (fall) while we ___ (walk) in the park.", ["fell | were walking"], "fall = ação curta · walk = em andamento"],
+      ["The residents ___ (clean) the streets when the mayor ___ (arrive).", ["were cleaning | arrived"], "clean = em andamento · arrive = interrompe"],
+    ],
+    R: [
+      ["Every year the rainy season ___ (start) in December.", ["starts"], "presente: it + s"],
+      ["Last year the rainy season ___ (start) in November.", ["started"], "passado simples"],
+      ["Last month we ___ (not / travel) for work.", ["didn't travel","did not travel"], "passado simples, negativa"],
+      ["It's in the plan: next year we ___ (plant) 5,000 trees.", ["are going to plant","will plant"], "futuro: plano"],
+      ["The streets ___ full of water last night.", ["were"], "to be no passado"],
+      ["The city ___ (not / have) a flood plan.", ["doesn't have","does not have"], "presente, negativa"],
+    ],
+    story: "Conte, em 5 a 8 frases, sobre <strong>um evento climático ou uma ação no seu território</strong>. O que as pessoas estavam fazendo quando aconteceu? Como estava o tempo? O que vocês fizeram?",
+    ph: "It was raining a lot. We were..." },
+
+  cultura: { label: "Séries, música e memes",
+    A: [
+      ["I ___ a series when the internet went down.", ["was watching","were watching","was watch"], 0],
+      ["My friends ___ to the new album all day.", ["was listening","were listening","did listening"], 1],
+      ["What ___ you watching last night?", ["was","were","did"], 1],
+      ["The singer ___ using a microphone.", ["wasn't","weren't","didn't"], 0],
+      ["When the meme ___ viral, we were having lunch.", ["went","go","was go"], 0],
+      ["While she ___ the concert, she lost her phone.", ["was enjoying","were enjoying","was enjoy"], 0],
+      ["The fans were ___ in the rain.", ["dancing","danceing","dancinng"], 0],
+      ["At midnight he ___ memes on his phone.", ["was making","was make","were making"], 0],
+    ],
+    B: [
+      ["At 11 p.m. I ___ (watch) the new season.", ["was watching"]],
+      ["The singer ___ (sing) my favorite song when I arrived.", ["was singing"]],
+      ["The fans ___ (scream) at the stadium.", ["were screaming"]],
+      ["My brother ___ (not / pay) attention to the movie.", ["wasn't paying","was not paying"]],
+      ["We ___ (talk) about the final episode.", ["were talking"]],
+      ["___ you ___ (record) the concert?", ["were recording"]],
+      ["Everyone ___ (share) that meme.", ["was sharing"]],
+      ["The actors ___ (not / use) their real names.", ["weren't using","were not using"]],
+    ],
+    C: [
+      ["I was watching the final episode.", "negativa", NEG("i was watching the final episode")],
+      ["She was singing in English.", "pergunta", ["was she singing in english"]],
+      ["They were dancing at the party.", "negativa", NEG("they were dancing at the party")],
+      ["You were laughing at the meme.", "pergunta", ["were you laughing at the meme"]],
+      ["We were following the series.", "negativa", NEG("we were following the series")],
+      ["The video was going viral.", "pergunta", ["was the video going viral"]],
+    ],
+    D: [
+      ["The fans was singing every song.", 2, "was → were (plural usa were)"],
+      ["I was watch the series when you called.", 2, "watch → watching (was + verbo com -ing)"],
+      ["She were dancing on the stage.", 1, "were → was (she usa was)"],
+      ["While we were listen to the album, the power went out.", 3, "listen → listening (were + verbo com -ing)"],
+      ["Everybody was shareing the video.", 2, "shareing → sharing (verbo com -e perde o e)"],
+      ["Were the singer crying on stage?", 0, "Were → Was (the singer é singular)"],
+    ],
+    E: [["were","you","what","watching"],["the","was","singer","crying"],["were","why","the","fans","screaming"],["was","who","singing","the","song"]],
+    Eans: ["what were you watching","was the singer crying","why were the fans screaming","who was singing the song"],
+    W: [
+      ["I ___ (watch) the final episode when my phone ___ (ring).", ["was watching | rang"], "watch = em andamento · ring = interrompe"],
+      ["When the singer ___ (appear), the fans ___ (wait) in the rain.", ["appeared | were waiting"], "appear = ação curta · wait = em andamento"],
+      ["While we ___ (dance), someone ___ (take) a funny picture.", ["were dancing | took"], "dance = em andamento · take = ação curta"],
+      ["She ___ (record) a video when she ___ (fall).", ["was recording | fell"], "record = em andamento · fall = interrompe"],
+      ["The meme ___ (go) viral while I ___ (sleep).", ["went | was sleeping"], "go viral = ação curta · sleep = em andamento"],
+      ["We ___ (talk) about the movie when the actor ___ (walk) in.", ["were talking | walked"], "talk = em andamento · walk in = interrompe"],
+    ],
+    R: [
+      ["Every Friday she ___ (watch) a movie.", ["watches"], "presente: she + es"],
+      ["Last Friday she ___ (watch) two movies.", ["watched"], "passado simples"],
+      ["Last night I ___ (not / sleep) well.", ["didn't sleep","did not sleep"], "passado simples, negativa"],
+      ["I bought the tickets: in March I ___ (see) the show.", ["am going to see","will see","am seeing"], "futuro: plano"],
+      ["The fans ___ very excited yesterday.", ["were"], "to be no passado"],
+      ["My brother ___ (not / like) horror movies.", ["doesn't like","does not like"], "presente, negativa"],
+    ],
+    story: "Conte, em 5 a 8 frases, sobre <strong>um show, uma série ou um meme</strong> que marcou você. Onde você estava? O que estava fazendo quando viu ou ouviu? O que aconteceu?",
+    ph: "I was watching the last episode when..." },
+
+  politicas: { label: "Políticas públicas",
+    A: [
+      ["I ___ the bill when the minister called.", ["was reading","were reading","was read"], 0],
+      ["The councilors ___ the new law.", ["was discussing","were discussing","did discussing"], 1],
+      ["What ___ you working on at the ministry?", ["was","were","did"], 1],
+      ["The program ___ reaching the poorest families.", ["wasn't","weren't","didn't"], 0],
+      ["When the mayor ___, we were presenting the data.", ["arrived","arrive","was arrive"], 0],
+      ["While she ___ the budget, she found an error.", ["was reviewing","were reviewing","was review"], 0],
+      ["The city was ___ a new health program.", ["planning","planing","planeing"], 0],
+      ["At 10 a.m. the secretary ___ the press.", ["was meeting","was meet","were meeting"], 0],
+    ],
+    B: [
+      ["At 9 a.m. we ___ (meet) the councilors.", ["were meeting"]],
+      ["The protesters ___ (march) when the vote started.", ["were marching"]],
+      ["In 2023 unemployment ___ (fall) every month.", ["was falling"]],
+      ["The mayor ___ (not / answer) questions.", ["wasn't answering","was not answering"]],
+      ["I ___ (write) a policy brief when the news came.", ["was writing"]],
+      ["___ you ___ (work) at the ministry in 2022?", ["were working"]],
+      ["The minister ___ (visit) the schools.", ["was visiting"]],
+      ["The citizens ___ (not / use) the new app.", ["weren't using","were not using"]],
+    ],
+    C: [
+      ["The minister was answering questions.", "negativa", NEG("the minister was answering questions")],
+      ["They were voting on the budget.", "pergunta", ["were they voting on the budget"]],
+      ["We were monitoring the program.", "negativa", NEG("we were monitoring the program")],
+      ["You were working on the housing policy.", "pergunta", ["were you working on the housing policy"]],
+      ["The councilors were listening to the residents.", "negativa", NEG("the councilors were listening to the residents")],
+      ["The economy was growing.", "pergunta", ["was the economy growing"]],
+    ],
+    D: [
+      ["The protesters was walking to the city hall.", 2, "was → were (plural usa were)"],
+      ["I was review the bill at midnight.", 2, "review → reviewing (was + verbo com -ing)"],
+      ["She were leading the health department.", 1, "were → was (she usa was)"],
+      ["While we were present the data, the mayor left.", 3, "present → presenting (were + verbo com -ing)"],
+      ["The program was geting more funds.", 3, "geting → getting (get dobra o t)"],
+      ["Were the minister talking to the press?", 0, "Were → Was (the minister é singular)"],
+    ],
+    E: [["were","they","what","discussing"],["the","was","mayor","listening"],["were","why","the","people","protesting"],["was","who","leading","the","program"]],
+    Eans: ["what were they discussing","was the mayor listening","why were the people protesting","who was leading the program"],
+    W: [
+      ["We ___ (present) the data when the mayor ___ (leave).", ["were presenting | left"], "present = em andamento · leave = interrompe"],
+      ["When the minister ___ (resign), I ___ (work) at the ministry.", ["resigned | was working"], "resign = ação curta · work = em andamento"],
+      ["While the councilors ___ (vote), the protesters ___ (arrive).", ["were voting | arrived"], "vote = em andamento · arrive = ação curta"],
+      ["She ___ (write) the report when the data ___ (change).", ["was writing | changed"], "write = em andamento · change = interrompe"],
+      ["The mayor ___ (fall) while he ___ (visit) a school.", ["fell | was visiting"], "fall = ação curta · visit = em andamento"],
+      ["The residents ___ (wait) when the bus ___ (break) down.", ["were waiting | broke"], "wait = em andamento · break down = interrompe"],
+    ],
+    R: [
+      ["Every year the city ___ (publish) a report.", ["publishes"], "presente: it + es"],
+      ["Last year the city ___ (publish) two reports.", ["published"], "passado simples"],
+      ["Last week the councilors ___ (not / vote).", ["didn't vote","did not vote"], "passado simples, negativa"],
+      ["It's approved: next year the city ___ (open) ten new schools.", ["is going to open","will open"], "futuro: plano"],
+      ["The residents ___ angry at the meeting yesterday.", ["were"], "to be no passado"],
+      ["The program ___ (not / reach) rural areas.", ["doesn't reach","does not reach"], "presente, negativa"],
+    ],
+    story: "Conte, em 5 a 8 frases, sobre <strong>uma política pública, uma votação ou uma audiência</strong> que você acompanhou. O que estava acontecendo na cidade? O que as pessoas estavam pedindo? O que aconteceu?",
+    ph: "We were presenting the data when..." },
+
+  pilates: { label: "Pilates e massagem",
+    A: [
+      ["I ___ the client's back when she felt a cramp.", ["was massaging","were massaging","was massage"], 0],
+      ["The students ___ on the reformer.", ["was training","were training","did training"], 1],
+      ["What ___ you feeling during the exercise?", ["was","were","did"], 1],
+      ["The client ___ breathing correctly.", ["wasn't","weren't","didn't"], 0],
+      ["When the client ___, I was preparing the room.", ["arrived","arrive","was arrive"], 0],
+      ["While he ___ the exercise, he hurt his knee.", ["was doing","were doing","was do"], 0],
+      ["She was ___ on the mat.", ["lying","lieing","lyeing"], 0],
+      ["At 7 a.m. the instructor ___ a class.", ["was teaching","was teach","were teaching"], 0],
+    ],
+    B: [
+      ["At 8 a.m. I ___ (teach) a group class.", ["was teaching"]],
+      ["The client ___ (hold) her breath.", ["was holding"]],
+      ["The students ___ (stretch) when I arrived.", ["were stretching"]],
+      ["He ___ (not / feel) well that morning.", ["wasn't feeling","was not feeling"]],
+      ["We ___ (work) on core strength.", ["were working"]],
+      ["___ you ___ (use) the ball or the band?", ["were using"]],
+      ["The client ___ (relax) during the massage.", ["was relaxing"]],
+      ["My shoulders ___ (not / move) well.", ["weren't moving","were not moving"]],
+    ],
+    C: [
+      ["The client was holding her breath.", "negativa", NEG("the client was holding her breath")],
+      ["She was doing the exercise correctly.", "pergunta", ["was she doing the exercise correctly"]],
+      ["They were using the reformer.", "negativa", NEG("they were using the reformer")],
+      ["You were feeling pain in your back.", "pergunta", ["were you feeling pain in your back"]],
+      ["I was working on his neck.", "negativa", NEG("i was working on his neck")],
+      ["The client was sleeping during the massage.", "pergunta", ["was the client sleeping during the massage"]],
+    ],
+    D: [
+      ["The students was doing the plank.", 2, "was → were (plural usa were)"],
+      ["I was massage his back when he fell asleep.", 2, "massage → massaging (was + verbo com -ing)"],
+      ["She were stretching on the mat.", 1, "were → was (she usa was)"],
+      ["While he was do the exercise, he felt pain.", 3, "do → doing (was + verbo com -ing)"],
+      ["The client was lieing on her side.", 3, "lieing → lying (lie vira lying)"],
+      ["Were the client breathing well?", 0, "Were → Was (the client é singular)"],
+    ],
+    E: [["were","you","what","feeling"],["she","was","breathing","well"],["was","where","the","pain","coming","from"],["were","why","the","students","laughing"]],
+    Eans: ["what were you feeling","was she breathing well","where was the pain coming from","why were the students laughing"],
+    W: [
+      ["I ___ (massage) her neck when she ___ (feel) a sharp pain.", ["was massaging | felt"], "massage = em andamento · feel = interrompe"],
+      ["When I ___ (arrive), the students ___ (stretch).", ["arrived | were stretching"], "arrive = ação curta · stretch = em andamento"],
+      ["While she ___ (do) the roll up, her back ___ (start) to hurt.", ["was doing | started"], "do = em andamento · start = ação curta"],
+      ["He ___ (fall) asleep while I ___ (work) on his shoulders.", ["fell | was working"], "fall asleep = ação curta · work = em andamento"],
+      ["We ___ (practice) breathing when the music ___ (stop).", ["were practicing | stopped"], "practice = em andamento · stop = interrompe"],
+      ["The client ___ (call) while I ___ (teach) a class.", ["called | was teaching"], "call = ação curta · teach = em andamento"],
+    ],
+    R: [
+      ["Every week she ___ (teach) ten classes.", ["teaches"], "presente: she + es"],
+      ["Last week she ___ (teach) twelve classes.", ["taught"], "passado simples"],
+      ["Yesterday I ___ (not / have) any clients.", ["didn't have","did not have"], "passado simples, negativa"],
+      ["I already rented the room: next month I ___ (open) my own studio.", ["am going to open","will open"], "futuro: plano"],
+      ["The clients ___ very happy last week.", ["were"], "to be no passado"],
+      ["The massage ___ (not / hurt).", ["doesn't hurt","does not hurt"], "presente, negativa"],
+    ],
+    story: "Conte, em 5 a 8 frases, sobre <strong>uma aula ou uma sessão em que algo inesperado aconteceu</strong>. O que você estava fazendo? O que o cliente estava sentindo? O que aconteceu? Como você ajudou?",
+    ph: "I was teaching a class when..." },
+};
+
+let A, B, C, D, E, Eans, W, R, theme, KEY, results = {}, TOTAL = 0;
+function themeKey() { return "calu-pc-u4b-" + theme; }
+
+// ---------- state & scoring
+let saved = {};
+function persist() {
+  try { localStorage.setItem(themeKey(), JSON.stringify({ results, story: document.getElementById("story").value, total: TOTAL, t: Date.now() })); } catch {}
+  try { const d = new Date().toLocaleDateString("sv"); const days = JSON.parse(localStorage.getItem("calu-days") || "[]"); if (!days.includes(d)) { days.push(d); localStorage.setItem("calu-days", JSON.stringify(days.slice(-400))); } } catch {}
+}
+function mark(id, ok) { if (!(id in results)) results[id] = ok; else if (ok) results[id] = results[id] || false; updateScore(); persist(); }
+function updateScore() {
+  const done = Object.keys(results).length;
+  const right = Object.values(results).filter(Boolean).length;
+  document.getElementById("scoreText").textContent = `${right} de ${done} acertos · ${TOTAL - done} faltando`;
+  document.getElementById("scoreFill").style.width = (done / TOTAL * 100) + "%";
+  const pct = done ? Math.round(right / TOTAL * 100) : 0;
+  document.getElementById("finalPct").textContent = pct + "%";
+  document.getElementById("finalMsg").textContent =
+    done < TOTAL ? `Você respondeu ${done} de ${TOTAL}. Termine para ver o resultado completo.` :
+    pct >= 85 ? "Excelente. Você já pode seguir para a próxima unidade (passado contínuo)." :
+    pct >= 65 ? "Bom caminho. Refaça os exercícios 3 e 5 amanhã antes de seguir." :
+    "Vale refazer a unidade com calma. Comece pela explicação e pelos 20 irregulares.";
+}
+const norm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/[.?!,]+$/g, "").replace(/\s+/g, " ").trim();
+// British and American variants: both count as right; a note says which is which
+const BR2US = [[/\blearnt\b/g, "learned"], [/\bdreamt\b/g, "dreamed"], [/\bspelt\b/g, "spelled"], [/\bburnt\b/g, "burned"], [/\bsmelt\b/g, "smelled"], [/\bspoilt\b/g, "spoiled"], [/\bleapt\b/g, "leaped"],
+  [/travell/g, "travel"], [/practis(e|ed|es|ing)\b/g, "practic$1"], [/cancell/g, "cancel"], [/labell/g, "label"], [/modell/g, "model"],
+  [/(analy|paraly)s(e|ed|es|ing)\b/g, "$1z$2"], [/\b(organi|reali|recogni|apologi|prioriti|mobili|critici|summari|standardi|utili)s(e|ed|es|ing|ation)\b/g, "$1z$2"],
+  [/\b(have|has|had|'ve|'s|'d|haven't|hasn't|hadn't) gotten\b/g, "$1 got"]];
+const canon = s => BR2US.reduce((t, [re, to]) => t.replace(re, to), norm(s));
+const VARIANTS = [
+  [/\b(learnt|dreamt|spelt|burnt|smelt|spoilt|leapt)\b/, "Forma mais britânica. Nos EUA: learned, dreamed, spelled, burned."],
+  [/(travell|cancell|labell|modell)/, "Grafia britânica, com ll. Nos EUA: traveled, canceled."],
+  [/practis(e|ed|es|ing)\b/, "Grafia britânica do verbo (practise). Nos EUA: practice, practicing."],
+  [/(analys(e|ed|es|ing)\b|(organi|reali|recogni|apologi|prioriti|mobili|summari|standardi|utili)s(e|ed|es|ing)\b)/, "Grafia britânica, com s. Nos EUA: analyze, organize."],
+  [/\bgotten\b/, "Forma americana. No Reino Unido: have got."],
+  [/\b(have|has|had|'ve|'s|'d) got\b/, "Forma britânica. Nos EUA, no sentido de conseguir: have gotten."],
+  [/\b(gonna|imma|wanna|gotta)\b/, "Informal, da fala. Na escrita formal, use a forma completa (going to, want to)."],
+  [/\bshall\b/, "Mais britânico e formal. Nos EUA, em geral will ou should."]];
+const variantNote = raw => { const v = norm(raw); const hit = VARIANTS.find(([re]) => re.test(v)); return hit ? " " + hit[1] : ""; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+function blankify(text) { return text.replace("___", "_____"); }
+
+// ---------- explanations for wrong answers: say what the sentence asks and why the answer doesn't fit
+const IRR = {}; `be was/were been;become became become;begin began begun;break broke broken;bring brought brought;build built built;buy bought bought;catch caught caught;choose chose chosen;come came come;cost cost cost;cut cut cut;do did done;drink drank drunk;drive drove driven;eat ate eaten;fall fell fallen;feel felt felt;find found found;fly flew flown;forget forgot forgotten;get got gotten/got;give gave given;go went gone/been;grow grew grown;have had had;hear heard heard;hold held held;keep kept kept;know knew known;leave left left;lose lost lost;make made made;meet met met;pay paid paid;put put put;read read read;ride rode ridden;rise rose risen;run ran run;say said said;see saw seen;sell sold sold;send sent sent;set set set;sing sang sung;ring rang rung;freeze froze frozen;sit sat sat;sleep slept slept;speak spoke spoken;spend spent spent;stand stood stood;steal stole stolen;swim swam swum;take took taken;teach taught taught;tell told told;think thought thought;understand understood understood;wake woke woken;wear wore worn;win won won;write wrote written`
+  .split(";").forEach(r => { const [b, p, pp] = r.split(" "); IRR[b] = { past: p.split("/"), pp: pp.split("/") }; });
+const PASTS = {}, PPS = {};
+for (const [b, v] of Object.entries(IRR)) { v.past.forEach(x => (PASTS[x] = PASTS[x] || []).push(b)); v.pp.forEach(x => (PPS[x] = PPS[x] || []).push(b)); }
+function baseOf(w) {
+  if (!w) return null; w = w.toLowerCase();
+  if (IRR[w]) return w; if (PASTS[w]) return PASTS[w][0]; if (PPS[w]) return PPS[w][0];
+  if (/ied$/.test(w)) return w.replace(/ied$/, "y");
+  if (/([^aeiouls])\1ed$/.test(w)) return w.slice(0, -3);
+  if (/ed$/.test(w)) { const b = w.slice(0, -2); return /(v|c|z|[^aeiou]at|ar|ur)$/.test(b) ? b + "e" : b; }
+  return w;
+}
+const pastOf = b => IRR[b] ? IRR[b].past[0] : (b.endsWith("e") ? b + "d" : /[^aeiou]y$/.test(b) ? b.slice(0, -1) + "ied" : b + "ed");
+const ppOf = b => IRR[b] ? IRR[b].pp[0] : pastOf(b);
+const AUX = /^(did|didn't|have|has|haven't|hasn't|had|hadn't|was|were|wasn't|weren't|do|does|don't|doesn't|not|never|already|ever|just|still|yet|you|i|he|she|it|we|they|will|won't|am|is|are|going|to|gonna|'ll|'m)$/;
+function tenseOf(t) {
+  t = " " + t.toLowerCase() + " ";
+  const f = t.trim().split(/\s+/)[0];
+  if (/ (was|were|wasn't|weren't)( not)? [a-z]+ing /.test(t)) return "pc";
+  if (/^ (am|is|are|isn't|aren't|am not|'m not|is not|are not) $/.test(t)) return "be";
+  if (/ (going to|gonna) /.test(t) || /^(going)$/.test(f)) return "going";
+  if (/ (will|won't|'ll|wills) /.test(t)) return "will";
+  if (/^(had|hadn't)$/.test(f)) return "pf"; if (/^(have|has|haven't|hasn't)$/.test(f)) return "pp"; if (/^(did|didn't|was|were|wasn't|weren't)$/.test(f)) return "ps";
+  if (/ (had|hadn't|'d) /.test(t) || /^ had /.test(t)) return "pf";
+  if (/ (have|has|haven't|hasn't|'ve|'s been) /.test(t)) return "pp";
+  if (/ (did|didn't|was|were|wasn't|weren't) /.test(t)) return "ps";
+  const ws = t.trim().split(/\s+/);
+  if (ws.some(w => PASTS[w] || (/ed$/.test(w) && w.length > 3))) return "ps";
+  if (ws.some(w => /^(do|does|don't|doesn't)$/.test(w))) return "pres";
+  return ws.length ? "pres" : null;
+}
+const NAME = { pc: "passado contínuo (was/were + verbo com -ing)", ps: "passado simples", pp: "present perfect (have/has + particípio)", pf: "past perfect (had + particípio)", pres: "presente", will: "futuro com will", going: "futuro com going to", be: "verbo to be" };
+function clue(q, kind) {
+  const s = q.replace(/\s*\([^)]*\)/g, "");
+  const R = {
+    pc: /\b(when [^,.]+|while [^,.]+|at \d+(:\d+)?( ?[ap]\.m\.)?|at (midnight|noon)|all (day|night|morning|week)|at that time|at the time)/i,
+    ps: /\b(yesterday|last (night|week|month|year|weekend|sunday|monday|tuesday|wednesday|thursday|friday|saturday|december|time)|[\w-]+ (days|weeks|months|years|hours|minutes) ago|two hours ago|ago|in (19|20)\d\d|in (january|february|march|april|may|june|july|august|september|october|november|december)|on (monday|tuesday|wednesday|thursday|friday|saturday|sunday)|this morning|when (i|we|he|she|they) (was|were)\b[^,.]*)\b/i,
+    pp: /\b(since [\w$,.-]+|for (ten|two|three|four|five|many|a few|six) \w+|for (years|months|weeks|days|hours|a long time)|ever|never|already|yet|just|so far|recently|lately|(two|three|four|five|many) times|today|this (week|year|month))\b/i,
+    pres: /\b(every (day|morning|night|week|month|year|summer|hour|monday|sunday|friday)|usually|always|often|sometimes|on (mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays|weekends)|at night|in the morning|per hour|a day|a week|a month|all day|all the time)\b/i,
+    will: /\b(i think|maybe|probably|i promise|promise|don't worry|relax|please|wait|right now)\b/i,
+    going: /\b(already bought|already|booked|bought|planned|plan|scheduled|decided|approved|confirmed|registered|signed|in the (plan|budget|roadmap)|on my list|look at [^!.]+|announced|it's (planned|decided|booked|scheduled))\b/i,
+    pf: /\b(by the time [^,]+|by (19|20)\d\d|by the end of [^,]+|when [^,]+|because [^.]+|before [^,.]+|after [^,.]+|already|never)\b/i
+  }[kind];
+  const m = R && s.match(R); return m ? m[0].trim() : null;
+}
+function why(kind, q) {
+  const c = clue(q, kind);
+  if (kind === "pc") return c ? `“${c}” mostra o momento em que a ação estava em andamento, então a frase pede was/were + verbo com -ing.` : "A ação estava em andamento naquele momento: a frase pede was/were + verbo com -ing.";
+  if (kind === "ps" && /\b(was|were) [a-z]+ing\b/i.test(q)) return "A outra ação já está no passado contínuo (em andamento). Esta é a ação curta, que acontece no meio dela: passado simples.";
+  if (kind === "ps") return c ? `“${c}” marca um tempo que já terminou, então a frase pede o passado simples.` : "É uma ação terminada, num momento definido: a frase pede o passado simples.";
+  if (kind === "pp") return c ? `“${c}” liga o passado ao agora (experiência ou algo que continua), então a frase pede have/has + particípio.` : "A frase fala de experiência ou de algo que vai até agora: pede have/has + particípio.";
+  if (kind === "pres") return c ? `“${c}” mostra rotina ou hábito, então a frase pede o presente simples.` : "A frase fala de rotina, hábito ou de algo que é sempre verdade: pede o presente simples.";
+  if (kind === "will") return c ? `“${c}” mostra decisão na hora, promessa, pedido ou opinião, então a frase pede will + verbo.` : "É decisão na hora, promessa, pedido ou opinião sobre o futuro: a frase pede will + verbo.";
+  if (kind === "going") return c ? `“${c}” mostra que já existe um plano (ou uma evidência), então a frase pede am/is/are going to + verbo.` : "Já existe um plano ou uma evidência: a frase pede am/is/are going to + verbo.";
+  if (kind === "be") return "Aqui o verbo é to be: am com I, is com he, she, it e um nome no singular, are com you, we, they e plurais.";
+  if (kind === "pf") {
+    const parts = q.replace(/\s*\([^)]*\)/g, "").split(/,\s*|\s+(?=because\b|when\b|before\b|after\b|so\b)/i).map(x => x.trim()).filter(Boolean);
+    const other = parts.find(x => !x.includes("___") && !/^(by|already|never)\b/i.test(x) && x.split(" ").length > 1);
+    if (other) return `Aconteceu antes de outra ação passada (${other.replace(/^(when|because|before|after|so)\s+/i, "").replace(/[.?!]$/, "")}), então a frase pede had + particípio.`;
+  }
+  if (kind === "pf") return c ? `A ação aconteceu antes de outra no passado (${c}), então a frase pede had + particípio.` : "A ação aconteceu antes de outra ação passada: a frase pede had + particípio.";
+  return "";
+}
+function lev(a, b) { const m = a.length, n = b.length; const d = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
+// ---------- dicas para "passe para a pergunta / negativa"
+function transformTip(q, given, expected, mode) {
+  const a = norm(given), e = norm(expected), aw = a.split(" "), ew = e.split(" ");
+  const BE = /^(am|is|are|was|were|isn't|aren't|wasn't|weren't)$/, DO = /^(do|does|did|don't|doesn't|didn't)$/;
+  const aux = mode === "pergunta" ? ew[0] : (ew.find(w => /n't$/.test(w)) || ew[ew.indexOf("not") - 1] || "");
+  const auxB = aux.replace("n't", "").replace(/^wo$/, "will").replace(/^ca$/, "can");
+  const out = [];
+  if (BE.test(auxB) && aw.some(w => DO.test(w))) {
+    out.push(mode === "pergunta" ? `A frase tem o verbo to be (${auxB}), e com ele não entra do, does ou did: na pergunta, ${auxB} vai para o começo, antes de quem faz a ação.` : `A frase tem o verbo to be (${auxB}), e com ele não entra do, does ou did: na negativa, basta pôr not depois dele (${auxB} not ou ${auxB}n't).`);
+  } else if (BE.test(auxB)) {
+    const other = aw.find(w => BE.test(w) && w.replace("n't", "") !== auxB);
+    if (other) out.push(`Mantenha o tempo da frase original: ${auxB}, não ${other.replace("n't", "")}.`);
+    else if (mode === "pergunta" && aw[0] !== auxB) out.push(`Na pergunta com to be, ${auxB} vai para o começo, antes de quem faz a ação.`);
+  } else if (/^(did|do|does)$/.test(auxB) && !aw.some(w => w.replace("n't", "") === auxB)) {
+    const t = auxB === "did" ? "a frase está no passado" : auxB === "does" ? "o sujeito é he, she, it ou um nome no singular" : "o sujeito é I, you, we, they ou plural";
+    out.push(`Aqui o auxiliar é ${mode === "negativa" ? auxB + "n't" : auxB}, porque ${t}. Depois dele, o verbo fica na forma normal.`);
+  }
+  // sobrou / faltou
+  const left = ew.slice(), extra = [];
+  aw.forEach(w => { const i = left.indexOf(w); if (i >= 0) left.splice(i, 1); else extra.push(w); });
+  if (aw.length - extra.length < ew.length / 2) return out.join(" ");
+  if (extra.length && extra.length <= 3) out.push(`Sobrou na sua frase: ${extra.join(", ")}.`);
+  if (left.length && left.length <= 2 && extra.length <= 3) out.push(`Faltou: ${left.join(", ")}.`);
+  return out.join(" ");
+}
+// returns one or two short sentences in Portuguese
+
+// ---------- passado contínuo: forma do -ing e was/were + -ing
+const NOT_ING = /^(morning|evening|meeting|building|nothing|something|anything|everything|during|ceiling|king|thing|ring|spring|wedding|clothing|ping|sing|bring|string)$/;
+function ingTip(w, x) {
+  if (!/ing$/.test(x) || w === x) return "";
+  if (/eing$/.test(w) && w.replace(/eing$/, "ing") === x) return `Verbo que termina em -e perde o e antes do -ing: ${x}, não ${w}.`;
+  if (/ying$/.test(x) && /ieing$/.test(w)) return `Verbo que termina em -ie troca por y: ${x}.`;
+  if (/([b-df-hj-np-tv-z])\1ing$/.test(x) && x.replace(/([b-df-hj-np-tv-z])\1ing$/, "$1ing") === w) return `Aqui a última consoante dobra antes do -ing (consoante + vogal + consoante, sílaba forte): ${x}.`;
+  if (/([b-df-hj-np-tv-z])\1ing$/.test(w) && w.replace(/([b-df-hj-np-tv-z])\1ing$/, "$1ing") === x) return `Aqui a consoante não dobra: ${x}.`;
+  if (/ing$/.test(w) && lev(w, x) <= 2) return `Confira a grafia do -ing: ${x}.`;
+  return "";
+}
+function pcTips(q, aw, ew) {
+  const tips = [];
+  const expIng = ew.find(x => /ing$/.test(x) && !NOT_ING.test(x));
+  const qIng = (q.match(/___\s+(?:[a-z']+\s+){0,2}?([a-z]+ing)\b/i) || [])[1];
+  const iBe = aw.findIndex(w => /^(was|were|wasn't|weren't)$/.test(w));
+  const iDid = aw.findIndex(w => /^(did|didn't)$/.test(w));
+  if (iDid >= 0 && (expIng || (qIng && !NOT_ING.test(qIng.toLowerCase()) && /^(was|were|wasn't|weren't)$/.test(ew[0] || ""))))
+    tips.push(`Com verbo em -ing${expIng || qIng ? " (" + (expIng || qIng.toLowerCase()) + ")" : ""} o auxiliar é was/were, não did${ew[0] && /^(was|were|wasn't|weren't)$/.test(ew[0]) ? ": " + ew.join(" ") : ""}.`);
+  else if (expIng && iBe >= 0) {
+    let k = iBe + 1; if (aw[k] === "not") k++;
+    const v = aw[k], be = aw.slice(iBe, k).join(" ");
+    if (v && !/ing$/.test(v)) tips.push((PASTS[v] || /ed$/.test(v)) && v !== baseOf(expIng.replace(/ing$/, "")) ? `Depois de ${be} o verbo vai com -ing, não no passado: ${be} ${expIng}.` : `Depois de ${be} o verbo vai com -ing: ${be} ${expIng}, não ${be} ${v}.`);
+    else if (v && v !== expIng) { const t = ingTip(v, expIng); if (t) tips.push(t); }
+  } else if (expIng && iBe < 0 && aw.some(w => /ing$/.test(w))) {
+    const w = aw.find(x => /ing$/.test(x)); const t = ingTip(w, expIng);
+    if (t && aw.length === ew.length) tips.push(t);
+    else if (ew.length > aw.length) tips.push(`Falta o was/were antes do verbo com -ing: ${ew.join(" ")}.`);
+    else if (t) tips.push(t);
+  } else if (!expIng && iBe >= 0 && aw.length > 1 && ew.length === 1 && (PASTS[ew[0]] || /ed$/.test(ew[0]))) {
+    tips.push(`Was/were + verbo sem -ing não existe. Aqui é a ação curta, no passado simples: ${ew[0]}.`);
+  }
+  return tips;
+}
+function explain(q, given, expected, mode) {
+  const a = norm(given), e = norm(expected), aw = a.split(" "), ew = e.split(" ");
+  let want = tenseOf(e); const got = tenseOf(a);
+  if (ew.length === 1 && /ing$/.test(e) && !NOT_ING.test(e) && aw.length === 1 && ingTip(a, e)) return ingTip(a, e);
+  if (/^(was|were|wasn't|weren't)$/.test(e) && /___\s+(?:[a-z']+\s+){0,2}?[a-z]+ing\b/i.test(q)) want = "pc";
+  const subj = (q.match(/\b(I|you|we|they|he|she|it)\s+___/i) || [])[1];
+  const tips = pcTips(q, norm(given).split(" "), norm(expected).split(" ")); let agree = false;
+  const qb = ((q.match(/\(([^)]*)\)/) || [])[1] || "").split("/").pop().trim().toLowerCase();
+  const bOf = w => { const b = baseOf(w); return qb && (b === qb || qb.startsWith(b) || b.startsWith(qb.slice(0, -1))) ? qb : b; };
+  // specific form errors
+  const iDid = aw.findIndex(w => /^(did|didn't)$/.test(w));
+  if (iDid >= 0) { const v = aw.slice(iDid + 1).find(w => !AUX.test(w)); if (v && (PASTS[v] || PPS[v] && !IRR[v] || /ed$/.test(v)) && bOf(v) !== v) tips.push(`Depois de did/didn't o verbo volta à forma normal: ${aw[iDid]} ${bOf(v)}, não ${aw[iDid]} ${v}.`); }
+  const iHave = aw.findIndex(w => /^(have|has|had|haven't|hasn't|hadn't)$/.test(w));
+  if (iHave >= 0) { const v = aw.slice(iHave + 1).find(w => !AUX.test(w)); const b = v && bOf(v);
+    if (v && b && IRR[b] && !IRR[b].pp.includes(v) && v !== "been") tips.push(`Depois de ${aw[iHave].replace("n't", "")} vem o particípio (3ª coluna): ${v} → ${ppOf(b)}.`); }
+  if (/^(has|hasn't)$/.test(aw[iHave] || "") && subj && /^(i|you|we|they)$/i.test(subj)) tips.push(`Com ${subj} é have; has é só para he, she e it.`);
+  if (/^(have|haven't)$/.test(aw[iHave] || "") && subj && /^(he|she|it)$/i.test(subj)) tips.push(`Com ${subj} é has.`);
+  // present simple and future forms
+  const sForm = w => /(ch|sh|x|ss|z|o)$/.test(w) ? w + "es" : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + "ies" : w === "have" ? "has" : w + "s";
+  // context before the blank (does ___ / will ___ / going to ___)
+  const pre = ((q.split("___")[0] || "").trim().toLowerCase().match(/\b(do|does|did|don't|doesn't|didn't)(\s+[a-z]+){0,2}\s*$/) || [])[1] || "";
+  const pre2 = ((q.split("___")[0] || "").trim().toLowerCase().match(/(going to|will|won't)\s*$/) || [])[1];
+  if (/^(do|does|did|don't|doesn't|didn't)$/.test(pre) && aw.length === 1 && ew.length === 1 && (sForm(e) === a || PASTS[a] || /ed$/.test(a) && !/ed$/.test(e))) { agree = /^(do|does|don't|doesn't)$/.test(pre); tips.push(/^(did|didn't)$/.test(pre) ? `Depois de ${pre} o verbo fica na forma normal: ${pre} ${e}.` : /^(does|doesn't)$/.test(pre) ? `He, she, it com ${pre}: verbo sem -s (${pre} ${e}).` : `I, you, we, they: verbo sem -s (${pre} ${e}).`); }
+  else if (pre2 && aw[0] === "to" && aw.slice(1).join(" ") === e) tips.push(`Depois de ${pre2} vem o verbo direto, sem outro to: ${pre2} ${e}.`);
+  else if (pre2 && aw.length === 1 && ew.length === 1 && a !== e && (sForm(e) === a || PASTS[a] || /ed$/.test(a) || /ing$/.test(a))) tips.push(`Depois de ${pre2} o verbo fica na forma normal: ${pre2} ${e}.`);
+  if (!tips.length && aw.length === ew.length) aw.forEach((w, i) => { const x = ew[i]; if (w === x) return;
+    if (i > 0 && /^(do|does|don't|doesn't)$/.test(aw[i - 1]) && sForm(x) === w) { agree = true; tips.push(/^does/.test(aw[i - 1]) ? `He, she, it com ${aw[i - 1]}: verbo sem -s (${aw[i - 1]} ${x}).` : `I, you, we, they: verbo sem -s (${aw[i - 1]} ${x}).`); }
+    else if (!AUX.test(w) && sForm(w) === x) { agree = true; tips.push(`He, she, it (ou um nome no singular): verbo com -s (${x}).`); }
+    else if (!AUX.test(x) && sForm(x) === w) { agree = true; tips.push(`I, you, we, they (ou plural): verbo sem -s (${x}).`); }
+    else if ((w === "don't" && x === "doesn't") || (w === "do" && x === "does")) { agree = true; tips.push(`He, she, it (ou um nome no singular): ${x}.`); }
+    else if ((w === "doesn't" && x === "don't") || (w === "does" && x === "do")) { agree = true; tips.push(`I, you, we, they (ou plural): ${x}.`); }
+    else if (/^(did|didn't)$/.test(w) && /^(was|were|wasn't|weren't)$/.test(x)) { agree = true; tips.push(`A frase não tem outro verbo de ação: o verbo aqui é to be, então é ${x}. Did só acompanha outro verbo (Did you go?).`); }
+    else if (/^(was|were|wasn't|weren't)$/.test(w) && /^(was|were|wasn't|weren't)$/.test(x)) { agree = true; tips.push(/^were/.test(x) ? `Aqui o sujeito está no plural (ou é you, we, they): ${x}. ${x === "were" ? "Was" : "Wasn't"} é para I, he, she, it e nomes no singular.` : `Aqui o sujeito é I, he, she, it ou um nome no singular: ${x}. ${x === "was" ? "Were" : "Weren't"} é para you, we, they e plurais.`); }
+    else if (/^(am|is|are|isn't|aren't)$/.test(w) && /^(am|is|are|isn't|aren't)$/.test(x)) agree = true, tips.push(`Com I é am; com he, she, it é is; com you, we, they é are. Aqui é ${x}.`);
+  });
+  const iDo = aw.findIndex(w => /^(do|does|don't|doesn't)$/.test(w));
+  if (iDo >= 0 && !tips.length) { const v = aw[iDo + 1]; const b = v && ew.find(x => sForm(x) === v); if (b) { agree = true; tips.push(/^does/.test(aw[iDo]) ? `He, she, it com ${aw[iDo]}: verbo sem -s (${aw[iDo]} ${b}).` : `I, you, we, they: verbo sem -s (${aw[iDo]} ${b}).`); } }
+  if (!tips.length && want === "pres" && /^(am|is|are)$/.test(aw[0]) && aw.length > 1 && !/^(going|not)$/.test(aw[1]) && ew[0] !== aw[0]) tips.push(`No presente simples não se usa am/is/are antes do verbo: I work, não I am work.`);
+  const iWill = aw.findIndex(w => /^(will|won't|'ll)$/.test(w));
+  if (iWill >= 0 && aw[iWill + 1] === "to") tips.push("Depois de will vem o verbo direto, sem to: will go, não will to go.");
+  if (aw.includes("wills")) tips.push("Will não muda com a pessoa: he will, nunca he wills.");
+  if (/\b(don't|doesn't) will\b/.test(a)) tips.push("A negativa de will é won't (will not).");
+  const iGo = aw.indexOf("going");
+  if (iGo >= 0 && aw[iGo + 1] !== "to") tips.push("Depois de going vem to: going to + verbo.");
+  if (aw[0] === "going" && /^(am|is|are|'m|isn't|aren't)$/.test(ew[0])) tips.push("Falta o verbo to be antes de going to: am com I, is com he/she/it, are com you/we/they.");
+  if (!tips.length && (mode === "pergunta" || mode === "negativa")) { const tt = transformTip(q, given, expected, mode); if (tt) tips.push(tt); }
+  let skipReason = false;
+  if (mode !== "mc" && !tips.length && aw.length === ew.length && lev(a, e) <= 2 && (got === want || got === "pres")) return "Está quase: confira a grafia letra por letra.";
+  // tense mismatch
+  const related = aw.some(w => { const b = bOf(w); return b === qb || ew.some(x => bOf(x) === b && !AUX.test(x)); });
+  if (want && got && want !== got && !tips.length && (mode === null || mode === undefined || mode === "mc") && (got !== "pres" || related)) {
+    skipReason = (want === "ps" && got === "pp") || (want === "pp" && got === "ps") || (want === "going" && got === "will") || (want === "will" && got === "going");
+    const cw = clue(q, want);
+    if (want === "pc" || got === "pc") skipReason = got === "pc";
+    if (want === "pc" && got === "ps") tips.push("Você usou o passado simples, que conta a ação inteira, já terminada. Aqui a ação estava no meio, em andamento: was/were + verbo com -ing.");
+    else if (want === "ps" && got === "pc") tips.push("Você usou was/were + -ing, mas aqui é a ação curta, que acontece de uma vez (ou interrompe a outra): passado simples.");
+    else if (want === "going" && got === "will") tips.push(`Você usou will, mas ${cw ? "“" + cw + "”" : "a frase"} mostra um plano já decidido (ou uma evidência). Para isso, use going to.`);
+    else if (want === "will" && got === "going") tips.push(`Você usou going to, mas aqui é decisão na hora, promessa, pedido ou opinião${cw ? " (“" + cw + "”)" : ""}. Para isso, use will.`);
+    else if ((want === "will" || want === "going") && (got === "pres" || got === "be")) tips.push("Sua resposta está no presente, mas a frase fala do futuro.");
+    else if (want === "pres" && (got === "will" || got === "going")) tips.push("Sua resposta está no futuro, mas a frase fala de rotina.");
+    else if (want === "pres" && got === "ps") tips.push("Você usou o passado, mas a frase fala de rotina ou hábito.");
+    else if (want === "be" || got === "be") tips.push(want === "be" ? "Aqui não entra outro verbo: só am, is ou are." : "Aqui não é o verbo to be: a frase pede outro verbo.");
+    else if (want === "ps" && got === "pp") tips.push(`Você usou present perfect, mas ${clue(q, "ps") ? "“" + clue(q, "ps") + "” marca tempo terminado" : "o momento já terminou"}. Com tempo terminado não se usa have/has.`);
+    else if (want === "pp" && got === "ps" && /\b(already|yet|just)\b/i.test(q + " " + a)) tips.push("No inglês americano falado isso se ouve (I already ate, Did you eat yet?), mas na escrita e nas provas o padrão é o present perfect: have/has + particípio.");
+    else if (want === "pp" && got === "ps") tips.push(`Você usou o passado simples, mas ${clue(q, "pp") ? "“" + clue(q, "pp") + "”" : "a frase"} mostra que isso vai até agora.`);
+    else if (want === "pf" && got === "pp") tips.push("Have/has é presente. Como a história já é passado, o auxiliar também vai para o passado: had.");
+    else if (want === "pf" && got === "ps") tips.push("Sua resposta está no passado simples, que não mostra essa ordem.");
+    else if (want === "ps" && got === "pf") tips.push("Aqui não precisa do had: as ações vêm na ordem em que aconteceram, ou é uma ação só.");
+    else if (got === "pres") tips.push("Sua resposta ficou no presente.");
+    else tips.push(`A frase pede ${NAME[want]}, e sua resposta está no ${NAME[got]}.`);
+  }
+  // irregular regularized
+  if (/^(ps|pp|pf|pc)$/.test(want)) aw.forEach(w => { if (/ed$/.test(w) && !e.includes(w) && !tips.some(t => t.includes(w))) { const b = w.slice(0, -2).replace(/e$/, ""); for (const k of [w.slice(0, -2), w.slice(0, -1), b]) if (IRR[k]) { tips.push(`${k} é irregular: ${IRR[k].past[0]} no passado, ${IRR[k].pp[0]} no particípio.`); break; } } });
+  if (!tips.length) {
+    if (aw.slice().sort().join(" ") === ew.slice().sort().join(" ")) tips.push("As palavras estão certas, mas a ordem não. " + (mode === "pergunta" ? "Na pergunta, o auxiliar vem antes da pessoa." : ""));
+    else if (lev(a, e) <= 2) tips.push("Está quase: confira a grafia letra por letra.");
+    else if (mode === "pergunta") tips.push("Na pergunta, o auxiliar (do/does, did, will, am/is/are, have/has ou had) vem antes da pessoa, e o resto da frase continua igual.");
+    else if (mode === "negativa") tips.push("Na negativa, use o auxiliar com not (don't/doesn't, didn't, won't, isn't/aren't, haven't/hasn't, hadn't) antes do verbo, e o resto continua igual.");
+  }
+  if (want === "be" && tips.length) skipReason = true;
+  if (agree && (got === want || got === "pres")) skipReason = true;
+  if (tips.length && /^Depois de (do|does|did|don't|doesn't|didn't|going to|will|won't) /.test(tips[0]) && (pre || pre2)) skipReason = true;
+  const reason = mode === "pergunta" || mode === "negativa" || skipReason ? "" : why(want, q);
+  if (!tips.length && !reason) return "Releia a frase e confira cada palavra.";
+  return [reason, ...tips.slice(0, 2)].filter(Boolean).join(" ");
+}
+// ---------- ouvir a frase depois do acerto
+const TTS = "speechSynthesis" in window;
+// voz americana: escolhe a melhor voz en-US do aparelho; nunca usa a voz em português
+const VPREF = [/Samantha/i, /Google US English/i, /(Ava|Aria|Jenny|Emma|Andrew|Brian|Guy|Michelle).*(Natural|Online|Premium|Enhanced)/i, /(Ava|Allison|Susan|Tom|Alex|Nicky|Evan|Zoe)/i, /Microsoft (Zira|David|Mark)/i];
+const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+function bestVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const all = speechSynthesis.getVoices(), us = all.filter(isUS);
+  for (const r of VPREF) { const v = us.find(x => r.test(x.name)); if (v) return v; }
+  return us[0] || all.find(v => /^en[-_]/i.test(v.lang)) || null;
+}
+let VOICE_READY = !("speechSynthesis" in window) || speechSynthesis.getVoices().length > 0;
+if (!VOICE_READY) { speechSynthesis.addEventListener("voiceschanged", () => { VOICE_READY = true; voiceInfo(); }); speechSynthesis.getVoices(); setTimeout(() => { VOICE_READY = true; }, 2000); }
+function voiceInfo() { const box = document.getElementById("voiceInfo"); if (!box) return; const v = bestVoice();
+  box.textContent = !v ? "Não encontrei voz em inglês neste aparelho. Veja abaixo como instalar." : isUS(v) ? `Voz: ${v.name.replace(/\s*\(.*\)/, "")} (inglês americano)` : `Voz: ${v.name} — este aparelho não tem voz americana; instale uma (veja abaixo).`; }
+function speakUS(text, rate, onFail) {
+  if (!("speechSynthesis" in window)) { onFail && onFail(); return; }
+  const go = () => { const v = bestVoice(); if (!v) { onFail && onFail(); return; }
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang || "en-US"; u.rate = rate || 0.95; speechSynthesis.speak(u); };
+  if (VOICE_READY || speechSynthesis.getVoices().length) go(); else { let done = false; const once = () => { if (!done) { done = true; go(); } }; speechSynthesis.addEventListener("voiceschanged", once, { once: true }); setTimeout(once, 1200); }
+}
+function speak(text) { speakUS(text, 0.95); }
+const tidy = s => { s = s.replace(/\s*\([^)]*\)/g, "").replace(/\s+/g, " ").replace(/\s+([.,?!])/g, "$1").trim(); return s.charAt(0).toUpperCase() + s.slice(1); };
+function addSay(item, text) {
+  if (!TTS) return; item.querySelector(".sayit")?.remove();
+  const b = el("button", "sayit"); b.type = "button"; b.setAttribute("aria-label", "Ouvir: " + text);
+  b.append(document.createTextNode("▶ Ouvir"), el("span", "t", text)); b.onclick = () => speak(text);
+  item.appendChild(b);
+}
+function addTr(container, sec) {
+  const tr = THEMES[theme].TR && THEMES[theme].TR[sec]; if (!tr) return;
+  [...container.children].filter(x => x.classList.contains("item")).forEach((item, i) => {
+    if (!tr[i]) return; const d = el("details", "tr"); d.appendChild(el("summary")); d.appendChild(el("span", "t", tr[i]));
+    item.insertBefore(d, item.children[1] || null);
+  });
+}
+// ---------- builders
+function buildChoice(container, list, prefix) {
+  list.forEach(([q, opts, ans, ctx], i) => {
+    const id = prefix + i, item = el("div", "item");
+    const p = el("p", "prompt"); if (ctx) p.appendChild(el("span", "ctx", ctx)); p.appendChild(document.createTextNode(blankify(q)));
+    const row = el("div", "opts"), fb = el("span", "fb");
+    opts.forEach((o, k) => {
+      const b = el("button", "opt", o); b.type = "button";
+      b.addEventListener("click", () => {
+        row.querySelectorAll("button").forEach(x => x.classList.remove("right", "wrong"));
+        if (k === ans) { b.classList.add("right"); fb.className = "fb ok"; fb.textContent = "Isso." + (row.dataset.solved ? "" : " Se quiser, toque nas outras opções para ver por que não servem."); row.dataset.solved = "1"; mark(id, !row.dataset.missed); addSay(item, tidy(q.replace("___", opts[ans]))); }
+        else { b.classList.add("wrong"); if (!row.dataset.solved) row.dataset.missed = "1"; fb.className = "fb no"; fb.textContent = (row.dataset.solved ? "Essa não serve. " : "Ainda não. ") + explain(q, o, opts[ans], "mc") + (row.dataset.solved ? "" : " Tente de novo."); if (!(id in results)) { results[id] = false; updateScore(); persist(); } }
+      });
+      row.appendChild(b);
+    });
+    item.append(p, row, fb); container.appendChild(item);
+  });
+}
+function buildTyped(container, list, prefix, opts = {}) {
+  list.forEach((row, i) => {
+    const [q, answers, hint] = opts.transform ? [row[0], row[2], null] : row;
+    const id = prefix + i, item = el("div", "item");
+    const p = el("p", "prompt");
+    if (opts.transform) { p.appendChild(el("span", "ctx", "Passe para a " + row[1])); p.appendChild(document.createTextNode(q)); }
+    const mk = (cls, sid, label) => { const x = el("input", cls); x.type = "text"; x.id = sid; x.autocomplete = "off"; x.spellcheck = false; x.setAttribute("autocapitalize", "off"); x.setAttribute("aria-label", label); return x; };
+    let slots = [];
+    if (opts.transform) { /* one field for the whole sentence */ }
+    else {
+      if (hint) p.appendChild(el("span", "ctx", hint));
+      const parts = q.split("___"), k = parts.length - 1;
+      if (k > 0) {
+        // one blank line per word of the answer: "I ___ ___ (know)" for "have known"
+        const words = answers[0].replace(/\|/g, " ").trim().split(/\s+/);
+        const segs = answers[0].split("|");
+        var counts = Array(k).fill(1); counts[k - 1] = Math.max(1, words.length - (k - 1));
+        if (segs.length === k) counts = segs.map(x => x.trim().split(/\s+/).length);
+        item.dataset.counts = counts.join(",");
+        p.classList.add("blanks");
+        parts.forEach((t, j) => {
+          if (t) p.appendChild(document.createTextNode(t));
+          if (j < k) for (let m = 0; m < counts[j]; m++) { const n = slots.length; const x = mk("slot", "in-" + id + (n ? "-" + n : ""), "Palavra " + (n + 1)); slots.push(x); p.appendChild(x); }
+        });
+      } else p.appendChild(document.createTextNode(q));
+    }
+    const wrap = el("div", "inline-input");
+    const inp = slots.length ? slots[0] : mk("", "in-" + id, "Resposta");
+    const fields = slots.length ? slots : [inp];
+    const btn = el("button", "btn small", "Conferir"); btn.type = "button";
+    const fb = el("span", "fb");
+    const check = () => {
+      const v = norm(fields.map(f => f.value.trim()).filter(Boolean).join(" ")); if (!v) return;
+      const flat = x => x.replace(/\s*\|\s*/g, " ");
+      const ok = answers.map(x => canon(flat(x))).includes(canon(v));
+      fields.forEach(f => { f.classList.toggle("right", ok); f.classList.toggle("wrong", !ok); });
+      if (ok) { fb.className = "fb ok"; fb.textContent = "Isso." + variantNote(v) + (inp.dataset.solved ? "" : " Se quiser, mude a resposta e confira de novo para ver outras correções."); inp.dataset.solved = "1"; mark(id, !inp.dataset.missed);
+        if (opts.transform) addSay(item, tidy(fields[0].value) .replace(/[.?!]*$/, row[1] === "pergunta" ? "?" : "."));
+        else { let s = ""; p.childNodes.forEach(n => { if (n.nodeType === 3) s += n.textContent; else if (n.tagName === "INPUT") s += " " + n.value.trim() + " "; }); if (!slots.length) s = q.replace("___", v); addSay(item, tidy(s)); } }
+      else {
+        fb.className = "fb no";
+        const ex = answers[0].includes("|") ? segExplain(q, fields, item.dataset.counts.split(",").map(Number), answers[0]) : explain(q, fields.map(f => f.value.trim()).filter(Boolean).join(" "), answers[0], opts.transform ? row[1] : null);
+        if (inp.dataset.solved) { fb.textContent = "Essa não serve. " + ex; }
+        else if (inp.dataset.missed) { fb.textContent = "Resposta: " + answers[0].replace(/\s*\|\s*/g, " … ") + ". " + ex; }
+        else { fb.textContent = "Ainda não. " + ex + " Tente mais uma vez."; }
+        if (!inp.dataset.solved) inp.dataset.missed = "1"; if (!(id in results)) { results[id] = false; updateScore(); persist(); }
+      }
+    };
+    btn.addEventListener("click", check); fields.forEach(f => f.addEventListener("keydown", e => { if (e.key === "Enter") check(); }));
+    if (slots.length) wrap.append(btn); else wrap.append(inp, btn);
+    item.append(p, wrap, fb); container.appendChild(item);
+  });
+}
+
+// frases com dois verbos (passo 7): explica cada espaço separado
+const lc = t => t.charAt(0).toLowerCase() + t.slice(1);
+function segExplain(q, fields, counts, answer) {
+  const exp = answer.split("|").map(x => x.trim()), verbs = (q.match(/\(([^)]*)\)/g) || []).map(x => x.slice(1, -1));
+  const out = []; let n = 0;
+  exp.forEach((e, i) => {
+    const g = norm(fields.slice(n, n + counts[i]).map(f => f.value.trim()).filter(Boolean).join(" ")); n += counts[i];
+    if (!g || canon(g) === canon(e)) return;
+    const v = verbs[i] || "o verbo", expPc = /ing$/.test(e), gotIng = /ing\b/.test(g), gotBe = /\b(was|were|wasn't|weren't)\b/.test(g);
+    if (expPc && !gotIng && !gotBe) out.push(`${v}: é a ação que estava em andamento (o pano de fundo), então vai com was/were + -ing: ${e}.`);
+    else if (!expPc && (gotIng || gotBe)) out.push(`${v}: é a ação curta, que acontece de uma vez e interrompe a outra. Vai no passado simples: ${e}, sem was/were.`);
+    else { const t = pcTips(q, g.split(" "), e.split(" ")); out.push(`${v}: ` + lc(t[0] || (lev(g, e) <= 2 ? `confira a grafia (${e}).` : explain(q, g, e, "mc")))); }
+  });
+  return out.slice(0, 2).join(" ") || "Releia a frase e confira cada palavra.";
+}
+function fixed(s, wi, why) {
+  const full = why.match(/\(([A-Z][^()…]*[.?!])\)\s*$/); if (full) return full[1];
+  const ws = s.split(" "); const tail = (ws[wi].match(/[.,?!]+$/) || [""])[0]; const low = w => w.toLowerCase().replace(/[.,?!]+$/, "");
+  const keepTail = (w, t) => w.replace(/[.,?!]+$/, "") + t;
+  const to = ((why.split("→")[1] || "").split("(")[0] || "").trim(); const from = low(ws[wi]);
+  const cap = x => x.charAt(0).toUpperCase() + x.slice(1);
+  if (to) {
+    const add = to.split(" ").length - 1; ws[wi] = (wi === 0 ? cap(to) : to) + tail;
+    const nx = wi + 1 + add; // first word after the replaced chunk
+    if (to === "won't" && low(ws[wi + 1] || "") === "will") ws.splice(wi + 1, 1);
+    else if (/^(did|does) /i.test(to) && ws[nx]) { const t2 = (ws[nx].match(/[.,?!]+$/) || [""])[0]; ws[nx] = baseOf(low(ws[nx])) + t2; }
+    else if (/^is /i.test(to)) { const j = ws.findIndex((w, k) => k > nx && low(w) === "is"); if (j > 0) ws.splice(j, 1); }
+    else if (/^(have|has)$/i.test(to) && /^did$/i.test(from)) { const j = wi + 3; if (ws[j]) { const t2 = (ws[j].match(/[.,?!]+$/) || [""])[0]; ws[j] = ppOf(baseOf(low(ws[j]))) + t2; } }
+  } else {
+    const nextW = low(ws[wi + 1] || ""), t2 = ((ws[wi + 1] || "").match(/[.,?!]+$/) || [""])[0];
+    if (/^(have|has)$/.test(from) && nextW) {
+      let past = null;
+      if (nextW === "been" || nextW === "gone") past = "went";
+      else for (const [b, f] of Object.entries(IRR)) if (f.pp.includes(nextW)) { past = f.past[0]; break; }
+      if (!past && /ed$/.test(nextW)) past = nextW;
+      if (past) ws[wi + 1] = past + t2;
+    }
+    ws.splice(wi, 1); if (wi === 0 && ws.length) ws[0] = cap(ws[0]);
+  }
+  return ws.join(" ");
+}
+function buildFind(container) {
+  D.forEach(([s, wrongIdx, why], i) => {
+    const id = "D" + i, item = el("div", "item"), row = el("div", "opts"), fb = el("span", "fb");
+    s.split(" ").forEach((w, k) => {
+      const b = el("button", "opt", w); b.type = "button";
+      b.addEventListener("click", () => {
+        row.querySelectorAll("button").forEach(x => x.classList.remove("right", "wrong"));
+        if (k === wrongIdx) { b.classList.add("right"); row.dataset.solved = "1"; fb.className = "fb ok"; fb.textContent = why; mark(id, !row.dataset.missed); addSay(item, fixed(s, wrongIdx, why)); }
+        else { b.classList.add("wrong"); if (!row.dataset.solved) row.dataset.missed = "1"; fb.className = "fb no"; fb.textContent = `“${w}” está certa aqui. O erro está ${k < wrongIdx ? "depois" : "antes"} dessa palavra. Olhe o auxiliar, a forma do verbo e as palavras de tempo (yesterday, since, by the time…).`; if (!(id in results)) { results[id] = false; updateScore(); persist(); } }
+      });
+      row.appendChild(b);
+    });
+    item.append(row, fb); container.appendChild(item);
+  });
+}
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function buildOrder(container) {
+  E.forEach((words, i) => {
+    const id = "E" + i, item = el("div", "item");
+    const built = el("div", "built"), bank = el("div", "bank"), fb = el("span", "fb");
+    const actions = el("div", "row"); const btn = el("button", "btn small", "Conferir"); btn.type = "button";
+    const refresh = () => { btn.disabled = bank.children.length > 0; };
+    shuffle(words).forEach(w => {
+      const t = el("button", "tile", w); t.type = "button";
+      t.addEventListener("click", () => { (t.parentElement === bank ? built : bank).appendChild(t); refresh(); });
+      bank.appendChild(t);
+    });
+    btn.addEventListener("click", () => {
+      const v = [...built.children].map(t => t.textContent).join(" ");
+      if (v === Eans[i]) { fb.className = "fb ok"; fb.textContent = "Isso: " + v.charAt(0).toUpperCase() + v.slice(1) + "?"; item.dataset.done = "1"; mark(id, !item.dataset.missed); addSay(item, v.charAt(0).toUpperCase() + v.slice(1) + "?"); }
+      else { fb.className = "fb no"; fb.textContent = (item.dataset.done ? "Essa ordem não serve. " : "Ainda não. ") + orderHint([...built.children].map(t => t.textContent), Eans[i].split(" ")); if (!item.dataset.done) item.dataset.missed = "1"; if (!(id in results)) { results[id] = false; updateScore(); persist(); } }
+    });
+    refresh(); actions.append(fb, btn);
+    item.append(built, bank, actions); container.appendChild(item);
+  });
+}
+function orderHint(got, ans) {
+  const AUXW = /^(did|do|does|have|has|had|was|were|am|is|are|can|will)$/;
+  let k = 0; while (k < ans.length && got[k] === ans[k]) k++;
+  if (k === 0) return AUXW.test(ans[0]) ? "Sem palavra de pergunta, a frase começa direto pelo auxiliar. Qual dos blocos é o auxiliar?" : "A pergunta começa pela palavra de pergunta (what, why, where, how…).";
+  if (AUXW.test(ans[k])) return `Até “${got.slice(0, k).join(" ")}” está certo. Agora vem o auxiliar, antes da pessoa.`;
+  if (AUXW.test(ans[k - 1])) return `Até “${got.slice(0, k).join(" ")}” está certo. Depois do auxiliar vem a pessoa (quem faz a ação), e só depois o verbo.`;
+  return `Até “${got.slice(0, k).join(" ")}” está certo. Confira a ordem do resto: primeiro o verbo, depois o complemento.`;
+}
+function buildVerbs() {
+  const box = document.getElementById("exF"); box.textContent = ""; document.getElementById("exFfb").textContent = "";
+  F.forEach((v, i) => {
+    const d = el("div", "verb");
+    const lab = el("label"); lab.htmlFor = "verb-" + i; lab.textContent = v.base + " ";
+    lab.appendChild(el("small", null, "→ -ing"));
+    const inp = el("input"); inp.type = "text"; inp.id = "verb-" + i; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("autocapitalize", "off");
+    d.append(lab, inp); box.appendChild(d);
+  });
+}
+function checkVerbs() {
+  {
+    let right = 0, answered = 0; const notes = [];
+    F.forEach((v, i) => {
+      const inp = document.getElementById("verb-" + i), val = norm(inp.value);
+      if (!val) { inp.classList.remove("right","wrong"); return; }
+      answered++;
+      const ok = v.ans.map(canon).includes(canon(val)) || (v.base === "be" && /^(was|were)$/.test(val));
+      inp.classList.toggle("right", ok); inp.classList.toggle("wrong", !ok);
+      if (ok) { right++; const vn = variantNote(val); if (vn && !notes.includes(vn.trim())) notes.push(vn.trim()); }
+      else {
+        if (val === v.base) notes.push(`${v.base}: falta o -ing.`);
+        else { const t = ingTip(val, v.ans[0]); if (t) notes.push(`${v.base}: ` + lc(t)); }
+      }
+      if (!("F" + i in results)) mark("F" + i, ok); else if (ok) { updateScore(); persist(); }
+    });
+    const fb = document.getElementById("exFfb");
+    fb.className = "fb " + (right === F.length ? "ok" : "no");
+    fb.textContent = answered === 0 ? "Preencha alguns verbos primeiro." :
+      right === F.length ? "Os 20 certos. Excelente." + (notes.length ? " " + notes.slice(0, 3).join(" ") : "") :
+      `${right} de ${F.length} certos. Corrija os vermelhos e confira de novo.` + (notes.length ? " " + notes.slice(0, 4).join(" ") : "");
+  }
+}
+document.getElementById("exFcheck").addEventListener("click", checkVerbs);
+
+function applyTheme(name) {
+  theme = THEMES[name] ? name : "geral";
+  const T = THEMES[theme];
+  ({ A, B, C, D, E, Eans, W, R } = T);
+  TOTAL = A.length + B.length + F.length + C.length + D.length + E.length + W.length + R.length;
+  try { saved = JSON.parse(localStorage.getItem(themeKey()) || "{}"); } catch { saved = {}; }
+  results = saved.results || {};
+  ["exA","exB","exC","exD","exE","exW","exR"].forEach(id => document.getElementById(id).textContent = "");
+  buildChoice(document.getElementById("exA"), A, "A");
+  buildTyped(document.getElementById("exB"), B, "B");
+  buildVerbs();
+  buildTyped(document.getElementById("exC"), C, "C", { transform: true });
+  buildFind(document.getElementById("exD"));
+  buildOrder(document.getElementById("exE"));
+  buildTyped(document.getElementById("exW"), W, "W");
+  buildTyped(document.getElementById("exR"), R, "R");
+  [["exA","A"],["exB","B"],["exC","C"],["exD","D"],["exE","E"],["exW","W"],["exR","R"]].forEach(([c, k]) => addTr(document.getElementById(c), k));
+  document.getElementById("storyPrompt").innerHTML = T.story;
+  const st = document.getElementById("story"); st.value = saved.story || ""; st.placeholder = T.ph;
+  document.getElementById("aiOut").hidden = true;
+  document.querySelectorAll("#themes .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.theme === theme)));
+  document.getElementById("themeName").textContent = T.label;
+  updateScore();
+}
+const themeBox = document.getElementById("themes");
+Object.entries(THEMES).forEach(([k, t]) => {
+  const b = el("button", "chip", t.label); b.type = "button"; b.dataset.theme = k;
+  b.addEventListener("click", () => { if (k !== theme) { history.replaceState(null, "", k === "geral" ? location.pathname + location.search : "#" + k); applyTheme(k); } });
+  themeBox.appendChild(b);
+});
+document.getElementById("story").addEventListener("input", persist);
+document.getElementById("resetAll").addEventListener("click", () => {
+  try { localStorage.removeItem(themeKey()); } catch {}
+  applyTheme(theme); window.scrollTo({ top: 0 });
+});
+window.addEventListener("hashchange", () => applyTheme(location.hash.slice(1)));
+applyTheme(location.hash.slice(1));
+
+// ---------- optional AI feedback on the free text
+(async () => {
+  let sample = null;
+  try { sample = await window.claude?.use?.("sample"); } catch { sample = null; }
+  if (!sample) return;
+  const btn = document.getElementById("aiBtn"), out = document.getElementById("aiOut"), note = document.getElementById("aiNote");
+  btn.hidden = false; note.textContent = "Receba uma correção agora, ou mande o texto para Calú.";
+  btn.addEventListener("click", async () => {
+    const text = document.getElementById("story").value.trim();
+    if (text.length < 20) { note.textContent = "Escreva pelo menos duas frases antes de pedir correção."; return; }
+    btn.disabled = true; out.hidden = false; out.textContent = "Lendo seu texto…";
+    const prompt = `Você é professor(a) de inglês de estudante brasileiro de nível A2 que está estudando o passado contínuo (was/were + -ing) junto com o passado simples. Corrija o texto abaixo em português do Brasil, com tom gentil e encorajador, porque a pessoa costuma travar por medo de errar.
+Formato:
+1. Uma frase curta elogiando algo específico.
+2. Lista dos erros, um por linha, no formato: "frase original → frase corrigida (motivo curto)". No máximo 6. Priorize erros de passado contínuo e passado simples (was/were + -ing, was × were, when com ação curta no passado simples, while com ação em andamento, grafia do -ing).
+3. A versão corrigida completa do texto.
+4. Uma dica para a próxima vez.
+Não invente erros. Se estiver tudo certo, diga isso.
+
+Texto do aluno:
+"""${text.slice(0, 3000)}"""`;
+    try {
+      const r = await sample(prompt, { onText: ({ text }) => { out.textContent = text; }, modelTier: "quick", cache: false });
+      out.textContent = r.text;
+    } catch (e) {
+      out.textContent = e && e.code === "rate_limited" ? "Muitos pedidos agora. Tente de novo em alguns minutos." : "Não deu para corrigir agora. Mande o texto para Calú.";
+    } finally { btn.disabled = false; }
+  });
+})();
+
+// ---------- verb match (unit 1 explanation)
+(function () {
+  const box = document.getElementById("vmatch"); if (!box) return;
+  let V; try { V = JSON.parse(box.dataset.verbs); } catch { return; }
+  const ROUND = 6, rounds = Math.ceil(V.length / ROUND);
+  let order = shuffle(V.map((_, i) => i)), r = 0, done = 0, misses = 0, firstTry = 0, pick = { en: null, pt: null };
+  const head = el("div", "vm-head"), lab = el("span"), bar = el("div", "vm-bar"), fill = el("i"); bar.appendChild(fill); head.append(lab, bar);
+  const cols = el("div", "vm-cols"), cEn = el("div", "vm-col"), cPt = el("div", "vm-col"); cols.append(cEn, cPt);
+  const msg = el("p", "vm-msg"), act = el("div", "vm-actions");
+  box.append(head, cols, msg, act);
+  const total = () => { fill.style.width = (100 * done / V.length) + "%"; lab.textContent = `Rodada ${Math.min(r + 1, rounds)} de ${rounds} · ${done} de ${V.length}`; };
+  function round() {
+    cEn.textContent = ""; cPt.textContent = ""; act.textContent = ""; msg.textContent = ""; msg.className = "vm-msg"; pick = { en: null, pt: null };
+    const ids = order.slice(r * ROUND, r * ROUND + ROUND); let left = ids.length; const missed = new Set();
+    const tryPair = () => {
+      if (!pick.en || !pick.pt) return;
+      const a = pick.en, b = pick.pt; pick = { en: null, pt: null };
+      if (a.dataset.i === b.dataset.i) {
+        const v = V[+a.dataset.i]; [a, b].forEach(x => { x.classList.remove("sel"); x.classList.add("ok"); x.disabled = true; });
+        a.textContent = v[0]; a.appendChild(el("small", null, "she " + v[2])); b.textContent = v[1];
+        const m = ids.length - left; cEn.insertBefore(a, cEn.children[m] || null); cPt.insertBefore(b, cPt.children[m] || null);
+        const h = Math.max(a.offsetHeight, b.offsetHeight); a.style.minHeight = b.style.minHeight = h + "px";
+        if (!missed.has(a.dataset.i)) firstTry++; done++; left--; total();
+        msg.className = "vm-msg ok"; msg.textContent = `Isso: ${v[0]} = ${v[1]}. Com he, she, it: ${v[2]}.`;
+        if (typeof speakUS === "function") speakUS(v[0], 0.9, () => {});
+        if (!left) next();
+      } else {
+        const va = V[+a.dataset.i], vb = V[+b.dataset.i]; missed.add(a.dataset.i); misses++;
+        [a, b].forEach(x => { x.classList.remove("sel"); x.classList.add("no"); setTimeout(() => x.classList.remove("no"), 400); });
+        msg.className = "vm-msg no"; msg.textContent = `Ainda não. ${va[0]} quer dizer outra coisa; “${vb[1]}” é ${vb[0]}. Tente outro par.`;
+      }
+    };
+    const mk = (side, i, text) => { const b = el("button", "vm-card " + side, text); b.type = "button"; b.dataset.i = i;
+      b.onclick = () => { if (b.disabled) return; const prev = pick[side]; if (prev) prev.classList.remove("sel"); if (prev === b) { pick[side] = null; return; } pick[side] = b; b.classList.add("sel"); tryPair(); }; return b; };
+    ids.forEach(i => cEn.appendChild(mk("en", i, V[i][0])));
+    shuffle(ids).forEach(i => cPt.appendChild(mk("pt", i, V[i][1])));
+    total();
+  }
+  function next() {
+    r++;
+    if (r < rounds) { const b = el("button", "btn small", "Próxima rodada →"); b.type = "button"; b.onclick = round; act.appendChild(b); return; }
+    total(); msg.className = "vm-msg ok";
+    msg.textContent = `Fechou os ${V.length} verbos! ${firstTry} de primeira${misses ? ", " + misses + (misses === 1 ? " troca" : " trocas") + " no caminho" : ""}.`;
+    const again = el("button", "btn small", "Jogar de novo (nova ordem)"); again.type = "button";
+    again.onclick = () => { order = shuffle(V.map((_, i) => i)); r = 0; done = 0; misses = 0; firstTry = 0; round(); };
+    act.appendChild(again);
+  }
+  round();
+})();
+</script>
+
+<!-- VOZ-CALU v1: velocidade, voz mais natural e pausas entre frases (vale para todos os botões de ouvir) -->
+<style id="voz-calu-css">
+.vz-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 50; font: 600 14px/1 var(--body, system-ui); }
+.vz-fab > button { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); box-shadow: 0 4px 14px rgba(0,0,0,.14); cursor: pointer; font: inherit; }
+.vz-fab > button b { color: var(--accent, #1f5fa8); }
+.vz-panel { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(300px, calc(100vw - 28px)); background: var(--surface, #fff); color: var(--ink, #142233); border: 1px solid var(--line, #d3dbe4); border-radius: 14px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); font-weight: 400; line-height: 1.4; }
+.vz-panel[hidden] { display: none; }
+.vz-panel h4 { margin: 0 0 4px; font: 700 15px/1.2 var(--display, system-ui); }
+.vz-panel p { margin: 0 0 10px; font-size: 13px; color: var(--muted, #586779); }
+.vz-panel label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
+.vz-speeds { display: flex; gap: 6px; }
+.vz-speeds button { flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--soft, #e3ebf5); color: var(--ink, #142233); font: 600 14px/1 var(--body, system-ui); cursor: pointer; }
+.vz-speeds button[aria-pressed="true"] { background: var(--accent, #1f5fa8); border-color: var(--accent, #1f5fa8); color: var(--accent-ink, #fff); }
+.vz-panel select { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--line, #d3dbe4); background: var(--surface, #fff); color: var(--ink, #142233); font: 14px var(--body, system-ui); }
+.vz-check { display: flex !important; align-items: center; gap: 8px; font-weight: 400 !important; }
+.vz-test { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 0; background: var(--ink, #142233); color: var(--surface, #fff); font: 600 14px var(--body, system-ui); cursor: pointer; }
+@media print { .vz-fab { display: none; } }
+</style>
+<script id="voz-calu-js">
+(() => {
+  if (!("speechSynthesis" in window) || window.__VOZ_CALU) return;
+  window.__VOZ_CALU = true;
+  const SS = window.speechSynthesis, rawSpeak = SS.speak.bind(SS), rawCancel = SS.cancel.bind(SS);
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const cfg = { speed: parseFloat(get("calu-voz-vel", "0.8")) || 0.8, voice: get("calu-voz-nome", ""), pauses: get("calu-voz-pausa", "1") === "1" };
+
+  // só inglês americano; nunca voz em português. Ordem = do mais natural ao mais robótico.
+  const isUS = v => /^en[-_]US$/i.test(v.lang) || /United States|US English/i.test(v.name);
+  const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Flo|Eddy|Reed|Sandy/i;
+  const RANK = [/(Natural|Neural)/i, /(Premium|Enhanced|Siri)/i, /Google US English/i, /Samantha|Ava|Allison|Susan|Evan|Zoe|Nicky|Tom|Alex/i, /Microsoft (Zira|David|Mark)/i];
+  const score = v => { const i = RANK.findIndex(r => r.test(v.name)); return i < 0 ? RANK.length : i; };
+  const usVoices = () => SS.getVoices().filter(v => isUS(v) && !NOVELTY.test(v.name)).sort((a, b) => score(a) - score(b));
+  const pick = () => { const list = usVoices(); return (cfg.voice && list.find(v => v.name === cfg.voice)) || list[0] || SS.getVoices().find(v => /^en[-_]/i.test(v.lang)) || null; };
+  window.bestVoice = pick; // as páginas passam a usar a mesma escolha
+
+  // fala em pedaços: uma frase por vez, com pausa entre elas
+  let token = 0, timer = null;
+  const chunks = t => { const s = String(t).replace(/\s+/g, " ").trim(); if (!cfg.pauses) return [s]; return s.split(/(?<=[.!?;:])\s+(?=\S)|\s+[—–]\s+/).map(x => x.trim()).filter(Boolean); };
+  SS.cancel = () => { token++; clearTimeout(timer); rawCancel(); };
+  SS.speak = u => {
+    const my = ++token, v = pick();
+    const base = u.rate && u.rate > 0 ? u.rate : 0.95;
+    const rate = Math.max(0.45, Math.min(1.3, base / 0.95 * cfg.speed));
+    const parts = chunks(u.text); if (!parts.length) return;
+    const gap = Math.round(420 / cfg.speed);
+    const next = i => {
+      if (my !== token) return;
+      if (i >= parts.length) { u.onend && u.onend(new Event("end")); return; }
+      const p = new SpeechSynthesisUtterance(parts[i]);
+      if (v) { p.voice = v; p.lang = v.lang; } else p.lang = "en-US";
+      p.rate = rate; p.pitch = u.pitch || 1; p.volume = u.volume ?? 1;
+      if (i === 0 && u.onstart) p.onstart = u.onstart;
+      p.onerror = e => { if (my === token && u.onerror) u.onerror(e); };
+      p.onend = () => { if (my !== token) return; timer = setTimeout(() => next(i + 1), i + 1 < parts.length ? gap : 0); };
+      rawSpeak(p);
+    };
+    next(0);
+  };
+
+  // controle flutuante
+  const fmt = s => String(s).replace(".", ",") + "x";
+  const SPEEDS = [0.6, 0.8, 1];
+  const box = document.createElement("div"); box.className = "vz-fab";
+  box.innerHTML = `<div class="vz-panel" id="vzPanel" hidden role="dialog" aria-label="Ajustes da voz">
+      <h4>Voz do áudio</h4><p>Vale para todos os botões ▶ Ouvir. Fica salvo neste aparelho.</p>
+      <label>Velocidade</label><div class="vz-speeds">${SPEEDS.map(s => `<button type="button" data-vz="${s}">${fmt(s)}</button>`).join("")}</div>
+      <label for="vzVoice">Voz (inglês americano)</label><select id="vzVoice"></select>
+      <label class="vz-check"><input type="checkbox" id="vzPause"> Pausa entre as frases</label>
+      <button type="button" class="vz-test" id="vzTest">▶ Testar a voz</button>
+    </div><button type="button" id="vzBtn" aria-expanded="false" aria-controls="vzPanel">🔊 Voz <b id="vzSpd"></b></button>`;
+  const mount = () => {
+    document.body.appendChild(box);
+    const $ = id => box.querySelector("#" + id), panel = $("vzPanel"), btn = $("vzBtn");
+    const paint = () => { $("vzSpd").textContent = fmt(cfg.speed); box.querySelectorAll("[data-vz]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.vz === cfg.speed)); $("vzPause").checked = cfg.pauses; };
+    const fill = () => { const list = usVoices(), sel = $("vzVoice"), cur = pick();
+      sel.innerHTML = `<option value="">Automática (a mais natural deste aparelho)</option>` + list.map(v => `<option value="${v.name.replace(/"/g, "&quot;")}">${v.name.replace(/\s*\(.*?\)\s*/g, " ").trim()}${RANK[0].test(v.name) || RANK[1].test(v.name) ? " ★" : ""}</option>`).join("");
+      sel.value = cfg.voice && list.some(v => v.name === cfg.voice) ? cfg.voice : "";
+      if (!list.length) sel.innerHTML = `<option value="">Nenhuma voz americana neste aparelho</option>`;
+      if (typeof window.voiceInfo === "function") try { window.voiceInfo(); } catch {} };
+    btn.onclick = () => { panel.hidden = !panel.hidden; btn.setAttribute("aria-expanded", !panel.hidden); if (!panel.hidden) fill(); };
+    document.addEventListener("click", e => { if (!box.contains(e.target)) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    box.querySelectorAll("[data-vz]").forEach(b => b.onclick = () => { cfg.speed = +b.dataset.vz; put("calu-voz-vel", cfg.speed); paint(); });
+    $("vzVoice").onchange = e => { cfg.voice = e.target.value; put("calu-voz-nome", cfg.voice); fill(); };
+    $("vzPause").onchange = e => { cfg.pauses = e.target.checked; put("calu-voz-pausa", cfg.pauses ? "1" : "0"); };
+    $("vzTest").onclick = () => { SS.cancel(); const t = new SpeechSynthesisUtterance("Hi! I worked at the port last year. Now I want to learn more."); t.rate = 0.95; SS.speak(t); };
+    SS.addEventListener && SS.addEventListener("voiceschanged", fill);
+    paint(); fill();
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", mount) : mount();
+})();
+</script>
+
+</body>
+</html>
