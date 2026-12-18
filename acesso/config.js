@@ -7,7 +7,7 @@ export const SUPABASE_URL = "https://svtustblqazammfpbgdw.supabase.co";
 export const SUPABASE_KEY = "sb_publishable_VndBwKWZP0NS4SsP7qWNSw_Vas2Zdv9";
 
 // false = o site abre para todo mundo, sem pedir login (útil enquanto o Google não estiver configurado).
-export const LOGIN_OBRIGATORIO = false;
+export const LOGIN_OBRIGATORIO = true;
 
 export const cliente = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true },
