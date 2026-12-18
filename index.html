@@ -274,7 +274,9 @@ function render() {
   const anyStarted = UNITS.some(u => !u.soon && unitStats(u).started);
   $("btnNivel").hidden = !!nivel; $("btnNivel").className = anyStarted ? "btn ghost" : "btn main"; $("refazer").hidden = !nivel;
   $("startU1").hidden = !!nivel || anyStarted; $("startU1").href = "u1.html#" + ls.get("calu-tema", "geral");
-  $("lvlSum").textContent = nivel ? `Seu nível: ${$("nivel").selectedOptions[0].text} · trocar` : "Já sabe seu nível? Selecione aqui";
+  const teste = ls.get("calu-nivelamento", null);
+  const peloTeste = teste && teste.nivel === nivel ? `, pelo teste de ${new Date(teste.data).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}` : "";
+  $("lvlSum").textContent = nivel ? `Seu nível: ${$("nivel").selectedOptions[0].text}${peloTeste} · trocar` : "Já sabe seu nível? Selecione aqui";
   const fav = ls.get("calu-tema", "geral");
   const area = ls.get("calu-area", "");
   const trilhas = ls.get("calu-trilhas", null);
@@ -335,7 +337,9 @@ function renderNext(nivel, fav, trilhas, current) {
     else {
       const id = !anyStarted && nivel ? (UNITS.find(x => !x.extra && !x.soon && x.level >= nivel) || {}).id : current;
       u = UNITS.find(x => x.id === id);
-      if (u) { t = startOf(u); info = `${anyStarted ? "Próxima unidade" : "Primeira unidade do seu nível"} · ${esc(u.themes[t])}`; }
+      if (u) { t = startOf(u); info = `${anyStarted ? "Próxima unidade" : "Primeira unidade do seu nível"} · ${esc(u.themes[t])}`;
+        const teste = ls.get("calu-nivelamento", null);
+        if (!anyStarted && teste && teste.nivel === nivel) info += `<br>Pelo teste de nivelamento: ${teste.acertos} de ${teste.total} acertos.` + (teste.temasComErro && teste.temasComErro.length ? ` Vale revisar: ${esc(teste.temasComErro.slice(0, 4).join("; "))}.` : ""); }
     }
     h = u ? `<p class="eyebrow">${anyStarted ? "Continuar de onde parei" : "Seu próximo passo"}</p><h2 id="h-next">${esc(u.name)}</h2>
       <p class="small muted">${info}</p>

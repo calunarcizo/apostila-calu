@@ -155,6 +155,7 @@ details summary { cursor: pointer; color: var(--accent); }
     <p id="resText"></p>
     <div class="bars" id="resBars"></div>
     <p class="note" id="saveStatus"></p>
+    <a class="btn" id="goApp" href="index.html" style="text-decoration:none;justify-self:start">Ir para minha apostila</a>
     <div class="field">
       <label>Resumo para mandar para Calú</label>
       <div class="summary" id="summary"></div>
@@ -351,10 +352,24 @@ $("restartBtn").addEventListener("click", () => {
 });
 
 // ---- envio: o site não guarda nada; o resumo vai por WhatsApp ou cópia
-function saveResult() {
+// O nível vai para o localStorage ("calu-nivel"), que a página inicial da apostila lê:
+// ela abre as unidades até esse nível e sugere a primeira unidade dele.
+function saveResult(s, p) {
   const st = $("saveStatus");
   st.className = "note";
-  st.textContent = "Este resultado fica só no seu aparelho. Mande o resumo para Calú pelo WhatsApp ou copie e cole na conversa.";
+  const nivel = Number(p.badge);
+  let salvou = false;
+  try {
+    localStorage.setItem("calu-nivel", JSON.stringify(nivel));
+    localStorage.setItem("calu-nivelamento", JSON.stringify({
+      data: new Date().toISOString(), nivel, acertos: s.total, total: Q.length,
+      porNivel: s.per.map(l => l.right), temasComErro: s.wrongTopics, objetivos: state.goals
+    }));
+    salvou = true;
+  } catch {}
+  st.textContent = salvou
+    ? `Sua apostila já foi ajustada: as unidades até o Nível ${nivel} estão abertas e o próximo passo sugerido é do seu nível. Isso vale para este aparelho e este navegador. Mande também o resumo para Calú pelo WhatsApp ou copie e cole na conversa.`
+    : "Não foi possível guardar o nível neste navegador. Na apostila, escolha seu nível em “Já sabe seu nível?”. Mande o resumo para Calú pelo WhatsApp ou copie e cole na conversa.";
   $("waBtn").href = "https://wa.me/?text=" + encodeURIComponent($("summary").textContent);
 }
 </script>
