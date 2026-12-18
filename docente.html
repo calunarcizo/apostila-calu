@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Painel docente · Apostila Calú</title>
+<title>Painel docente · English Workbook 2027</title>
 <style>html.trava body{visibility:hidden}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
@@ -54,7 +54,7 @@ const $ = (id) => document.getElementById(id);
 const linkSite = new URL("./", location.href).href;
 function aviso(texto, ruim) { $("msg").textContent = texto; $("msg").className = "aviso" + (ruim ? " ruim" : ""); $("msg").hidden = !texto; }
 function recado(p) {
-  return `Oi${p.nome ? ", " + p.nome : ""}! Sua apostila de inglês está liberada: ${linkSite}\nEntre com o botão "Entrar com Google" usando a conta ${p.email}.`;
+  return `Oi${p.nome ? ", " + p.nome : ""}! Seu English Workbook 2027 (Calú Narcizo English School) está liberado: ${linkSite}\nEntre com o botão "Entrar com Google" usando a conta ${p.email}.`;
 }
 
 async function carregar() {
