@@ -57,5 +57,13 @@ npm run test:e2e   # teste de fumaça das páginas (precisa do Playwright instal
 | `mestrado.html` | Trilha mestrado (leitura instrumental) |
 | `writing.html` | Writing: cold emails |
 | `listening.html` | Listening (voz do navegador) |
+| `yoruba.html` | Área pessoal Yorùbá & Nigeria (só conta docente; código em `yoruba/`) |
+
+## Área pessoal Yorùbá & Nigeria
+
+Separada da apostila de inglês: só a conta docente abre (`data-acesso="docente"`), o link fica só no painel
+e o progresso usa uma chave própria (`calu-yo-progresso`). Regras de conteúdo: nenhuma frase em yorùbá é criada
+sem texto-fonte validado, diacríticos nunca são retirados e cada afirmação diz se é fato documentado, tradição oral
+ou interpretação acadêmica. Teste: `npm run build && NODE_PATH=$(npm root -g) npm run test:yoruba`.
 
 Cada unidade abre direto num tema pelo endereço, por exemplo `u4.html#porto`.
