@@ -9,8 +9,8 @@
     "preview": "vite preview",
     "test:e2e": "node tests/smoke.mjs",
     "test:login": "node tests/login-google.mjs",
-    "test:leitura": "node tests/leitura.mjs",
-    "test:yoruba": "node tests/yoruba.mjs"
+    "test:yoruba": "node tests/yoruba.mjs",
+    "test:layout": "node tests/layout.mjs"
   },
   "devDependencies": {
     "vite": "^5.4.10"

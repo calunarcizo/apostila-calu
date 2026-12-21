@@ -1,0 +1,66 @@
+/* Layout da apostila: menu lateral, capa e cards (mesmo desenho da área Yorùbá & Nigeria).
+   Usa as cores e fontes que cada página já define em :root. */
+:root { --ap-verde: #19706a; --ap-lado: 256px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ap-verde: #5cc2b8; } }
+:root[data-theme="dark"] { --ap-verde: #5cc2b8; }
+
+body.com-menu { padding-left: var(--ap-lado); }
+.ap-lado { position: fixed; inset: 0 auto 0 0; z-index: 60; width: var(--ap-lado); overflow: auto; overscroll-behavior: contain; background: var(--surface); border-right: 1px solid var(--line);
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 14px; }
+.ap-lado-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.ap-marca { font: 800 1.25rem/1.15 var(--display); color: var(--ink); text-decoration: none; }
+.ap-marca small { display: block; margin-top: 4px; font: 500 12px/1.4 var(--body); color: var(--muted); }
+.ap-nav { display: grid; gap: 2px; }
+.ap-nav p { margin: 12px 8px 4px; font: 600 11px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ap-nav a { display: flex; gap: 10px; align-items: baseline; padding: 6px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; font: 400 14.5px/1.4 var(--body); }
+.ap-nav a > span { min-width: 1.2em; font: 600 12px var(--body); color: var(--muted); }
+.ap-nav a b { flex: 1; min-width: 0; font-weight: inherit; }
+.ap-nav a em { font: 600 12px var(--body); padding: 1px 7px; border-radius: 99px; background: var(--soft); }
+.ap-nav a em.ok { padding: 0; background: none; color: var(--good); }
+.ap-nav a:hover { background: var(--soft); }
+.ap-nav a[aria-current="page"] { background: var(--soft); font-weight: 600; box-shadow: inset 3px 0 0 var(--ap-verde); }
+.ap-nav a.fechado { color: var(--muted); }
+.ap-topo, .ap-fundo, .ap-fechar { display: none; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ap-lado a:focus-visible, .ap-lado button:focus-visible, .ap-topo a:focus-visible, .ap-topo button:focus-visible, .ap-card:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+body.com-menu .calu-conta { max-width: none; padding-inline: 40px; }
+.wrap.ap-pagina { max-width: 1200px; padding-inline: 40px; }
+.ap-vista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
+.ap-capa { display: grid; gap: 12px; max-width: 68ch; padding: 12px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.ap-capa h1 { font-weight: 800; font-size: clamp(2.1rem, 4.5vw, 3.3rem); letter-spacing: -.02em; line-height: 1.08; }
+.ap-capa .lead { font-size: 17px; line-height: 1.6; }
+.ap-sec { margin: 16px 0 0; font: 700 1.2rem var(--display); }
+.ap-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.ap-card { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
+a.ap-card:hover { border-color: var(--ap-verde); transform: translateY(-2px); }
+.ap-card.atual { border-color: var(--ap-verde); box-shadow: inset 4px 0 0 var(--ap-verde); }
+.ap-card.fechado { background: transparent; border-style: dashed; }
+.ap-card.fechado h3, .ap-card.fechado .num { color: var(--muted); }
+.ap-card .num { font: 800 2.2rem/1 var(--display); color: var(--ap-verde); }
+.ap-card h3 { margin: 0; font: 700 1.15rem/1.25 var(--display); }
+.ap-card p { margin: 0; font-size: 15px; color: var(--muted); }
+.ap-card .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+.ap-pilula { display: inline-block; padding: 3px 10px; border-radius: 99px; background: var(--soft); color: var(--ink); font: 600 12px/1.5 var(--body); }
+.ap-pilula.ok { background: var(--good-bg); color: var(--good); }
+.ap-barra { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.ap-barra i { display: block; height: 100%; background: var(--good); }
+details.more > .ap-grade { margin-top: 12px; }
+
+@media (max-width: 900px) {
+  body.com-menu { padding-left: 0; }
+  .ap-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); background: var(--surface); border-bottom: 1px solid var(--line); }
+  .ap-topo a { font: 800 1.05rem var(--display); color: var(--ink); text-decoration: none; }
+  .ap-topo button, .ap-fechar { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: 600 14px var(--body); cursor: pointer; }
+  .ap-lado { width: min(320px, 86vw); visibility: hidden; transform: translateX(-100%); transition: transform .2s, visibility .2s; }
+  .ap-nav a { padding-block: 11px; font-size: 15px; }
+  .menu-aberto { overflow: hidden; }
+  .menu-aberto .ap-lado { visibility: visible; transform: none; transition: transform .2s; }
+  .menu-aberto .ap-fundo { display: block; position: fixed; inset: 0; z-index: 55; background: rgb(10 18 28 / .5); }
+  body.com-menu .calu-conta { padding-inline: 16px; }
+  .wrap.ap-pagina { padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+  .ap-capa { padding-top: 4px; }
+  .ap-grade { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .ap-lado, .ap-card { transition: none; } a.ap-card:hover { transform: none; } }
+@media print { .ap-lado, .ap-topo { display: none; } body.com-menu { padding-left: 0; } }
