@@ -48,6 +48,7 @@ npm run test:e2e   # teste de fumaça das páginas (precisa do Playwright instal
 | `u1.html` | Presente simples (Nível 1) |
 | `u3.html` | Futuro: will × going to (Nível 2) |
 | `u4.html` | Passado simples (Nível 2) |
+| `u4b.html` | Passado contínuo (Nível 2) |
 | `u5.html` | Present perfect ou passado simples? (Nível 3) |
 | `u6.html` | Past perfect (Nível 4) |
 | `c1.html` | Condicionais e arrependimentos (Nível 5) |

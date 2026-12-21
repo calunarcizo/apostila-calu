@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Teste de nivelamento · Teacher Calú Narcizo</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Teste de nivelamento · Calú Narcizo English School</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
@@ -87,7 +87,7 @@ details summary { cursor: pointer; color: var(--accent); }
 <div class="wrap">
   <header style="display:grid;gap:6px">
     <a class="backlink" href="index.html" style="color:var(--accent);text-decoration:none;font-weight:600">← Voltar à trilha</a>
-    <span class="eyebrow">Teacher Calú Narcizo</span>
+    <span class="eyebrow">Calú Narcizo English School</span>
     <h1>Teste de nivelamento</h1>
   </header>
 
@@ -306,7 +306,7 @@ function placement(passed) {
     text: "Seu foco agora é fluência, vocabulário específico da sua área e naturalidade ao falar." };
   const next = LEVELS[passed];
   return { badge: String(next.n), title: "Começar do Nível " + next.n, cefr: `Você já domina o ${cur.cefr} · próximo passo: ${next.cefr} (${next.name})`,
-    text: `Você acertou o suficiente até o Nível ${cur.n}. Sua apostila começa no Nível ${next.n}, com revisão do que ainda escapa.` };
+    text: `Você acertou o suficiente até o Nível ${cur.n}. Seu English Workbook começa no Nível ${next.n}, com revisão do que ainda escapa.` };
 }
 
 let result = null;
@@ -368,7 +368,7 @@ function saveResult(s, p) {
     salvou = true;
   } catch {}
   st.textContent = salvou
-    ? `Sua apostila já foi ajustada: as unidades até o Nível ${nivel} estão abertas e o próximo passo sugerido é do seu nível. Isso vale para este aparelho e este navegador. Mande também o resumo para Calú pelo WhatsApp ou copie e cole na conversa.`
+    ? `Seu English Workbook já foi ajustado: as unidades até o Nível ${nivel} estão abertas e o próximo passo sugerido é do seu nível. Isso vale para este aparelho e este navegador. Mande também o resumo para Calú pelo WhatsApp ou copie e cole na conversa.`
     : "Não foi possível guardar o nível neste navegador. Na apostila, escolha seu nível em “Já sabe seu nível?”. Mande o resumo para Calú pelo WhatsApp ou copie e cole na conversa.";
   $("waBtn").href = "https://wa.me/?text=" + encodeURIComponent($("summary").textContent);
 }
