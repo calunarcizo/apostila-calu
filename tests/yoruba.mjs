@@ -49,7 +49,7 @@ await cenario({ email: "aluna@gmail.com", situacao: "estudante" }, CEL, async (p
   await page.waitForURL(/entrar\.html\?motivo=so-docente/);
   check(true, "estudante não abre a área Yorùbá");
   await page.goto(base + "/");
-  await page.waitForSelector("#path .node");
+  await page.waitForSelector("#path .ap-card");
   check((await page.locator("a[href*='yoruba']").count()) === 0, "estudante não vê link para a área na apostila");
 });
 

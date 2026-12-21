@@ -42,7 +42,7 @@ await cenario({ email: "aluna@gmail.com", situacao: "estudante" }, async (page) 
   await page.goto(base + "/");
   await page.waitForSelector(".calu-conta");
   const visivel = await page.evaluate(() => !document.documentElement.classList.contains("trava"));
-  check(visivel && (await page.locator("#path .node").count()) >= 9, "estudante liberado vê a trilha");
+  check(visivel && (await page.locator("#view-trilha .ap-card").count()) >= 9, "estudante liberado vê a trilha");
   check((await page.locator(".calu-conta").innerText()).includes("Pessoa Teste"), "barra mostra o nome da conta");
   check((await page.locator(".calu-conta a[href='docente.html']").count()) === 0, "estudante não vê link do painel");
   await page.goto(base + "/docente.html");

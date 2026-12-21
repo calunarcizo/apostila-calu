@@ -11,7 +11,10 @@ const server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--stric
 await new Promise((r) => setTimeout(r, 2500));
 
 const checks = [
-  ["/", "#path .node", 9],
+  ["/", "#path .ap-card", 8],
+  ["/#unidade/u1", "#view-unidade .ap-card", 13],
+  ["/#ajustes", "#trilhas input", 5],
+  ["/#revisar", "#review li", 1],
   ["/#indice", "#idx dt", 30],
   ["/#verbos", "#view-verbos *", 20],
   ["/u1.html#porto", "input, button", 20],

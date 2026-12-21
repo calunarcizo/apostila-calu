@@ -43,7 +43,7 @@ npm run test:e2e   # teste de fumaça das páginas (precisa do Playwright instal
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `index.html` | Trilha e índice remissivo (`#indice`) |
+| `index.html` | Página inicial: níveis, tela de cada unidade (`#unidade/u4`), revisão, irregulares, índice (`#indice`) e ajustes |
 | `nivelamento.html` | Teste de nivelamento (resultado vai por WhatsApp ou cópia) |
 | `u1.html` | Presente simples (Nível 1) |
 | `u3.html` | Futuro: will × going to (Nível 2) |
@@ -58,6 +58,14 @@ npm run test:e2e   # teste de fumaça das páginas (precisa do Playwright instal
 | `writing.html` | Writing: cold emails |
 | `listening.html` | Listening (voz do navegador) |
 | `yoruba.html` | Área pessoal Yorùbá & Nigeria (só conta docente; código em `yoruba/`) |
+
+## Layout com menu lateral
+
+`layout/` guarda o que é comum às páginas: `trilha.js` (lista de unidades, temas e contas de progresso),
+`menu.js` (menu lateral; no celular abre pelo botão Menu) e `layout.css`. Por enquanto usam o menu a página inicial
+e a `u4.html`. Para levar a outra unidade: carregar `layout.css` e `menu.js` no `<head>`, pôr
+`<body class="com-menu" data-unidade="…">` e trocar o cabeçalho para `class="ap-capa"`.
+Teste: `npm run build && NODE_PATH=$(npm root -g) npm run test:layout`.
 
 ## Área pessoal Yorùbá & Nigeria
 
