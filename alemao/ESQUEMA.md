@@ -8,6 +8,7 @@ As regras abaixo são conferidas por `validar()` em `alemao/texto.js`, dentro de
 | `modulos.json` | Metas, três modos de tempo, módulos (`pronto` ou `em-preparacao`) e estantes |
 | `glossario.json` | Fonte única das palavras. Os exercícios apontam para cá pelo `id` |
 | `identidade-6m.json` | Primeira unidade: estações, começos de frase e fins de semana |
+| `genero-casos.json` | Treino de gênero e casos: tabelas, `palavras` (com `pista`) e `licoes` (teoria e itens) |
 | `estantes.json` | `queer`, `girias` e `neutra`, fora do núcleo gramatical |
 
 ## Lacunas
@@ -43,6 +44,12 @@ Alternativas usam barra: `{Mein|Unser}`. Cada chave vira um campo.
 - `shadowing`: `klang` (som e pausas com `|`), `anker` (3 a 5 ids com artigo) e `mini` (uma frase A1/A2). `fonte` é obrigatória.
   Só entram textos próprios ou em domínio público.
 
+## Lição de gênero e casos (`licoes[]`)
+
+- `teoria[]`: `titulo` e `texto`; opcionais `frase` (`[den Text|Akkusativ]` marca o caso), `lista`, `tabela` (casos a mostrar) e `casos`.
+- `itens[]`: `tipo: "caso"` (trecho entre colchetes e `certa`) ou `tipo: "lacuna"` (mesmas chaves das outras lacunas, `porque` e `erros`).
+- `mistura: true` usa os itens de todas as lições. O treino sorteia 10, com os errados primeiro.
+
 ## Gíria ou meme (`girias[]`)
 
 Obrigatórios: `ano_ou_onda`, `registro` (`ironia`, `afeto`, `internet`, `regional`), `risco_de_cringe` (`baixo`, `medio`, `alto`),
@@ -52,3 +59,14 @@ Obrigatórios: `ano_ou_onda`, `registro` (`ironia`, `afeto`, `internet`, `region
 
 Um objeto JSON só em `localStorage["calu-de-progresso"]` (formato em `vazio()`, em `alemao/estado.js`).
 Para sincronizar depois com o Supabase, o objeto inteiro cabe numa coluna `jsonb`, uma linha por pessoa; `atualizado_em` diz qual versão é a mais nova.
+
+## Frases de teste e conferência
+
+`conferir.js` lê a frase no próprio navegador, sem internet, e devolve `erro`, `olhe` ou `ok` por ponto.
+
+- `erro` só entra quando a regra não tem exceção plausível. Na dúvida, use `olhe` ou não diga nada.
+- A tela sempre diz que não sabe se a frase inteira está certa. Não troque isso por "frase correta".
+- O teste passa todas as frases alemãs do workbook pela conferência: nenhuma pode virar `erro`.
+- Verbos precisam de `formas`: presente sem o prefixo, na ordem ich, du, er, wir, ihr, sie.
+- `avisos` (opcional): `[{ palavra, texto }]`, um alerta quando aquela palavra aparece na frase.
+- As frases ficam em `frases` no progresso: id da palavra -> `[{ id, texto, em }]`.

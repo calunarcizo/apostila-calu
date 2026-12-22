@@ -13,6 +13,7 @@ export function vazio() {
     dicas: {},      // id da escrita -> maior nível de dica aberto (0 a 3)
     glossario: {},  // id da palavra -> "vista" | "ativa"
     palavras: [],   // palavras adicionadas à mão
+    frases: {},     // id da palavra -> [{ id, texto, em }]: frases de teste escritas por Calú
     sessao: null,   // { rota, passo, notas, titulo, em }: onde parou
   };
 }
@@ -28,6 +29,8 @@ export function completar(d) {
     preferencias: { ...base.preferencias, ...mapa(d.preferencias) },
     itens: mapa(d.itens), textos: mapa(d.textos), dicas: mapa(d.dicas), glossario: mapa(d.glossario),
     palavras: Array.isArray(d.palavras) ? d.palavras.filter((p) => p && typeof p.palavra === "string" && typeof p.id === "string") : [],
+    frases: Object.fromEntries(Object.entries(mapa(d.frases)).filter(([, l]) => Array.isArray(l))
+      .map(([k, l]) => [k, l.filter((f) => f && typeof f.texto === "string" && typeof f.id === "string")])),
     sessao: d.sessao && typeof d.sessao.rota === "string" ? d.sessao : null,
   };
 }
@@ -56,6 +59,14 @@ export const registrar = (id, certoDePrimeira) => mudar((d) => {
 
 export const verPalavra = (id) => mudar((d) => { d.glossario[id] = d.glossario[id] || "vista"; });
 export const alternarAtiva = (id) => mudar((d) => { d.glossario[id] = d.glossario[id] === "ativa" ? "vista" : "ativa"; });
+
+// Escolhe n itens para uma série: errados, nunca feitos, depois os mais antigos.
+export function escolherItens(chaves, n, itens = ler().itens) {
+  const peso = (k) => (itens[k]?.rever ? 0 : itens[k] ? 2 : 1);
+  const sorte = new Map(chaves.map((k) => [k, Math.random()]));
+  return [...chaves].sort((a, b) => peso(a) - peso(b) || (peso(a) === 2 ? itens[a].ultima.localeCompare(itens[b].ultima) : sorte.get(a) - sorte.get(b)))
+    .slice(0, n).sort((a, b) => sorte.get(a) - sorte.get(b));
+}
 
 // Próximo micro: primeiro o que errou, depois o que nunca fez, depois o mais antigo.
 export function proximoMicro(ids, itens = ler().itens) {

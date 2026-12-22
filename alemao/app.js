@@ -3,6 +3,7 @@ import modulos from "./dados/modulos.json";
 import unidade from "./dados/identidade-6m.json";
 import glossario from "./dados/glossario.json";
 import estantes from "./dados/estantes.json";
+import treino from "./dados/genero-casos.json";
 import * as E from "./estado.js";
 import * as C from "./componentes.js";
 import { esc, dobrar } from "./texto.js";
@@ -24,11 +25,11 @@ const capa = (sobre, titulo, texto, de) => `<header class="de-capa"><p class="ey
 
 // ---------- menu ----------
 $("#nav").innerHTML = `
-  <a href="#inicio">Início</a><a href="#unidade">Identidade</a><a href="#glossario">Glossário vivo</a>
+  <a href="#inicio">Início</a><a href="#unidade">Identidade</a><a href="#treino">Gênero &amp; casos</a><a href="#glossario">Glossário vivo</a>
   ${modulos.estantes.map((e) => `<a href="#estante/${e.id}">${esc(e.nome)}</a>`).join("")}<a href="#ajustes">Ajustes</a>`;
 
 function marcarMenu(h) {
-  const base = /^(estacao|sessao)/.test(h) ? "unidade" : h;
+  const base = /^(treino|sessao\/treino)/.test(h) ? "treino" : /^(estacao|sessao)/.test(h) ? "unidade" : h;
   for (const a of $$("#nav a")) a.getAttribute("href") === "#" + base ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
 }
 
@@ -41,6 +42,7 @@ function rota() {
   if (tipo === "sessao" && montarSessao(id, sub)) telaSessao(h, montarSessao(id, sub));
   else if (tipo === "unidade") telaUnidade();
   else if (tipo === "estacao" && estacao(id)) telaEstacao(estacao(id));
+  else if (tipo === "treino") licao(id) ? telaLicao(licao(id)) : telaTreino();
   else if (tipo === "glossario") telaGlossario();
   else if (tipo === "estante" && id === "queer-identidade") telaQueer();
   else if (tipo === "estante" && id === "radar-girias-memes") telaGirias();
@@ -74,7 +76,7 @@ function telaInicio() {
     <section class="de-metas"><div><b>6 meses</b><p>${esc(modulos.metas.seis_meses)}</p></div><div><b>1 ano</b><p>${esc(modulos.metas.um_ano)}</p></div></section>
     <h2>Módulos</h2>
     <ul class="de-lista">${modulos.modulos.map((m) => m.estado === "pronto"
-      ? `<li><a href="#${m.rota || "unidade"}"><b>${esc(m.nome)}</b><span>${esc(m.resumo)}</span><span class="muted">${m.id === unidade.id ? `${feitos} de ${CHUNKS.length} chunks` : `${ativas} em uso`}</span></a></li>`
+      ? `<li><a href="#${m.rota || "unidade"}"><b>${esc(m.nome)}</b><span>${esc(m.resumo)}</span><span class="muted">${{ [unidade.id]: `${feitos} de ${CHUNKS.length} chunks`, [treino.id]: `${treino.licoes.length} lições` }[m.id] || `${ativas} em uso`}</span></a></li>`
       : `<li class="off"><div><b>${esc(m.nome)}</b><span>${esc(m.resumo)}</span><span class="muted">Em preparação</span></div></li>`).join("")}</ul>`;
 }
 
@@ -97,13 +99,55 @@ function telaEstacao(e) {
   const feito = (k) => (it[k] ? (it[k].rever ? "Rever" : "Feito") : "");
   vista.innerHTML = `${capa(e.titulo_pt, e.titulo, e.gancho, true).replace('<p class="lead">', '<p class="lead" lang="pt-BR">')}
     <h2>Micro</h2>
-    <ul class="de-lista">${e.chunks.map((c) => `<li><a href="#sessao/micro/${c.id}"><b lang="de">${esc(c.chunk)}</b><span>${esc(c.frase_pt)}</span><span class="muted">${feito(microId(c.id)) || "3–5 min"}</span></a></li>`).join("")}</ul>
+    <ul class="de-lista">${e.chunks.map((c) => `<li><a href="#sessao/micro/${c.id}"><b lang="de">${esc(c.chunk)}</b><span>${esc(c.frase_pt)}${G.get(c.glossario).separavel ? " " + C.seloTrennbar : ""}</span><span class="muted">${feito(microId(c.id)) || "3–5 min"}</span></a></li>`).join("")}</ul>
     <h2>Mais tempo</h2>
     <ul class="de-lista">
       <li><a href="#sessao/janela/${e.id}"><b>Janela</b><span>${esc(e.janela.cena.titulo)}</span><span class="muted">${feito("janela/" + e.id) || "10–15 min"}</span></a></li>
       <li><a href="#sessao/escrita/${e.id}"><b>Escrita sem muleta</b><span>${esc(e.escrita.tarefa)}</span><span class="muted">${feito("escrita/" + e.id)}</span></a></li>
     </ul>
     <p><a href="#unidade">← Todas as estações</a></p>`;
+}
+
+// ---------- treino de gênero e casos ----------
+const licao = (id) => treino.licoes.find((l) => l.id === id);
+const PALAVRAS = treino.palavras.map((p) => {
+  const g = p.glossario ? G.get(p.glossario) : p;
+  // A dica do erro não entrega o artigo.
+  const dica = /^(-|Termina|Muitas|Palavra composta|Composta)/.test(p.pista) ? "Aqui há uma pista na forma." : "Esta é de memória.";
+  return { tipo: "genero", chave: "genero/" + (p.glossario || p.id), artigo: g.artigo, palavra: g.palavra, pt: g.pt, pista: p.pista, dica };
+});
+const ITENS = treino.licoes.flatMap((l) => (l.itens || []).map((x) => ({ ...x, chave: "caso/" + x.id })));
+const itensDa = (l) => (l.id === "genero" ? PALAVRAS : l.mistura ? ITENS : ITENS.filter((x) => l.itens.some((y) => y.id === x.id)));
+
+function telaTreino() {
+  const it = E.ler().itens;
+  vista.innerHTML = `${capa("Módulo", treino.nome, "Cada lição tem uma teoria curta e um treino de até 10 itens. O que você errar volta primeiro.")}
+    <ul class="de-lista">${treino.licoes.map((l) => {
+      const todos = itensDa(l);
+      const rever = todos.filter((x) => it[x.chave]?.rever).length;
+      const feitos = todos.filter((x) => it[x.chave]).length;
+      return `<li><a href="#treino/${l.id}"><b lang="de">${esc(l.titulo)}</b><span>${esc(l.titulo_pt)}. ${esc(l.resumo)}</span><span class="muted">${rever ? `${rever} para rever` : `${feitos} de ${todos.length}`}</span></a></li>`;
+    }).join("")}</ul>
+    <h2>Palavras minhas</h2><p class="muted">Os substantivos que você adiciona no glossário também entram no treino de gênero.</p>`;
+}
+
+const COR = { Nominativ: "nom", Akkusativ: "akk", Dativ: "dat", Genitiv: "gen" };
+function telaLicao(l) {
+  const frase = (t) => esc(t).replace(/\[([^|\]]+)\|([^\]]+)\]/g, (_, p, c) => `<span class="de-caso ${COR[c]}">${p}<small>${c}</small></span>`);
+  vista.innerHTML = `${capa(l.titulo_pt, l.titulo, l.resumo, true).replace('<p class="lead">', '<p class="lead" lang="pt-BR">')}
+    <p><a class="btn prim" href="#sessao/treino/${l.id}">Treinar</a></p>
+    ${l.teoria.map((t) => `<section class="de-teoria"><h2>${esc(t.titulo)}</h2>
+      ${t.frase ? `<p class="de-frase" lang="de">${frase(t.frase)}</p>` : ""}<p>${esc(t.texto)}</p>
+      ${t.lista ? `<ul class="de-finais">${t.lista.map(([a, f, ex]) => `<li><span class="de-art ${a}" lang="de">${a}</span><b lang="de">${esc(f)}</b><span class="muted" lang="de">${esc(ex)}</span></li>`).join("")}</ul>` : ""}
+      ${t.casos ? `<ul class="de-finais">${treino.casos.map((c) => `<li><b lang="de">${c.caso}</b><span><span lang="de">${esc(c.pergunta)}</span> ${esc(c.papel)}</span><span class="muted"><span lang="de">${esc(c.exemplo)}</span> ${esc(c.exemplo_pt)}</span></li>`).join("")}</ul>` : ""}
+      ${t.tabela ? C.tabela(treino.tabelas, t.tabela) : ""}</section>`).join("")}
+    <div class="de-rodape"><a class="btn" href="#treino">Todas as lições</a><a class="btn prim" href="#sessao/treino/${l.id}">Treinar</a></div>`;
+}
+
+function serieDa(l) {
+  let todos = itensDa(l);
+  if (l.id === "genero") todos = [...todos, ...E.ler().palavras.filter((p) => ["der", "die", "das"].includes(p.artigo)).map((p) => ({ tipo: "genero", chave: "genero/" + p.id, artigo: p.artigo, palavra: p.palavra, pt: p.pt, pista: "Palavra sua do glossário.", dica: "Esta é uma palavra sua." }))];
+  return E.escolherItens(todos.map((x) => x.chave), 10).map((k) => todos.find((x) => x.chave === k));
 }
 
 // ---------- sessões ----------
@@ -134,6 +178,10 @@ function montarSessao(modo, id) {
       ["Leitura", C.leitura, { l: f.leitura, id }],
       ["Shadowing", C.shadowing, { s: f.shadowing, ancoras: f.shadowing.anker.map((a) => G.get(a)) }]] };
   }
+  if (modo === "treino") {
+    const l = licao(id);
+    return l && { titulo: l.titulo, volta: "#treino/" + id, palavras: [], passos: [["Treino", C.serie, { itens: serieDa(l), registrar: E.registrar }]] };
+  }
   return null;
 }
 
@@ -157,6 +205,7 @@ function telaSessao(h, s) {
     const ctx = {
       pronto: (certo) => { notas[passo] = certo ?? "livre"; $("#seguir").hidden = false; $("#pular").hidden = true; },
       palavra: (g) => E.verPalavra(g),
+      entradas: todas,
     };
     comp($("#corpo"), dados, ctx);
     $("#seguir").onclick = () => avancar(true);
@@ -178,9 +227,9 @@ function telaSessao(h, s) {
     }
     E.mudar((d) => { d.sessao = null; });
     const p = proximas();
-    vista.innerHTML = `<div class="de-sessao">${capa(s.titulo, pulou ? "Fica para depois" : "Feito", pulou ? "Você pulou uma parte. Este exercício continua na fila." : notas.includes(false) ? "Teve erro de primeira, então ele volta antes dos outros." : "Guarde a frase e use hoje, em voz alta.")}
+    vista.innerHTML = `<div class="de-sessao">${capa(s.titulo, pulou ? "Fica para depois" : "Feito", pulou ? "Você pulou uma parte. Este exercício continua na fila." : notas.includes(false) ? (s.volta.startsWith("#treino") ? "O que você errou de primeira volta antes no próximo treino." : "Teve erro de primeira, então ele volta antes dos outros.") : s.volta.startsWith("#treino") ? "Tudo certo de primeira." : "Guarde a frase e use hoje, em voz alta.")}
       ${!pulou && s.palavras.length ? `<h2>No seu glossário</h2><ul class="de-ancoras">${s.palavras.map((x) => G.get(x)).map((g) => `<li><span lang="de">${g.artigo ? artigo(g) : esc(g.palavra)}</span> <span class="muted">${esc(g.pt)}</span></li>`).join("")}</ul>` : ""}
-      <div class="de-rodape"><a class="btn" href="#inicio">Parar por aqui</a><a class="btn prim" href="${p.micro[0]}">Mais um micro</a></div></div>`;
+      <div class="de-rodape"><a class="btn" href="#inicio">Parar por aqui</a>${s.volta.startsWith("#treino") ? `<a class="btn" href="${s.volta}">Rever a teoria</a><a class="btn prim" href="#treino">Escolher outra lição</a>` : `<a class="btn prim" href="${p.micro[0]}">Mais um micro</a>`}</div></div>`;
     vista.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   };
@@ -196,13 +245,16 @@ function telaGlossario() {
       <label>Tipo<select id="genero"><option value="">Todos</option><option>der</option><option>die</option><option>das</option><option value="separavel">verbos separáveis</option><option value="verbo">todos os verbos</option></select></label>
       <label>Estado<select id="estado"><option value="">Todas</option><option value="vista">já vistas</option><option value="ativa">em uso</option></select></label></div>
     <p class="muted" id="conta" role="status"></p><ul class="de-gloss" id="lista"></ul>
-    <details class="de-kasus" id="nova"><summary>Adicionar uma palavra minha</summary>
+    <details class="de-kasus" id="nova"><summary id="novaTitulo">Adicionar uma palavra minha</summary>
       <form id="form"><label>Tipo<select name="artigo" required><option value="">Escolha</option><option value="der">substantivo: der</option><option value="die">substantivo: die</option><option value="das">substantivo: das</option><option value="outro">verbo ou outra palavra</option></select></label>
         <label>Palavra em alemão<input name="palavra" required autocapitalize="off"></label><label>Em português<input name="pt" required></label>
-        <label>Uma frase em que você ouviu ou leu<input name="exemplo" required autocapitalize="off"></label><button class="btn prim">Guardar</button></form></details>`;
+        <label>Uma frase em que você ouviu ou leu<input name="exemplo" required autocapitalize="off"></label>
+        <label>Tradução da frase (opcional)<input name="exemplo_pt"></label>
+        <div class="de-linha"><button class="btn prim" id="guardar">Guardar</button><button type="button" class="btn" id="cancelar" hidden>Cancelar</button></div></form></details>`;
   const desenhar = () => {
     const st = E.ler().glossario;
     const b = dobrar(f.busca.trim());
+    const n = (id) => { const t = E.ler().frases[id]?.length; return t ? ` (${t})` : ""; };
     const lista = todas().filter((g) => (!b || dobrar(`${g.artigo || ""} ${g.palavra} ${g.pt} ${g.tema || ""}`).includes(b))
       && (!f.genero || (f.genero === "verbo" ? g.classe === "verbo" : f.genero === "separavel" ? !!g.separavel : g.artigo === f.genero))
       && (!f.estado || (f.estado === "vista" ? !!st[g.id] : st[g.id] === "ativa"))).sort((x, y) => x.palavra.replace("sich ", "").localeCompare(y.palavra.replace("sich ", ""), "de"));
@@ -210,27 +262,61 @@ function telaGlossario() {
     $("#lista").innerHTML = lista.map((g) => `<li id="g-${esc(g.id)}"><div class="de-linha"><b class="de-verbete" lang="de">${g.artigo ? artigo(g) : esc(g.palavra)}</b>${botaoVoz(g.artigo ? `${g.artigo} ${g.palavra}` : g.palavra)}<button type="button" class="de-uso" data-uso="${esc(g.id)}" aria-pressed="${st[g.id] === "ativa"}">em uso</button></div>
       <p>${esc(g.pt)}${g.plural ? ` <span class="muted" lang="de">· ${esc(g.plural)}</span>` : ""}</p>
       <p lang="de">${esc(g.exemplo)} ${botaoVoz(g.exemplo, "Frase")}</p>${g.exemplo_pt ? `<p class="muted">${esc(g.exemplo_pt)}</p>` : ""}
-      ${g.separavel ? `<p class="small" lang="de">${["praesens", "nebensatz", "perfekt"].map((k) => esc(g.separavel[k]).replace(/\{([^}]+)\}/g, '<b class="de-prefixo">$1</b>')).join("<br>")}</p>` : ""}
+      ${g.separavel ? `<p>${C.seloTrennbar}</p><p class="small" lang="de">${["praesens", "nebensatz", "perfekt"].map((k) => esc(g.separavel[k]).replace(/\{([^}]+)\}/g, '<b class="de-prefixo">$1</b>')).join("<br>")}</p>` : ""}
       ${g.pronuncia ? `<p class="small muted">${esc(g.pronuncia)}</p>` : ""}${g.nota ? `<p class="small muted">${esc(g.nota)}</p>` : ""}
-      <p>${g.registro === "umgang" ? selo("umgang") : ""}${g.emprestimo ? `<span class="de-selo">empréstimo: ${esc(g.emprestimo)}</span>` : ""}${g.minha ? `<span class="de-selo">minha</span> <button type="button" class="de-link" data-tirar="${esc(g.id)}">Remover</button>` : ""}</p></li>`).join("") || `<li>Nada com esse filtro. Limpe a busca ou adicione a palavra logo abaixo.</li>`;
+      <p>${g.registro === "umgang" ? selo("umgang") : ""}${g.emprestimo ? `<span class="de-selo">empréstimo: ${esc(g.emprestimo)}</span>` : ""}${g.minha ? `<span class="de-selo">minha</span> <button type="button" class="de-link" data-editar="${esc(g.id)}">Editar</button> <button type="button" class="de-link" data-tirar="${esc(g.id)}">Remover</button>` : ""}</p>
+      <details class="de-kasus de-lab" data-lab="${esc(g.id)}"><summary>Testar uma frase minha${n(g.id)}</summary><div></div></details></li>`).join("") || `<li>Nada com esse filtro. Limpe a busca ou adicione a palavra logo abaixo.</li>`;
   };
   for (const k of Object.keys(f)) $("#" + k).addEventListener("input", (e) => { f[k] = e.target.value; desenhar(); });
+  // O espaço de frases só é montado quando abre: são dezenas de palavras na lista.
+  $("#lista").addEventListener("toggle", (e) => {
+    const id = e.target.dataset?.lab;
+    if (id && e.target.open && !$("form", e.target)) C.laboratorio($("div", e.target), todas().find((g) => g.id === id), todas());
+  }, true);
   $("#lista").onclick = (e) => {
     const uso = e.target.closest("[data-uso]");
     const tirar = e.target.closest("[data-tirar]");
+    const editar = e.target.closest("[data-editar]");
+    if (editar) abrirEdicao(E.ler().palavras.find((p) => p.id === editar.dataset.editar));
     if (uso) { const id = uso.dataset.uso; E.alternarAtiva(id); desenhar(); $(`[data-uso="${CSS.escape(id)}"]`)?.focus(); }
-    if (tirar) { E.mudar((d) => { d.palavras = d.palavras.filter((p) => p.id !== tirar.dataset.tirar); delete d.glossario[tirar.dataset.tirar]; }); desenhar(); }
+    if (tirar) { if (tirar.dataset.tirar === editando) fecharEdicao(); E.mudar((d) => { d.palavras = d.palavras.filter((p) => p.id !== tirar.dataset.tirar); delete d.glossario[tirar.dataset.tirar]; delete d.frases[tirar.dataset.tirar]; }); desenhar(); }
   };
+  // O mesmo formulário adiciona e edita. "editando" guarda o id da palavra aberta.
+  let editando = null;
+  const abrirEdicao = (p) => {
+    if (!p) return;
+    editando = p.id;
+    const c = $("#form").elements;
+    c.artigo.value = p.artigo || "outro";
+    for (const k of ["palavra", "pt", "exemplo", "exemplo_pt"]) c[k].value = p[k] || "";
+    $("#novaTitulo").textContent = `Editar: ${p.palavra}`;
+    $("#guardar").textContent = "Guardar mudanças";
+    $("#cancelar").hidden = false;
+    $("#nova").open = true;
+    $("#nova").scrollIntoView({ block: "center" });
+    (p.exemplo_pt ? c.palavra : c.exemplo_pt).focus({ preventScroll: true });
+  };
+  const fecharEdicao = () => {
+    editando = null;
+    $("#form").reset();
+    $("#novaTitulo").textContent = "Adicionar uma palavra minha";
+    $("#guardar").textContent = "Guardar";
+    $("#cancelar").hidden = true;
+  };
+  $("#cancelar").onclick = () => { const id = editando; fecharEdicao(); $("#nova").open = false; $("#g-" + id)?.scrollIntoView({ block: "center" }); };
   $("#form").onsubmit = (e) => {
     e.preventDefault();
     const x = Object.fromEntries([...new FormData(e.target)].map(([k, v]) => [k, v.trim()]));
     const subst = x.artigo !== "outro";
-    const id = "m" + Date.now().toString(36);
+    const id = editando || "m" + Date.now().toString(36);
     E.mudar((d) => {
-      d.palavras.push({ id, minha: true, classe: subst ? "substantivo" : "outra", ...(subst ? { artigo: x.artigo } : {}), palavra: x.palavra, pt: x.pt, exemplo: x.exemplo, registro: "standard" });
-      d.glossario[id] = "vista";
+      const nova = { id, minha: true, classe: subst ? "substantivo" : "outra", ...(subst ? { artigo: x.artigo } : {}), palavra: x.palavra, pt: x.pt, exemplo: x.exemplo, ...(x.exemplo_pt ? { exemplo_pt: x.exemplo_pt } : {}), registro: "standard" };
+      const i = d.palavras.findIndex((p) => p.id === id);
+      if (i >= 0) d.palavras[i] = nova; else d.palavras.push(nova);
+      d.glossario[id] = d.glossario[id] || "vista";
     });
-    e.target.reset();
+    fecharEdicao();
+    $("#nova").open = false;
     f.busca = f.genero = f.estado = "";
     for (const k of Object.keys(f)) $("#" + k).value = "";
     desenhar();

@@ -36,7 +36,7 @@ const NOMES_GENERO = { der: "masculino", die: "feminino", das: "neutro" };
 export const nomeGenero = (a, plural) => (plural ? "plural" : NOMES_GENERO[a]);
 
 // Regras de conteúdo do workbook. Devolve a lista de problemas (vazia = tudo certo).
-export function validar({ glossario, unidade, estantes }) {
+export function validar({ glossario, unidade, estantes, treino }) {
   const erros = [];
   const falta = (cond, msg) => { if (!cond) erros.push(msg); };
   const ids = new Map(glossario.entradas.map((g) => [g.id, g]));
@@ -51,6 +51,14 @@ export function validar({ glossario, unidade, estantes }) {
   for (const g of glossario.entradas) {
     if (g.classe === "substantivo") falta(["der", "die", "das"].includes(g.artigo), `${g.id}: substantivo sem artigo`);
     if (g.classe === "verbo") falta("separavel" in g, `${g.id}: verbo sem dizer se separa`);
+    if (g.classe === "verbo") {
+      const f = (g.formas || "").split(" ");
+      falta(f.length === 6, `${g.id}: “formas” precisa de ich, du, er, wir, ihr, sie`);
+      if (g.separavel) {
+        const [v] = lacunas(g.separavel.praesens).filter((x) => x.lacuna), [n] = lacunas(g.separavel.nebensatz).filter((x) => x.lacuna);
+        falta(f.includes(v?.lacuna[0]) && f.includes(n?.lacuna[0].slice(g.separavel.prefixo.length)), `${g.id}: “formas” não bate com os exemplos`);
+      }
+    }
     if (g.separavel) {
       for (const k of ["praesens", "nebensatz", "perfekt"]) {
         falta(g.separavel[k], `${g.id}: falta ${k}`);
@@ -94,6 +102,28 @@ export function validar({ glossario, unidade, estantes }) {
     falta(a.length >= 3 && a.length <= 5, `${f.id}: use de 3 a 5 palavras-âncora`);
     for (const id of a) falta(ids.get(id)?.artigo, `${f.id}: âncora “${id}” sem artigo`);
     falta(f.shadowing.fonte?.nome, `${f.id}: shadowing sem fonte`);
+  }
+
+  const casos = treino.casos.map((c) => c.caso);
+  const unicos = new Set();
+  const unico = (id) => { falta(!unicos.has(id), `treino: id “${id}” repetido`); unicos.add(id); };
+  for (const p of treino.palavras) {
+    unico("genero/" + (p.glossario || p.id));
+    falta(["der", "die", "das"].includes(p.artigo || ids.get(p.glossario)?.artigo), `treino: ${p.id || p.glossario} sem artigo`);
+    falta(p.pista, `treino: ${p.id || p.glossario} sem pista`);
+  }
+  for (const l of treino.licoes) {
+    falta(l.teoria.length, `${l.id}: lição sem teoria`);
+    for (const x of l.itens || []) {
+      unico("caso/" + x.id);
+      falta(x.pt && x.porque, `${x.id}: falta tradução ou explicação`);
+      if (x.tipo === "caso") falta(casos.includes(x.certa) && /\[[^\]]+\]/.test(x.frase), `${x.id}: caso ou destaque inválido`);
+      else {
+        lacunaBoa(x.texto, x.id);
+        const certas = lacunas(x.texto).filter((p) => p.lacuna).flatMap((p) => p.lacuna.map((r) => r.toLowerCase()));
+        for (const e of Object.keys(x.erros)) falta(!certas.includes(e.toLowerCase()), `${x.id}: “${e}” é certa e errada ao mesmo tempo`);
+      }
+    }
   }
 
   for (const g of estantes.girias) {

@@ -161,3 +161,45 @@ label.btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
   .de-lado-pe{margin-top:auto}
   .de-main{padding:0 40px 64px}
 }
+
+/* Dica de verbo separável */
+.de-selo.trennbar{background:var(--prefixo);color:var(--prefixo-ink)}
+.de-trennbar{display:grid;gap:10px;padding:16px;border-radius:12px;border:2px solid var(--prefixo);background:var(--surface)}
+.de-trennbar h2{margin:0;font-size:1.1rem}
+.de-soma{font-size:1.25rem}
+
+/* Gênero e casos */
+.de-teoria{display:grid;gap:10px;max-width:68ch}
+.de-finais{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.de-finais li{display:grid;gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.de-finais li>.de-art{justify-self:start}
+.de-tabelas{display:grid;gap:20px}
+.de-tabela{border-collapse:collapse;width:100%}
+.de-tabela caption{text-align:left;font-size:14px;color:var(--muted);padding-bottom:6px}
+.de-tabela th,.de-tabela td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.de-tabela tbody th{font-weight:600;font-size:14px}
+.de-tabela .mudou{font-weight:700;background:var(--soft)}
+.de-caso{display:inline-block;vertical-align:top;border-bottom:3px solid var(--accent);line-height:1.3}
+.de-caso small{display:block;font:600 12px var(--body);color:var(--muted)}
+.de-caso.akk{border-color:var(--die)}
+.de-caso.dat{border-color:var(--das)}
+.de-caso.gen{border-color:var(--prefixo)}
+mark{background:var(--prefixo);color:var(--prefixo-ink);border-radius:4px;padding:0 5px}
+@media (min-width:640px){.de-finais li{grid-template-columns:110px minmax(0,1fr) minmax(0,1.2fr)}}
+/* frases de teste */
+section.de-lab{border-top:1px solid var(--line);padding-top:18px;margin-top:8px;display:grid;gap:12px}
+.de-lab>div,.de-lab-form{display:grid;gap:10px}
+.de-lab-form textarea{min-height:76px;font-size:1.15rem;margin:6px 0 8px}
+.de-frases{list-style:none;margin:0;padding:0}
+.de-frases>li{border-top:1px solid var(--line);padding:14px 0 6px;display:grid;gap:8px}
+.de-checagens .nao b{color:var(--bad)}
+.de-naosei{padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.de-ficha-chunk{display:grid;gap:18px;align-content:start;min-width:0}
+/* No computador, o espaço de teste fica ao lado do chunk, à vista sem rolar. */
+@media (min-width:1200px){
+.de-vista:has(.de-com-lab),.de-sessao:has(.de-com-lab){max-width:1080px}
+.de-com-lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:start}
+section.de-lab{border-top:0;border-left:1px solid var(--line);padding:0 0 0 32px;margin:0}
+section.de-lab h2{margin:0}
+.de-sessao:has(.de-com-lab) .de-rodape{width:calc(100% - 460px)}
+}
