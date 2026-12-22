@@ -290,6 +290,7 @@ details.tr .t { display: block; color: var(--ink); font-style: italic; margin-to
   </section>
 </div>
 
+<script src="./verbos-setor.js"></script>
 <script>
 // ---------- data
 const F = [{"base": "begin", "ans": ["begun"]}, {"base": "break", "ans": ["broken"]}, {"base": "bring", "ans": ["brought"]}, {"base": "build", "ans": ["built"]}, {"base": "choose", "ans": ["chosen"]}, {"base": "drive", "ans": ["driven"]}, {"base": "fall", "ans": ["fallen"]}, {"base": "fly", "ans": ["flown"]}, {"base": "forget", "ans": ["forgotten"]}, {"base": "grow", "ans": ["grown"]}, {"base": "hear", "ans": ["heard"]}, {"base": "lose", "ans": ["lost"]}, {"base": "pay", "ans": ["paid"]}, {"base": "read", "ans": ["read"]}, {"base": "speak", "ans": ["spoken"]}, {"base": "spend", "ans": ["spent"]}, {"base": "steal", "ans": ["stolen"]}, {"base": "teach", "ans": ["taught"]}, {"base": "wear", "ans": ["worn"]}, {"base": "win", "ans": ["won"]}];
@@ -737,6 +738,7 @@ function applyTheme(name) {
   TOTAL = A.length + B.length + F.length + C.length + D.length + E.length + R.length;
   try { saved = JSON.parse(localStorage.getItem(themeKey()) || "{}"); } catch { saved = {}; }
   results = saved.results || {};
+  TOTAL += VerbosSetor.montar({ unidade: "u6", tema: theme, rotulo: T.label, base: F.map(v => v.base), totalBase: TOTAL, salvo: saved });
   ["exA","exB","exC","exD","exE","exR"].forEach(id => document.getElementById(id).textContent = "");
   buildChoice(document.getElementById("exA"), A, "A");
   buildTyped(document.getElementById("exB"), B, "B");

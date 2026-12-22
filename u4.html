@@ -284,6 +284,7 @@ details.tr .t { display: block; color: var(--ink); font-style: italic; margin-to
   </section>
 </div>
 
+<script src="./verbos-setor.js"></script>
 <script>
 // ---------- data
 const gA = [
@@ -983,6 +984,7 @@ function applyTheme(name) {
   TOTAL = A.length + B.length + F.length + C.length + D.length + E.length + R.length;
   try { saved = JSON.parse(localStorage.getItem(themeKey()) || "{}"); } catch { saved = {}; }
   results = saved.results || {};
+  TOTAL += VerbosSetor.montar({ unidade: "u4", tema: theme, rotulo: T.label, base: F.map(v => v.base), totalBase: TOTAL, salvo: saved });
   ["exA","exB","exC","exD","exE","exR"].forEach(id => document.getElementById(id).textContent = "");
   buildChoice(document.getElementById("exA"), A, "A");
   buildTyped(document.getElementById("exB"), B, "B");
