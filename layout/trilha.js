@@ -7,7 +7,7 @@ export const UNITS = [
   { id: "ap", level: 1, extra: true, short: "AP", name: "Apresentação pessoal", sub: "Se apresentar numa reunião, em 6 etapas", file: "apresentacao.html", key: "calu-ap-", themes: { trilha: "Trilha da apresentação" } },
   { id: "u3", level: 2, short: "FU", name: "Futuro: will ou going to?", sub: "Planos, previsões e decisões na hora", file: "u3.html", key: "calu-fu-u3-", themes: THEMES },
   { id: "u4", level: 2, short: "PS", name: "Passado simples", sub: "Contar o que aconteceu", file: "u4.html", key: "calu-ps-u4-", themes: THEMES },
-  { id: "soon1", level: 2, short: "PC", name: "Passado contínuo", sub: "Em breve", soon: true },
+  { id: "u4b", level: 2, short: "PC", name: "Passado contínuo", sub: "O que estava acontecendo: was/were + -ing", file: "u4b.html", key: "calu-pc-u4b-", themes: THEMES },
   { id: "u5", level: 3, short: "PP", name: "Present perfect ou passado?", sub: "Experiências e o que continua até hoje", file: "u5.html", key: "calu-pp-u5-", themes: THEMES },
   { id: "u6", level: 4, short: "PF", name: "Past perfect", sub: "O passado antes do passado", file: "u6.html", key: "calu-pf-u6-", themes: THEMES },
   { id: "c1", level: 5, short: "CA", name: "Condicionais e arrependimentos", sub: "If I had known…, I wish I had…, should have…", file: "c1.html", key: "calu-ca-c1-", themes: THEMES },

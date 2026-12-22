@@ -1,0 +1,258 @@
+// Teste do workbook pessoal de alemão: regras de conteúdo, acesso só docente, três modos, escrita, glossário e progresso.
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+import { prepararSupabase } from "./supabase-mock.mjs";
+import { validar, comparar, motivo, lacunas } from "../alemao/texto.js";
+import { proximoMicro, completar } from "../alemao/estado.js";
+const { chromium } = createRequire(import.meta.url)("playwright");
+
+let failed = 0;
+const check = (ok, nome) => { if (!ok) failed++; console.log(`${ok ? "ok  " : "FAIL"} ${nome}`); };
+const json = (f) => JSON.parse(readFileSync(new URL(`../alemao/dados/${f}.json`, import.meta.url), "utf8"));
+const glossario = json("glossario"), unidade = json("identidade-6m"), estantes = json("estantes");
+
+// ---------- conteúdo e funções puras ----------
+const problemas = validar({ glossario, unidade, estantes });
+check(problemas.length === 0, "conteúdo segue as regras" + (problemas.length ? ": " + problemas.join(" | ") : ""));
+const quebrado = structuredClone({ glossario, unidade, estantes });
+delete quebrado.glossario.entradas[0].artigo;
+delete quebrado.estantes.girias[0].risco_de_cringe;
+check(validar(quebrado).some((e) => e.includes("sem artigo")) && validar(quebrado).some((e) => e.includes("cringe")), "validador pega substantivo sem artigo e gíria incompleta");
+check(comparar("Jahren", ["Jahren"]).ok && comparar("jahren", ["Jahren"]).nota, "maiúscula esquecida vale com aviso");
+check(comparar("hoere", ["höre"]).nota && !comparar("hore", ["höre"]).ok, "oe vale por ö, o sozinho não");
+check(motivo("Der", "den", { der: "x" }) === "x", "explicação do erro ignora maiúscula");
+check(lacunas("Ich {baue} eine Schule {auf}.").filter((p) => p.lacuna).length === 2, "uma lacuna por palavra");
+const em = (n, rever) => ({ rever, ultima: `2026-01-0${n}` });
+check(proximoMicro(["a", "b", "c"], {}) === "a", "fila: começa pelo primeiro");
+check(proximoMicro(["a", "b", "c"], { a: em(1, true), b: em(2, false) }) === "a", "fila: erro volta antes dos novos");
+check(proximoMicro(["a", "b", "c"], { a: em(1, true) }) === "b", "fila: não repete na hora o que acabou de errar");
+check(completar({ v: 9 }) === null && completar({ v: 1, itens: [] }).itens.constructor === Object, "arquivo estranho não quebra o progresso");
+check(!readFileSync("dist/index.html", "utf8").includes("alemao"), "página inicial da apostila não tem link para a área");
+
+// ---------- navegador ----------
+const PORT = 4185;
+const base = `http://localhost:${PORT}`;
+const server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], { stdio: "ignore" });
+await new Promise((r) => setTimeout(r, 2500));
+const browser = await chromium.launch();
+const CEL = { width: 390, height: 844 };
+const DESK = { width: 1366, height: 900 };
+
+async function cenario(opts, viewport, fn) {
+  const context = await browser.newContext({ viewport });
+  context.setDefaultTimeout(8000);
+  await prepararSupabase(context, opts);
+  const page = await context.newPage();
+  const erros = [];
+  page.on("pageerror", (e) => erros.push(e.message));
+  try { await fn(page); } catch (e) { check(false, e.message); } finally { if (erros.length) check(false, "erros de JS: " + erros.join(" | ")); await context.close(); }
+}
+const docente = { email: "calu@gmail.com", situacao: "docente" };
+const ir = async (page, h) => { await page.goto(`${base}/alemao.html#${h}`); await page.waitForSelector("#vista > *"); };
+const progresso = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("calu-de-progresso")));
+const cabe = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+const respostas = (t) => lacunas(t).filter((p) => p.lacuna).map((p) => p.lacuna[0]);
+async function preencher(alvo, valores) {
+  for (const [i, v] of valores.entries()) await alvo.locator("input").nth(i).fill(v);
+  await alvo.locator("button[type=submit]").click();
+}
+
+await cenario({}, CEL, async (page) => {
+  await page.goto(base + "/alemao.html");
+  await page.waitForURL(/entrar\.html/);
+  check(true, "sem login: manda para entrar.html");
+});
+await cenario({ email: "estudante@gmail.com", situacao: "estudante" }, CEL, async (page) => {
+  await page.goto(base + "/alemao.html");
+  await page.waitForURL(/entrar\.html\?motivo=so-docente/);
+  check(true, "estudante não abre o workbook de alemão");
+});
+
+await cenario(docente, CEL, async (page) => {
+  await page.goto(base + "/docente.html");
+  await page.click("a[href='alemao.html']");
+  await page.waitForSelector(".de-modo");
+  check((await page.locator(".de-modo").count()) === 3, "início pergunta o tempo e mostra três modos");
+  check(await cabe(page), "celular: início cabe na tela");
+  await page.screenshot({ path: "/tmp/de-inicio-cel.png", fullPage: true });
+
+  // Micro inteiro, com erro no caminho.
+  await page.click("[data-modo=micro]");
+  await page.waitForSelector(".de-grande");
+  check((await page.locator(".de-ficha .de-art").innerText()) === "der", "chunk mostra o artigo colado");
+  await page.click("#seguir");
+  await page.click(".de-opcao[data-v='die']");
+  check((await page.locator(".de-retorno").innerText()).includes("chunk") && await page.locator("#seguir").isHidden(), "gênero errado explica e deixa tentar de novo");
+  await page.click(".de-opcao[data-v='der']");
+  await page.reload();
+  await page.waitForSelector(".de-opcao");
+  check(true, "recarregar volta ao mesmo passo");
+  await page.click(".de-opcao[data-v='der']");
+  await page.click("#seguir");
+  await preencher(page.locator("#corpo"), ["Meine"]);
+  check((await page.locator(".de-retorno").innerText()).includes("Meine combina com die"), "cloze explica o erro digitado");
+  await page.screenshot({ path: "/tmp/de-cloze-cel.png" });
+  await preencher(page.locator("#corpo"), ["Mein"]);
+  await page.click("#seguir");
+  check((await page.locator("h1").innerText()) === "Feito", "micro concluído");
+  const d = await progresso(page);
+  check(d.itens["micro/name"].rever === true && d.glossario.name === "vista" && d.sessao === null, "erro volta para a fila e a palavra entra no glossário");
+});
+
+// Todos os micros têm caminho até o fim com a resposta certa.
+await cenario(docente, DESK, async (page) => {
+  let ok = 0;
+  const lista = unidade.estacoes.flatMap((e) => e.chunks);
+  for (const c of lista) {
+    const g = glossario.entradas.find((x) => x.id === c.glossario);
+    await ir(page, "sessao/micro/" + c.id);
+    await page.waitForFunction((t) => document.querySelector(".de-grande")?.textContent === t, c.chunk);
+    await page.click("#seguir");
+    await page.click(`.de-opcao[data-v="${c.checagem.tipo === "genero" ? g.artigo : c.checagem.certa}"]`);
+    await page.click("#seguir");
+    await preencher(page.locator("#corpo"), respostas(c.cloze.texto));
+    await page.click("#seguir");
+    if ((await progresso(page)).itens["micro/" + c.id]?.certoDePrimeira) ok++;
+  }
+  check(ok === lista.length, `${ok} de ${lista.length} micros vão até o fim`);
+
+  ok = 0;
+  for (const e of unidade.estacoes) {
+    const { cena, montagem, ditado } = e.janela;
+    await ir(page, "sessao/janela/" + e.id);
+    await page.waitForFunction((t) => document.querySelector(".de-falas p")?.textContent === t, cena.falas[0].de);
+    for (const [i, q] of cena.perguntas.entries()) await page.locator(".de-perguntas .card").nth(i).locator(`[data-v="${q.certa}"]`).click();
+    await page.click("#seguir");
+    for (const [i, m] of montagem.entries()) {
+      const card = page.locator("#corpo > .card").nth(i);
+      for (const p of m.ordens[0].slice(0, -1).split(" ")) await card.locator(".de-pecas button:enabled").getByText(p, { exact: true }).first().click();
+    }
+    await page.click("#seguir");
+    let n = 0;
+    for (const id of ditado) for (const k of ["praesens", "nebensatz", "perfekt"])
+      await preencher(page.locator(".de-ditado form").nth(n++), respostas(glossario.entradas.find((g) => g.id === id).separavel[k]));
+    if (e.id === "wer-ich-bin") await page.screenshot({ path: "/tmp/de-ditado.png", fullPage: true });
+    await page.click("#seguir");
+    if ((await progresso(page)).itens["janela/" + e.id]?.certoDePrimeira) ok++;
+  }
+  check(ok === unidade.estacoes.length, `${ok} de ${unidade.estacoes.length} janelas vão até o fim`);
+
+  ok = 0;
+  for (const e of unidade.estacoes) {
+    await ir(page, "sessao/escrita/" + e.id);
+    await page.waitForFunction((t) => document.querySelector(".de-pergunta")?.textContent === t, e.escrita.tarefa);
+    await page.fill("#escrita", e.escrita.modelos[0]);
+    await page.click("#conferir");
+    if ((await page.locator(".de-checagens .nao").count()) === 0 && (await page.locator("#modelo details").count()) === 0) ok++;
+  }
+  check(ok === unidade.estacoes.length, "escrita: modelos passam na conferência e nada de gabarito sem as dicas");
+});
+
+await cenario(docente, CEL, async (page) => {
+  await ir(page, "sessao/escrita/wer-ich-bin");
+  await page.fill("#escrita", "Mein Name ist Calú und tschüs");
+  await page.click("#conferir");
+  check((await page.locator(".de-checagens .nao").count()) === 2, "conferência aponta o que falta");
+  for (let i = 1; i <= 3; i++) { await page.click("#dica"); check((await page.locator(".de-nivel").count()) === i, `dica ${i} abre sozinha`); }
+  check((await page.locator("#modelo details").count()) === 1 && await page.locator("#dica").isHidden(), "modelo só depois das três dicas e de uma tentativa");
+  await page.evaluate(() => { const ev = new ClipboardEvent("paste", { bubbles: true, cancelable: true }); window.colou = !document.querySelector("#escrita").dispatchEvent(ev); });
+  check(await page.evaluate(() => window.colou), "colar fica bloqueado na escrita");
+  await page.screenshot({ path: "/tmp/de-escrita-cel.png", fullPage: true });
+  await page.reload();
+  await page.waitForSelector("#escrita");
+  check((await page.inputValue("#escrita")).startsWith("Mein Name") && (await page.locator(".de-nivel").count()) === 3, "texto e dicas ficam salvos");
+  check(await cabe(page), "celular: escrita cabe na tela");
+});
+
+// Fim de semana + preferência de linguagem neutra.
+await cenario(docente, CEL, async (page) => {
+  await ir(page, "estante/linguagem-neutra");
+  check((await page.locator(".lead").innerText()).includes("Não existe uma regra oficial única"), "linguagem neutra avisa que não há regra única");
+  await page.check("input[value=inklusivum]");
+  await page.screenshot({ path: "/tmp/de-neutra-cel.png", fullPage: true });
+  await ir(page, "sessao/fds/das-bin-ich");
+  await page.waitForSelector(".de-roteiro");
+  check((await page.locator(".de-roteiro").innerText()).includes("Lehrere"), "roteiro usa a forma escolhida");
+  await page.click("#tele");
+  check((await page.locator(".de-tele").count()) === 0, "teleprompter espera os campos");
+  for (const [i, v] of ["einer Stadt am Meer", "lebendig", "Deutsch"].entries()) await page.locator(".de-roteiro input").nth(i).fill(v);
+  await page.click("#tele");
+  await page.waitForSelector(".de-tele[open]");
+  const tele = await page.locator(".de-tele-texto").innerText();
+  check(tele.includes("Mein Unterricht ist lebendig.") && !/[[<]/.test(tele), "teleprompter junta a fala inteira");
+  await page.screenshot({ path: "/tmp/de-tele.png" });
+  await page.click("#fechar");
+  await page.click("#seguir");
+  await page.locator("[data-nota=faengt]").first().click();
+  check((await page.locator("[data-nota=faengt].ativa").count()) === 2, "leitura acende as duas partes do verbo separável");
+  await page.screenshot({ path: "/tmp/de-leitura.png" });
+  for (let i = 0; i < 3; i++) await page.locator(".de-perguntas .card").nth(i).locator("[data-v='0']").click();
+  await page.click("#seguir");
+  check((await page.locator(".de-ancoras li").count()) === 4 && (await page.locator("#corpo .card").count()) === 3, "shadowing tem três camadas");
+  check(await cabe(page), "celular: shadowing cabe na tela");
+  await page.click("#seguir");
+  check(!!(await progresso(page)).itens["fds/das-bin-ich"], "fim de semana concluído");
+  await ir(page, "sessao/fds/arbeit-und-welt");
+  await page.waitForFunction(() => document.querySelector(".de-roteiro")?.textContent.includes("Heute"));
+  await page.click("#pular"); await page.click("#pular");
+  check((await page.locator(".de-klang li").count()) === 4, "trecho de Rilke em quatro respirações");
+  await page.screenshot({ path: "/tmp/de-shadow.png", fullPage: true });
+  await page.click("#seguir");
+  check((await page.locator("h1").innerText()) === "Fica para depois" && !(await progresso(page)).itens["fds/arbeit-und-welt"], "pular não conta como feito");
+});
+
+// Glossário, estantes e ajustes.
+await cenario(docente, DESK, async (page) => {
+  await ir(page, "glossario");
+  check((await page.locator("#lista > li").count()) === glossario.entradas.length, "glossário lista tudo");
+  await page.fill("#busca", "gespraech");
+  check((await page.locator("#lista > li").count()) === 1, "busca sem trema acha das Gespräch");
+  await page.click("[data-uso=gespraech]");
+  check((await progresso(page)).glossario.gespraech === "ativa", "marca palavra em uso");
+  await page.fill("#busca", "");
+  await page.selectOption("#genero", "separavel");
+  check((await page.locator("#lista > li").count()) === glossario.entradas.filter((g) => g.separavel).length, "filtra verbos separáveis");
+  await page.click("#nova summary");
+  await page.selectOption("[name=artigo]", "der");
+  await page.fill("[name=palavra]", "<b>Kaffee</b>"); await page.fill("[name=pt]", "café"); await page.fill("[name=exemplo]", "Der Kaffee ist gut.");
+  await page.click("#form button");
+  check((await page.locator(".de-verbete b").count()) === 0 && (await page.locator("[data-tirar]").count()) === 1, "palavra própria entra com artigo e sem virar HTML");
+  await page.screenshot({ path: "/tmp/de-glossario.png" });
+
+  await ir(page, "estante/radar-girias-memes");
+  await page.waitForSelector("#girias");
+  const n = await page.locator("#girias > li").count();
+  check(n === estantes.girias.length && (await page.locator("#girias .de-ficha > div").count()) === n * 4, "toda gíria mostra ano, registro, risco e onde não usar");
+  await page.screenshot({ path: "/tmp/de-girias.png" });
+  await ir(page, "estante/queer-identidade");
+  await page.waitForFunction(() => document.querySelector("h1").textContent.includes("Queer"));
+  check((await page.locator(".de-gloss > li").count()) === estantes.queer.length, "estante queer completa");
+
+  await ir(page, "ajustes");
+  await page.waitForSelector("#abrir");
+  const antes = JSON.stringify(await progresso(page));
+  await page.setInputFiles("#abrir", { name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") });
+  await page.waitForFunction(() => document.querySelector("#msg").textContent.includes("Nada mudou"));
+  check(JSON.stringify(await progresso(page)) === antes, "arquivo errado não apaga nada");
+  const [baixado] = await Promise.all([page.waitForEvent("download"), page.click("#baixar")]);
+  const copia = await baixado.path();
+  await page.evaluate(() => localStorage.removeItem("calu-de-progresso"));
+  await page.setInputFiles("#abrir", { name: "p.json", mimeType: "application/json", buffer: readFileSync(copia) });
+  await page.click("#trocar");
+  check((await progresso(page)).glossario.gespraech === "ativa", "progresso baixado abre de novo");
+
+  const chaves = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("calu-")));
+  check(chaves.every((k) => k === "calu-de-progresso" || k === "calu-acesso"), "não grava em chaves de outras áreas");
+  await ir(page, "%E0%A4%A");
+  check((await page.locator(".de-modo").count()) === 3, "endereço quebrado cai no início");
+  await page.screenshot({ path: "/tmp/de-inicio-desk.png" });
+  await ir(page, "unidade");
+  await page.waitForSelector(".de-stems");
+  check((await page.locator(".de-stems li").count()) === unidade.stems.length, "começos de frase na unidade");
+  await page.screenshot({ path: "/tmp/de-unidade.png", fullPage: true });
+});
+
+await browser.close();
+server.kill();
+process.exit(failed ? 1 : 0);
