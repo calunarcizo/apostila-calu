@@ -10,7 +10,26 @@ const pages = [
   "alemao", // área pessoal de Calú (só docente)
 ];
 
+// Ícone da tela inicial do celular e da aba, em todas as páginas.
+// O manifesto (nome, ícone e página que abre) fica fora das áreas pessoais: lá o atalho abre a própria página.
+const icones = {
+  name: "icones",
+  transformIndexHtml(html) {
+    const link = (attrs) => ({ tag: "link", attrs, injectTo: "head" });
+    const pessoal = /<html[^>]*data-acesso="docente"/.test(html);
+    return [
+      link({ rel: "icon", type: "image/svg+xml", href: "./icones/icone.svg" }),
+      link({ rel: "apple-touch-icon", href: "./icones/icone-180.png" }),
+      ...(pessoal ? [] : [
+        link({ rel: "manifest", href: "./manifest.webmanifest" }),
+        { tag: "meta", attrs: { name: "apple-mobile-web-app-title", content: "Workbook" }, injectTo: "head" },
+      ]),
+    ];
+  },
+};
+
 export default defineConfig({
+  plugins: [icones],
   // Caminhos relativos: o site funciona em qualquer endereço (GitHub Pages, Vercel, Netlify).
   base: "./",
   build: {
