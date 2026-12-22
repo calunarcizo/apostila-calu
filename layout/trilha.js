@@ -14,10 +14,11 @@ export const UNITS = [
   { id: "wr", level: 5, extra: true, short: "WR", name: "Writing: cold emails", sub: "Escrever para quem ainda não conhece você", file: "writing.html", key: "calu-wr-", themes: { cold: "Cold emails" } },
   { id: "c2", level: 6, short: "IV", name: "Inversão e ênfase", sub: "Never have I…, Not only did…, Had I known…", file: "c2.html", key: "calu-iv-c2-", themes: THEMES },
   { id: "ls", level: 7, extra: true, short: "LS", name: "Listening", sub: "Pronúncia, ditado e escuta por setor", file: "listening.html", key: "calu-ls-", themes: { terceiro: "Terceiro setor" } },
+  { id: "mm", level: 9, extra: true, short: "MM", name: "Inglês com memes", sub: "Frases do dia a dia, interpretação, phrasal verbs e trocadilhos", file: "memes.html", key: "calu-mm-", themes: { frases: "Frases que todo mundo usa", interpretacao: "Entender a piada", phrasal: "Phrasal verbs em memes", trocadilhos: "Trocadilhos e spelling" } },
   { id: "ts", level: 8, extra: true, short: "3S", name: "Trilha do terceiro setor", sub: "Do acolhimento de visitantes ao grant writing C2: 19 módulos com role-play", file: "terceiro.html", key: "calu-3s-", themes: { recepcao: "Receber visitantes", fazemos: "O que nós fazemos", voluntarios: "Voluntários e parceiros", eventos: "Viagens e eventos", pitch: "Pitch de 2 minutos", termos: "NGO, nonprofit ou charity?", raca: "Raça e território", reuniao: "Reunião internacional", pessoas: "Linguagem people-first", officer: "Program Officer", captacao: "Captação e prazos", politica: "Política brasileira", perfis: "Perfis e liderança", palestra: "Palestra (lecture)", grant: "Grant e logframe", contas: "Prestação de contas", c2escrita: "C2 · Escrita persuasiva", c2negocia: "C2 · Negociação", c2painel: "C2 · Painéis e advocacy" } },
   { id: "mes", level: 0, extra: true, short: "MS", name: "Trilha mestrado", sub: "Leitura para a prova de proficiência", file: "mestrado.html", key: "calu-mestrado-score-", themes: AREAS }
 ];
-export const LEVELS = { 1: "Nível 1 · A1", 2: "Nível 2 · A2", 3: "Nível 3 · B1", 4: "Nível 4 · B2", 0: "Trilha extra · pós-graduação", 5: "Nível 5 · C1", 6: "Nível 6 · C2", 7: "Trilha extra · listening", 8: "Trilha extra · terceiro setor" };
+export const LEVELS = { 1: "Nível 1 · A1", 2: "Nível 2 · A2", 3: "Nível 3 · B1", 4: "Nível 4 · B2", 0: "Trilha extra · pós-graduação", 5: "Nível 5 · C1", 6: "Nível 6 · C2", 7: "Trilha extra · listening", 8: "Trilha extra · terceiro setor", 9: "Trilha extra · memes" };
 export const PASS = 0.6;
 export const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
@@ -46,7 +47,7 @@ export function situacao() {
   const lista = visiveis().map(u => {
     const st = unitStats(u);
     const unlocked = u.extra || u.soon ? !u.soon : (prevOk || nivel >= u.level || st.started);
-    if (!u.extra && !u.soon) prevOk = st.best >= PASS || nivel > u.level || (unlocked && UNITS.slice(UNITS.indexOf(u) + 1).some(x => x.key && unitStats(x).started));
+    if (!u.extra && !u.soon) prevOk = st.best >= PASS || nivel > u.level || (unlocked && UNITS.slice(UNITS.indexOf(u) + 1).some(x => x.key && !x.extra && unitStats(x).started));
     const finished = st.best >= PASS;
     if (!current && unlocked && !finished && !u.extra) current = u.id;
     return { u, st, unlocked, finished };
