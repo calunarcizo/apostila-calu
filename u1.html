@@ -197,6 +197,9 @@ details.tr .t { display: block; color: var(--ink); font-style: italic; margin-to
     <h3>Os 30 verbos mais comuns</h3>
     <p class="muted" style="font-size:.9rem">O verbo no dicionário vem com <span class="ex">to</span> (to work = trabalhar). Na frase, o to sai: <span class="ex">I work</span>. Ligue cada verbo à tradução: toque em um de cada lado. São 5 rodadas de 6.</p>
     <div class="vmatch" id="vmatch" data-verbs='[["be", "ser, estar", "is"], ["have", "ter", "has"], ["do", "fazer", "does"], ["go", "ir", "goes"], ["work", "trabalhar", "works"], ["live", "morar, viver", "lives"], ["like", "gostar de", "likes"], ["want", "querer", "wants"], ["need", "precisar", "needs"], ["feel", "sentir", "feels"], ["hurt", "doer, machucar", "hurts"], ["help", "ajudar", "helps"], ["make", "fazer, fabricar", "makes"], ["take", "levar, tomar, pegar", "takes"], ["get", "conseguir, receber, ficar", "gets"], ["know", "saber, conhecer", "knows"], ["think", "pensar, achar", "thinks"], ["say", "dizer", "says"], ["talk", "conversar, falar", "talks"], ["speak", "falar (um idioma)", "speaks"], ["understand", "entender", "understands"], ["use", "usar", "uses"], ["start", "começar", "starts"], ["finish", "terminar", "finishes"], ["come", "vir", "comes"], ["sleep", "dormir", "sleeps"], ["eat", "comer", "eats"], ["study", "estudar", "studies"], ["practice", "praticar", "practices"], ["pay", "pagar", "pays"]]'></div>
+    <h3 id="vsTitulo">Verbos do setor</h3>
+    <p class="muted" style="font-size:.9rem">Agora os verbos que mais aparecem no tema que você escolheu. São 3 rodadas de 6, e eles mudam quando você troca de tema.</p>
+    <div class="vmatch" id="vmatchSetor"></div>
     <p class="muted" style="font-size:.9rem">Atenção: <span class="ex">be</span> é diferente de todos: <span class="ex">I am, you are, he/she/it is, we/they are</span>.</p>
     <h3>O som do -s</h3>
     <div class="pron">
@@ -290,6 +293,7 @@ details.tr .t { display: block; color: var(--ink); font-style: italic; margin-to
   </section>
 </div>
 
+<script src="./verbos-setor.js"></script>
 <script>
 // ---------- data
 const F = [{"base": "work", "ans": ["works"]}, {"base": "go", "ans": ["goes"]}, {"base": "do", "ans": ["does"]}, {"base": "have", "ans": ["has"]}, {"base": "watch", "ans": ["watches"]}, {"base": "study", "ans": ["studies"]}, {"base": "play", "ans": ["plays"]}, {"base": "fix", "ans": ["fixes"]}, {"base": "wash", "ans": ["washes"]}, {"base": "try", "ans": ["tries"]}, {"base": "buy", "ans": ["buys"]}, {"base": "finish", "ans": ["finishes"]}, {"base": "carry", "ans": ["carries"]}, {"base": "teach", "ans": ["teaches"]}, {"base": "miss", "ans": ["misses"]}, {"base": "fly", "ans": ["flies"]}, {"base": "say", "ans": ["says"]}, {"base": "relax", "ans": ["relaxes"]}, {"base": "enjoy", "ans": ["enjoys"]}, {"base": "push", "ans": ["pushes"]}];
@@ -737,6 +741,7 @@ function applyTheme(name) {
   TOTAL = A.length + B.length + F.length + C.length + D.length + E.length + R.length;
   try { saved = JSON.parse(localStorage.getItem(themeKey()) || "{}"); } catch { saved = {}; }
   results = saved.results || {};
+  TOTAL += VerbosSetor.montar({ unidade: "u1", tema: theme, rotulo: T.label, base: F.map(v => v.base), totalBase: TOTAL, salvo: saved });
   ["exA","exB","exC","exD","exE","exR"].forEach(id => document.getElementById(id).textContent = "");
   buildChoice(document.getElementById("exA"), A, "A");
   buildTyped(document.getElementById("exB"), B, "B");
@@ -751,6 +756,8 @@ function applyTheme(name) {
   document.getElementById("aiOut").hidden = true;
   document.querySelectorAll("#themes .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.theme === theme)));
   document.getElementById("themeName").textContent = T.label;
+  document.getElementById("vsTitulo").textContent = theme === "geral" ? "Mais 18 verbos do dia a dia" : "18 verbos do setor: " + T.label;
+  verbMatch(document.getElementById("vmatchSetor"), VerbosSetor.paraJogo(theme));
   updateScore();
 }
 const themeBox = document.getElementById("themes");
@@ -798,9 +805,8 @@ Texto do aluno:
 })();
 
 // ---------- verb match (unit 1 explanation)
-(function () {
-  const box = document.getElementById("vmatch"); if (!box) return;
-  let V; try { V = JSON.parse(box.dataset.verbs); } catch { return; }
+function verbMatch(box, V) {
+  box.textContent = "";
   const ROUND = 6, rounds = Math.ceil(V.length / ROUND);
   let order = shuffle(V.map((_, i) => i)), r = 0, done = 0, misses = 0, firstTry = 0, pick = { en: null, pt: null };
   const head = el("div", "vm-head"), lab = el("span"), bar = el("div", "vm-bar"), fill = el("i"); bar.appendChild(fill); head.append(lab, bar);
@@ -845,7 +851,8 @@ Texto do aluno:
     act.appendChild(again);
   }
   round();
-})();
+}
+{ const box = document.getElementById("vmatch"); verbMatch(box, JSON.parse(box.dataset.verbs)); }
 </script>
 
 <!-- VOZ-CALU v1: velocidade, voz mais natural e pausas entre frases (vale para todos os botões de ouvir) -->

@@ -283,6 +283,7 @@ details.tr .t { display: block; color: var(--ink); font-style: italic; margin-to
   </section>
 </div>
 
+<script src="./verbos-setor.js"></script>
 <script>
 // ---------- data
 const F = [{"base": "The phone is ringing: I ___ answer it.", "ans": ["will", "'ll"]}, {"base": "Meeting already booked: we're ___ meet on Monday.", "ans": ["going to", "gonna"]}, {"base": "Promise: I ___ call you tonight.", "ans": ["will", "'ll"]}, {"base": "Proposal: ___ you marry me?", "ans": ["will"]}, {"base": "I've enrolled: I'm ___ start the course in March.", "ans": ["going to", "gonna"]}, {"base": "At the restaurant, deciding now: I ___ have the fish.", "ans": ["will", "'ll"]}, {"base": "Opinion: I think it ___ rain.", "ans": ["will", "'ll"]}, {"base": "Dark clouds in the sky: it's ___ rain.", "ans": ["going to", "gonna"]}, {"base": "Tickets bought: we're ___ see the show on Friday.", "ans": ["going to", "gonna"]}, {"base": "Offering help now: I ___ carry that for you.", "ans": ["will", "'ll"]}, {"base": "Company plan for 2027: it's ___ open a new office.", "ans": ["going to", "gonna"]}, {"base": "Promise: I ___ never forget you.", "ans": ["will", "'ll"]}, {"base": "Decided yesterday: I'm ___ quit my job.", "ans": ["going to", "gonna"]}, {"base": "Polite request: ___ you help me?", "ans": ["will"]}, {"base": "Opinion: I believe robots ___ do many jobs.", "ans": ["will", "'ll"]}, {"base": "She's pregnant: she's ___ have a baby.", "ans": ["going to", "gonna"]}, {"base": "Warning: I ___ tell the manager!", "ans": ["will", "'ll"]}, {"base": "Agenda ready: he's ___ visit the port next week.", "ans": ["going to", "gonna"]}, {"base": "I forgot my wallet? Don't worry, I ___ pay.", "ans": ["will", "'ll"]}, {"base": "Song: We ___ rock you.", "ans": ["will"]}];
@@ -730,6 +731,7 @@ function applyTheme(name) {
   TOTAL = A.length + B.length + F.length + C.length + D.length + E.length + R.length;
   try { saved = JSON.parse(localStorage.getItem(themeKey()) || "{}"); } catch { saved = {}; }
   results = saved.results || {};
+  TOTAL += VerbosSetor.montar({ unidade: "u3", tema: theme, rotulo: T.label, base: F.map(v => v.base), totalBase: TOTAL, salvo: saved });
   ["exA","exB","exC","exD","exE","exR"].forEach(id => document.getElementById(id).textContent = "");
   buildChoice(document.getElementById("exA"), A, "A");
   buildTyped(document.getElementById("exB"), B, "B");
