@@ -58,6 +58,7 @@ npm run test:e2e   # teste de fumaça das páginas (precisa do Playwright instal
 | `mestrado.html` | Trilha mestrado (leitura instrumental) |
 | `writing.html` | Writing: cold emails |
 | `listening.html` | Listening (voz do navegador) |
+| `memes.html` | Inglês com memes: frases do dia a dia, interpretação, phrasal verbs, trocadilhos (código em `memes/`) |
 | `yoruba.html` | Área pessoal Yorùbá & Nigeria (só conta docente; código em `yoruba/`) |
 | `alemao.html` | Workbook pessoal de alemão (só conta docente; código em `alemao/`) |
 
@@ -68,6 +69,12 @@ npm run test:e2e   # teste de fumaça das páginas (precisa do Playwright instal
 e a `u4.html`. Para levar a outra unidade: carregar `layout.css` e `menu.js` no `<head>`, pôr
 `<body class="com-menu" data-unidade="…">` e trocar o cabeçalho para `class="ap-capa"`.
 Teste: `npm run build && NODE_PATH=$(npm root -g) npm run test:layout`.
+
+## Trilha de memes
+
+Textos e perguntas em `memes/dados.js`; os desenhos são próprios (`memes/desenho.js`), porque imagens de meme costumam ter dono.
+Nada pornográfico, de conteúdo adulto, de violência sexual ou de crimes, e os links externos vão só para páginas
+do Dictionary.com já conferidas. Teste: `npm run build && NODE_PATH=$(npm root -g) npm run test:memes`.
 
 ## Área pessoal Yorùbá & Nigeria
 

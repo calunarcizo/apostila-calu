@@ -12,7 +12,8 @@
     "test:leitura": "node tests/leitura.mjs",
     "test:yoruba": "node tests/yoruba.mjs",
     "test:layout": "node tests/layout.mjs",
-    "test:verbos": "node tests/verbos-setor.mjs"
+    "test:verbos": "node tests/verbos-setor.mjs",
+    "test:memes": "node tests/memes.mjs"
   },
   "devDependencies": {
     "vite": "^5.4.10"
