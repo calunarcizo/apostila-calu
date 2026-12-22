@@ -14,16 +14,37 @@
 form.add{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
 @media (max-width:620px){form.add{grid-template-columns:1fr}}
 ul.lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-ul.lista li{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+ul.lista li{display:grid;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 ul.lista li.off{opacity:.6}
-ul.lista .acoes{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+ul.lista .acoes{display:flex;flex-wrap:wrap;gap:6px}
 ul.lista .acoes .btn{min-height:36px;padding:4px 12px;font-size:14px}
 ul.lista .quem{min-width:0;overflow-wrap:anywhere}
-@media (max-width:620px){ul.lista li{grid-template-columns:1fr}ul.lista .acoes{justify-content:flex-start}}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.numeros div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);display:grid;gap:2px;align-content:start}
+.numeros b{font:700 1.6rem/1.15 var(--display)}
+.barras{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.barras>li{border-top:1px solid var(--line);padding:10px 0}
+.barras>li:first-child{border-top:0}
+.barras summary{cursor:pointer;list-style:none}
+.barras summary::-webkit-details-marker{display:none}
+.barras .topo{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.barras .topo>:first-child{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.barras .topo>:last-child{flex:none;color:var(--muted);font-size:14px}
+.barras summary .topo>:first-child::before{content:"▸";display:inline-block;width:1.1em;color:var(--muted)}
+.barras .trilho+p{margin-top:6px}
+.barras details[open] summary .topo>:first-child::before{content:"▾"}
+.trilho{height:8px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}
+.trilho i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.exemplos{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.exemplos li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);display:grid;gap:3px;overflow-wrap:anywhere;font-size:15px}
+.exemplos .err::before{content:"✗ ";color:var(--bad);font-weight:700}
+.exemplos .cer::before{content:"✓ ";color:var(--good);font-weight:700}
 </style>
 </head>
 <body>
 <main class="wrap">
+  <div id="telaPessoa" style="display:grid;gap:18px" hidden></div>
+  <div id="telaLista" style="display:grid;gap:18px">
   <header style="display:grid;gap:8px">
     <p class="eyebrow">Painel docente</p>
     <h1>Quem pode entrar</h1>
@@ -45,6 +66,8 @@ ul.lista .quem{min-width:0;overflow-wrap:anywhere}
     <ul class="lista" id="lista"><li class="muted">Carregando…</li></ul>
   </section>
 
+  <section class="card" id="turma" hidden></section>
+
   <section class="card">
     <h2>Área pessoal</h2>
     <p class="muted">Só a conta docente vê esta área. Ela não aparece para estudantes.</p>
@@ -52,9 +75,11 @@ ul.lista .quem{min-width:0;overflow-wrap:anywhere}
   </section>
 
   <p><a href="index.html">← Voltar à apostila</a></p>
+  </div>
 </main>
 <script type="module">
 import { cliente } from "./acesso/config.js";
+import { resumos, mostrarTurma, mostrarPessoa } from "./acesso/painel.js";
 
 const $ = (id) => document.getElementById(id);
 const linkSite = new URL("./", location.href).href;
@@ -63,9 +88,12 @@ function recado(p) {
   return `Oi${p.nome ? ", " + p.nome : ""}! Seu English Workbook 2027 (Calú Narcizo English School) está liberado: ${linkSite}\nEntre com o botão "Entrar com Google" usando a conta ${p.email}.`;
 }
 
+let pessoas = [], resumo = null;
 async function carregar() {
   const { data, error } = await cliente.from("acessos").select("*").order("criado_em", { ascending: false });
   if (error) { $("lista").innerHTML = '<li class="muted">Não deu para carregar a lista.</li>'; return; }
+  pessoas = data;
+  resumo = await resumos();
   $("total").textContent = data.length;
   $("lista").replaceChildren(...data.map(linha));
   if (!data.length) $("lista").innerHTML = '<li class="muted">Ninguém liberado ainda.</li>';
@@ -78,19 +106,26 @@ function linha(p) {
   if (!p.ativo) li.className = "off";
   const quem = document.createElement("div");
   quem.className = "quem";
-  quem.innerHTML = "<b></b><br><span class='muted small'></span>";
+  quem.innerHTML = "<b></b><br><span class='muted small'></span><br><span class='muted small'></span>";
   quem.querySelector("b").textContent = (p.nome || "(sem nome)") + (p.ativo ? "" : " · pausado");
-  quem.querySelector("span").textContent = p.email;
+  const [mail, treino] = quem.querySelectorAll("span");
+  mail.textContent = p.email;
+  treino.textContent = resumo.texto(p.email);
   const acoes = document.createElement("div");
   acoes.className = "acoes";
+  const ver = document.createElement("a");
+  ver.className = "btn prim";
+  ver.href = "#progresso/" + encodeURIComponent(p.email);
+  ver.textContent = "Ver progresso";
   acoes.append(
+    ver,
     botao("WhatsApp", () => window.open("https://wa.me/?text=" + encodeURIComponent(recado(p)), "_blank", "noopener")),
     botao(p.ativo ? "Pausar" : "Reativar", async () => {
       const { error } = await cliente.from("acessos").update({ ativo: !p.ativo }).eq("email", p.email);
       if (error) aviso("Não deu para salvar: " + error.message, true); else carregar();
     }),
     botao("Remover", async () => {
-      if (!confirm(`Remover ${p.email}? A pessoa deixa de entrar na apostila.`)) return;
+      if (!confirm(`Remover ${p.email}? A pessoa deixa de entrar na apostila e o progresso dela no painel é apagado. Para só suspender, use Pausar.`)) return;
       const { error } = await cliente.from("acessos").delete().eq("email", p.email);
       if (error) aviso("Não deu para remover: " + error.message, true); else carregar();
     }),
@@ -110,7 +145,16 @@ $("form").onsubmit = async (e) => {
   carregar();
 };
 
-carregar();
+// #progresso/<e-mail> abre a tela de uma pessoa; o resto é a lista.
+function rota() {
+  const m = location.hash.match(/^#progresso\/(.+)$/);
+  const pessoa = m && pessoas.find((p) => p.email === decodeURIComponent(m[1]));
+  $("telaLista").hidden = !!pessoa;
+  $("telaPessoa").hidden = !pessoa;
+  if (pessoa) { mostrarPessoa($("telaPessoa"), pessoa); window.scrollTo(0, 0); }
+}
+window.addEventListener("hashchange", rota);
+carregar().then(() => { rota(); mostrarTurma($("turma"), pessoas); });
 </script>
 </body>
 </html>

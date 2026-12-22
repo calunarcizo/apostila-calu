@@ -27,6 +27,11 @@ function barraConta(user, situacao) {
   document.body.prepend(barra);
 }
 
+// Respostas e notas vão para o painel de Calú (acesso/registro.js). Se falhar, a apostila segue normal.
+function registrar(user, situacao) {
+  if (!soDocente) import("./registro.js").then((m) => m.iniciar(user.email, situacao)).catch(() => {});
+}
+
 async function conferir() {
   if (!LOGIN_OBRIGATORIO) return abrir();
   const { data: { session } } = await cliente.auth.getSession();
@@ -37,19 +42,19 @@ async function conferir() {
   // Abre na hora se esta conta já foi liberada há pouco; confere de novo em seguida.
   const cache = lembrado(email);
   const confiavel = cache && ok(cache.situacao) && Date.now() - cache.em < VALIDADE;
-  if (confiavel) { abrir(); barraConta(session.user, cache.situacao); }
+  if (confiavel) { abrir(); barraConta(session.user, cache.situacao); registrar(session.user, cache.situacao); }
 
   let situacao;
   try {
     situacao = await minhaSituacao();
   } catch {
     // Sem rede ou Supabase fora do ar: quem já foi liberado antes continua estudando.
-    if (cache && ok(cache.situacao)) { if (!confiavel) { abrir(); barraConta(session.user, cache.situacao); } return; }
+    if (cache && ok(cache.situacao)) { if (!confiavel) { abrir(); barraConta(session.user, cache.situacao); registrar(session.user, cache.situacao); } return; }
     return irParaEntrar("erro");
   }
   lembrar(email, situacao);
   if (!ok(situacao)) return irParaEntrar(soDocente && PODE_ENTRAR.has(situacao) ? "so-docente" : situacao);
-  if (!confiavel) { abrir(); barraConta(session.user, situacao); }
+  if (!confiavel) { abrir(); barraConta(session.user, situacao); registrar(session.user, situacao); }
 }
 
 conferir();
