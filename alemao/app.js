@@ -196,10 +196,12 @@ function telaGlossario() {
       <label>Tipo<select id="genero"><option value="">Todos</option><option>der</option><option>die</option><option>das</option><option value="separavel">verbos separáveis</option><option value="verbo">todos os verbos</option></select></label>
       <label>Estado<select id="estado"><option value="">Todas</option><option value="vista">já vistas</option><option value="ativa">em uso</option></select></label></div>
     <p class="muted" id="conta" role="status"></p><ul class="de-gloss" id="lista"></ul>
-    <details class="de-kasus" id="nova"><summary>Adicionar uma palavra minha</summary>
+    <details class="de-kasus" id="nova"><summary id="novaTitulo">Adicionar uma palavra minha</summary>
       <form id="form"><label>Tipo<select name="artigo" required><option value="">Escolha</option><option value="der">substantivo: der</option><option value="die">substantivo: die</option><option value="das">substantivo: das</option><option value="outro">verbo ou outra palavra</option></select></label>
         <label>Palavra em alemão<input name="palavra" required autocapitalize="off"></label><label>Em português<input name="pt" required></label>
-        <label>Uma frase em que você ouviu ou leu<input name="exemplo" required autocapitalize="off"></label><button class="btn prim">Guardar</button></form></details>`;
+        <label>Uma frase em que você ouviu ou leu<input name="exemplo" required autocapitalize="off"></label>
+        <label>Tradução da frase (opcional)<input name="exemplo_pt"></label>
+        <div class="de-linha"><button class="btn prim" id="guardar">Guardar</button><button type="button" class="btn" id="cancelar" hidden>Cancelar</button></div></form></details>`;
   const desenhar = () => {
     const st = E.ler().glossario;
     const b = dobrar(f.busca.trim());
@@ -212,25 +214,53 @@ function telaGlossario() {
       <p lang="de">${esc(g.exemplo)} ${botaoVoz(g.exemplo, "Frase")}</p>${g.exemplo_pt ? `<p class="muted">${esc(g.exemplo_pt)}</p>` : ""}
       ${g.separavel ? `<p class="small" lang="de">${["praesens", "nebensatz", "perfekt"].map((k) => esc(g.separavel[k]).replace(/\{([^}]+)\}/g, '<b class="de-prefixo">$1</b>')).join("<br>")}</p>` : ""}
       ${g.pronuncia ? `<p class="small muted">${esc(g.pronuncia)}</p>` : ""}${g.nota ? `<p class="small muted">${esc(g.nota)}</p>` : ""}
-      <p>${g.registro === "umgang" ? selo("umgang") : ""}${g.emprestimo ? `<span class="de-selo">empréstimo: ${esc(g.emprestimo)}</span>` : ""}${g.minha ? `<span class="de-selo">minha</span> <button type="button" class="de-link" data-tirar="${esc(g.id)}">Remover</button>` : ""}</p></li>`).join("") || `<li>Nada com esse filtro. Limpe a busca ou adicione a palavra logo abaixo.</li>`;
+      <p>${g.registro === "umgang" ? selo("umgang") : ""}${g.emprestimo ? `<span class="de-selo">empréstimo: ${esc(g.emprestimo)}</span>` : ""}${g.minha ? `<span class="de-selo">minha</span> <button type="button" class="de-link" data-editar="${esc(g.id)}">Editar</button> <button type="button" class="de-link" data-tirar="${esc(g.id)}">Remover</button>` : ""}</p></li>`).join("") || `<li>Nada com esse filtro. Limpe a busca ou adicione a palavra logo abaixo.</li>`;
   };
   for (const k of Object.keys(f)) $("#" + k).addEventListener("input", (e) => { f[k] = e.target.value; desenhar(); });
   $("#lista").onclick = (e) => {
     const uso = e.target.closest("[data-uso]");
     const tirar = e.target.closest("[data-tirar]");
+    const editar = e.target.closest("[data-editar]");
+    if (editar) abrirEdicao(E.ler().palavras.find((p) => p.id === editar.dataset.editar));
     if (uso) { const id = uso.dataset.uso; E.alternarAtiva(id); desenhar(); $(`[data-uso="${CSS.escape(id)}"]`)?.focus(); }
-    if (tirar) { E.mudar((d) => { d.palavras = d.palavras.filter((p) => p.id !== tirar.dataset.tirar); delete d.glossario[tirar.dataset.tirar]; }); desenhar(); }
+    if (tirar) { if (tirar.dataset.tirar === editando) fecharEdicao(); E.mudar((d) => { d.palavras = d.palavras.filter((p) => p.id !== tirar.dataset.tirar); delete d.glossario[tirar.dataset.tirar]; }); desenhar(); }
   };
+  // O mesmo formulário adiciona e edita. "editando" guarda o id da palavra aberta.
+  let editando = null;
+  const abrirEdicao = (p) => {
+    if (!p) return;
+    editando = p.id;
+    const c = $("#form").elements;
+    c.artigo.value = p.artigo || "outro";
+    for (const k of ["palavra", "pt", "exemplo", "exemplo_pt"]) c[k].value = p[k] || "";
+    $("#novaTitulo").textContent = `Editar: ${p.palavra}`;
+    $("#guardar").textContent = "Guardar mudanças";
+    $("#cancelar").hidden = false;
+    $("#nova").open = true;
+    $("#nova").scrollIntoView({ block: "center" });
+    (p.exemplo_pt ? c.palavra : c.exemplo_pt).focus({ preventScroll: true });
+  };
+  const fecharEdicao = () => {
+    editando = null;
+    $("#form").reset();
+    $("#novaTitulo").textContent = "Adicionar uma palavra minha";
+    $("#guardar").textContent = "Guardar";
+    $("#cancelar").hidden = true;
+  };
+  $("#cancelar").onclick = () => { const id = editando; fecharEdicao(); $("#nova").open = false; $("#g-" + id)?.scrollIntoView({ block: "center" }); };
   $("#form").onsubmit = (e) => {
     e.preventDefault();
     const x = Object.fromEntries([...new FormData(e.target)].map(([k, v]) => [k, v.trim()]));
     const subst = x.artigo !== "outro";
-    const id = "m" + Date.now().toString(36);
+    const id = editando || "m" + Date.now().toString(36);
     E.mudar((d) => {
-      d.palavras.push({ id, minha: true, classe: subst ? "substantivo" : "outra", ...(subst ? { artigo: x.artigo } : {}), palavra: x.palavra, pt: x.pt, exemplo: x.exemplo, registro: "standard" });
-      d.glossario[id] = "vista";
+      const nova = { id, minha: true, classe: subst ? "substantivo" : "outra", ...(subst ? { artigo: x.artigo } : {}), palavra: x.palavra, pt: x.pt, exemplo: x.exemplo, ...(x.exemplo_pt ? { exemplo_pt: x.exemplo_pt } : {}), registro: "standard" };
+      const i = d.palavras.findIndex((p) => p.id === id);
+      if (i >= 0) d.palavras[i] = nova; else d.palavras.push(nova);
+      d.glossario[id] = d.glossario[id] || "vista";
     });
-    e.target.reset();
+    fecharEdicao();
+    $("#nova").open = false;
     f.busca = f.genero = f.estado = "";
     for (const k of Object.keys(f)) $("#" + k).value = "";
     desenhar();

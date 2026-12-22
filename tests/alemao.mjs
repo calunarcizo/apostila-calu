@@ -218,6 +218,25 @@ await cenario(docente, DESK, async (page) => {
   await page.fill("[name=palavra]", "<b>Kaffee</b>"); await page.fill("[name=pt]", "café"); await page.fill("[name=exemplo]", "Der Kaffee ist gut.");
   await page.click("#form button");
   check((await page.locator(".de-verbete b").count()) === 0 && (await page.locator("[data-tirar]").count()) === 1, "palavra própria entra com artigo e sem virar HTML");
+  // A palavra acima foi salva sem tradução do exemplo, como as que já existiam antes deste campo.
+  const minha = (await progresso(page)).palavras[0];
+  await page.click(`[data-uso="${minha.id}"]`);
+  await page.click("[data-editar]");
+  check((await page.inputValue("[name=exemplo]")) === "Der Kaffee ist gut." && (await page.inputValue("[name=artigo]")) === "der", "editar abre com o que já estava salvo");
+  await page.screenshot({ path: "/tmp/de-editar.png" });
+  await page.fill("[name=exemplo_pt]", "O café está bom.");
+  await page.click("#guardar");
+  const depois = await progresso(page);
+  check(depois.palavras.length === 1 && depois.palavras[0].id === minha.id && depois.palavras[0].palavra === minha.palavra && depois.palavras[0].exemplo_pt === "O café está bom." && depois.glossario[minha.id] === "ativa", "tradução entra na mesma palavra e o “em uso” continua");
+  check((await page.locator("#g-" + minha.id).innerText()).includes("O café está bom."), "tradução aparece na lista");
+  await page.click("[data-editar]");
+  await page.click("#cancelar");
+  check((await page.inputValue("[name=palavra]")) === "" && (await progresso(page)).palavras.length === 1, "cancelar não muda nada");
+  await page.click("#nova summary");
+  await page.selectOption("[name=artigo]", "outro");
+  await page.fill("[name=palavra]", "gemütlich"); await page.fill("[name=pt]", "aconchegante"); await page.fill("[name=exemplo]", "Das ist gemütlich."); await page.fill("[name=exemplo_pt]", "Isso é aconchegante.");
+  await page.click("#guardar");
+  check((await progresso(page)).palavras[1]?.exemplo_pt === "Isso é aconchegante.", "palavra nova já entra com tradução do exemplo");
   await page.screenshot({ path: "/tmp/de-glossario.png" });
 
   await ir(page, "estante/radar-girias-memes");
