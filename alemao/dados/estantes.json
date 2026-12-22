@@ -1,0 +1,480 @@
+{
+ "v": 1,
+ "queer": [
+  {
+   "id": "queer",
+   "grupo": "Autodescrição",
+   "termo": "queer",
+   "artigo": null,
+   "plural": null,
+   "pt": "queer",
+   "exemplo": "Ich bin queer.",
+   "exemplo_pt": "Sou queer.",
+   "nota": "Adjetivo e termo guarda-chuva, sem definição única. Depois de bin não muda de forma.",
+   "fonte": {
+    "nome": "Glossário LGBTIQ* da cidade de Munique",
+    "url": "https://stadt.muenchen.de/infos/kgl-lgbtiq-glossar.html"
+   }
+  },
+  {
+   "id": "nichtbinaer",
+   "grupo": "Autodescrição",
+   "termo": "nichtbinär",
+   "artigo": null,
+   "plural": null,
+   "pt": "não binárie",
+   "exemplo": "Ich bin nichtbinär.",
+   "exemplo_pt": "Sou não binárie.",
+   "nota": "Também se escreve nicht-binär. Depois de bin não precisa de terminação nem de artigo.",
+   "fonte": {
+    "nome": "Glossário LGBTIQ* da cidade de Munique",
+    "url": "https://stadt.muenchen.de/infos/kgl-lgbtiq-glossar.html"
+   }
+  },
+  {
+   "id": "trans",
+   "grupo": "Autodescrição",
+   "termo": "trans",
+   "artigo": null,
+   "plural": null,
+   "pt": "trans",
+   "exemplo": "Mika ist trans.",
+   "exemplo_pt": "Mika é trans.",
+   "nota": "Adjetivo, em minúscula. A forma trans* também aparece e abre espaço para outras autodesignações.",
+   "fonte": {
+    "nome": "Glossário LGBTIQ* da cidade de Munique",
+    "url": "https://stadt.muenchen.de/infos/kgl-lgbtiq-glossar.html"
+   }
+  },
+  {
+   "id": "selbstbezeichnung",
+   "grupo": "Autodescrição",
+   "termo": "Selbstbezeichnung",
+   "artigo": "die",
+   "plural": "die Selbstbezeichnungen",
+   "pt": "a autodesignação",
+   "exemplo": "Meine Selbstbezeichnung ist mir wichtig.",
+   "exemplo_pt": "A minha autodesignação é importante para mim.",
+   "nota": "O nome que a pessoa escolhe para si. Palavra com -ung, então die.",
+   "fonte": null
+  },
+  {
+   "id": "pronomen",
+   "grupo": "Autodescrição",
+   "termo": "Pronomen",
+   "artigo": "das",
+   "plural": "die Pronomen",
+   "pt": "o pronome",
+   "exemplo": "Welche Pronomen benutzt du?",
+   "exemplo_pt": "Quais pronomes você usa?",
+   "nota": "Pergunta direta e comum em espaços queer. Resposta possível: Am liebsten nur mein Name.",
+   "fonte": null
+  },
+  {
+   "id": "comingout",
+   "grupo": "Autodescrição",
+   "termo": "Coming-out",
+   "artigo": "das",
+   "plural": "die Coming-outs",
+   "pt": "a saída do armário",
+   "exemplo": "Mein Coming-out war ein langer Weg.",
+   "exemplo_pt": "Me assumir foi um longo caminho.",
+   "nota": "Coming-out parte da própria pessoa. Outing é quando outra pessoa expõe alguém contra a vontade.",
+   "fonte": {
+    "nome": "Glossário LGBTIQ* da cidade de Munique",
+    "url": "https://stadt.muenchen.de/infos/kgl-lgbtiq-glossar.html"
+   }
+  },
+  {
+   "id": "beziehung",
+   "grupo": "Relações",
+   "termo": "Beziehung",
+   "artigo": "die",
+   "plural": "die Beziehungen",
+   "pt": "o relacionamento",
+   "exemplo": "Wir führen eine Beziehung.",
+   "exemplo_pt": "A gente tem um relacionamento.",
+   "nota": "O chunk é eine Beziehung führen.",
+   "fonte": null
+  },
+  {
+   "id": "lieblingsmensch",
+   "grupo": "Relações",
+   "termo": "Lieblingsmensch",
+   "artigo": "der",
+   "plural": "die Lieblingsmenschen",
+   "pt": "minha pessoa favorita",
+   "exemplo": "Das ist mein Lieblingsmensch.",
+   "exemplo_pt": "Essa é a minha pessoa favorita.",
+   "nota": "O der é da palavra Mensch e vale para qualquer pessoa. Tom carinhoso; serve para amizade e amor.",
+   "fonte": null
+  },
+  {
+   "id": "partnerperson",
+   "grupo": "Relações",
+   "termo": "Partnerperson",
+   "artigo": "die",
+   "plural": "die Partnerpersonen",
+   "pt": "parceire",
+   "exemplo": "Meine Partnerperson kommt auch mit.",
+   "exemplo_pt": "Minha pessoa parceira também vem.",
+   "nota": "Alternativa neutra a Partner e Partnerin. No dia a dia pode soar um pouco formal.",
+   "fonte": null
+  },
+  {
+   "id": "wahlfamilie",
+   "grupo": "Relações",
+   "termo": "Wahlfamilie",
+   "artigo": "die",
+   "plural": "die Wahlfamilien",
+   "pt": "a família escolhida",
+   "exemplo": "Meine Wahlfamilie wohnt in der Nähe.",
+   "exemplo_pt": "Minha família escolhida mora perto.",
+   "nota": "Pessoas que viram família por escolha e cuidado.",
+   "fonte": {
+    "nome": "Goethe-Institut, série sobre Wahlfamilie",
+    "url": "https://www.goethe.de/ins/nz/de/m/kul/kua/cpp/21994609.html"
+   }
+  },
+  {
+   "id": "regenbogenfamilie",
+   "grupo": "Relações",
+   "termo": "Regenbogenfamilie",
+   "artigo": "die",
+   "plural": "die Regenbogenfamilien",
+   "pt": "a família arco-íris",
+   "exemplo": "Das ist eine Regenbogenfamilie.",
+   "exemplo_pt": "Essa é uma família arco-íris.",
+   "nota": "Família com criança em que pelo menos uma das pessoas responsáveis é LGBTIQ*.",
+   "fonte": {
+    "nome": "Glossário LGBTIQ* da cidade de Munique",
+    "url": "https://stadt.muenchen.de/infos/kgl-lgbtiq-glossar.html"
+   }
+  },
+  {
+   "id": "community",
+   "grupo": "Espaços e cultura",
+   "termo": "Community",
+   "artigo": "die",
+   "plural": "die Communitys",
+   "pt": "a comunidade",
+   "exemplo": "Die Community ist sehr aktiv.",
+   "exemplo_pt": "A comunidade é muito ativa.",
+   "nota": "Empréstimo do inglês. O plural em alemão é com -ys.",
+   "fonte": null
+  },
+  {
+   "id": "zentrum",
+   "grupo": "Espaços e cultura",
+   "termo": "queere Zentrum",
+   "artigo": "das",
+   "plural": "die queeren Zentren",
+   "pt": "o centro queer",
+   "exemplo": "Wo ist das queere Zentrum?",
+   "exemplo_pt": "Onde fica o centro queer?",
+   "nota": "Para guardar: das Zentrum. Útil para perguntar em qualquer cidade.",
+   "fonte": null
+  },
+  {
+   "id": "csd",
+   "grupo": "Espaços e cultura",
+   "termo": "CSD",
+   "artigo": "der",
+   "plural": "die CSDs",
+   "pt": "a Parada",
+   "exemplo": "Gehst du zum CSD?",
+   "exemplo_pt": "Você vai à Parada?",
+   "nota": "Christopher Street Day, o nome mais comum das paradas do orgulho em países de língua alemã. Pronuncia-se tsê-ess-dê.",
+   "fonte": null
+  }
+ ],
+ "girias": [
+  {
+   "id": "ragebait",
+   "termo": "Ragebait",
+   "artigo": null,
+   "significado": "Conteúdo feito para dar raiva e gerar engajamento.",
+   "exemplo": "Das ist doch nur Ragebait.",
+   "exemplo_pt": "Isso é só para dar raiva na gente.",
+   "ano_ou_onda": "2026, Jugendwort do ano",
+   "registro": "internet",
+   "risco_de_cringe": "medio",
+   "nao_usar_em": [
+    "reunião com fundação ou cliente",
+    "texto institucional"
+   ],
+   "nota": "Entre pessoas que usam rede social todo mundo entende.",
+   "fonte": {
+    "nome": "ZDFheute, Jugendwort 2026",
+    "url": "https://www.zdfheute.de/panorama/jugendwort-des-jahres-2026-gewinner-ragebait-100.html"
+   },
+   "artigo_nota": "Artigo ainda a conferir. No exemplo ela vai sem artigo."
+  },
+  {
+   "id": "peak",
+   "termo": "peak",
+   "artigo": null,
+   "significado": "Muito bom, o auge.",
+   "exemplo": "Das Essen war peak.",
+   "exemplo_pt": "A comida estava o auge.",
+   "ano_ou_onda": "2026, segundo lugar no Jugendwort",
+   "registro": "internet",
+   "risco_de_cringe": "alto",
+   "nao_usar_em": [
+    "avaliação formal",
+    "aula com quem você não conhece"
+   ],
+   "nota": "Gíria jovem e recente. Melhor entender do que usar.",
+   "fonte": {
+    "nome": "ZDFheute, Jugendwort 2026",
+    "url": "https://www.zdfheute.de/panorama/jugendwort-des-jahres-2026-gewinner-ragebait-100.html"
+   }
+  },
+  {
+   "id": "dascrazy",
+   "termo": "Das crazy.",
+   "artigo": null,
+   "significado": "Reação de espanto. Gramática quebrada de propósito.",
+   "exemplo": "Das crazy.",
+   "exemplo_pt": "Que loucura.",
+   "ano_ou_onda": "2025, Jugendwort do ano",
+   "registro": "ironia",
+   "risco_de_cringe": "alto",
+   "nao_usar_em": [
+    "prova ou exercício de alemão",
+    "contexto profissional"
+   ],
+   "nota": "O verbo some por piada. Na língua padrão: Das ist verrückt.",
+   "fonte": {
+    "nome": "Jugendwort des Jahres (2025)",
+    "url": "https://en.wikipedia.org/wiki/Youth_word_of_the_year_(Germany)"
+   },
+   "artigo_nota": "Das aqui é “isso”, não artigo."
+  },
+  {
+   "id": "aura",
+   "termo": "Aura",
+   "artigo": "die",
+   "significado": "Carisma, presença. Vira pontuação de brincadeira.",
+   "exemplo": "Plus tausend Aura!",
+   "exemplo_pt": "Mais mil de aura!",
+   "ano_ou_onda": "2024, Jugendwort do ano",
+   "registro": "ironia",
+   "risco_de_cringe": "medio",
+   "nao_usar_em": [
+    "elogio sério a alguém do trabalho"
+   ],
+   "nota": "Die Aura também é palavra comum, sem gíria. O meme está em contar pontos.",
+   "fonte": {
+    "nome": "Jugendwort des Jahres (2024)",
+    "url": "https://en.wikipedia.org/wiki/Youth_word_of_the_year_(Germany)"
+   }
+  },
+  {
+   "id": "cringe",
+   "termo": "cringe",
+   "artigo": null,
+   "significado": "Dá vergonha alheia.",
+   "exemplo": "Das ist voll cringe.",
+   "exemplo_pt": "Isso dá muita vergonha alheia.",
+   "ano_ou_onda": "2021, Jugendwort do ano",
+   "registro": "internet",
+   "risco_de_cringe": "medio",
+   "nao_usar_em": [
+    "feedback para estudantes",
+    "e-mail formal"
+   ],
+   "nota": "Voll aqui é “muito”. Versão sem gíria: Das ist peinlich.",
+   "fonte": {
+    "nome": "Jugendwort des Jahres (2021)",
+    "url": "https://en.wikipedia.org/wiki/Youth_word_of_the_year_(Germany)"
+   }
+  },
+  {
+   "id": "lost",
+   "termo": "lost",
+   "artigo": null,
+   "significado": "Sem noção do que está acontecendo.",
+   "exemplo": "Ich bin gerade total lost.",
+   "exemplo_pt": "Estou sem entender nada agora.",
+   "ano_ou_onda": "2020, Jugendwort do ano",
+   "registro": "internet",
+   "risco_de_cringe": "baixo",
+   "nao_usar_em": [
+    "contexto formal ou profissional"
+   ],
+   "nota": "Dito sobre si, soa leve. Dito sobre outra pessoa, pode ofender.",
+   "fonte": {
+    "nome": "Jugendwort des Jahres (2020)",
+    "url": "https://en.wikipedia.org/wiki/Youth_word_of_the_year_(Germany)"
+   }
+  },
+  {
+   "id": "digga",
+   "termo": "Digga",
+   "artigo": null,
+   "significado": "Forma de chamar alguém próximo, como “mano”.",
+   "exemplo": "Digga, was ist los?",
+   "exemplo_pt": "Mano, o que foi?",
+   "ano_ou_onda": "Onda longa, de Hamburgo para o país",
+   "registro": "afeto",
+   "risco_de_cringe": "alto",
+   "nao_usar_em": [
+    "com quem você acabou de conhecer",
+    "contexto formal ou profissional"
+   ],
+   "nota": "O Duden registra como fala jovem, em geral dirigida a homens. Vem de Dicker. Para tratamento neutro, prefira o nome.",
+   "fonte": {
+    "nome": "Duden, Digga",
+    "url": "https://www.duden.de/rechtschreibung/Digga"
+   },
+   "artigo_nota": "É chamamento, por isso vai sem artigo."
+  },
+  {
+   "id": "moin",
+   "termo": "Moin!",
+   "artigo": null,
+   "significado": "Oi, a qualquer hora do dia no Norte.",
+   "exemplo": "Moin! Wie geht's?",
+   "exemplo_pt": "Oi! Tudo bem?",
+   "ano_ou_onda": "Tradicional, sem data",
+   "registro": "regional",
+   "risco_de_cringe": "baixo",
+   "nao_usar_em": [
+    "carta ou e-mail muito formal"
+   ],
+   "nota": "No Norte da Alemanha vale até de noite. Em outras regiões costuma soar como bom dia.",
+   "fonte": {
+    "nome": "Verbete Moin",
+    "url": "https://dewiki.de/Lexikon/Moin"
+   }
+  }
+ ],
+ "neutra": {
+  "aviso": "Não existe uma regra oficial única para linguagem neutra em alemão. O que existe são opções em uso, cada uma com vantagens e limites. A sua autodesignação vem primeiro, e você pode mudar quando quiser.",
+  "em_portugues": [
+   "professore",
+   "fundadore"
+  ],
+  "grupos": [
+   {
+    "id": "profissao",
+    "pergunta": "Como você quer dizer a sua profissão em alemão?",
+    "padrao": "verbo",
+    "opcoes": [
+     {
+      "id": "verbo",
+      "forma": "Dizer com verbo",
+      "exemplo": "Ich unterrichte Englisch und dolmetsche.",
+      "exemplo2": "Ich habe eine Englischschule gegründet.",
+      "nota": "Não marca gênero, é alemão padrão e soa natural. Boa para começar.",
+      "fonte": null
+     },
+     {
+      "id": "lehrkraft",
+      "forma": "Palavra neutra: die Lehrkraft",
+      "exemplo": "Ich bin Lehrkraft für Englisch und dolmetsche.",
+      "exemplo2": "Ich habe eine Englischschule gegründet.",
+      "nota": "Alemão padrão, aceito em qualquer contexto. Um pouco mais formal na conversa.",
+      "fonte": {
+       "nome": "Universidade de Göttingen, formas neutras",
+       "url": "https://uni-goettingen.de/de/619669.html"
+      }
+     },
+     {
+      "id": "estrela",
+      "forma": "Com estrela: Lehrer*in",
+      "exemplo": "Ich bin Englischlehrer*in und Dolmetscher*in.",
+      "exemplo2": "Ich bin Gründer*in einer Englischschule.",
+      "nota": "Muito visível em contextos queer e universitários. Na fala, uma pequena pausa antes de -in. O conselho ortográfico não recomenda incluir esses sinais na norma oficial.",
+      "fonte": {
+       "nome": "Rat für deutsche Rechtschreibung, 15/12/2023",
+       "url": "https://www.rechtschreibrat.com/DOX/rfdr_PM_2023-12-15_Geschlechtergerechte_Schreibung.pdf"
+      }
+     },
+     {
+      "id": "inklusivum",
+      "forma": "Inklusivum: Lehrere",
+      "exemplo": "Ich bin Lehrere für Englisch und dolmetsche.",
+      "exemplo2": "Ich bin Gründere einer Englischschule.",
+      "nota": "Proposta com final -e, parecida com professore e fundadore. Pouca gente conhece, então conte com ter que explicar. Gründere segue o padrão da proposta, mas não achei essa palavra listada na fonte.",
+      "fonte": {
+       "nome": "Verein für geschlechtsneutrales Deutsch, Inklusivum",
+       "url": "https://geschlechtsneutral.net/kurzuebersicht/"
+      }
+     }
+    ]
+   },
+   {
+    "id": "pronome",
+    "pergunta": "Como você quer que falem de você em alemão?",
+    "padrao": "nome",
+    "opcoes": [
+     {
+      "id": "nome",
+      "forma": "Só o nome",
+      "exemplo": "Calú unterrichtet Englisch.",
+      "exemplo2": "Ich spreche mit Calú.",
+      "nota": "Sem pronome nenhum. Todo mundo entende, e a gramática não muda.",
+      "fonte": {
+       "nome": "nibi.space, Pronomen",
+       "url": "https://nibi.space/pronomen"
+      }
+     },
+     {
+      "id": "dey",
+      "forma": "dey",
+      "exemplo": "Dey unterrichtet Englisch.",
+      "exemplo2": "Ich spreche mit denen.",
+      "nota": "Inspirado em they. As formas de dey variam: há quem diga denen, dem, demm ou dey.",
+      "fonte": {
+       "nome": "nibi.space, Pronomen",
+       "url": "https://nibi.space/pronomen"
+      }
+     },
+     {
+      "id": "hen",
+      "forma": "hen",
+      "exemplo": "Hen unterrichtet Englisch.",
+      "exemplo2": "Ich spreche mit hem.",
+      "nota": "Vem do sueco. Também tem mais de um modelo de declinação.",
+      "fonte": {
+       "nome": "nibi.space, Pronomen",
+       "url": "https://nibi.space/pronomen"
+      }
+     },
+     {
+      "id": "en",
+      "forma": "en",
+      "exemplo": "En unterrichtet Englisch.",
+      "exemplo2": "Ich spreche mit em.",
+      "nota": "O pronome proposto junto com o Inklusivum: en, ens, em, en.",
+      "fonte": {
+       "nome": "Verein für geschlechtsneutrales Deutsch, Inklusivum",
+       "url": "https://geschlechtsneutral.net/kurzuebersicht/"
+      }
+     },
+     {
+      "id": "xier",
+      "forma": "xier",
+      "exemplo": "Xier unterrichtet Englisch.",
+      "exemplo2": "Ich spreche mit xiem.",
+      "nota": "Tem declinação completa: xier, xieser, xiem, xien.",
+      "fonte": {
+       "nome": "nibi.space, Pronomen",
+       "url": "https://nibi.space/pronomen"
+      }
+     },
+     {
+      "id": "depois",
+      "forma": "Decidir depois",
+      "exemplo": "Am liebsten nur mein Name.",
+      "exemplo2": "Ich überlege noch.",
+      "nota": "Vale também. As frases ajudam quando alguém perguntar.",
+      "fonte": null
+     }
+    ]
+   }
+  ]
+ }
+}
