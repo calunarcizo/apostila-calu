@@ -1,0 +1,302 @@
+// Workbook de alemão: navegação por endereço (#), telas e sessões nos três modos de tempo.
+import modulos from "./dados/modulos.json";
+import unidade from "./dados/identidade-6m.json";
+import glossario from "./dados/glossario.json";
+import estantes from "./dados/estantes.json";
+import * as E from "./estado.js";
+import * as C from "./componentes.js";
+import { esc, dobrar } from "./texto.js";
+import { calar } from "./voz.js";
+
+const { $, $$, artigo, botaoVoz, selo } = C;
+const vista = $("#vista");
+const G = new Map(glossario.entradas.map((g) => [g.id, g]));
+const CHUNKS = unidade.estacoes.flatMap((e) => e.chunks.map((c) => ({ ...c, estacao: e.id })));
+const estacao = (id) => unidade.estacoes.find((e) => e.id === id);
+const fds = (id) => unidade.fins_de_semana.find((f) => f.id === id);
+const microId = (id) => "micro/" + id;
+const opcaoNeutra = (grupo) => {
+  const g = estantes.neutra.grupos.find((x) => x.id === grupo);
+  const pref = E.ler().preferencias[grupo];
+  return g.opcoes.find((o) => o.id === pref) || g.opcoes.find((o) => o.id === g.padrao);
+};
+const capa = (sobre, titulo, texto, de) => `<header class="de-capa"><p class="eyebrow">${esc(sobre)}</p><h1${de ? ' lang="de"' : ""}>${esc(titulo)}</h1><p class="lead">${esc(texto)}</p></header>`;
+
+// ---------- menu ----------
+$("#nav").innerHTML = `
+  <a href="#inicio">Início</a><a href="#unidade">Identidade</a><a href="#glossario">Glossário vivo</a>
+  ${modulos.estantes.map((e) => `<a href="#estante/${e.id}">${esc(e.nome)}</a>`).join("")}<a href="#ajustes">Ajustes</a>`;
+
+function marcarMenu(h) {
+  const base = /^(estacao|sessao)/.test(h) ? "unidade" : h;
+  for (const a of $$("#nav a")) a.getAttribute("href") === "#" + base ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+}
+
+// ---------- rotas ----------
+function rota() {
+  calar();
+  let h = "inicio";
+  try { h = decodeURIComponent(location.hash.slice(1)) || "inicio"; } catch { /* endereço quebrado: início */ }
+  const [tipo, id, sub] = h.split("/");
+  if (tipo === "sessao" && montarSessao(id, sub)) telaSessao(h, montarSessao(id, sub));
+  else if (tipo === "unidade") telaUnidade();
+  else if (tipo === "estacao" && estacao(id)) telaEstacao(estacao(id));
+  else if (tipo === "glossario") telaGlossario();
+  else if (tipo === "estante" && id === "queer-identidade") telaQueer();
+  else if (tipo === "estante" && id === "radar-girias-memes") telaGirias();
+  else if (tipo === "estante" && id === "linguagem-neutra") telaNeutra();
+  else if (tipo === "ajustes") telaAjustes();
+  else telaInicio();
+  marcarMenu(h);
+  vista.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+// ---------- início: a pergunta é quanto tempo você tem ----------
+function proximas() {
+  const it = E.ler().itens;
+  const micro = E.proximoMicro(CHUNKS.map((c) => microId(c.id)), it);
+  const prox = (lista, pref) => lista.find((x) => !it[pref + x.id]) || [...lista].sort((a, b) => it[pref + a.id].ultima.localeCompare(it[pref + b.id].ultima))[0];
+  const j = prox(unidade.estacoes, "janela/");
+  const f = prox(unidade.fins_de_semana, "fds/");
+  const c = CHUNKS.find((x) => microId(x.id) === micro);
+  return { micro: ["#sessao/" + micro, c.chunk], janela: ["#sessao/janela/" + j.id, j.titulo], fds: ["#sessao/fds/" + f.id, f.titulo] };
+}
+
+function telaInicio() {
+  const d = E.ler();
+  const p = proximas();
+  const feitos = CHUNKS.filter((c) => d.itens[microId(c.id)]).length;
+  const ativas = Object.values(d.glossario).filter((x) => x === "ativa").length;
+  vista.innerHTML = `${capa("Workbook pessoal", "Deutsch mit Calú", "Quanto tempo você tem agora?", true).replace('<p class="lead">', '<p class="lead" lang="pt-BR">')}
+    <div class="de-modos">${modulos.modos.map((m) => `<a class="de-modo" href="${p[m.id][0]}" data-modo="${m.id}"><b>${esc(m.nome)}</b><span class="de-tempo">${esc(m.tempo)}</span><span class="muted">${esc(m.faz)}</span><span class="de-prox">A seguir: <span lang="de">${esc(p[m.id][1])}</span></span></a>`).join("")}</div>
+    ${d.sessao ? `<p class="de-continuar"><a class="btn" href="#${esc(d.sessao.rota)}">Continuar: ${esc(d.sessao.titulo)}, passo ${Number(d.sessao.passo) + 1}</a></p>` : ""}
+    <section class="de-metas"><div><b>6 meses</b><p>${esc(modulos.metas.seis_meses)}</p></div><div><b>1 ano</b><p>${esc(modulos.metas.um_ano)}</p></div></section>
+    <h2>Módulos</h2>
+    <ul class="de-lista">${modulos.modulos.map((m) => m.estado === "pronto"
+      ? `<li><a href="#${m.rota || "unidade"}"><b>${esc(m.nome)}</b><span>${esc(m.resumo)}</span><span class="muted">${m.id === unidade.id ? `${feitos} de ${CHUNKS.length} chunks` : `${ativas} em uso`}</span></a></li>`
+      : `<li class="off"><div><b>${esc(m.nome)}</b><span>${esc(m.resumo)}</span><span class="muted">Em preparação</span></div></li>`).join("")}</ul>`;
+}
+
+function telaUnidade() {
+  const it = E.ler().itens;
+  vista.innerHTML = `${capa("Módulo", unidade.nome, unidade.meta)}
+    <ul class="de-lista">${unidade.estacoes.map((e) => {
+      const n = e.chunks.filter((c) => it[microId(c.id)]).length;
+      return `<li><a href="#estacao/${e.id}"><b lang="de">${esc(e.titulo)}</b><span>${esc(e.titulo_pt)}. ${esc(e.gancho)}</span><span class="muted">${n} de ${e.chunks.length} chunks</span></a></li>`;
+    }).join("")}</ul>
+    <h2>Fim de semana</h2>
+    <ul class="de-lista">${unidade.fins_de_semana.map((f) => `<li><a href="#sessao/fds/${f.id}"><b lang="de">${esc(f.titulo)}</b><span>${esc(f.titulo_pt)}</span><span class="muted">${it["fds/" + f.id] ? "Feito" : "25–35 min"}</span></a></li>`).join("")}</ul>
+    <h2>Começos de frase para ligar trabalho e interesses</h2>
+    <p class="muted">Encaixe o assunto e fale. Nenhum deles exige declinação.</p>
+    <ul class="de-stems">${unidade.stems.map((s) => `<li><p class="de-frase" lang="de">${esc(s.de)}</p><p class="muted">${esc(s.pt)}</p><div class="de-linha">${s.encaixes.map((x) => botaoVoz(s.de.replace("…", x) + ".", x)).join("")}</div><p class="small muted">${esc(s.porque)}</p></li>`).join("")}</ul>`;
+}
+
+function telaEstacao(e) {
+  const it = E.ler().itens;
+  const feito = (k) => (it[k] ? (it[k].rever ? "Rever" : "Feito") : "");
+  vista.innerHTML = `${capa(e.titulo_pt, e.titulo, e.gancho, true).replace('<p class="lead">', '<p class="lead" lang="pt-BR">')}
+    <h2>Micro</h2>
+    <ul class="de-lista">${e.chunks.map((c) => `<li><a href="#sessao/micro/${c.id}"><b lang="de">${esc(c.chunk)}</b><span>${esc(c.frase_pt)}</span><span class="muted">${feito(microId(c.id)) || "3–5 min"}</span></a></li>`).join("")}</ul>
+    <h2>Mais tempo</h2>
+    <ul class="de-lista">
+      <li><a href="#sessao/janela/${e.id}"><b>Janela</b><span>${esc(e.janela.cena.titulo)}</span><span class="muted">${feito("janela/" + e.id) || "10–15 min"}</span></a></li>
+      <li><a href="#sessao/escrita/${e.id}"><b>Escrita sem muleta</b><span>${esc(e.escrita.tarefa)}</span><span class="muted">${feito("escrita/" + e.id)}</span></a></li>
+    </ul>
+    <p><a href="#unidade">← Todas as estações</a></p>`;
+}
+
+// ---------- sessões ----------
+function montarSessao(modo, id) {
+  if (modo === "micro") {
+    const c = CHUNKS.find((x) => x.id === id);
+    if (!c) return null;
+    const g = G.get(c.glossario);
+    const dados = { c, g };
+    return { titulo: c.chunk, volta: "#estacao/" + c.estacao, palavras: [g.id], passos: [["Chunk", C.chunk, dados], [c.checagem.tipo === "genero" ? "Gênero" : "Prefixo", C.checagem, dados], ["Cloze", C.cloze, dados]] };
+  }
+  if (modo === "janela") {
+    const e = estacao(id);
+    if (!e) return null;
+    const verbos = e.janela.ditado.map((v) => G.get(v));
+    return { titulo: e.titulo, volta: "#estacao/" + id, palavras: e.janela.ditado, passos: [["Cena", C.cena, { cena: e.janela.cena, id }], ["Montagem", C.montagem, { itens: e.janela.montagem, id }], ["Ditado", C.ditado, { verbos }]] };
+  }
+  if (modo === "escrita") {
+    const e = estacao(id);
+    return e && { titulo: "Escrita: " + e.titulo, volta: "#estacao/" + id, palavras: [], passos: [["Escrita", C.escrita, { e: e.escrita, id }]] };
+  }
+  if (modo === "fds") {
+    const f = fds(id);
+    if (!f) return null;
+    const p = opcaoNeutra("profissao");
+    return { titulo: f.titulo, volta: "#unidade", palavras: f.shadowing.anker, passos: [
+      ["Roteiro", C.roteiro, { r: f.roteiro, id, frases: { profissao: p.exemplo, fundacao: p.exemplo2 } }],
+      ["Leitura", C.leitura, { l: f.leitura, id }],
+      ["Shadowing", C.shadowing, { s: f.shadowing, ancoras: f.shadowing.anker.map((a) => G.get(a)) }]] };
+  }
+  return null;
+}
+
+function telaSessao(h, s) {
+  const id = h.slice("sessao/".length);
+  const salvo = E.ler().sessao;
+  let passo = salvo?.rota === h ? Math.min(Math.max(0, Number(salvo.passo) || 0), s.passos.length - 1) : 0;
+  // Nota de cada passo: true, false (errou de primeira) ou "livre" (passo sem certo e errado). Vazio = pulado.
+  // Fica salva junto com o passo, para uma interrupção no meio não perder o que já foi feito.
+  const notas = salvo?.rota === h && Array.isArray(salvo.notas) ? [...salvo.notas] : [];
+
+  const desenhar = () => {
+    calar();
+    E.mudar((d) => { d.sessao = { rota: h, passo, notas, titulo: s.titulo, em: new Date().toISOString() }; });
+    const [nome, comp, dados] = s.passos[passo];
+    vista.innerHTML = `<div class="de-sessao">
+      <div class="de-topo"><a href="${s.volta}">Sair</a><ol>${s.passos.map(([n], i) => `<li ${i === passo ? 'aria-current="step"' : ""} class="${i < passo ? "feito" : ""}">${esc(n)}</li>`).join("")}</ol></div>
+      <h1 class="de-titulo">${esc(nome)}</h1>
+      <div id="corpo"></div>
+      <div class="de-rodape"><button type="button" class="btn" id="pular">Pular</button><button type="button" class="btn prim" id="seguir" hidden>${passo === s.passos.length - 1 ? "Concluir" : "Continuar"}</button></div></div>`;
+    const ctx = {
+      pronto: (certo) => { notas[passo] = certo ?? "livre"; $("#seguir").hidden = false; $("#pular").hidden = true; },
+      palavra: (g) => E.verPalavra(g),
+    };
+    comp($("#corpo"), dados, ctx);
+    $("#seguir").onclick = () => avancar(true);
+    $("#pular").onclick = () => avancar(false);
+  };
+
+  const avancar = (feito) => {
+    if (!feito) notas[passo] = null;
+    if (passo < s.passos.length - 1) { passo++; desenhar(); window.scrollTo(0, 0); vista.focus({ preventScroll: true }); return; }
+    fim();
+  };
+
+  const fim = () => {
+    calar();
+    const pulou = s.passos.some((_, i) => (notas[i] ?? null) === null);
+    if (!pulou) {
+      E.registrar(id, notas.every((n) => n !== false));
+      for (const g of s.palavras) E.verPalavra(g);
+    }
+    E.mudar((d) => { d.sessao = null; });
+    const p = proximas();
+    vista.innerHTML = `<div class="de-sessao">${capa(s.titulo, pulou ? "Fica para depois" : "Feito", pulou ? "Você pulou uma parte. Este exercício continua na fila." : notas.includes(false) ? "Teve erro de primeira, então ele volta antes dos outros." : "Guarde a frase e use hoje, em voz alta.")}
+      ${!pulou && s.palavras.length ? `<h2>No seu glossário</h2><ul class="de-ancoras">${s.palavras.map((x) => G.get(x)).map((g) => `<li><span lang="de">${g.artigo ? artigo(g) : esc(g.palavra)}</span> <span class="muted">${esc(g.pt)}</span></li>`).join("")}</ul>` : ""}
+      <div class="de-rodape"><a class="btn" href="#inicio">Parar por aqui</a><a class="btn prim" href="${p.micro[0]}">Mais um micro</a></div></div>`;
+    vista.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  };
+  desenhar();
+}
+
+// ---------- glossário vivo ----------
+const todas = () => [...glossario.entradas, ...E.ler().palavras];
+function telaGlossario() {
+  const f = { busca: "", genero: "", estado: "" };
+  vista.innerHTML = `${capa("Glossário vivo", "Palavras com artigo, exemplo e voz", "Busque em alemão ou português, com ou sem trema. Marque “em uso” quando a palavra sair da sua boca numa conversa ou gravação.")}
+    <div class="de-filtros"><label>Buscar<input id="busca" type="search" autocomplete="off"></label>
+      <label>Tipo<select id="genero"><option value="">Todos</option><option>der</option><option>die</option><option>das</option><option value="separavel">verbos separáveis</option><option value="verbo">todos os verbos</option></select></label>
+      <label>Estado<select id="estado"><option value="">Todas</option><option value="vista">já vistas</option><option value="ativa">em uso</option></select></label></div>
+    <p class="muted" id="conta" role="status"></p><ul class="de-gloss" id="lista"></ul>
+    <details class="de-kasus" id="nova"><summary>Adicionar uma palavra minha</summary>
+      <form id="form"><label>Tipo<select name="artigo" required><option value="">Escolha</option><option value="der">substantivo: der</option><option value="die">substantivo: die</option><option value="das">substantivo: das</option><option value="outro">verbo ou outra palavra</option></select></label>
+        <label>Palavra em alemão<input name="palavra" required autocapitalize="off"></label><label>Em português<input name="pt" required></label>
+        <label>Uma frase em que você ouviu ou leu<input name="exemplo" required autocapitalize="off"></label><button class="btn prim">Guardar</button></form></details>`;
+  const desenhar = () => {
+    const st = E.ler().glossario;
+    const b = dobrar(f.busca.trim());
+    const lista = todas().filter((g) => (!b || dobrar(`${g.artigo || ""} ${g.palavra} ${g.pt} ${g.tema || ""}`).includes(b))
+      && (!f.genero || (f.genero === "verbo" ? g.classe === "verbo" : f.genero === "separavel" ? !!g.separavel : g.artigo === f.genero))
+      && (!f.estado || (f.estado === "vista" ? !!st[g.id] : st[g.id] === "ativa"))).sort((x, y) => x.palavra.replace("sich ", "").localeCompare(y.palavra.replace("sich ", ""), "de"));
+    $("#conta").textContent = `${lista.length} ${lista.length === 1 ? "palavra" : "palavras"}`;
+    $("#lista").innerHTML = lista.map((g) => `<li id="g-${esc(g.id)}"><div class="de-linha"><b class="de-verbete" lang="de">${g.artigo ? artigo(g) : esc(g.palavra)}</b>${botaoVoz(g.artigo ? `${g.artigo} ${g.palavra}` : g.palavra)}<button type="button" class="de-uso" data-uso="${esc(g.id)}" aria-pressed="${st[g.id] === "ativa"}">em uso</button></div>
+      <p>${esc(g.pt)}${g.plural ? ` <span class="muted" lang="de">· ${esc(g.plural)}</span>` : ""}</p>
+      <p lang="de">${esc(g.exemplo)} ${botaoVoz(g.exemplo, "Frase")}</p>${g.exemplo_pt ? `<p class="muted">${esc(g.exemplo_pt)}</p>` : ""}
+      ${g.separavel ? `<p class="small" lang="de">${["praesens", "nebensatz", "perfekt"].map((k) => esc(g.separavel[k]).replace(/\{([^}]+)\}/g, '<b class="de-prefixo">$1</b>')).join("<br>")}</p>` : ""}
+      ${g.pronuncia ? `<p class="small muted">${esc(g.pronuncia)}</p>` : ""}${g.nota ? `<p class="small muted">${esc(g.nota)}</p>` : ""}
+      <p>${g.registro === "umgang" ? selo("umgang") : ""}${g.emprestimo ? `<span class="de-selo">empréstimo: ${esc(g.emprestimo)}</span>` : ""}${g.minha ? `<span class="de-selo">minha</span> <button type="button" class="de-link" data-tirar="${esc(g.id)}">Remover</button>` : ""}</p></li>`).join("") || `<li>Nada com esse filtro. Limpe a busca ou adicione a palavra logo abaixo.</li>`;
+  };
+  for (const k of Object.keys(f)) $("#" + k).addEventListener("input", (e) => { f[k] = e.target.value; desenhar(); });
+  $("#lista").onclick = (e) => {
+    const uso = e.target.closest("[data-uso]");
+    const tirar = e.target.closest("[data-tirar]");
+    if (uso) { const id = uso.dataset.uso; E.alternarAtiva(id); desenhar(); $(`[data-uso="${CSS.escape(id)}"]`)?.focus(); }
+    if (tirar) { E.mudar((d) => { d.palavras = d.palavras.filter((p) => p.id !== tirar.dataset.tirar); delete d.glossario[tirar.dataset.tirar]; }); desenhar(); }
+  };
+  $("#form").onsubmit = (e) => {
+    e.preventDefault();
+    const x = Object.fromEntries([...new FormData(e.target)].map(([k, v]) => [k, v.trim()]));
+    const subst = x.artigo !== "outro";
+    const id = "m" + Date.now().toString(36);
+    E.mudar((d) => {
+      d.palavras.push({ id, minha: true, classe: subst ? "substantivo" : "outra", ...(subst ? { artigo: x.artigo } : {}), palavra: x.palavra, pt: x.pt, exemplo: x.exemplo, registro: "standard" });
+      d.glossario[id] = "vista";
+    });
+    e.target.reset();
+    f.busca = f.genero = f.estado = "";
+    for (const k of Object.keys(f)) $("#" + k).value = "";
+    desenhar();
+    $("#g-" + id).scrollIntoView({ block: "center" });
+  };
+  desenhar();
+}
+
+// ---------- estantes ----------
+const fonte = (f) => (f ? `<p class="small"><a href="${esc(f.url)}" target="_blank" rel="noopener">Fonte: ${esc(f.nome)}</a></p>` : "");
+function telaQueer() {
+  const grupos = [...new Set(estantes.queer.map((q) => q.grupo))];
+  vista.innerHTML = `${capa("Estante", "Queer & identidade", "Palavras para falar de si, das relações e dos lugares. Fica fora da trilha de gramática: entre quando quiser.")}
+    ${grupos.map((n) => `<h2>${esc(n)}</h2><ul class="de-gloss">${estantes.queer.filter((q) => q.grupo === n).map((q) => `<li><div class="de-linha"><b class="de-verbete" lang="de">${q.artigo ? artigo({ artigo: q.artigo, palavra: q.termo }) : esc(q.termo)}</b>${botaoVoz(`${q.artigo || ""} ${q.termo}`.trim())}</div>
+      <p>${esc(q.pt)}${q.plural ? ` <span class="muted" lang="de">· ${esc(q.plural)}</span>` : ""}</p><p lang="de">${esc(q.exemplo)} ${botaoVoz(q.exemplo, "Frase")}</p><p class="muted">${esc(q.exemplo_pt)}</p><p class="small">${esc(q.nota)}</p>${fonte(q.fonte)}</li>`).join("")}</ul>`).join("")}`;
+}
+
+function telaGirias() {
+  const RISCO = { baixo: "baixo", medio: "médio", alto: "alto" };
+  vista.innerHTML = `${capa("Estante", "Gírias & memes", "Primeiro reconhecer, depois decidir se combina com você. O risco de cringe é uma avaliação deste workbook, não um dado da fonte.")}
+    <ul class="de-gloss" id="girias">${estantes.girias.map((g) => `<li><div class="de-linha"><b class="de-verbete" lang="de">${g.artigo ? artigo({ artigo: g.artigo, palavra: g.termo }) : esc(g.termo)}</b>${botaoVoz(g.exemplo, "Frase")}</div>
+      <p>${esc(g.significado)}</p><p lang="de">${esc(g.exemplo)}</p><p class="muted">${esc(g.exemplo_pt)}</p>
+      <dl class="de-ficha"><div><dt>Ano ou onda</dt><dd>${esc(g.ano_ou_onda)}</dd></div><div><dt>Registro</dt><dd>${esc(g.registro)}</dd></div><div><dt>Risco de cringe</dt><dd><span class="de-risco ${g.risco_de_cringe}">${RISCO[g.risco_de_cringe]}</span></dd></div><div><dt>Não usar em</dt><dd>${esc(g.nao_usar_em.join("; "))}</dd></div></dl>
+      <p class="small">${esc(g.nota)}${g.artigo_nota ? " " + esc(g.artigo_nota) : ""}</p>${fonte(g.fonte)}</li>`).join("")}</ul>`;
+}
+
+function telaNeutra() {
+  const n = estantes.neutra;
+  const pref = E.ler().preferencias;
+  vista.innerHTML = `${capa("Estante", "Linguagem neutra", n.aviso)}
+    <p>Em português, este workbook usa <b>${n.em_portugues.map(esc).join("</b> e <b>")}</b>.</p>
+    ${n.grupos.map((g) => `<fieldset class="de-neutra"><legend>${esc(g.pergunta)}</legend>${g.opcoes.map((o) => `<label><input type="radio" name="${g.id}" value="${o.id}" ${(pref[g.id] || g.padrao) === o.id ? "checked" : ""}><span><b>${esc(o.forma)}</b><span lang="de">${esc(o.exemplo)} ${esc(o.exemplo2)}</span><span class="muted small">${esc(o.nota)}</span></span></label>${fonte(o.fonte)}`).join("")}</fieldset>`).join("")}
+    <p class="muted" id="salvo" role="status"></p>`;
+  for (const r of $$("input[type=radio]", vista)) r.onchange = () => { E.mudar((d) => { d.preferencias[r.name] = r.value; }); $("#salvo").textContent = r.name === "profissao" ? "Guardado. O roteiro de fala já usa essa forma." : "Guardado."; };
+}
+
+// ---------- ajustes ----------
+function telaAjustes() {
+  const v = E.ler().preferencias.velocidade;
+  vista.innerHTML = `${capa("Ajustes", "Voz e progresso", "O progresso fica só neste navegador. Para levar a outro aparelho, baixe o arquivo aqui e abra lá.")}
+    <section class="card"><h2>Velocidade da voz</h2><label>Mais devagar ou mais rápido<input type="range" id="vel" min="0.6" max="1.1" step="0.05" value="${esc(v)}"></label><div class="de-linha">${botaoVoz("Ich stelle mich kurz vor.", "Testar")}</div></section>
+    <section class="card"><h2>Levar o progresso</h2><div class="de-linha"><button type="button" class="btn" id="baixar">Baixar progresso</button><label class="btn">Abrir arquivo<input type="file" id="abrir" accept="application/json" class="de-oculto"></label></div><p class="muted" id="msg" role="status"></p></section>`;
+  $("#vel").onchange = (e) => E.mudar((d) => { d.preferencias.velocidade = Number(e.target.value); });
+  $("#baixar").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(E.ler(), null, 2)], { type: "application/json" }));
+    a.download = `alemao-progresso-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $("#abrir").onchange = async (e) => {
+    let d = null;
+    try { d = E.completar(JSON.parse(await e.target.files[0].text())); } catch { /* não é JSON */ }
+    if (!d) { $("#msg").textContent = "Esse arquivo não é um progresso deste workbook. Nada mudou."; return; }
+    // Substitui o que está aqui, então pede um segundo toque.
+    $("#msg").innerHTML = `Isto troca o progresso deste navegador pelo do arquivo. <button type="button" class="de-link" id="trocar">Trocar</button>`;
+    $("#trocar").onclick = () => { localStorage.setItem(E.CHAVE, JSON.stringify(d)); telaAjustes(); $("#msg").textContent = "Progresso aberto."; };
+  };
+}
+
+// A barra da conta (nome, Painel, Sair) entra no topo do <body>; aqui ela vai para a coluna principal.
+new MutationObserver((_, obs) => {
+  const barra = document.querySelector("body > .calu-conta");
+  if (barra) { $("#main").prepend(barra); obs.disconnect(); }
+}).observe(document.body, { childList: true });
+
+C.ligarVoz($("#main"));
+window.addEventListener("hashchange", rota);
+rota();

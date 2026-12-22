@@ -59,6 +59,7 @@ npm run test:e2e   # teste de fumaça das páginas (precisa do Playwright instal
 | `writing.html` | Writing: cold emails |
 | `listening.html` | Listening (voz do navegador) |
 | `yoruba.html` | Área pessoal Yorùbá & Nigeria (só conta docente; código em `yoruba/`) |
+| `alemao.html` | Workbook pessoal de alemão (só conta docente; código em `alemao/`) |
 
 ## Layout com menu lateral
 
@@ -74,5 +75,11 @@ Separada da apostila de inglês: só a conta docente abre (`data-acesso="docente
 e o progresso usa uma chave própria (`calu-yo-progresso`). Regras de conteúdo: nenhuma frase em yorùbá é criada
 sem texto-fonte validado, diacríticos nunca são retirados e cada afirmação diz se é fato documentado, tradição oral
 ou interpretação acadêmica. Teste: `npm run build && NODE_PATH=$(npm root -g) npm run test:yoruba`.
+
+## Workbook pessoal de alemão
+
+Mesma separação: só a conta docente abre, link só no painel, progresso em `calu-de-progresso`. O conteúdo fica em
+`alemao/dados/*.json` e o formato está descrito em [`alemao/ESQUEMA.md`](alemao/ESQUEMA.md).
+Teste: `npm run build && NODE_PATH=$(npm root -g) npm run test:alemao` (também confere as regras de conteúdo).
 
 Cada unidade abre direto num tema pelo endereço, por exemplo `u4.html#porto`.

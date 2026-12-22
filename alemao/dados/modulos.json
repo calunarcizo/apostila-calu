@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "metas": {
+    "seis_meses": "Falar em alemão sobre quem sou, o que ensino, minha trajetória e idiomas.",
+    "um_ano": "Fazer aula no italki e jogar tic-tac-toe conversando sobre vários assuntos com alguém da Alemanha."
+  },
+  "modos": [
+    { "id": "micro", "nome": "Micro", "tempo": "3–5 min", "faz": "1 chunk, 1 checagem de gênero ou prefixo, 1 cloze." },
+    { "id": "janela", "nome": "Janela", "tempo": "10–15 min", "faz": "1 cena, montagem de frase e ditado de verbos separáveis." },
+    { "id": "fds", "nome": "Fim de semana", "tempo": "25–35 min", "faz": "Roteiro de fala, leitura anotada e shadowing com densidade." }
+  ],
+  "modulos": [
+    { "id": "identidade-6m", "nome": "Identidade", "resumo": "Quem sou, o que ensino, idiomas, Alemanha.", "estado": "pronto" },
+    { "id": "glossario-vivo", "nome": "Glossário vivo", "resumo": "Busca, gênero, exemplo de fala, áudio e pronúncia.", "estado": "pronto", "rota": "glossario" },
+    { "id": "cenas-vivas", "nome": "Cenas vivas", "resumo": "Conhecer alguém, museu, restaurante, direções.", "estado": "em-preparacao" },
+    { "id": "radar-verbo-separavel", "nome": "Radar do verbo separável", "resumo": "Escuta e encaixe de prefixo.", "estado": "em-preparacao" },
+    { "id": "escrita-sem-muleta", "nome": "Escrita sem muleta", "resumo": "Produção guiada com cada vez menos apoio.", "estado": "em-preparacao" }
+  ],
+  "estantes": [
+    { "id": "queer-identidade", "nome": "Queer & identidade", "resumo": "Autodescrição, relações, espaços e cultura." },
+    { "id": "radar-girias-memes", "nome": "Gírias & memes", "resumo": "Com ano, registro, risco de cringe e onde não usar." },
+    { "id": "linguagem-neutra", "nome": "Linguagem neutra", "resumo": "Opções em uso e a sua preferência." }
+  ]
+}

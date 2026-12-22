@@ -1,0 +1,1956 @@
+{
+ "v": 1,
+ "id": "identidade-6m",
+ "nome": "Identidade",
+ "meta": "Em seis meses, falar em alemão sobre quem sou, o que ensino, minha trajetória e idiomas.",
+ "estacoes": [
+  {
+   "id": "wer-ich-bin",
+   "num": 1,
+   "titulo": "Wer ich bin",
+   "titulo_pt": "Quem sou",
+   "gancho": "Nome, lugar e uma primeira frase sobre você.",
+   "chunks": [
+    {
+     "id": "name",
+     "glossario": "name",
+     "frase": "Mein Name ist Calú.",
+     "frase_pt": "Meu nome é Calú.",
+     "chunk": "mein Name",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É der Name. Por isso mein fica sem -e: mein Name."
+     },
+     "cloze": {
+      "texto": "{Mein} Name ist Calú.",
+      "porque": "Name é der, e com der o começo é mein, sem -e.",
+      "erros": {
+       "meine": "Meine combina com die. Name é der, então fica mein.",
+       "ich": "Ich é “eu”. Aqui a frase pede “meu”.",
+       "der": "Der Name é “o nome”. A frase pede “meu nome”."
+      }
+     }
+    },
+    {
+     "id": "stadt",
+     "glossario": "stadt",
+     "frase": "Ich lebe in einer Stadt in Brasilien.",
+     "frase_pt": "Moro numa cidade no Brasil.",
+     "chunk": "in einer Stadt",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É die Stadt. O chunk para guardar é in einer Stadt."
+     },
+     "cloze": {
+      "texto": "Ich lebe in {einer} Stadt in Brasilien.",
+      "porque": "Depois de in com o sentido de “onde”, die Stadt vira einer Stadt.",
+      "erros": {
+       "eine": "Eine Stadt é a forma básica. Aqui in responde “onde?”, e a forma vira einer.",
+       "ein": "Ein combina com der e das. Stadt é die."
+      }
+     },
+     "kasus": "In + onde? pede Dativ: die Stadt → in der Stadt, in einer Stadt."
+    },
+    {
+     "id": "vorstellen",
+     "glossario": "vorstellen",
+     "frase": "Ich stelle mich kurz vor.",
+     "frase_pt": "Eu me apresento rapidinho.",
+     "chunk": "ich stelle mich … vor",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "prefixo",
+      "opcoes": [
+       "vor",
+       "an",
+       "aus"
+      ],
+      "certa": "vor",
+      "porque": "Vorstellen se separa: stelle fica na posição 2 e vor vai para o fim."
+     },
+     "cloze": {
+      "texto": "Ich {stelle} mich kurz {vor}.",
+      "porque": "O verbo conjugado fica na posição 2 e o prefixo fecha a frase.",
+      "erros": {
+       "vorstelle": "No presente simples da frase principal, vor solta do verbo e vai para o fim.",
+       "stellt": "Stellt é de er, sie, es ou ihr. Com ich, stelle.",
+       "an": "Anstellen existe, mas é outro verbo. Apresentar-se é vorstellen."
+      }
+     }
+    },
+    {
+     "id": "person",
+     "glossario": "person",
+     "frase": "Ich bin eine neugierige Person.",
+     "frase_pt": "Sou uma pessoa curiosa.",
+     "chunk": "eine neugierige Person",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É die Person para qualquer pessoa. O gênero é da palavra, não de quem fala."
+     },
+     "cloze": {
+      "texto": "Ich bin {eine} neugierige Person.",
+      "porque": "Person é die, então eine.",
+      "erros": {
+       "ein": "Ein combina com der e das. Person é sempre die.",
+       "einer": "Einer aparece depois de in ou mit. Depois de bin fica eine."
+      }
+     },
+     "nota": "Boa saída para se descrever sem marcar gênero: eine neugierige Person, eine ruhige Person."
+    }
+   ],
+   "janela": {
+    "cena": {
+     "titulo": "Primeiro encontro num evento de línguas",
+     "falas": [
+      {
+       "quem": "Kim",
+       "de": "Hi, ich bin Kim. Und du?",
+       "pt": "Oi, eu sou Kim. E você?",
+       "registro": "umgang"
+      },
+      {
+       "quem": "Calú",
+       "de": "Ich bin Calú. Freut mich!",
+       "pt": "Sou Calú. Prazer!",
+       "registro": "standard"
+      },
+      {
+       "quem": "Kim",
+       "de": "Freut mich auch. Woher kommst du?",
+       "pt": "Prazer também. De onde você é?",
+       "registro": "standard"
+      },
+      {
+       "quem": "Calú",
+       "de": "Ich komme aus Brasilien.",
+       "pt": "Sou do Brasil.",
+       "registro": "standard"
+      },
+      {
+       "quem": "Kim",
+       "de": "Cool! Und was machst du so?",
+       "pt": "Legal! E o que você faz da vida?",
+       "registro": "umgang"
+      },
+      {
+       "quem": "Calú",
+       "de": "Ich unterrichte Englisch. Und du?",
+       "pt": "Ensino inglês. E você?",
+       "registro": "standard"
+      }
+     ],
+     "contraste": {
+      "umgang": "Und was machst du so?",
+      "standard": "Und was machen Sie beruflich?",
+      "nota": "So não se traduz aqui. Ele deixa a pergunta mais solta, de conversa entre conhecidos."
+     },
+     "perguntas": [
+      {
+       "pergunta": "Kim pergunta “Was machst du so?”. O que Kim quer saber?",
+       "opcoes": [
+        "O que você faz da vida",
+        "O que você está fazendo neste minuto",
+        "Como você faz isso"
+       ],
+       "certa": 0,
+       "porque": "Com so, a pergunta é aberta: trabalho, estudos, interesses."
+      },
+      {
+       "pergunta": "Qual resposta combina com “Freut mich!”?",
+       "opcoes": [
+        "Freut mich auch.",
+        "Ich komme aus Brasilien.",
+        "Nein, danke."
+       ],
+       "certa": 0,
+       "porque": "Auch significa “também”: prazer também."
+      }
+     ]
+    },
+    "montagem": [
+     {
+      "pt": "Eu me apresento rapidinho.",
+      "ordens": [
+       "Ich stelle mich kurz vor."
+      ],
+      "porque": "Verbo na posição 2, prefixo no fim."
+     },
+     {
+      "pt": "Sou do Brasil.",
+      "ordens": [
+       "Ich komme aus Brasilien."
+      ],
+      "porque": "Origem usa aus. Brasilien vai sem artigo."
+     }
+    ],
+    "ditado": [
+     "vorstellen"
+    ]
+   },
+   "escrita": {
+    "andaime": "alto",
+    "tarefa": "Apresente-se em duas frases: seu nome e de onde você é.",
+    "palavras": [
+     "der Name",
+     "mein Name",
+     "kommen aus",
+     "Brasilien"
+    ],
+    "dicas": [
+     {
+      "nivel": 1,
+      "rotulo": "Função e caso",
+      "texto": "Você precisa de quem fala no Nominativ (ich ou mein Name) e de uma origem com aus."
+     },
+     {
+      "nivel": 2,
+      "rotulo": "Início da frase",
+      "texto": "Mein Name … / Ich komme …"
+     },
+     {
+      "nivel": 3,
+      "rotulo": "Estrutura",
+      "texto": "[Mein Name] + [ist] + [nome]. [Ich] + [komme] + [aus + país]."
+     }
+    ],
+    "verificacoes": [
+     {
+      "regex": "\\b(name ist|ich heiße|ich heisse|ich bin)\\b",
+      "maiusculas": false,
+      "ok": "Você disse o seu nome.",
+      "falta": "Falta o nome. Tente com ist, heiße ou bin."
+     },
+     {
+      "regex": "\\baus\\b",
+      "maiusculas": false,
+      "ok": "Você usou aus para a origem.",
+      "falta": "Origem pede aus antes do país."
+     },
+     {
+      "regex": "\\bBrasilien\\b",
+      "maiusculas": true,
+      "ok": "Brasilien com maiúscula.",
+      "falta": "Em alemão o país é Brasilien, com maiúscula."
+     }
+    ],
+    "modelos": [
+     "Mein Name ist Calú. Ich komme aus Brasilien.",
+     "Ich heiße Calú und komme aus Brasilien."
+    ]
+   }
+  },
+  {
+   "id": "was-ich-unterrichte",
+   "num": 2,
+   "titulo": "Was ich unterrichte",
+   "titulo_pt": "O que ensino",
+   "gancho": "A escola, a aula e a interpretação.",
+   "chunks": [
+    {
+     "id": "sprache",
+     "glossario": "sprache",
+     "frase": "Ich unterrichte eine Sprache.",
+     "frase_pt": "Ensino uma língua.",
+     "chunk": "eine Sprache",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É die Sprache. Muitos substantivos com -e no fim são die."
+     },
+     "cloze": {
+      "texto": "Ich unterrichte {eine} Sprache.",
+      "porque": "Die Sprache fica eine Sprache.",
+      "erros": {
+       "ein": "Ein combina com der e das. Sprache é die.",
+       "einen": "Einen é para palavras der. Sprache é die."
+      }
+     }
+    },
+    {
+     "id": "unterricht",
+     "glossario": "unterricht",
+     "frase": "Im Unterricht sprechen wir viel.",
+     "frase_pt": "Na aula a gente fala bastante.",
+     "chunk": "im Unterricht",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É der Unterricht. O chunk pronto é im Unterricht."
+     },
+     "cloze": {
+      "texto": "{Im} Unterricht sprechen wir viel.",
+      "porque": "Im junta in + dem. Guarde inteiro: im Unterricht.",
+      "erros": {
+       "in": "In sozinho pede o artigo. In + dem vira im.",
+       "am": "Am é para dias e datas: am Montag. Dentro da aula é im."
+      }
+     },
+     "kasus": "In + onde? pede Dativ: der Unterricht → in dem Unterricht → im Unterricht."
+    },
+    {
+     "id": "vorbereiten",
+     "glossario": "vorbereiten",
+     "frase": "Ich bereite den Unterricht vor.",
+     "frase_pt": "Preparo a aula.",
+     "chunk": "ich bereite … vor",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "prefixo",
+      "opcoes": [
+       "auf",
+       "vor",
+       "mit"
+      ],
+      "certa": "vor",
+      "porque": "Vorbereiten se separa: bereite na posição 2, vor no fim."
+     },
+     "cloze": {
+      "texto": "Ich {bereite} den Unterricht {vor}.",
+      "porque": "A aula fica no meio, entre o verbo e o prefixo.",
+      "erros": {
+       "vorbereite": "Vorbereite junto só aparece em frases com wenn, dass, weil. Aqui vor vai para o fim.",
+       "auf": "O prefixo de preparar é vor: vorbereiten."
+      }
+     },
+     "kasus": "Quem recebe a ação fica no Akkusativ: der Unterricht → den Unterricht."
+    },
+    {
+     "id": "schule",
+     "glossario": "schule",
+     "frase": "Ich leite eine Schule.",
+     "frase_pt": "Dirijo uma escola.",
+     "chunk": "eine Schule leiten",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É die Schule. De novo, palavra terminada em -e."
+     },
+     "cloze": {
+      "texto": "Ich {leite} eine Schule.",
+      "porque": "Com ich, o verbo leiten vira leite.",
+      "erros": {
+       "leiten": "Leiten é o infinitivo. Com ich, a terminação é -e.",
+       "leitet": "Leitet é de er, sie, es. Com ich, leite.",
+       "habe": "Habe também faz sentido (tenho uma escola). Aqui treine leiten: dirigir."
+      }
+     }
+    },
+    {
+     "id": "lehrkraft",
+     "glossario": "lehrkraft",
+     "frase": "Ich arbeite als Lehrkraft.",
+     "frase_pt": "Trabalho como docente.",
+     "chunk": "als Lehrkraft",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É die Lehrkraft para qualquer pessoa. Kraft é die, e a palavra composta segue a última parte."
+     },
+     "cloze": {
+      "texto": "Ich arbeite {als} Lehrkraft.",
+      "porque": "Profissão depois de arbeiten usa als, sem artigo.",
+      "erros": {
+       "wie": "Wie compara: “como se fosse”. Para a função de verdade, als.",
+       "eine": "Aqui não entra artigo. A ligação é als."
+      }
+     },
+     "nota": "Lehrkraft é uma das formas neutras. Veja as outras na estante Linguagem neutra."
+    }
+   ],
+   "janela": {
+    "cena": {
+     "titulo": "Conversa antes de uma aula online",
+     "falas": [
+      {
+       "quem": "Jana",
+       "de": "Was machst du beruflich?",
+       "pt": "O que você faz profissionalmente?",
+       "registro": "standard"
+      },
+      {
+       "quem": "Calú",
+       "de": "Ich unterrichte Englisch und leite eine Schule.",
+       "pt": "Ensino inglês e dirijo uma escola.",
+       "registro": "standard"
+      },
+      {
+       "quem": "Jana",
+       "de": "Ach, echt? Und wen unterrichtest du?",
+       "pt": "Ah, é mesmo? E para quem você dá aula?",
+       "registro": "umgang"
+      },
+      {
+       "quem": "Calú",
+       "de": "Erwachsene. Viele brauchen Englisch für die Arbeit.",
+       "pt": "Pessoas adultas. Muitas precisam de inglês para o trabalho.",
+       "registro": "standard"
+      },
+      {
+       "quem": "Jana",
+       "de": "Und du dolmetschst auch?",
+       "pt": "E você também interpreta?",
+       "registro": "standard"
+      },
+      {
+       "quem": "Calú",
+       "de": "Genau. Das macht mir Spaß.",
+       "pt": "Isso. Eu gosto muito.",
+       "registro": "standard"
+      }
+     ],
+     "contraste": {
+      "umgang": "Ach, echt?",
+      "standard": "Ach, wirklich?",
+      "nota": "Echt mostra surpresa em conversa. Wirklich cabe em qualquer situação."
+     },
+     "perguntas": [
+      {
+       "pergunta": "“Wen unterrichtest du?” pergunta sobre…",
+       "opcoes": [
+        "as pessoas que têm aula com você",
+        "o lugar da aula",
+        "o preço da aula"
+       ],
+       "certa": 0,
+       "porque": "Wen é “quem” quando a pessoa recebe a ação."
+      },
+      {
+       "pergunta": "“Genau” aqui quer dizer…",
+       "opcoes": [
+        "Isso, exato",
+        "Talvez",
+        "Que pena"
+       ],
+       "certa": 0,
+       "porque": "Genau confirma o que a outra pessoa disse. Aparece o tempo todo na fala."
+      }
+     ]
+    },
+    "montagem": [
+     {
+      "pt": "Preparo a aula.",
+      "ordens": [
+       "Ich bereite den Unterricht vor."
+      ],
+      "porque": "Den Unterricht fica entre bereite e vor."
+     },
+     {
+      "pt": "Na aula a gente fala bastante.",
+      "ordens": [
+       "Im Unterricht sprechen wir viel."
+      ],
+      "porque": "Começou com o lugar? O verbo continua na posição 2 e wir vem depois."
+     }
+    ],
+    "ditado": [
+     "vorbereiten"
+    ]
+   },
+   "escrita": {
+    "andaime": "alto",
+    "tarefa": "Conte em duas frases o que você ensina e o que faz antes da aula.",
+    "palavras": [
+     "die Sprache",
+     "der Unterricht",
+     "unterrichten",
+     "vorbereiten"
+    ],
+    "dicas": [
+     {
+      "nivel": 1,
+      "rotulo": "Função e caso",
+      "texto": "Quem fala é ich (Nominativ). O que você prepara recebe a ação (Akkusativ): den Unterricht."
+     },
+     {
+      "nivel": 2,
+      "rotulo": "Início da frase",
+      "texto": "Ich unterrichte … / Ich bereite …"
+     },
+     {
+      "nivel": 3,
+      "rotulo": "Estrutura",
+      "texto": "[Ich] + [unterrichte] + [língua]. [Ich] + [bereite] + [den Unterricht] + [vor]."
+     }
+    ],
+    "verificacoes": [
+     {
+      "regex": "\\bunterrichte\\b",
+      "maiusculas": false,
+      "ok": "Unterrichte com ich está certo.",
+      "falta": "Falta dizer o que você ensina: ich unterrichte …"
+     },
+     {
+      "regex": "\\bbereite\\b[^.!?]*\\bvor\\b",
+      "maiusculas": false,
+      "ok": "Bereite … vor está separado e no lugar.",
+      "falta": "Vorbereiten se separa: bereite na posição 2 e vor no fim."
+     },
+     {
+      "regex": "\\bden Unterricht\\b",
+      "maiusculas": true,
+      "ok": "Den Unterricht na forma certa.",
+      "falta": "A aula recebe a ação: der Unterricht vira den Unterricht."
+     }
+    ],
+    "modelos": [
+     "Ich unterrichte Englisch. Ich bereite den Unterricht vor.",
+     "Ich unterrichte Englisch und bereite den Unterricht gut vor."
+    ]
+   }
+  },
+  {
+   "id": "mein-weg",
+   "num": 3,
+   "titulo": "Mein Weg",
+   "titulo_pt": "Minha trajetória",
+   "gancho": "Como tudo começou e o que você construiu.",
+   "chunks": [
+    {
+     "id": "weg",
+     "glossario": "weg",
+     "frase": "Mein Weg hat mit Englisch angefangen.",
+     "frase_pt": "Meu caminho começou com o inglês.",
+     "chunk": "mein Weg hat … angefangen",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É der Weg: mein Weg, sem -e."
+     },
+     "cloze": {
+      "texto": "Mein Weg {hat} mit Englisch {angefangen}.",
+      "porque": "No Perfekt, hat fica na posição 2 e angefangen vai para o fim.",
+      "erros": {
+       "ist": "Anfangen forma o passado com haben: hat angefangen.",
+       "anfangen": "Anfangen é o infinitivo. No passado, o -ge- entra no meio: an-ge-fangen.",
+       "geanfangt": "O -ge- entra depois do prefixo: angefangen."
+      }
+     }
+    },
+    {
+     "id": "anfangen",
+     "glossario": "anfangen",
+     "frase": "Der Unterricht fängt um neun Uhr an.",
+     "frase_pt": "A aula começa às nove.",
+     "chunk": "… fängt um … an",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "prefixo",
+      "opcoes": [
+       "an",
+       "ab",
+       "los"
+      ],
+      "certa": "an",
+      "porque": "Anfangen se separa: fängt na posição 2, an no fim."
+     },
+     "cloze": {
+      "texto": "Der Unterricht {fängt} um neun Uhr {an}.",
+      "porque": "Der Unterricht é “ele” para a gramática, então o a vira ä: fängt … an.",
+      "erros": {
+       "fangt": "Com er, sie, es entra o trema: fängt.",
+       "anfängt": "Junto só em frases com wenn, dass, weil. Aqui an vai para o fim."
+      }
+     }
+    },
+    {
+     "id": "jahr",
+     "glossario": "jahr",
+     "frase": "Seit zehn Jahren arbeite ich mit Englisch.",
+     "frase_pt": "Trabalho com inglês há dez anos.",
+     "chunk": "seit zehn Jahren",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É das Jahr. No plural, die Jahre."
+     },
+     "cloze": {
+      "texto": "Seit zehn {Jahren} arbeite ich mit Englisch.",
+      "porque": "Depois de seit, o plural Jahre ganha -n: Jahren.",
+      "erros": {
+       "jahre": "Jahre é o plural básico. Depois de seit entra um -n: Jahren.",
+       "jahr": "São dez, então plural. Depois de seit: Jahren."
+      }
+     },
+     "kasus": "Seit pede Dativ, e o plural no Dativ costuma ganhar -n.",
+     "nota": "O que continua até hoje fica no presente: seit zehn Jahren arbeite ich."
+    },
+    {
+     "id": "aufbauen",
+     "glossario": "aufbauen",
+     "frase": "Ich baue eine Schule auf.",
+     "frase_pt": "Construo uma escola.",
+     "chunk": "ich baue … auf",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "prefixo",
+      "opcoes": [
+       "zu",
+       "auf",
+       "ein"
+      ],
+      "certa": "auf",
+      "porque": "Aufbauen se separa: baue na posição 2, auf no fim."
+     },
+     "cloze": {
+      "texto": "Ich {baue} eine Schule {auf}.",
+      "porque": "Eine Schule fica entre baue e auf.",
+      "erros": {
+       "aufbaue": "Junto só em frases com wenn, dass, weil. Aqui auf vai para o fim.",
+       "an": "Anbauen é cultivar ou ampliar um prédio. Construir um projeto é aufbauen."
+      }
+     }
+    },
+    {
+     "id": "erfahrung",
+     "glossario": "erfahrung",
+     "frase": "Ich habe viel Erfahrung mit Erwachsenen.",
+     "frase_pt": "Tenho muita experiência com pessoas adultas.",
+     "chunk": "viel Erfahrung mit …",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É die Erfahrung. Toda palavra formada com -ung é die."
+     },
+     "cloze": {
+      "texto": "Ich habe viel Erfahrung {mit} Erwachsenen.",
+      "porque": "Experiência com alguém ou algo: Erfahrung mit.",
+      "erros": {
+       "von": "A ligação de Erfahrung é mit: experiência com.",
+       "für": "Für é “para”. Experiência com alguém pede mit."
+      }
+     }
+    }
+   ],
+   "janela": {
+    "cena": {
+     "titulo": "Entrevista para um podcast",
+     "falas": [
+      {
+       "quem": "Host",
+       "de": "Wie hat alles angefangen?",
+       "pt": "Como tudo começou?",
+       "registro": "standard"
+      },
+      {
+       "quem": "Calú",
+       "de": "Vor zehn Jahren habe ich mit dem Unterrichten angefangen.",
+       "pt": "Há dez anos comecei a dar aula.",
+       "registro": "standard"
+      },
+      {
+       "quem": "Host",
+       "de": "Und dann?",
+       "pt": "E depois?",
+       "registro": "standard"
+      },
+      {
+       "quem": "Calú",
+       "de": "Dann habe ich eine Schule aufgebaut.",
+       "pt": "Depois construí uma escola.",
+       "registro": "standard"
+      },
+      {
+       "quem": "Host",
+       "de": "Nicht schlecht!",
+       "pt": "Nada mal!",
+       "registro": "umgang"
+      },
+      {
+       "quem": "Calú",
+       "de": "Danke! Es war viel Arbeit.",
+       "pt": "Valeu! Deu bastante trabalho.",
+       "registro": "standard"
+      }
+     ],
+     "contraste": {
+      "umgang": "Nicht schlecht!",
+      "standard": "Das ist beeindruckend.",
+      "nota": "Nicht schlecht costuma ser elogio de verdade, não um “mais ou menos”."
+     },
+     "perguntas": [
+      {
+       "pergunta": "Vor zehn Jahren ou seit zehn Jahren: qual fala de algo que começou e terminou naquele ponto?",
+       "opcoes": [
+        "vor zehn Jahren",
+        "seit zehn Jahren"
+       ],
+       "certa": 0,
+       "porque": "Vor = “há dez anos, naquele momento”. Seit = “há dez anos e continua”."
+      },
+      {
+       "pergunta": "Quando alguém diz “Nicht schlecht!”, a reação mais provável é…",
+       "opcoes": [
+        "elogio",
+        "crítica dura",
+        "dúvida sobre a data"
+       ],
+       "certa": 0,
+       "porque": "É um elogio contido, bem comum."
+      }
+     ]
+    },
+    "montagem": [
+     {
+      "pt": "Depois construí uma escola.",
+      "ordens": [
+       "Dann habe ich eine Schule aufgebaut."
+      ],
+      "porque": "Dann ocupa a posição 1, habe a 2, e aufgebaut fecha a frase."
+     },
+     {
+      "pt": "Trabalho com inglês há dez anos.",
+      "ordens": [
+       "Seit zehn Jahren arbeite ich mit Englisch."
+      ],
+      "porque": "O tempo veio primeiro, então o verbo vem antes de ich."
+     }
+    ],
+    "ditado": [
+     "anfangen",
+     "aufbauen"
+    ]
+   },
+   "escrita": {
+    "andaime": "medio",
+    "tarefa": "Conte a sua trajetória em duas ou três frases: há quanto tempo trabalha com inglês e o que construiu.",
+    "palavras": [
+     "das Jahr",
+     "die Schule"
+    ],
+    "dicas": [
+     {
+      "nivel": 1,
+      "rotulo": "Função e caso",
+      "texto": "O que continua usa presente com seit (Dativ: Jahren). O que já aconteceu usa Perfekt."
+     },
+     {
+      "nivel": 2,
+      "rotulo": "Início da frase",
+      "texto": "Seit … Jahren arbeite ich … / Dann habe ich …"
+     },
+     {
+      "nivel": 3,
+      "rotulo": "Estrutura",
+      "texto": "[Seit + tempo] + [verbo] + [ich] + [mit …]. [Dann] + [habe] + [ich] + [eine Schule] + [particípio]."
+     }
+    ],
+    "verificacoes": [
+     {
+      "regex": "\\b[Ss]eit\\b[^.!?]*\\bJahren\\b",
+      "maiusculas": true,
+      "ok": "Seit … Jahren com o -n no lugar.",
+      "falta": "Para “há x anos e continua”: seit + número + Jahren."
+     },
+     {
+      "regex": "\\bhabe\\b[^.!?]*\\b(aufgebaut|gegründet|gegruendet|angefangen)\\b",
+      "maiusculas": false,
+      "ok": "Perfekt montado: habe na posição 2 e particípio no fim.",
+      "falta": "Para o que você construiu: habe … aufgebaut ou habe … gegründet."
+     }
+    ],
+    "modelos": [
+     "Seit zehn Jahren arbeite ich mit Englisch. Dann habe ich eine Schule aufgebaut.",
+     "Ich habe eine Englischschule gegründet. Seit zehn Jahren arbeite ich mit Englisch."
+    ]
+   }
+  },
+  {
+   "id": "meine-sprachen",
+   "num": 4,
+   "titulo": "Meine Sprachen",
+   "titulo_pt": "Idiomas",
+   "gancho": "As línguas que você fala, estuda e traduz.",
+   "chunks": [
+    {
+     "id": "muttersprache",
+     "glossario": "muttersprache",
+     "frase": "Meine Muttersprache ist Portugiesisch.",
+     "frase_pt": "Minha língua materna é o português.",
+     "chunk": "meine Muttersprache",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É die Muttersprache: a palavra composta segue a última parte, die Sprache."
+     },
+     "cloze": {
+      "texto": "{Meine} Muttersprache ist Portugiesisch.",
+      "porque": "Muttersprache é die, então meine com -e.",
+      "erros": {
+       "mein": "Mein combina com der e das. Muttersprache é die: meine."
+      }
+     }
+    },
+    {
+     "id": "aussprechen",
+     "glossario": "aussprechen",
+     "frase": "Ich spreche das Wort langsam aus.",
+     "frase_pt": "Pronuncio a palavra devagar.",
+     "chunk": "das Wort aussprechen",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "prefixo",
+      "opcoes": [
+       "aus",
+       "mit",
+       "vor"
+      ],
+      "certa": "aus",
+      "porque": "Aussprechen se separa: spreche na posição 2, aus no fim."
+     },
+     "cloze": {
+      "texto": "Ich {spreche} das Wort langsam {aus}.",
+      "porque": "Tudo o que você quer dizer fica entre spreche e aus.",
+      "erros": {
+       "ausspreche": "Junto só em frases com wenn, dass, weil. Aqui aus vai para o fim.",
+       "mit": "Mitsprechen é falar junto. Pronunciar é aussprechen.",
+       "sprichst": "Sprichst é de du. Com ich, spreche."
+      }
+     }
+    },
+    {
+     "id": "aussprache",
+     "glossario": "aussprache",
+     "frase": "Die deutsche Aussprache macht mir Spaß.",
+     "frase_pt": "A pronúncia alemã me diverte.",
+     "chunk": "… macht mir Spaß",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É die Aussprache. Compare: aussprechen é o verbo, die Aussprache é o substantivo."
+     },
+     "cloze": {
+      "texto": "Die deutsche Aussprache macht mir {Spaß}.",
+      "porque": "… macht mir Spaß: é assim que se diz “eu gosto de fazer, me diverte”. Na Suíça se escreve Spass.",
+      "erros": {}
+     }
+    },
+    {
+     "id": "satz",
+     "glossario": "satz",
+     "frase": "Ich verstehe den Satz noch nicht ganz.",
+     "frase_pt": "Ainda não entendo a frase inteira.",
+     "chunk": "den Satz verstehen",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É der Satz. Quando você entende a frase, ela vira den Satz."
+     },
+     "cloze": {
+      "texto": "Ich verstehe {den} Satz noch nicht ganz.",
+      "porque": "A frase recebe a ação: der Satz vira den Satz.",
+      "erros": {
+       "der": "Der Satz é a forma de quem faz a ação. Aqui a frase é entendida: den Satz.",
+       "das": "Satz é der, e aqui vira den.",
+       "dem": "Dem aparece depois de mit ou in. Depois de verstehen é den."
+      }
+     },
+     "kasus": "Contraste real: Der Satz ist lang (Nominativ) e Ich verstehe den Satz (Akkusativ). Só o der muda; die e das ficam iguais."
+    },
+    {
+     "id": "zuhoeren",
+     "glossario": "zuhoeren",
+     "frase": "Ich höre gern zu.",
+     "frase_pt": "Gosto de escutar.",
+     "chunk": "ich höre … zu",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "prefixo",
+      "opcoes": [
+       "an",
+       "zu",
+       "auf"
+      ],
+      "certa": "zu",
+      "porque": "Zuhören se separa: höre na posição 2, zu no fim."
+     },
+     "cloze": {
+      "texto": "Ich {höre} gern {zu}.",
+      "porque": "Höre na posição 2 e zu no fim.",
+      "erros": {
+       "an": "Anhören pede o que se escuta: ich höre mir den Podcast an. Aqui, escutar com atenção: zuhören.",
+       "zuhöre": "Junto só em frases com wenn, dass, weil. Aqui zu vai para o fim."
+      }
+     }
+    },
+    {
+     "id": "uebersetzen",
+     "glossario": "uebersetzen",
+     "frase": "Ich übersetze den Text.",
+     "frase_pt": "Traduzo o texto.",
+     "chunk": "den Text übersetzen",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "separa",
+      "opcoes": [
+       "separa",
+       "não separa"
+      ],
+      "certa": 1,
+      "porque": "Über- fica preso quando o sentido é traduzir: ich übersetze den Text."
+     },
+     "cloze": {
+      "texto": "Ich {übersetze} den Text.",
+      "porque": "Aqui nada vai para o fim: übersetze fica inteiro na posição 2.",
+      "erros": {
+       "setze": "Setze … über com o prefixo solto é atravessar de barco. Traduzir fica junto: übersetze.",
+       "dolmetsche": "Dolmetschen é oral. Um texto escrito se traduz com übersetzen."
+      }
+     }
+    }
+   ],
+   "janela": {
+    "cena": {
+     "titulo": "Tic-tac-toe e conversa",
+     "falas": [
+      {
+       "quem": "Mika",
+       "de": "Du bist dran.",
+       "pt": "É a sua vez.",
+       "registro": "standard"
+      },
+      {
+       "quem": "Calú",
+       "de": "Okay, ich nehme die Mitte.",
+       "pt": "Tá, fico com o meio.",
+       "registro": "standard"
+      },
+      {
+       "quem": "Mika",
+       "de": "Wie viele Sprachen sprichst du eigentlich?",
+       "pt": "Aliás, quantas línguas você fala?",
+       "registro": "standard"
+      },
+      {
+       "quem": "Calú",
+       "de": "Portugiesisch und Englisch. Und ich lerne Deutsch und Yorùbá.",
+       "pt": "Português e inglês. E estou aprendendo alemão e yorùbá.",
+       "registro": "standard"
+      },
+      {
+       "quem": "Mika",
+       "de": "Krass! Verstehst du mich gut?",
+       "pt": "Uau! Você me entende bem?",
+       "registro": "umgang"
+      },
+      {
+       "quem": "Calú",
+       "de": "Nicht alles. Kannst du das bitte wiederholen?",
+       "pt": "Nem tudo. Pode repetir, por favor?",
+       "registro": "standard"
+      }
+     ],
+     "contraste": {
+      "umgang": "Krass!",
+      "standard": "Das ist wirklich beeindruckend!",
+      "nota": "Krass é reação forte e serve para coisa boa ou ruim. O tom de voz decide."
+     },
+     "perguntas": [
+      {
+       "pergunta": "“Du bist dran” num jogo quer dizer…",
+       "opcoes": [
+        "É a sua vez",
+        "Você perdeu",
+        "Espere um pouco"
+       ],
+       "certa": 0,
+       "porque": "Dran sein: ser a vez de alguém. Serve para jogo, fila e reunião."
+      },
+      {
+       "pergunta": "Você não entendeu. Qual frase mantém a conversa em alemão?",
+       "opcoes": [
+        "Kannst du das bitte wiederholen?",
+        "Du bist dran.",
+        "Ich nehme die Mitte."
+       ],
+       "certa": 0,
+       "porque": "Wiederholen aqui é “repetir” e não se separa."
+      }
+     ]
+    },
+    "montagem": [
+     {
+      "pt": "Pronuncio a palavra devagar.",
+      "ordens": [
+       "Ich spreche das Wort langsam aus."
+      ],
+      "porque": "Aus fecha a frase."
+     },
+     {
+      "pt": "Pode repetir, por favor?",
+      "ordens": [
+       "Kannst du das bitte wiederholen?",
+       "Kannst du bitte das wiederholen?"
+      ],
+      "porque": "Kannst abre a pergunta e o outro verbo vai inteiro para o fim."
+     }
+    ],
+    "ditado": [
+     "aussprechen",
+     "zuhoeren"
+    ]
+   },
+   "escrita": {
+    "andaime": "medio",
+    "tarefa": "Escreva sobre as suas línguas: qual é a materna, qual está aprendendo e do que gosta nela.",
+    "palavras": [
+     "die Muttersprache",
+     "die Aussprache"
+    ],
+    "dicas": [
+     {
+      "nivel": 1,
+      "rotulo": "Função e caso",
+      "texto": "Meine Muttersprache é quem “é” algo (Nominativ). Nomes de línguas vão sem artigo."
+     },
+     {
+      "nivel": 2,
+      "rotulo": "Início da frase",
+      "texto": "Meine Muttersprache … / Ich lerne … / … macht mir …"
+     },
+     {
+      "nivel": 3,
+      "rotulo": "Estrutura",
+      "texto": "[Meine Muttersprache] + [ist] + [língua]. [Ich] + [lerne] + [língua]. [Die …] + [macht mir] + [Spaß]."
+     }
+    ],
+    "verificacoes": [
+     {
+      "regex": "\\b[Mm]eine Muttersprache\\b",
+      "maiusculas": true,
+      "ok": "Meine Muttersprache, com -e e maiúscula.",
+      "falta": "Muttersprache é die: meine Muttersprache."
+     },
+     {
+      "regex": "\\blerne\\b",
+      "maiusculas": false,
+      "ok": "Ich lerne está no lugar.",
+      "falta": "Falta a língua que você está aprendendo: ich lerne …"
+     },
+     {
+      "regex": "\\b(Deutsch|Portugiesisch|Englisch|Yor[uù]b[aá])",
+      "maiusculas": true,
+      "ok": "Nome de língua com maiúscula.",
+      "falta": "Nomes de línguas começam com maiúscula: Deutsch, Portugiesisch."
+     }
+    ],
+    "modelos": [
+     "Meine Muttersprache ist Portugiesisch. Ich lerne Deutsch. Die Aussprache macht mir Spaß."
+    ]
+   }
+  },
+  {
+   "id": "deutschland",
+   "num": 5,
+   "titulo": "Deutschland und ich",
+   "titulo_pt": "Alemanha e planos",
+   "gancho": "Gente, conversas, viagem e o que vem pela frente.",
+   "chunks": [
+    {
+     "id": "reise",
+     "glossario": "reise",
+     "frase": "Ich plane eine Reise nach Deutschland.",
+     "frase_pt": "Planejo uma viagem para a Alemanha.",
+     "chunk": "eine Reise nach …",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É die Reise. Mais uma palavra com -e que é die."
+     },
+     "cloze": {
+      "texto": "Ich plane eine Reise {nach} Deutschland.",
+      "porque": "Para países sem artigo, o destino pede nach.",
+      "erros": {
+       "in": "In com destino só para países com artigo: in die Schweiz. Deutschland pede nach.",
+       "zu": "Zu é para pessoas e lugares próximos. País sem artigo pede nach."
+      }
+     }
+    },
+    {
+     "id": "kennenlernen",
+     "glossario": "kennenlernen",
+     "frase": "Ich lerne gern neue Leute kennen.",
+     "frase_pt": "Gosto de conhecer gente nova.",
+     "chunk": "neue Leute kennenlernen",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "prefixo",
+      "opcoes": [
+       "kennen",
+       "mit",
+       "an"
+      ],
+      "certa": "kennen",
+      "porque": "Kennenlernen se separa: lerne na posição 2, kennen no fim."
+     },
+     "cloze": {
+      "texto": "Ich {lerne} gern neue Leute {kennen}.",
+      "porque": "Lerne na posição 2 e kennen no fim.",
+      "erros": {
+       "kenne": "Kenne sozinho é “já conheço”. Conhecer pela primeira vez: lerne … kennen.",
+       "wissen": "Wissen é saber um fato. Conhecer gente é kennenlernen."
+      }
+     }
+    },
+    {
+     "id": "gespraech",
+     "glossario": "gespraech",
+     "frase": "Ich führe ein Gespräch auf Deutsch.",
+     "frase_pt": "Tenho uma conversa em alemão.",
+     "chunk": "ein Gespräch führen",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É das Gespräch. Muitos substantivos com Ge- no começo são das."
+     },
+     "cloze": {
+      "texto": "Ich führe {ein} Gespräch auf Deutsch.",
+      "porque": "Das Gespräch fica ein Gespräch.",
+      "erros": {
+       "eine": "Eine combina com die. Gespräch é das: ein.",
+       "einen": "Einen é para palavras der. Gespräch é das: ein."
+      }
+     }
+    },
+    {
+     "id": "vorhaben",
+     "glossario": "vorhaben",
+     "frase": "Ich habe heute viel vor.",
+     "frase_pt": "Tenho muitos planos para hoje.",
+     "chunk": "viel vorhaben",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "prefixo",
+      "opcoes": [
+       "aus",
+       "vor",
+       "zu"
+      ],
+      "certa": "vor",
+      "porque": "Vorhaben se separa: habe na posição 2, vor no fim."
+     },
+     "cloze": {
+      "texto": "Ich {habe} heute viel {vor}.",
+      "porque": "Sem o vor, a frase seria só “tenho muito hoje”.",
+      "erros": {
+       "bin": "O verbo é vorhaben, então ich habe … vor.",
+       "an": "Anhaben é estar vestindo. Ter planos é vorhaben."
+      }
+     }
+    },
+    {
+     "id": "zukunft",
+     "glossario": "zukunft",
+     "frase": "Ich denke oft an die Zukunft.",
+     "frase_pt": "Penso muito no futuro.",
+     "chunk": "an die Zukunft denken",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É die Zukunft."
+     },
+     "cloze": {
+      "texto": "Ich denke oft {an} die Zukunft.",
+      "porque": "Denken anda com an: pensar em algo.",
+      "erros": {
+       "in": "“Pensar em” parece in, mas em alemão é denken an.",
+       "über": "Über aparece com nachdenken (refletir). Com denken, use an."
+      }
+     }
+    }
+   ],
+   "janela": {
+    "cena": {
+     "titulo": "Chamada de vídeo com alguém da Alemanha",
+     "falas": [
+      {
+       "quem": "Toni",
+       "de": "Was hast du nächstes Jahr vor?",
+       "pt": "Quais são os planos para o ano que vem?",
+       "registro": "standard"
+      },
+      {
+       "quem": "Calú",
+       "de": "Ich möchte mehr Deutsch sprechen.",
+       "pt": "Quero falar mais alemão.",
+       "registro": "standard"
+      },
+      {
+       "quem": "Toni",
+       "de": "Kommst du mal nach Deutschland?",
+       "pt": "Você vem para a Alemanha qualquer hora dessas?",
+       "registro": "umgang"
+      },
+      {
+       "quem": "Calú",
+       "de": "Ja, irgendwann bestimmt!",
+       "pt": "Sim, um dia com certeza!",
+       "registro": "standard"
+      },
+      {
+       "quem": "Toni",
+       "de": "Dann zeige ich dir ein Museum. Hast du Bock?",
+       "pt": "Aí eu te mostro um museu. Tá a fim?",
+       "registro": "umgang"
+      },
+      {
+       "quem": "Calú",
+       "de": "Klar! Ich freue mich darauf.",
+       "pt": "Claro! Já estou com vontade.",
+       "registro": "standard"
+      }
+     ],
+     "contraste": {
+      "umgang": "Hast du Bock?",
+      "standard": "Hast du Lust?",
+      "nota": "Bock haben é para gente próxima. Hast du Lust? também é informal, porém mais neutro. Com quem você trata por Sie: Haben Sie Lust?"
+     },
+     "perguntas": [
+      {
+       "pergunta": "Em “Kommst du mal nach Deutschland?”, mal deixa a frase…",
+       "opcoes": [
+        "mais leve, sem data marcada",
+        "mais brava",
+        "no passado"
+       ],
+       "certa": 0,
+       "porque": "Mal aqui é “qualquer hora dessas”."
+      },
+      {
+       "pergunta": "“Was hast du vor?” pergunta sobre…",
+       "opcoes": [
+        "planos",
+        "dinheiro",
+        "o que você tem na mão"
+       ],
+       "certa": 0,
+       "porque": "O vor no fim muda tudo: vorhaben é ter planos."
+      }
+     ]
+    },
+    "montagem": [
+     {
+      "pt": "Quais são os planos para o ano que vem?",
+      "ordens": [
+       "Was hast du nächstes Jahr vor?"
+      ],
+      "porque": "Vor fecha a pergunta."
+     },
+     {
+      "pt": "Gosto de conhecer gente nova.",
+      "ordens": [
+       "Ich lerne gern neue Leute kennen."
+      ],
+      "porque": "Kennen vai para o fim."
+     }
+    ],
+    "ditado": [
+     "kennenlernen",
+     "vorhaben"
+    ]
+   },
+   "escrita": {
+    "andaime": "baixo",
+    "tarefa": "Mande uma mensagem para alguém da Alemanha: diga um plano seu e faça uma pergunta sobre os planos da pessoa.",
+    "palavras": [],
+    "dicas": [
+     {
+      "nivel": 1,
+      "rotulo": "Função e caso",
+      "texto": "Plano com möchte: o segundo verbo vai para o fim, no infinitivo. A pergunta é feita para du."
+     },
+     {
+      "nivel": 2,
+      "rotulo": "Início da frase",
+      "texto": "Ich möchte … / Was hast du …?"
+     },
+     {
+      "nivel": 3,
+      "rotulo": "Estrutura",
+      "texto": "[Ich] + [möchte] + [o quê] + [infinitivo]. [Was] + [hast] + [du] + [quando] + [vor]?"
+     }
+    ],
+    "verificacoes": [
+     {
+      "regex": "\\bich möchte\\b|\\bmöchte ich\\b|\\bich moechte\\b|\\bich plane\\b",
+      "maiusculas": false,
+      "ok": "O plano está dito.",
+      "falta": "Diga um plano seu com ich möchte … ou ich plane …"
+     },
+     {
+      "regex": "\\?",
+      "maiusculas": false,
+      "ok": "Tem uma pergunta.",
+      "falta": "Falta a pergunta. Termine com ?"
+     },
+     {
+      "regex": "\\bhast du\\b[^.!?]*\\bvor\\b\\s*\\?",
+      "maiusculas": false,
+      "ok": "Hast du … vor? com o prefixo no fim.",
+      "falta": "Para perguntar os planos: Was hast du … vor?"
+     }
+    ],
+    "modelos": [
+     "Ich möchte mehr Deutsch sprechen. Was hast du nächstes Jahr vor?"
+    ]
+   }
+  },
+  {
+   "id": "meine-themen",
+   "num": 6,
+   "titulo": "Meine Themen",
+   "titulo_pt": "Meus assuntos",
+   "gancho": "Terceiro setor, sociedade, Orixás, signos e leitura.",
+   "chunks": [
+    {
+     "id": "engagement",
+     "glossario": "engagement",
+     "frase": "Das zivilgesellschaftliche Engagement ist mir wichtig.",
+     "frase_pt": "A atuação na sociedade civil é importante para mim.",
+     "chunk": "… ist mir wichtig",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É das Engagement, um empréstimo do francês."
+     },
+     "cloze": {
+      "texto": "Das zivilgesellschaftliche Engagement ist {mir} wichtig.",
+      "porque": "… ist mir wichtig = é importante para mim. Vale para qualquer assunto.",
+      "erros": {
+       "mich": "O chunk é mit mir na cabeça: es ist mir wichtig.",
+       "ich": "Ich faz a ação. Aqui algo é importante para você: mir."
+      }
+     }
+    },
+    {
+     "id": "stiftung",
+     "glossario": "zusammenarbeiten",
+     "frase": "Ich arbeite mit einer Stiftung zusammen.",
+     "frase_pt": "Trabalho em parceria com uma fundação.",
+     "chunk": "mit … zusammenarbeiten",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "prefixo",
+      "opcoes": [
+       "mit",
+       "zusammen",
+       "auf"
+      ],
+      "certa": "zusammen",
+      "porque": "Zusammenarbeiten se separa: arbeite na posição 2, zusammen no fim. Mit aqui só apresenta a parceria."
+     },
+     "cloze": {
+      "texto": "Ich {arbeite} mit einer Stiftung {zusammen}.",
+      "porque": "Arbeite na posição 2 e zusammen no fim. A fundação é die Stiftung.",
+      "erros": {
+       "zusammenarbeite": "Junto só em frases com wenn, dass, weil. Aqui zusammen vai para o fim.",
+       "mit": "Mit já está na frase. Falta o que fecha: zusammen."
+      }
+     },
+     "kasus": "Mit pede Dativ: die Stiftung → mit einer Stiftung."
+    },
+    {
+     "id": "gesellschaft",
+     "glossario": "gesellschaft",
+     "frase": "Ich interessiere mich für Politik und Gesellschaft.",
+     "frase_pt": "Tenho interesse por política e sociedade.",
+     "chunk": "sich interessieren für …",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É die Gesellschaft. Palavras com -schaft são die."
+     },
+     "cloze": {
+      "texto": "Ich interessiere mich {für} Politik und Gesellschaft.",
+      "porque": "Interessieren anda com für.",
+      "erros": {
+       "in": "Em inglês seria interested in. Em alemão: für.",
+       "an": "An aparece em interessiert sein an. Com mich interessieren, use für."
+      }
+     },
+     "nota": "Temas soltos assim vão sem artigo na frase. Para guardar: die Politik, die Gesellschaft."
+    },
+    {
+     "id": "orixas",
+     "glossario": "orixas",
+     "frase": "Im Candomblé sind die Orixás sehr wichtig.",
+     "frase_pt": "No Candomblé, os Orixás são muito importantes.",
+     "chunk": "die Orixás",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É die Orixás porque está no plural. No singular os textos em alemão usam der Orixá."
+     },
+     "cloze": {
+      "texto": "Im Candomblé {sind} die Orixás sehr wichtig.",
+      "porque": "Die Orixás é plural, então sind.",
+      "erros": {
+       "ist": "Ist é para um só. Die Orixás são vários: sind.",
+       "seid": "Seid é de ihr (vocês). Aqui: sind."
+      }
+     },
+     "nota": "Empréstimo: o nome fica como é. Se a pessoa não conhecer, explique com uma paráfrase: Das sind Gottheiten."
+    },
+    {
+     "id": "teilnehmen",
+     "glossario": "teilnehmen",
+     "frase": "Ich nehme an einem Projekt teil.",
+     "frase_pt": "Participo de um projeto.",
+     "chunk": "an einem Projekt teilnehmen",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "prefixo",
+      "opcoes": [
+       "an",
+       "teil",
+       "mit"
+      ],
+      "certa": "teil",
+      "porque": "Teilnehmen se separa: nehme na posição 2, teil no fim. O an faz parte do complemento, an einem Projekt."
+     },
+     "cloze": {
+      "texto": "Ich {nehme} an einem Projekt {teil}.",
+      "porque": "Nehme na posição 2 e teil no fim.",
+      "erros": {
+       "an": "Annehmen é aceitar. O an já está na frase; o que falta é teil.",
+       "nehmen": "Nehmen é infinitivo. Com ich, nehme."
+      }
+     }
+    },
+    {
+     "id": "sternzeichen",
+     "glossario": "sternzeichen",
+     "frase": "Was ist dein Sternzeichen?",
+     "frase_pt": "Qual é o seu signo?",
+     "chunk": "dein Sternzeichen",
+     "registro": "standard",
+     "checagem": {
+      "tipo": "genero",
+      "porque": "É das Sternzeichen, porque segue a última parte: das Zeichen."
+     },
+     "cloze": {
+      "texto": "Was ist {dein} Sternzeichen?",
+      "porque": "Sternzeichen é das, então dein sem -e.",
+      "erros": {
+       "deine": "Deine combina com die. Sternzeichen é das: dein.",
+       "ihr": "Ihr Sternzeichen, com maiúscula, serve para Sie. Aqui a conversa é com du: dein."
+      }
+     }
+    }
+   ],
+   "janela": {
+    "cena": {
+     "titulo": "Conversa sobre um livro",
+     "falas": [
+      {
+       "quem": "Kim",
+       "de": "Worüber liest du gerade?",
+       "pt": "Sobre o que você está lendo?",
+       "registro": "standard"
+      },
+      {
+       "quem": "Calú",
+       "de": "Über die Religion der Yoruba.",
+       "pt": "Sobre a religião dos iorubás.",
+       "registro": "standard"
+      },
+      {
+       "quem": "Kim",
+       "de": "Spannend! Was sind die Orixás?",
+       "pt": "Que interessante! O que são os Orixás?",
+       "registro": "standard"
+      },
+      {
+       "quem": "Calú",
+       "de": "Das sind Gottheiten. Sie sind mit der Natur verbunden.",
+       "pt": "São divindades. Elas estão ligadas à natureza.",
+       "registro": "standard"
+      },
+      {
+       "quem": "Kim",
+       "de": "Erzähl mal mehr!",
+       "pt": "Conta mais!",
+       "registro": "umgang"
+      },
+      {
+       "quem": "Calú",
+       "de": "Gern. Das Thema ist mir wichtig.",
+       "pt": "Com prazer. O assunto é importante para mim.",
+       "registro": "standard"
+      }
+     ],
+     "contraste": {
+      "umgang": "Erzähl mal mehr!",
+      "standard": "Können Sie mir mehr darüber erzählen?",
+      "nota": "Mal tira o peso de ordem do imperativo. Sem ele, Erzähl! soa seco."
+     },
+     "perguntas": [
+      {
+       "pergunta": "Como Calú explica die Orixás para Kim?",
+       "opcoes": [
+        "Mantém o nome e acrescenta uma explicação curta",
+        "Troca o nome por uma palavra alemã",
+        "Diz que não dá para explicar"
+       ],
+       "certa": 0,
+       "porque": "O nome fica, e Gottheiten entra como paráfrase, não como tradução."
+      },
+      {
+       "pergunta": "“Spannend!” aqui é…",
+       "opcoes": [
+        "interesse",
+        "tédio",
+        "medo"
+       ],
+       "certa": 0,
+       "porque": "Spannend é “que interessante, me prendeu”."
+      }
+     ]
+    },
+    "montagem": [
+     {
+      "pt": "Participo de um projeto.",
+      "ordens": [
+       "Ich nehme an einem Projekt teil."
+      ],
+      "porque": "Teil fecha a frase."
+     },
+     {
+      "pt": "O assunto é importante para mim.",
+      "ordens": [
+       "Das Thema ist mir wichtig."
+      ],
+      "porque": "Mir vem logo depois de ist."
+     }
+    ],
+    "ditado": [
+     "teilnehmen",
+     "zusammenarbeiten"
+    ]
+   },
+   "escrita": {
+    "andaime": "baixo",
+    "tarefa": "Conecte o seu trabalho a um assunto que importa para você, em duas ou três frases.",
+    "palavras": [],
+    "dicas": [
+     {
+      "nivel": 1,
+      "rotulo": "Função e caso",
+      "texto": "Ich faz a ação. O interesse vem com mich … für. O que importa vem com mir."
+     },
+     {
+      "nivel": 2,
+      "rotulo": "Início da frase",
+      "texto": "Ich unterrichte …, und ich interessiere mich … / … ist mir …"
+     },
+     {
+      "nivel": 3,
+      "rotulo": "Estrutura",
+      "texto": "[Ich] + [verbo] + […], und [ich] + [interessiere mich] + [für + tema]. [Das …] + [ist mir wichtig]."
+     }
+    ],
+    "verificacoes": [
+     {
+      "regex": "\\binteressiere mich\\b[^.!?]*\\bfür\\b|\\bfür\\b[^.!?]*\\binteressiere ich mich\\b|\\bist mir (\\w+ )?wichtig\\b",
+      "maiusculas": false,
+      "ok": "O assunto está ligado a você.",
+      "falta": "Use ich interessiere mich für … ou … ist mir wichtig."
+     },
+     {
+      "regex": "\\b(unterrichte|dolmetsche|arbeite|leite|übersetze)\\b",
+      "maiusculas": false,
+      "ok": "O trabalho apareceu.",
+      "falta": "Falta o trabalho: ich unterrichte, ich dolmetsche, ich arbeite …"
+     }
+    ],
+    "modelos": [
+     "Ich unterrichte Englisch, und ich interessiere mich für Politik. Das zivilgesellschaftliche Engagement ist mir wichtig."
+    ]
+   }
+  }
+ ],
+ "stems": [
+  {
+   "de": "Ich unterrichte Englisch, und ich interessiere mich auch für …",
+   "pt": "Ensino inglês e também me interesso por…",
+   "encaixes": [
+    "Politik",
+    "Astrologie",
+    "Literatur"
+   ],
+   "porque": "Temas sem artigo não mudam de forma."
+  },
+  {
+   "de": "Ich dolmetsche oft zum Thema …",
+   "pt": "Interpreto muito sobre o tema…",
+   "encaixes": [
+    "Bildung",
+    "Umwelt",
+    "Menschenrechte"
+   ],
+   "porque": "Depois de zum Thema, o assunto entra sem declinar."
+  },
+  {
+   "de": "Bei der Arbeit geht es oft um …",
+   "pt": "No trabalho, muitas vezes o assunto é…",
+   "encaixes": [
+    "Bildung",
+    "Sprache",
+    "Vertrauen"
+   ],
+   "porque": "Es geht um = trata-se de."
+  },
+  {
+   "de": "Gerade lese ich etwas über …",
+   "pt": "No momento estou lendo algo sobre…",
+   "encaixes": [
+    "Philanthropie",
+    "Candomblé",
+    "Astrologie"
+   ],
+   "porque": "Com o verbo na posição 2, ich vem depois."
+  },
+  {
+   "de": "Sprachen sind für mich …",
+   "pt": "Para mim, línguas são…",
+   "encaixes": [
+    "wichtig",
+    "lebendig",
+    "Freiheit"
+   ],
+   "porque": "Adjetivo depois de sind não ganha terminação."
+  },
+  {
+   "de": "In fünf Jahren möchte ich …",
+   "pt": "Daqui a cinco anos eu quero…",
+   "encaixes": [
+    "in Deutschland arbeiten",
+    "mehr reisen",
+    "ein Buch schreiben"
+   ],
+   "porque": "O segundo verbo fecha a frase no infinitivo."
+  }
+ ],
+ "fins_de_semana": [
+  {
+   "id": "das-bin-ich",
+   "titulo": "Das bin ich",
+   "titulo_pt": "Sobre mim e meu trabalho",
+   "roteiro": {
+    "tarefa": "Monte a sua fala e grave um vídeo curto, num take só. Erro no meio não é motivo para recomeçar.",
+    "blocos": [
+     {
+      "rotulo": "Abrir",
+      "texto": "Hallo! Ich heiße Calú und ich stelle mich kurz vor."
+     },
+     {
+      "rotulo": "De onde",
+      "texto": "Ich komme aus Brasilien und lebe in [[cidade|a sua cidade]]."
+     },
+     {
+      "rotulo": "Trabalho",
+      "texto": "<<profissao>>"
+     },
+     {
+      "rotulo": "Escola",
+      "texto": "<<fundacao>>"
+     },
+     {
+      "rotulo": "Trajetória",
+      "texto": "Seit zehn Jahren arbeite ich mit Englisch."
+     },
+     {
+      "rotulo": "Jeito de dar aula",
+      "texto": "Mein Unterricht ist [[adjetivo|lebendig, ruhig, praktisch]]."
+     },
+     {
+      "rotulo": "Idiomas",
+      "texto": "Meine Muttersprache ist Portugiesisch, und ich lerne [[línguas|Deutsch und Yorùbá]]."
+     },
+     {
+      "rotulo": "Fechar",
+      "texto": "Danke fürs Zuhören!"
+     }
+    ]
+   },
+   "leitura": {
+    "titulo": "Zehn Minuten",
+    "aviso": "Texto escrito para este workbook.",
+    "paragrafos": [
+     "Kim unterrichtet Sprachen und hat [[eigentlich]] nie Zeit. Trotzdem [[faengt|fängt]] jeder Tag mit zehn Minuten Deutsch [[faengt|an]]. „[[kleinaberfein|Klein, aber fein]]“, sagt Kim.",
+     "Im Bus hört Kim Podcasts. Beim Kochen [[spricht]] Kim laut [[spricht|mit]]. Die Nachbarn finden das bestimmt komisch. Aber das [[wurst|ist Kim wurst]].",
+     "Am Wochenende [[nimmt]] Kim ein kurzes Video [[nimmt|auf]]. Das erste Video war [[peinlich|echt peinlich]]. Das zehnte war schon ganz okay. [[uebung|„Übung macht den Meister“]], sagt Kims Oma. Kim lacht: „Na gut, dann mache ich morgen das elfte.“"
+    ],
+    "notas": {
+     "eigentlich": {
+      "titulo": "eigentlich",
+      "texto": "“Na verdade, em princípio”. Avisa que vem um porém.",
+      "registro": "standard"
+     },
+     "faengt": {
+      "titulo": "anfangen: fängt … an",
+      "texto": "Começar. O prefixo só aparece no fim da frase.",
+      "registro": "standard",
+      "glossario": "anfangen"
+     },
+     "kleinaberfein": {
+      "titulo": "klein, aber fein",
+      "texto": "Expressão fixa: pequeno, mas bom. A rima ajuda a guardar.",
+      "registro": "standard"
+     },
+     "spricht": {
+      "titulo": "mitsprechen: spricht … mit",
+      "texto": "Falar junto. É o que você faz no shadowing.",
+      "registro": "standard",
+      "glossario": "mitsprechen"
+     },
+     "wurst": {
+      "titulo": "das ist mir wurst",
+      "texto": "“Tanto faz para mim.” Também se ouve wurscht. Literalmente, salsicha. Não use em contexto formal.",
+      "registro": "umgang",
+      "fonte": {
+       "nome": "Duden",
+       "url": "https://www.duden.de/rechtschreibung/Wurst"
+      }
+     },
+     "nimmt": {
+      "titulo": "aufnehmen: nimmt … auf",
+      "texto": "Gravar. O e de nehmen vira i: ich nehme, Kim nimmt.",
+      "registro": "standard",
+      "glossario": "aufnehmen"
+     },
+     "peinlich": {
+      "titulo": "echt peinlich",
+      "texto": "Peinlich é constrangedor. Echt reforça, como “muito mesmo”, e é da fala.",
+      "registro": "umgang"
+     },
+     "uebung": {
+      "titulo": "Übung macht den Meister",
+      "texto": "Provérbio: a prática leva à perfeição. Der Meister é masculino na frase fixa e não se adapta.",
+      "registro": "standard"
+     }
+    },
+    "nota_neutra": "O texto não usa er nem sie para Kim: repete o nome. É uma das saídas neutras mais simples.",
+    "perguntas": [
+     {
+      "pergunta": "Quando Kim estuda alemão durante a semana?",
+      "opcoes": [
+       "Um pouco por dia",
+       "Só no domingo",
+       "Nunca"
+      ],
+      "certa": 0,
+      "porque": "Jeder Tag fängt mit zehn Minuten Deutsch an."
+     },
+     {
+      "pergunta": "O que Kim acha da opinião dos vizinhos?",
+      "opcoes": [
+       "Não se importa",
+       "Fica com vergonha",
+       "Pede desculpas"
+      ],
+      "certa": 0,
+      "porque": "Das ist Kim wurst: tanto faz para Kim."
+     },
+     {
+      "pergunta": "Como foi o décimo vídeo?",
+      "opcoes": [
+       "Já ficou ok",
+       "Pior que o primeiro",
+       "Kim não gravou"
+      ],
+      "certa": 0,
+      "porque": "Das zehnte war schon ganz okay."
+     }
+    ]
+   },
+   "shadowing": {
+    "titulo": "Das stille Haus",
+    "fonte": {
+     "nome": "Texto escrito para este workbook, com cadência de narrativa fantástica"
+    },
+    "ideia": "Uma casa quieta à noite e um livro que ninguém abre.",
+    "klang": {
+     "linhas": [
+      "Es war spät, | und das Haus war still.",
+      "Nicht leer, | nur still.",
+      "Draußen | ging der Wind.",
+      "Drinnen | lag ein Buch auf dem Tisch,",
+      "und niemand | schlug es auf."
+     ],
+     "nota": "Baixe a voz em “still” e deixe um silêncio antes de “nur”. No fim, a força cai em auf."
+    },
+    "anker": [
+     "haus",
+     "wind",
+     "buch",
+     "tisch"
+    ],
+    "mini": {
+     "de": "Das Haus ist ruhig, und das Buch ist zu.",
+     "pt": "A casa está quieta e o livro está fechado."
+    }
+   }
+  },
+  {
+   "id": "arbeit-und-welt",
+   "titulo": "Meine Arbeit und die Welt",
+   "titulo_pt": "Meu trabalho e os assuntos que me movem",
+   "roteiro": {
+    "tarefa": "Fale do seu trabalho e ligue a um tema seu. Os começos de frase já resolvem a gramática: você só encaixa o assunto.",
+    "blocos": [
+     {
+      "rotulo": "Abrir",
+      "texto": "Hallo! Heute spreche ich über meine Arbeit und meine Themen."
+     },
+     {
+      "rotulo": "Trabalho",
+      "texto": "<<profissao>>"
+     },
+     {
+      "rotulo": "No dia a dia",
+      "texto": "Bei der Arbeit geht es oft um [[tema|Bildung]]."
+     },
+     {
+      "rotulo": "Interesse",
+      "texto": "Ich interessiere mich auch für [[tema|Politik, Astrologie, Literatur]]."
+     },
+     {
+      "rotulo": "Leitura",
+      "texto": "Gerade lese ich etwas über [[tema|Philanthropie, Candomblé]]."
+     },
+     {
+      "rotulo": "Importa",
+      "texto": "Das Thema ist mir wichtig."
+     },
+     {
+      "rotulo": "Futuro",
+      "texto": "In fünf Jahren möchte ich [[plano com verbo no fim|in Deutschland arbeiten]]."
+     },
+     {
+      "rotulo": "Fechar",
+      "texto": "Und du? Was hast du vor?"
+     }
+    ]
+   },
+   "leitura": {
+    "titulo": "Nach dem Kaffee",
+    "aviso": "Texto escrito para este workbook.",
+    "paragrafos": [
+     "Eine kleine Stiftung [[laedt|lädt]] zum Gespräch [[laedt|ein]]. Das Thema ist Bildung. Zuerst [[stellen]] sich alle [[stellen|vor]]. Dann wird es still. Niemand möchte anfangen.",
+     "„Na gut, dann [[lege]] ich mal [[lege|los]]“, sagt Alex. Alex arbeitet seit Jahren [[ehrenamtlich]] und [[blatt|nimmt kein Blatt vor den Mund]]. „Ohne Geld [[laeuft|läuft nichts]]“, sagt Alex. „Und ohne Vertrauen läuft [[erstrecht|erst recht]] nichts.“",
+     "Alle nicken. Nach dem Kaffee schreibt jemand einen Satz [[tafel|an die Tafel]]: „Zukunft braucht Geduld.“"
+    ],
+    "notas": {
+     "laedt": {
+      "titulo": "einladen: lädt … ein",
+      "texto": "Convidar. Com er, sie, es o a vira ä.",
+      "registro": "standard",
+      "glossario": "einladen"
+     },
+     "stellen": {
+      "titulo": "sich vorstellen: stellen sich … vor",
+      "texto": "Todo mundo se apresenta. O vor espera até o fim.",
+      "registro": "standard",
+      "glossario": "vorstellen"
+     },
+     "lege": {
+      "titulo": "loslegen: lege … los",
+      "texto": "Começar com vontade. É a versão falada de anfangen.",
+      "registro": "umgang",
+      "glossario": "loslegen"
+     },
+     "ehrenamtlich": {
+      "titulo": "ehrenamtlich",
+      "texto": "De forma voluntária. Palavra-chave do terceiro setor. O substantivo é das Ehrenamt.",
+      "registro": "standard"
+     },
+     "blatt": {
+      "titulo": "kein Blatt vor den Mund nehmen",
+      "texto": "Não ter papas na língua. Literalmente, não pôr folha na frente da boca.",
+      "registro": "standard"
+     },
+     "laeuft": {
+      "titulo": "da läuft nichts",
+      "texto": "Aqui: sem dinheiro nada anda. Laufen vai além de correr e serve para “funcionar, andar”.",
+      "registro": "umgang"
+     },
+     "erstrecht": {
+      "titulo": "erst recht nichts",
+      "texto": "“Muito menos”. Reforça o que acabou de ser dito.",
+      "registro": "standard"
+     },
+     "tafel": {
+      "titulo": "an die Tafel",
+      "texto": "No quadro. É die Tafel; com destino, an die Tafel.",
+      "registro": "standard"
+     }
+    },
+    "nota_neutra": "Alex também aparece só pelo nome, sem pronome.",
+    "perguntas": [
+     {
+      "pergunta": "Quem começa a falar?",
+      "opcoes": [
+       "Alex",
+       "A fundação",
+       "Ninguém"
+      ],
+      "certa": 0,
+      "porque": "Alex diz: dann lege ich mal los."
+     },
+     {
+      "pergunta": "Alex costuma falar…",
+      "opcoes": [
+       "com franqueza",
+       "muito baixo",
+       "só por escrito"
+      ],
+      "certa": 0,
+      "porque": "Kein Blatt vor den Mund nehmen: falar com franqueza."
+     },
+     {
+      "pergunta": "Para Alex, o que é ainda mais necessário que dinheiro?",
+      "opcoes": [
+       "Confiança",
+       "Café",
+       "Um quadro"
+      ],
+      "certa": 0,
+      "porque": "Ohne Vertrauen läuft erst recht nichts."
+     }
+    ]
+   },
+   "shadowing": {
+    "titulo": "Die Fragen selbst",
+    "fonte": {
+     "nome": "Rainer Maria Rilke, Briefe an einen jungen Dichter, carta de 16 de julho de 1903 (domínio público)",
+     "url": "https://www.rilke.de/briefe/160703.htm"
+    },
+    "ideia": "Ter paciência com o que ainda não se resolveu e gostar das próprias perguntas, como livros numa língua estrangeira.",
+    "klang": {
+     "linhas": [
+      "… Geduld zu haben | gegen alles Ungelöste | in Ihrem Herzen",
+      "und zu versuchen, | die Fragen selbst | liebzuhaben",
+      "wie verschlossene Stuben",
+      "und wie Bücher, | die in einer sehr fremden Sprache | geschrieben sind."
+     ],
+     "nota": "É uma frase só, longa. Não corra atrás do sentido: siga a respiração e deixe a voz descansar em cada barra."
+    },
+    "anker": [
+     "geduld",
+     "herz",
+     "frage",
+     "buch",
+     "sprache"
+    ],
+    "mini": {
+     "de": "Ich habe Geduld mit meinen Fragen.",
+     "pt": "Tenho paciência com as minhas perguntas."
+    }
+   }
+  }
+ ]
+}
