@@ -22,7 +22,7 @@ const icones = {
       link({ rel: "apple-touch-icon", href: "./icones/icone-180.png" }),
       ...(pessoal ? [] : [
         link({ rel: "manifest", href: "./manifest.webmanifest" }),
-        { tag: "meta", attrs: { name: "apple-mobile-web-app-title", content: "Apostila" }, injectTo: "head" },
+        { tag: "meta", attrs: { name: "apple-mobile-web-app-title", content: "Workbook" }, injectTo: "head" },
       ]),
     ];
   },

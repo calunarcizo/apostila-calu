@@ -42,7 +42,7 @@ Teste: `npm run build && NODE_PATH=$(npm root -g) npm run test:progresso`.
 
 ## Ícone no celular
 
-`public/manifest.webmanifest` e `public/icones/` dão nome ("Apostila") e ícone ao atalho da tela inicial.
+`public/manifest.webmanifest` e `public/icones/` dão nome ("Workbook") e ícone ao atalho da tela inicial.
 O `vite.config.js` põe os links em todas as páginas. Para mudar o desenho, editar `icone.svg` e rodar `scripts/gerar-icones.mjs`.
 O modo é `minimal-ui` de propósito: o progresso fica no navegador, e no iPhone um app em tela cheia teria outra memória
 (a pessoa entraria de novo e veria a trilha zerada). Teste: `npm run build && NODE_PATH=$(npm root -g) npm run test:icone`.
