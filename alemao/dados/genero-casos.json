@@ -1,0 +1,1082 @@
+{
+ "v": 1,
+ "id": "genero-casos",
+ "nome": "Gênero & casos",
+ "resumo": "Der, die, das e os quatro casos: teoria curta e treino.",
+ "casos": [
+  {
+   "caso": "Nominativ",
+   "pergunta": "Wer? Was?",
+   "papel": "quem faz",
+   "exemplo": "Der Text ist kurz.",
+   "exemplo_pt": "O texto é curto."
+  },
+  {
+   "caso": "Akkusativ",
+   "pergunta": "Wen? Was?",
+   "papel": "quem ou o que recebe a ação",
+   "exemplo": "Ich lese den Text.",
+   "exemplo_pt": "Leio o texto."
+  },
+  {
+   "caso": "Dativ",
+   "pergunta": "Wem?",
+   "papel": "para quem, com quem",
+   "exemplo": "Ich arbeite mit dem Text.",
+   "exemplo_pt": "Trabalho com o texto."
+  },
+  {
+   "caso": "Genitiv",
+   "pergunta": "Wessen?",
+   "papel": "de quem, de quê",
+   "exemplo": "das Thema des Textes",
+   "exemplo_pt": "o tema do texto"
+  }
+ ],
+ "tabelas": {
+  "definido": {
+   "Nominativ": [
+    "der",
+    "die",
+    "das",
+    "die"
+   ],
+   "Akkusativ": [
+    "den",
+    "die",
+    "das",
+    "die"
+   ],
+   "Dativ": [
+    "dem",
+    "der",
+    "dem",
+    "den"
+   ],
+   "Genitiv": [
+    "des",
+    "der",
+    "des",
+    "der"
+   ]
+  },
+  "indefinido": {
+   "Nominativ": [
+    "ein",
+    "eine",
+    "ein",
+    "meine"
+   ],
+   "Akkusativ": [
+    "einen",
+    "eine",
+    "ein",
+    "meine"
+   ],
+   "Dativ": [
+    "einem",
+    "einer",
+    "einem",
+    "meinen"
+   ],
+   "Genitiv": [
+    "eines",
+    "einer",
+    "eines",
+    "meiner"
+   ]
+  }
+ },
+ "palavras": [
+  {
+   "glossario": "name",
+   "pista": "Exceção que vale decorar: termina em -e, mas é der. Mein Name."
+  },
+  {
+   "glossario": "stadt",
+   "pista": "Sem pista na forma. Guarde: in der Stadt."
+  },
+  {
+   "glossario": "person",
+   "pista": "Person é die para qualquer pessoa. O gênero é da palavra."
+  },
+  {
+   "glossario": "unterricht",
+   "pista": "Sem pista na forma. Guarde: der Unterricht, im Unterricht."
+  },
+  {
+   "glossario": "sprache",
+   "pista": "Termina em -e, e a maioria dessas é die."
+  },
+  {
+   "glossario": "schule",
+   "pista": "Termina em -e, e a maioria dessas é die."
+  },
+  {
+   "glossario": "lehrkraft",
+   "pista": "Palavra composta segue a última parte: die Kraft."
+  },
+  {
+   "glossario": "weg",
+   "pista": "Sem pista na forma. Guarde: mein Weg."
+  },
+  {
+   "glossario": "jahr",
+   "pista": "Sem pista na forma. Guarde: das neue Jahr."
+  },
+  {
+   "glossario": "erfahrung",
+   "pista": "-ung é sempre die nas palavras formadas de verbo: erfahren, die Erfahrung."
+  },
+  {
+   "glossario": "muttersprache",
+   "pista": "Composta: segue a última parte, die Sprache."
+  },
+  {
+   "glossario": "aussprache",
+   "pista": "Termina em -e, e a maioria dessas é die."
+  },
+  {
+   "glossario": "wort",
+   "pista": "Sem pista na forma. Guarde: das Wort."
+  },
+  {
+   "glossario": "satz",
+   "pista": "Sem pista na forma. Guarde: der Satz."
+  },
+  {
+   "glossario": "text",
+   "pista": "Sem pista na forma. Guarde: der Text."
+  },
+  {
+   "glossario": "reise",
+   "pista": "Termina em -e, e a maioria dessas é die."
+  },
+  {
+   "glossario": "gespraech",
+   "pista": "Muitas palavras com Ge- no começo são das."
+  },
+  {
+   "glossario": "zukunft",
+   "pista": "Sem pista na forma. Guarde: die Zukunft."
+  },
+  {
+   "glossario": "museum",
+   "pista": "-um costuma ser das: das Museum, das Zentrum."
+  },
+  {
+   "glossario": "engagement",
+   "pista": "-ment costuma ser das."
+  },
+  {
+   "glossario": "stiftung",
+   "pista": "-ung: die."
+  },
+  {
+   "glossario": "gesellschaft",
+   "pista": "-schaft: sempre die."
+  },
+  {
+   "glossario": "projekt",
+   "pista": "Sem pista na forma. Guarde: das Projekt."
+  },
+  {
+   "glossario": "gottheit",
+   "pista": "-heit: sempre die."
+  },
+  {
+   "glossario": "natur",
+   "pista": "-ur costuma ser die: die Natur, die Kultur."
+  },
+  {
+   "glossario": "religion",
+   "pista": "-ion costuma ser die."
+  },
+  {
+   "glossario": "sternzeichen",
+   "pista": "Composta: segue a última parte, das Zeichen."
+  },
+  {
+   "glossario": "thema",
+   "pista": "-ma de origem grega costuma ser das: das Thema, das Drama. Cuidado, em português é “o tema”."
+  },
+  {
+   "glossario": "geduld",
+   "pista": "Começa com Ge-, mas é die. Guarde: Geduld haben."
+  },
+  {
+   "glossario": "herz",
+   "pista": "Sem pista na forma. Guarde: das Herz."
+  },
+  {
+   "glossario": "frage",
+   "pista": "Termina em -e, e a maioria dessas é die."
+  },
+  {
+   "glossario": "buch",
+   "pista": "Sem pista na forma. Guarde: das Buch."
+  },
+  {
+   "glossario": "haus",
+   "pista": "Sem pista na forma. Guarde: das Haus."
+  },
+  {
+   "glossario": "wind",
+   "pista": "Sem pista na forma. Vento, chuva e neve são der: der Wind, der Regen, der Schnee."
+  },
+  {
+   "glossario": "tisch",
+   "pista": "Sem pista na forma. Guarde: auf dem Tisch."
+  },
+  {
+   "id": "freiheit",
+   "artigo": "die",
+   "palavra": "Freiheit",
+   "pt": "a liberdade",
+   "pista": "-heit: sempre die."
+  },
+  {
+   "id": "moeglichkeit",
+   "artigo": "die",
+   "palavra": "Möglichkeit",
+   "pt": "a possibilidade",
+   "pista": "-keit: sempre die."
+  },
+  {
+   "id": "universitaet",
+   "artigo": "die",
+   "palavra": "Universität",
+   "pt": "a universidade",
+   "pista": "-tät: sempre die."
+  },
+  {
+   "id": "information",
+   "artigo": "die",
+   "palavra": "Information",
+   "pt": "a informação",
+   "pista": "-ion costuma ser die."
+  },
+  {
+   "id": "kultur",
+   "artigo": "die",
+   "palavra": "Kultur",
+   "pt": "a cultura",
+   "pista": "-ur costuma ser die."
+  },
+  {
+   "id": "freundschaft",
+   "artigo": "die",
+   "palavra": "Freundschaft",
+   "pt": "a amizade",
+   "pista": "-schaft: sempre die."
+  },
+  {
+   "id": "maedchen",
+   "artigo": "das",
+   "palavra": "Mädchen",
+   "pt": "a menina",
+   "pista": "-chen é sempre das, mesmo quando fala de uma pessoa. O gênero é da palavra."
+  },
+  {
+   "id": "haeuschen",
+   "artigo": "das",
+   "palavra": "Häuschen",
+   "pt": "a casinha",
+   "pista": "-chen faz diminutivo e é sempre das, mesmo que a palavra de base seja outra."
+  },
+  {
+   "id": "dokument",
+   "artigo": "das",
+   "palavra": "Dokument",
+   "pt": "o documento",
+   "pista": "-ment costuma ser das."
+  },
+  {
+   "id": "zentrum",
+   "artigo": "das",
+   "palavra": "Zentrum",
+   "pt": "o centro",
+   "pista": "-um costuma ser das."
+  },
+  {
+   "id": "fruehling",
+   "artigo": "der",
+   "palavra": "Frühling",
+   "pt": "a primavera",
+   "pista": "-ling: der. Todas as estações do ano são der."
+  },
+  {
+   "id": "aktivismus",
+   "artigo": "der",
+   "palavra": "Aktivismus",
+   "pt": "o ativismo",
+   "pista": "-ismus: sempre der."
+  },
+  {
+   "id": "motor",
+   "artigo": "der",
+   "palavra": "Motor",
+   "pt": "o motor",
+   "pista": "-or costuma ser der."
+  },
+  {
+   "id": "montag",
+   "artigo": "der",
+   "palavra": "Montag",
+   "pt": "a segunda-feira",
+   "pista": "Dias, meses e estações são der."
+  },
+  {
+   "id": "kurs",
+   "artigo": "der",
+   "palavra": "Kurs",
+   "pt": "o curso",
+   "pista": "Sem pista na forma. Guarde: der Kurs."
+  },
+  {
+   "id": "ende",
+   "artigo": "das",
+   "palavra": "Ende",
+   "pt": "o fim",
+   "pista": "Exceção: termina em -e, mas é das. Am Ende."
+  }
+ ],
+ "licoes": [
+  {
+   "id": "genero",
+   "titulo": "Der, die, das",
+   "titulo_pt": "Gênero dos substantivos",
+   "resumo": "As pistas que funcionam e um treino rápido de artigo.",
+   "teoria": [
+    {
+     "titulo": "O gênero é da palavra",
+     "texto": "Der, die e das não falam de pessoas nem de coisas “masculinas” ou “femininas”. Die Person vale para qualquer pessoa, e das Mädchen é das por causa do final -chen."
+    },
+    {
+     "titulo": "Finais em que dá para confiar",
+     "lista": [
+      [
+       "die",
+       "-ung, -heit, -keit, -schaft, -tät, -ion",
+       "die Erfahrung, die Freiheit, die Gesellschaft"
+      ],
+      [
+       "das",
+       "-chen, -lein, -um, -ment",
+       "das Mädchen, das Museum, das Dokument"
+      ],
+      [
+       "der",
+       "-ismus, -ling, -or",
+       "der Aktivismus, der Frühling, der Motor"
+      ]
+     ],
+     "texto": "Os finais -ion, -um, -ment e -or têm poucas exceções. Os outros quase nunca falham."
+    },
+    {
+     "titulo": "Tendências",
+     "texto": "Palavra terminada em -e costuma ser die: die Sprache, die Frage. Decore as exceções: der Name, das Ende. Palavra composta segue a última parte: das Zeichen, então das Sternzeichen."
+    },
+    {
+     "titulo": "E quando não há pista?",
+     "texto": "Guarde a palavra dentro de um chunk: im Unterricht, mein Weg, das Buch. O português engana: das Thema é “o tema”, mas die Reise é “a viagem” e der Tisch é “a mesa”."
+    }
+   ]
+  },
+  {
+   "id": "quatro-casos",
+   "titulo": "Vier Fälle",
+   "titulo_pt": "Para que servem os quatro casos",
+   "resumo": "Nominativ, Akkusativ, Dativ e Genitiv numa frase só.",
+   "teoria": [
+    {
+     "titulo": "O caso mostra o papel da palavra na frase",
+     "texto": "Em português, a ordem e as preposições mostram quem faz o quê. Em alemão, o artigo também mostra. Por isso ele muda.",
+     "casos": true
+    },
+    {
+     "titulo": "Os quatro juntos",
+     "frase": "[Kim|Nominativ] zeigt [dem Team|Dativ] [den Text|Akkusativ] [der Stiftung|Genitiv].",
+     "texto": "Kim mostra à equipe o texto da fundação. Kim mostra (Nominativ), a equipe recebe (Dativ), o texto é mostrado (Akkusativ) e é da fundação (Genitiv)."
+    },
+    {
+     "titulo": "Como descobrir",
+     "texto": "Ache o verbo e pergunte: quem faz? É Nominativ. O que ou quem recebe a ação? Akkusativ. Para quem? Dativ. De quem? Genitiv. Se antes da palavra vier uma preposição, é ela que decide."
+    }
+   ],
+   "itens": [
+    {
+     "id": "vf1",
+     "tipo": "caso",
+     "frase": "[Der Unterricht] fängt um neun Uhr an.",
+     "pt": "A aula começa às nove.",
+     "certa": "Nominativ",
+     "porque": "Quem começa? Der Unterricht."
+    },
+    {
+     "id": "vf2",
+     "tipo": "caso",
+     "frase": "Ich bereite [den Unterricht] vor.",
+     "pt": "Preparo a aula.",
+     "certa": "Akkusativ",
+     "porque": "O que eu preparo? Den Unterricht recebe a ação."
+    },
+    {
+     "id": "vf3",
+     "tipo": "caso",
+     "frase": "Ich arbeite mit [einer Stiftung] zusammen.",
+     "pt": "Trabalho em parceria com uma fundação.",
+     "certa": "Dativ",
+     "porque": "Mit decide: depois dele vem sempre Dativ."
+    },
+    {
+     "id": "vf4",
+     "tipo": "caso",
+     "frase": "Das ist der Name [der Schule].",
+     "pt": "Esse é o nome da escola.",
+     "certa": "Genitiv",
+     "porque": "De quem é o nome? Der Schule. Aqui der é o Genitiv de die."
+    },
+    {
+     "id": "vf5",
+     "tipo": "caso",
+     "frase": "[Die Stiftung] lädt uns ein.",
+     "pt": "A fundação nos convida.",
+     "certa": "Nominativ",
+     "porque": "Quem convida? Die Stiftung."
+    },
+    {
+     "id": "vf6",
+     "tipo": "caso",
+     "frase": "Ich zeige [der Gruppe] das Buch.",
+     "pt": "Mostro o livro ao grupo.",
+     "certa": "Dativ",
+     "porque": "Para quem eu mostro? Der Gruppe."
+    },
+    {
+     "id": "vf7",
+     "tipo": "caso",
+     "frase": "Ich zeige der Gruppe [das Buch].",
+     "pt": "Mostro o livro ao grupo.",
+     "certa": "Akkusativ",
+     "porque": "O que eu mostro? Das Buch."
+    },
+    {
+     "id": "vf8",
+     "tipo": "caso",
+     "frase": "Am Ende [des Unterrichts] sprechen wir frei.",
+     "pt": "No fim da aula, falamos livremente.",
+     "certa": "Genitiv",
+     "porque": "Fim de quê? Des Unterrichts, com -s no substantivo."
+    },
+    {
+     "id": "vf9",
+     "tipo": "caso",
+     "frase": "Ich danke [dem Team].",
+     "pt": "Agradeço à equipe.",
+     "certa": "Dativ",
+     "porque": "Danken pede Dativ: agradecer a alguém."
+    },
+    {
+     "id": "vf10",
+     "tipo": "caso",
+     "frase": "Wo ist [das Museum]?",
+     "pt": "Onde fica o museu?",
+     "certa": "Nominativ",
+     "porque": "Quem “está” em algum lugar? Das Museum. O verbo sein não leva Akkusativ."
+    }
+   ]
+  },
+  {
+   "id": "nom-akk",
+   "titulo": "Der oder den?",
+   "titulo_pt": "Nominativ e Akkusativ",
+   "resumo": "Só o der muda. É o contraste que mais aparece.",
+   "teoria": [
+    {
+     "titulo": "Uma mudança só",
+     "texto": "Quem faz a ação fica no Nominativ. O que recebe a ação vai para o Akkusativ. Só as palavras der mudam: der vira den, ein vira einen, mein vira meinen. Die, das e plural ficam iguais.",
+     "tabela": [
+      "Nominativ",
+      "Akkusativ"
+     ]
+    },
+    {
+     "titulo": "A ordem engana",
+     "frase": "[Den Satz|Akkusativ] verstehe [ich|Nominativ] nicht.",
+     "texto": "“Essa frase eu não entendo.” Den Satz veio primeiro, mas continua sendo o que é entendido. O artigo avisa."
+    },
+    {
+     "titulo": "Preposições que pedem Akkusativ",
+     "texto": "Für, ohne, durch, gegen e um sempre pedem Akkusativ: für den Kurs, ohne den Text."
+    }
+   ],
+   "itens": [
+    {
+     "id": "na1",
+     "tipo": "lacuna",
+     "texto": "{Der} Satz ist lang.",
+     "pt": "A frase é longa.",
+     "porque": "A frase é quem “é” longa: Nominativ, der Satz.",
+     "erros": {
+      "den": "Den é para o que recebe a ação. Aqui a frase é o sujeito: der.",
+      "das": "Satz é der."
+     }
+    },
+    {
+     "id": "na2",
+     "tipo": "lacuna",
+     "texto": "Ich verstehe {den} Satz.",
+     "pt": "Entendo a frase.",
+     "porque": "A frase é entendida: der vira den.",
+     "erros": {
+      "der": "Eu entendo, a frase recebe a ação. Der vira den.",
+      "dem": "Dem é Dativ. Verstehen pede Akkusativ: den."
+     }
+    },
+    {
+     "id": "na3",
+     "tipo": "lacuna",
+     "texto": "Ich lese {den} Text.",
+     "pt": "Leio o texto.",
+     "porque": "O texto é lido: der vira den.",
+     "erros": {
+      "der": "O texto recebe a ação: der vira den.",
+      "dem": "Dem é Dativ. Lesen pede Akkusativ: den."
+     }
+    },
+    {
+     "id": "na4",
+     "tipo": "lacuna",
+     "texto": "Ich suche {das} Museum.",
+     "pt": "Procuro o museu.",
+     "porque": "Das não muda no Akkusativ.",
+     "erros": {
+      "den": "Den é para palavras der. Museum é das, e das não muda."
+     }
+    },
+    {
+     "id": "na5",
+     "tipo": "lacuna",
+     "texto": "Ich lerne {die} Sprache.",
+     "pt": "Aprendo a língua.",
+     "porque": "Die não muda no Akkusativ.",
+     "erros": {
+      "den": "Den é para palavras der. Sprache é die, e die não muda.",
+      "der": "Der Sprache seria Dativ ou Genitiv. Lernen pede Akkusativ: die."
+     }
+    },
+    {
+     "id": "na6",
+     "tipo": "lacuna",
+     "texto": "Ich plane {einen} Kurs.",
+     "pt": "Planejo um curso.",
+     "porque": "Der Kurs recebe a ação: ein vira einen.",
+     "erros": {
+      "ein": "Ein serve para o sujeito. O curso recebe a ação: einen.",
+      "eine": "Eine é para palavras die. Kurs é der: einen."
+     }
+    },
+    {
+     "id": "na7",
+     "tipo": "lacuna",
+     "texto": "Ich habe {eine} Frage.",
+     "pt": "Tenho uma pergunta.",
+     "porque": "Die Frage: eine não muda.",
+     "erros": {
+      "einen": "Einen é para palavras der. Frage é die: eine.",
+      "ein": "Ein é para der e das. Frage é die: eine."
+     }
+    },
+    {
+     "id": "na8",
+     "tipo": "lacuna",
+     "texto": "Ich schreibe {ein} Buch.",
+     "pt": "Escrevo um livro.",
+     "porque": "Das Buch: ein não muda.",
+     "erros": {
+      "einen": "Einen é para palavras der. Buch é das: ein."
+     }
+    },
+    {
+     "id": "na9",
+     "tipo": "lacuna",
+     "texto": "Ich gehe {meinen} Weg.",
+     "pt": "Sigo o meu caminho.",
+     "porque": "Der Weg recebe a ação: mein vira meinen.",
+     "erros": {
+      "mein": "Mein serve para o sujeito. Aqui o caminho recebe a ação: meinen.",
+      "meine": "Meine é para die e plural. Weg é der: meinen."
+     }
+    },
+    {
+     "id": "na10",
+     "tipo": "lacuna",
+     "texto": "Das ist für {den} Kurs.",
+     "pt": "Isso é para o curso.",
+     "porque": "Für pede sempre Akkusativ: der Kurs vira den Kurs.",
+     "erros": {
+      "der": "Depois de für, der vira den.",
+      "dem": "Für pede Akkusativ, não Dativ: den."
+     }
+    },
+    {
+     "id": "na11",
+     "tipo": "caso",
+     "frase": "[Den Satz] verstehe ich nicht.",
+     "pt": "Essa frase eu não entendo.",
+     "certa": "Akkusativ",
+     "porque": "Quem entende sou eu. A frase é o que se entende, mesmo vindo primeiro."
+    },
+    {
+     "id": "na12",
+     "tipo": "caso",
+     "frase": "[Das Thema] interessiert mich.",
+     "pt": "O assunto me interessa.",
+     "certa": "Nominativ",
+     "porque": "Quem interessa? Das Thema. Eu sou a pessoa interessada: mich."
+    },
+    {
+     "id": "na13",
+     "tipo": "caso",
+     "frase": "Ich lade [das Team] ein.",
+     "pt": "Convido a equipe.",
+     "certa": "Akkusativ",
+     "porque": "Quem é convidado? Das Team. Das não muda, então vale a pergunta."
+    }
+   ]
+  },
+  {
+   "id": "dativ",
+   "titulo": "Mit dem, mit der",
+   "titulo_pt": "Dativ",
+   "resumo": "Para quem, com quem e as preposições que pedem Dativ.",
+   "teoria": [
+    {
+     "titulo": "Quando aparece",
+     "texto": "Para quem? Ich zeige der Gruppe das Buch. Com alguns verbos, como helfen (ajudar) e danken (agradecer). E sempre depois de aus, bei, mit, nach, seit, von e zu."
+    },
+    {
+     "titulo": "Como muda",
+     "texto": "Der e das viram dem. Die vira der. O plural vira den, e o substantivo ganha -n quando dá: die Leute, mit den Leuten.",
+     "tabela": [
+      "Nominativ",
+      "Dativ"
+     ]
+    },
+    {
+     "titulo": "Junções do dia a dia",
+     "texto": "In dem vira im, an dem vira am, bei dem vira beim, von dem vira vom, zu dem vira zum e zu der vira zur."
+    }
+   ],
+   "itens": [
+    {
+     "id": "da1",
+     "tipo": "lacuna",
+     "texto": "Ich arbeite mit {dem} Text.",
+     "pt": "Trabalho com o texto.",
+     "porque": "Mit pede Dativ: der Text vira dem Text.",
+     "erros": {
+      "den": "Den é Akkusativ. Mit pede Dativ: dem.",
+      "der": "Mit pede Dativ, e der vira dem."
+     }
+    },
+    {
+     "id": "da2",
+     "tipo": "lacuna",
+     "texto": "Ich spreche mit {der} Lehrkraft.",
+     "pt": "Falo com a pessoa que dá a aula.",
+     "porque": "Mit pede Dativ: die Lehrkraft vira der Lehrkraft.",
+     "erros": {
+      "die": "Depois de mit, die vira der.",
+      "dem": "Dem é para der e das. Lehrkraft é die: der."
+     }
+    },
+    {
+     "id": "da3",
+     "tipo": "lacuna",
+     "texto": "Ich helfe {dem} Team.",
+     "pt": "Ajudo a equipe.",
+     "porque": "Helfen pede Dativ: das Team vira dem Team.",
+     "erros": {
+      "das": "Em português é “ajudar alguém”, mas helfen pede Dativ: dem.",
+      "den": "Den é Akkusativ, ou Dativ no plural. Das Team vira dem Team."
+     }
+    },
+    {
+     "id": "da4",
+     "tipo": "lacuna",
+     "texto": "Ich danke {der} Gruppe.",
+     "pt": "Agradeço ao grupo.",
+     "porque": "Danken pede Dativ: die Gruppe vira der Gruppe.",
+     "erros": {
+      "die": "Danken pede Dativ: die vira der.",
+      "dem": "Gruppe é die, então no Dativ fica der."
+     }
+    },
+    {
+     "id": "da5",
+     "tipo": "lacuna",
+     "texto": "Nach {dem} Unterricht habe ich Zeit.",
+     "pt": "Depois da aula tenho tempo.",
+     "porque": "Nach pede Dativ: der Unterricht vira dem Unterricht.",
+     "erros": {
+      "den": "Nach pede Dativ: dem.",
+      "der": "Unterricht é der, e no Dativ vira dem."
+     }
+    },
+    {
+     "id": "da6",
+     "tipo": "lacuna",
+     "texto": "Ich arbeite bei {einer} Stiftung.",
+     "pt": "Trabalho numa fundação.",
+     "porque": "Bei pede Dativ: eine Stiftung vira einer Stiftung.",
+     "erros": {
+      "eine": "Depois de bei, eine vira einer.",
+      "einem": "Einem é para der e das. Stiftung é die: einer."
+     }
+    },
+    {
+     "id": "da7",
+     "tipo": "lacuna",
+     "texto": "Ich spreche mit {den} Leuten.",
+     "pt": "Falo com as pessoas.",
+     "porque": "Plural no Dativ: die Leute vira den Leuten, com -n.",
+     "erros": {
+      "die": "Depois de mit, o plural die vira den.",
+      "dem": "Dem é singular. Leute é plural: den."
+     }
+    },
+    {
+     "id": "da8",
+     "tipo": "lacuna",
+     "texto": "Ich gehe {zum} Kurs.",
+     "pt": "Vou ao curso.",
+     "porque": "Zu + dem = zum. Der Kurs no Dativ é dem Kurs.",
+     "erros": {
+      "zur": "Zur é zu + der, para palavras die. Kurs é der: zum.",
+      "zu": "Falta o artigo, que gruda: zu + dem = zum."
+     }
+    },
+    {
+     "id": "da9",
+     "tipo": "lacuna",
+     "texto": "Ich gehe {zur} Schule.",
+     "pt": "Vou à escola.",
+     "porque": "Zu + der = zur. Die Schule no Dativ é der Schule.",
+     "erros": {
+      "zum": "Zum é para der e das. Schule é die: zur.",
+      "zu": "Falta o artigo, que gruda: zu + der = zur."
+     }
+    },
+    {
+     "id": "da10",
+     "tipo": "lacuna",
+     "texto": "Ich komme aus {einer} Stadt am Meer.",
+     "pt": "Venho de uma cidade à beira-mar.",
+     "porque": "Aus pede Dativ: eine Stadt vira einer Stadt.",
+     "erros": {
+      "eine": "Depois de aus, eine vira einer."
+     }
+    },
+    {
+     "id": "da11",
+     "tipo": "caso",
+     "frase": "Ich erzähle [dem Kind] eine Geschichte.",
+     "pt": "Conto uma história para a criança.",
+     "certa": "Dativ",
+     "porque": "Para quem eu conto? Dem Kind."
+    },
+    {
+     "id": "da12",
+     "tipo": "caso",
+     "frase": "Ich erzähle dem Kind [eine Geschichte].",
+     "pt": "Conto uma história para a criança.",
+     "certa": "Akkusativ",
+     "porque": "O que eu conto? Eine Geschichte."
+    }
+   ]
+  },
+  {
+   "id": "wo-wohin",
+   "titulo": "Wo oder wohin?",
+   "titulo_pt": "Onde ou para onde",
+   "resumo": "In, an e auf pedem Dativ ou Akkusativ, conforme a pergunta.",
+   "teoria": [
+    {
+     "titulo": "A pergunta decide",
+     "texto": "Wo? é “onde?”, sem mudar de lugar: Dativ. Wohin? é “para onde?”, com destino: Akkusativ. Vale para in, an, auf, über, unter, vor, hinter, neben e zwischen.",
+     "tabela": [
+      "Akkusativ",
+      "Dativ"
+     ]
+    },
+    {
+     "titulo": "O mesmo lugar, duas frases",
+     "frase": "Ich bin in [der Schule|Dativ]. Ich gehe in [die Schule|Akkusativ].",
+     "texto": "Na primeira você já está lá. Na segunda você está indo."
+    },
+    {
+     "titulo": "Pares de verbos que ajudam",
+     "texto": "Liegen (estar deitado) é wo, legen (pôr) é wohin. In das vira ins, e in dem vira im."
+    }
+   ],
+   "itens": [
+    {
+     "id": "ww1",
+     "tipo": "lacuna",
+     "texto": "Ich bin in {der} Schule.",
+     "pt": "Estou na escola.",
+     "porque": "Wo? Estou lá: Dativ. Die vira der.",
+     "erros": {
+      "die": "Die Schule aqui seria destino. Você já está lá: der."
+     }
+    },
+    {
+     "id": "ww2",
+     "tipo": "lacuna",
+     "texto": "Ich gehe in {die} Schule.",
+     "pt": "Vou para a escola.",
+     "porque": "Wohin? Há destino: Akkusativ. Die não muda.",
+     "erros": {
+      "der": "Der Schule seria onde você já está. Aqui há destino: die."
+     }
+    },
+    {
+     "id": "ww3",
+     "tipo": "lacuna",
+     "texto": "Das Buch liegt auf {dem} Tisch.",
+     "pt": "O livro está em cima da mesa.",
+     "porque": "Wo? Liegen é estar: Dativ, dem Tisch.",
+     "erros": {
+      "den": "Den Tisch seria o destino. O livro já está lá: dem.",
+      "der": "Tisch é der, e no Dativ vira dem."
+     }
+    },
+    {
+     "id": "ww4",
+     "tipo": "lacuna",
+     "texto": "Ich lege das Buch auf {den} Tisch.",
+     "pt": "Ponho o livro na mesa.",
+     "porque": "Wohin? Legen leva a um destino: Akkusativ, den Tisch.",
+     "erros": {
+      "dem": "Dem Tisch é onde já está. Aqui o livro vai para lá: den.",
+      "der": "Tisch é der, e no Akkusativ vira den."
+     }
+    },
+    {
+     "id": "ww5",
+     "tipo": "lacuna",
+     "texto": "Wir sind {im} Museum.",
+     "pt": "Estamos no museu.",
+     "porque": "Wo? In + dem = im.",
+     "erros": {
+      "ins": "Ins é destino. Vocês já estão lá: im.",
+      "in": "Falta o artigo, que gruda: in + dem = im."
+     }
+    },
+    {
+     "id": "ww6",
+     "tipo": "lacuna",
+     "texto": "Wir gehen {ins} Museum.",
+     "pt": "Vamos ao museu.",
+     "porque": "Wohin? In + das = ins.",
+     "erros": {
+      "im": "Im é onde já se está. Aqui há destino: ins.",
+      "in": "Falta o artigo, que gruda: in + das = ins."
+     }
+    },
+    {
+     "id": "ww7",
+     "tipo": "lacuna",
+     "texto": "Das Bild hängt an {der} Wand.",
+     "pt": "O quadro está pendurado na parede.",
+     "porque": "Wo? Já está lá: Dativ, die Wand vira der Wand.",
+     "erros": {
+      "die": "Die Wand seria o destino. O quadro já está lá: der.",
+      "dem": "Wand é die, e no Dativ vira der."
+     }
+    },
+    {
+     "id": "ww8",
+     "tipo": "lacuna",
+     "texto": "Ich hänge das Bild an {die} Wand.",
+     "pt": "Penduro o quadro na parede.",
+     "porque": "Wohin? O quadro vai para lá: Akkusativ.",
+     "erros": {
+      "der": "Der Wand é onde já está. Aqui há destino: die."
+     }
+    },
+    {
+     "id": "ww9",
+     "tipo": "caso",
+     "frase": "Wir sitzen in [dem Café].",
+     "pt": "Estamos no café.",
+     "certa": "Dativ",
+     "porque": "Wo? Sentados lá dentro, sem destino."
+    },
+    {
+     "id": "ww10",
+     "tipo": "caso",
+     "frase": "Wir gehen in [das Café].",
+     "pt": "Vamos ao café.",
+     "certa": "Akkusativ",
+     "porque": "Wohin? Há destino."
+    }
+   ]
+  },
+  {
+   "id": "genitiv",
+   "titulo": "Wessen?",
+   "titulo_pt": "Genitiv",
+   "resumo": "De quem é, e o que a fala usa no lugar.",
+   "teoria": [
+    {
+     "titulo": "Posse e pertencimento",
+     "texto": "O Genitiv responde “de quem?” ou “de quê?”. Der e das viram des, e o substantivo ganha -s ou -es. Die e plural viram der, sem mudar o substantivo.",
+     "tabela": [
+      "Nominativ",
+      "Genitiv"
+     ]
+    },
+    {
+     "titulo": "Com nomes",
+     "texto": "Basta um -s, sem apóstrofo: Kims Buch, o livro de Kim."
+    },
+    {
+     "titulo": "Na fala",
+     "texto": "É comum trocar por von + Dativ: der Name von der Schule. No texto formal, prefira der Name der Schule. Você vai ler muito mais Genitiv do que precisar falar."
+    },
+    {
+     "titulo": "Preposições",
+     "texto": "Während (durante), wegen (por causa de) e trotz (apesar de) pedem Genitiv na língua padrão. Na fala, wegen aparece bastante com Dativ."
+    }
+   ],
+   "itens": [
+    {
+     "id": "ge1",
+     "tipo": "lacuna",
+     "texto": "Das ist der Name {der} Schule.",
+     "pt": "Esse é o nome da escola.",
+     "porque": "Die Schule no Genitiv vira der Schule.",
+     "erros": {
+      "die": "De quem é o nome? No Genitiv, die vira der.",
+      "des": "Des é para der e das. Schule é die: der."
+     }
+    },
+    {
+     "id": "ge2",
+     "tipo": "lacuna",
+     "texto": "Am Ende {des} Unterrichts stelle ich eine Frage.",
+     "pt": "No fim da aula faço uma pergunta.",
+     "porque": "Der Unterricht vira des Unterrichts.",
+     "erros": {
+      "der": "Unterricht é der, e no Genitiv vira des.",
+      "dem": "Dem é Dativ. O -s de Unterrichts já avisa: des."
+     }
+    },
+    {
+     "id": "ge3",
+     "tipo": "lacuna",
+     "texto": "Das Thema {des} Textes ist Bildung.",
+     "pt": "O tema do texto é educação.",
+     "porque": "Der Text vira des Textes.",
+     "erros": {
+      "der": "Text é der, e no Genitiv vira des.",
+      "dem": "Dem é Dativ. Textes com -es pede des."
+     }
+    },
+    {
+     "id": "ge4",
+     "tipo": "lacuna",
+     "texto": "Der Titel {des} Buches ist kurz.",
+     "pt": "O título do livro é curto.",
+     "porque": "Das Buch vira des Buches.",
+     "erros": {
+      "das": "De quem é o título? No Genitiv, das vira des.",
+      "dem": "Dem é Dativ. Buches com -es pede des."
+     }
+    },
+    {
+     "id": "ge5",
+     "tipo": "lacuna",
+     "texto": "Die Arbeit {der} Stiftung ist wichtig.",
+     "pt": "O trabalho da fundação é importante.",
+     "porque": "Die Stiftung no Genitiv vira der Stiftung.",
+     "erros": {
+      "die": "Trabalho de quem? Die vira der.",
+      "des": "Stiftung é die: der."
+     }
+    },
+    {
+     "id": "ge6",
+     "tipo": "lacuna",
+     "texto": "Während {des} Gesprächs höre ich zu.",
+     "pt": "Durante a conversa eu escuto.",
+     "porque": "Während pede Genitiv: das Gespräch vira des Gesprächs.",
+     "erros": {
+      "dem": "O -s de Gesprächs pede des.",
+      "das": "Während pede Genitiv: das vira des."
+     }
+    },
+    {
+     "id": "ge7",
+     "tipo": "lacuna",
+     "texto": "Das ist {Kims} Buch.",
+     "pt": "Esse é o livro de Kim.",
+     "porque": "Nome próprio ganha só um -s, sem apóstrofo.",
+     "erros": {
+      "Kim": "Falta o -s de posse: Kims.",
+      "kim's": "Em alemão vai sem apóstrofo: Kims."
+     }
+    },
+    {
+     "id": "ge8",
+     "tipo": "lacuna",
+     "texto": "Am Ende des {Jahres} mache ich Pläne.",
+     "pt": "No fim do ano faço planos.",
+     "porque": "Das Jahr ganha -es: des Jahres.",
+     "erros": {
+      "Jahr": "Depois de des, o substantivo ganha -es: Jahres.",
+      "Jahre": "Jahre é plural. No Genitiv singular: Jahres."
+     }
+    },
+    {
+     "id": "ge9",
+     "tipo": "caso",
+     "frase": "Das ist die Idee [des Teams].",
+     "pt": "Essa é a ideia da equipe.",
+     "certa": "Genitiv",
+     "porque": "Ideia de quem? Des Teams, com -s."
+    },
+    {
+     "id": "ge10",
+     "tipo": "caso",
+     "frase": "Das ist der Name von [der Schule].",
+     "pt": "Esse é o nome da escola.",
+     "certa": "Dativ",
+     "porque": "Von pede Dativ. É o jeito falado de dizer der Name der Schule."
+    }
+   ]
+  },
+  {
+   "id": "tudo-junto",
+   "titulo": "Alles zusammen",
+   "titulo_pt": "Tudo misturado",
+   "resumo": "A tabela inteira e um treino que mistura todos os casos.",
+   "teoria": [
+    {
+     "titulo": "A tabela inteira",
+     "texto": "Use como consulta, não para decorar de uma vez. Repare: no Akkusativ só muda a coluna do der. No Dativ e no Genitiv, der e das andam juntos.",
+     "tabela": [
+      "Nominativ",
+      "Akkusativ",
+      "Dativ",
+      "Genitiv"
+     ]
+    }
+   ],
+   "mistura": true
+  }
+ ]
+}

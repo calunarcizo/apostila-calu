@@ -4,18 +4,18 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { prepararSupabase } from "./supabase-mock.mjs";
 import { validar, comparar, motivo, lacunas } from "../alemao/texto.js";
-import { proximoMicro, completar } from "../alemao/estado.js";
+import { proximoMicro, completar, escolherItens } from "../alemao/estado.js";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 let failed = 0;
 const check = (ok, nome) => { if (!ok) failed++; console.log(`${ok ? "ok  " : "FAIL"} ${nome}`); };
 const json = (f) => JSON.parse(readFileSync(new URL(`../alemao/dados/${f}.json`, import.meta.url), "utf8"));
-const glossario = json("glossario"), unidade = json("identidade-6m"), estantes = json("estantes");
+const glossario = json("glossario"), unidade = json("identidade-6m"), estantes = json("estantes"), treino = json("genero-casos");
 
 // ---------- conteúdo e funções puras ----------
-const problemas = validar({ glossario, unidade, estantes });
+const problemas = validar({ glossario, unidade, estantes, treino });
 check(problemas.length === 0, "conteúdo segue as regras" + (problemas.length ? ": " + problemas.join(" | ") : ""));
-const quebrado = structuredClone({ glossario, unidade, estantes });
+const quebrado = structuredClone({ glossario, unidade, estantes, treino });
 delete quebrado.glossario.entradas[0].artigo;
 delete quebrado.estantes.girias[0].risco_de_cringe;
 check(validar(quebrado).some((e) => e.includes("sem artigo")) && validar(quebrado).some((e) => e.includes("cringe")), "validador pega substantivo sem artigo e gíria incompleta");
@@ -27,6 +27,7 @@ const em = (n, rever) => ({ rever, ultima: `2026-01-0${n}` });
 check(proximoMicro(["a", "b", "c"], {}) === "a", "fila: começa pelo primeiro");
 check(proximoMicro(["a", "b", "c"], { a: em(1, true), b: em(2, false) }) === "a", "fila: erro volta antes dos novos");
 check(proximoMicro(["a", "b", "c"], { a: em(1, true) }) === "b", "fila: não repete na hora o que acabou de errar");
+check(escolherItens(["a", "b", "c", "d"], 2, { a: em(1, false), b: em(2, true), c: em(3, false) }).sort().join() === "b,d", "treino: errados e novos entram antes dos já certos");
 check(completar({ v: 9 }) === null && completar({ v: 1, itens: [] }).itens.constructor === Object, "arquivo estranho não quebra o progresso");
 check(!readFileSync("dist/index.html", "utf8").includes("alemao"), "página inicial da apostila não tem link para a área");
 
@@ -200,6 +201,67 @@ await cenario(docente, CEL, async (page) => {
   await page.screenshot({ path: "/tmp/de-shadow.png", fullPage: true });
   await page.click("#seguir");
   check((await page.locator("h1").innerText()) === "Fica para depois" && !(await progresso(page)).itens["fds/arbeit-und-welt"], "pular não conta como feito");
+});
+
+// Dica de trennbares Verb e módulo de gênero e casos.
+await cenario(docente, CEL, async (page) => {
+  await ir(page, "sessao/micro/vorstellen");
+  await page.waitForSelector(".de-trennbar");
+  const dica = await page.locator(".de-trennbar").innerText();
+  check(/Trennbares Verb/.test(dica) && dica.includes("vor + stellen = vorstellen") && dica.includes("Ich möchte mich vorstellen."), "chunk separável explica o trennbares Verb");
+  check((await page.locator(".de-chunk .de-frase .de-prefixo").allInnerTexts()).join() === "stelle,vor", "as duas partes do verbo aparecem destacadas na frase");
+  await page.screenshot({ path: "/tmp/de-trennbar.png", fullPage: true });
+  await ir(page, "sessao/micro/uebersetzen");
+  await page.waitForFunction(() => document.querySelector(".de-grande")?.textContent.includes("übersetzen"));
+  check((await page.locator(".de-trennbar").count()) === 0 && (await page.locator(".de-ficha").innerText()).includes("Não."), "übersetzen avisa que não separa");
+  await ir(page, "inicio");
+  await page.click("#nav a[href='#treino']");
+  await page.waitForFunction(() => document.querySelectorAll("a[href^='#treino/']").length > 1);
+  for (const l of treino.licoes) {
+    await page.goto(`${base}/alemao.html#treino/${l.id}`);
+    await page.waitForFunction((t) => document.querySelector("h1")?.textContent === t, l.titulo);
+    if (!(await cabe(page))) check(false, `celular: ${l.id} não cabe na tela`);
+    if (l.id === "quatro-casos" || l.id === "dativ") await page.screenshot({ path: `/tmp/de-${l.id}.png`, fullPage: true });
+  }
+  check((await page.locator(".de-tabela").first().locator("tbody tr").count()) === 4, "tabela inteira tem os quatro casos");
+});
+await cenario(docente, DESK, async (page) => {
+  const palavras = Object.fromEntries(treino.palavras.map((p) => { const g = glossario.entradas.find((x) => x.id === p.glossario) || p; return [g.palavra, g.artigo]; }));
+  const itens = treino.licoes.flatMap((l) => l.itens || []);
+  let errou = null;
+  const responder = async () => {
+    const cloze = page.locator("#item form");
+    if (await cloze.count()) {
+      const pt = await page.locator("#item .muted").first().innerText();
+      const ini = (await cloze.locator(".de-frase").innerText()).trim();
+      const x = itens.find((i) => i.texto && i.pt === pt && i.texto.replace(/\{[^}]+\}/g, "").replace(/\s+/g, " ").trim() === ini.replace(/\s+/g, " ").trim());
+      return preencher(cloze, respostas(x.texto));
+    }
+    const p = await page.locator("#item .de-frase").innerText();
+    if (await page.locator("#item [data-v='der']").count()) {
+      const certo = palavras[p.replace("___", "").trim()];
+      if (!errou) { errou = p.replace("___", "").trim(); await page.click(`#item [data-v='${certo === "der" ? "die" : "der"}']`); }
+      return page.click(`#item [data-v='${certo}']`);
+    }
+    const marca = await page.locator("#item mark").innerText();
+    return page.click(`#item [data-v='${itens.find((i) => i.frase?.replace(/[[\]]/g, "") === p && i.frase.includes(`[${marca}]`)).certa}']`);
+  };
+  let ok = 0;
+  for (const l of treino.licoes) {
+    await ir(page, "sessao/treino/" + l.id);
+    await page.waitForSelector("#item");
+    for (let i = 1; i <= 10; i++) {
+      await page.waitForFunction((n) => document.querySelector("#conta")?.textContent === `${n} de 10`, i);
+      if (l.id === "genero" && i === 1) await page.screenshot({ path: "/tmp/de-treino.png" });
+      await responder();
+      if (i < 10) await page.click("#proxima");
+    }
+    await page.click("#seguir");
+    if ((await progresso(page)).itens["treino/" + l.id]) ok++;
+  }
+  check(ok === treino.licoes.length, `${ok} de ${treino.licoes.length} lições de gênero e casos vão até o fim`);
+  const rever = Object.entries((await progresso(page)).itens).filter(([k, v]) => k.startsWith("genero/") && v.rever);
+  check(rever.length === 1, "só a palavra errada fica marcada para rever");
 });
 
 // Glossário, estantes e ajustes.

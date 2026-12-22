@@ -117,19 +117,39 @@ export function campos(el, { texto, pt, erros, porque, dica }, aoAcertar) {
   $(".de-mostrar", el).onclick = () => { mostrou = true; ins.forEach((x, i) => { x.value = certas[i][0]; }); $("form", el).requestSubmit(); };
 }
 
+// ---------- dica de verbo separável ----------
+export const seloTrennbar = '<span class="de-selo trennbar" lang="de" title="Verbo separável">trennbares Verb</span>';
+const destacar = (t) => esc(t).replace(/\{([^}]+)\}/g, '<b class="de-prefixo">$1</b>');
+
+function dicaTrennbar(g) {
+  const p = g.separavel.prefixo;
+  const reflexivo = g.palavra.startsWith("sich ");
+  const inf = g.palavra.replace("sich ", "");
+  return `<section class="de-trennbar"><h2><span lang="de">Trennbares Verb</span>: verbo separável</h2>
+    <p class="de-soma" lang="de"><b class="de-prefixo">${esc(p)}</b> + ${esc(inf.slice(p.length))} = <b>${esc(inf)}</b></p>
+    <p><b>Como perceber:</b> leia até o fim da frase. Sobrou “${esc(p)}” sozinho lá? Junte com o verbo e procure <span lang="de">${esc(inf)}</span>, ${esc(g.pt)}.</p>
+    <dl class="de-ficha">
+      <div><dt>Separado</dt><dd lang="de">${destacar(g.separavel.praesens)}</dd></div>
+      ${g.sem_moechte ? "" : `<div><dt>Junto, com möchte</dt><dd lang="de">Ich möchte ${reflexivo ? "mich " : "… "}<b class="de-prefixo">${esc(inf)}</b>.</dd></div>`}
+      <div><dt>Junto, no Nebensatz</dt><dd lang="de">${destacar(g.separavel.nebensatz)}</dd></div>
+      <div><dt>Com -ge- no meio</dt><dd lang="de">${destacar(g.separavel.perfekt)}</dd></div>
+    </dl>${g.nota ? `<p class="small">${esc(g.nota)}</p>` : ""}</section>`;
+}
+
 // ---------- chunk ----------
 export function chunk(el, { c, g }, ctx) {
   const sep = g.separavel;
   el.innerHTML = `
     <div class="de-chunk">
       <p class="de-grande" lang="de">${esc(c.chunk)}</p>
-      <p class="de-frase" lang="de">${esc(c.frase)}</p>
+      <p class="de-frase" lang="de">${sep ? destacar(c.cloze.texto) : esc(c.frase)}</p>
       <p class="muted">${esc(c.frase_pt)}</p>
-      <div class="de-linha">${botaoVoz(c.frase)}${botaoVoz(c.frase, "Devagar").replace("<button", '<button data-fator="0.75"')}${selo(c.registro)}</div>
+      <div class="de-linha">${botaoVoz(c.frase)}${botaoVoz(c.frase, "Devagar").replace("<button", '<button data-fator="0.75"')}${selo(c.registro)}${sep ? seloTrennbar : ""}</div>
     </div>
+    ${sep ? dicaTrennbar(g) : ""}
     <dl class="de-ficha">
       <div><dt>${g.artigo ? "Com artigo" : "Verbo"}</dt><dd lang="de">${g.artigo ? artigo(g) + (g.plural ? ` · <span class="muted">${esc(g.plural)}</span>` : "") : esc(g.palavra)}</dd></div>
-      ${sep ? `<div><dt>Prefixo</dt><dd lang="de"><b class="de-prefixo">${esc(sep.prefixo)}</b> vai para o fim</dd></div>` : ""}
+      ${g.classe === "verbo" && !sep ? `<div><dt>Separa?</dt><dd>Não. ${esc((g.nota || "").replace(/^Não separa\.? ?/, "Fica inteiro "))}</dd></div>` : ""}
       <div><dt>Pronúncia</dt><dd>${esc(g.pronuncia)}</dd></div>
       ${g.emprestimo ? `<div><dt>Empréstimo</dt><dd>${esc(g.emprestimo)}</dd></div>` : ""}
       ${c.nota ? `<div><dt>Uso</dt><dd>${esc(c.nota)}</dd></div>` : ""}
@@ -396,4 +416,46 @@ export function shadowing(el, { s, ancoras }, ctx) {
     <section class="card"><h3><span lang="de">Anker-Wörter</span></h3><ul class="de-ancoras">${ancoras.map((g) => `<li><span lang="de">${artigo(g)}</span> <span class="muted">${esc(g.pt)}</span> ${botaoVoz(`${g.artigo} ${g.palavra}`)}</li>`).join("")}</ul></section>
     <section class="card"><h3><span lang="de">Mini-Satz</span></h3><p class="de-frase" lang="de">${esc(s.mini.de)}</p><p class="muted">${esc(s.mini.pt)}</p><div class="de-linha">${botaoVoz(s.mini.de)}</div></section>`;
   ctx.pronto(null);
+}
+
+// ---------- série de treino: um item por vez ----------
+export const CASOS = ["Nominativ", "Akkusativ", "Dativ", "Genitiv"];
+export function serie(el, { itens, registrar }, ctx) {
+  let i = 0;
+  let limpo = true;
+  const desenhar = () => {
+    const x = itens[i];
+    el.innerHTML = `<p class="muted small" id="conta">${i + 1} de ${itens.length}</p><section class="card" id="item"></section><div class="de-linha"><button type="button" class="btn prim" id="proxima" hidden>Próxima</button></div>`;
+    const acertou = (deCara) => {
+      if (!$("#proxima", el).hidden || $("#proxima", el).dataset.feito) return;
+      registrar(x.chave, deCara);
+      limpo &&= deCara;
+      const b = $("#proxima", el);
+      b.dataset.feito = "1";
+      if (i === itens.length - 1) return ctx.pronto(limpo);
+      b.hidden = false;
+      b.onclick = () => { i++; desenhar(); $("#item input, #item button", el)?.focus({ preventScroll: true }); };
+    };
+    const alvo = $("#item", el);
+    if (x.tipo === "genero") return escolha(alvo, {
+      pergunta: `<span class="de-frase" lang="de">___ <b>${esc(x.palavra)}</b></span><small class="muted">${esc(x.pt.replace(/^(o|a|os|as) /, ""))}</small>`,
+      opcoes: ["der", "die", "das"].map((a) => ({ valor: a, html: `<span class="de-art ${a}" lang="de">${a}</span>` })),
+      certa: x.artigo, porque: `${x.artigo} ${x.palavra}. ${x.pista}`, porqueErrada: () => `Olhe o final da palavra ou lembre de um chunk. ${x.dica}`,
+    }, acertou);
+    if (x.tipo === "caso") return escolha(alvo, {
+      pergunta: `<span class="de-frase" lang="de">${esc(x.frase).replace(/\[([^\]]+)\]/, "<mark>$1</mark>")}</span><small class="muted">${esc(x.pt)}</small>`,
+      opcoes: CASOS.map((c) => ({ valor: c, html: `<span lang="de">${c}</span>` })), certa: x.certa, porque: x.porque,
+      porqueErrada: () => "Tem preposição antes? Ela decide. Se não tem, pergunte: quem faz, o que recebe a ação, para quem ou de quem?",
+    }, acertou);
+    campos(alvo, { texto: x.texto, pt: x.pt, erros: x.erros, porque: x.porque }, acertou);
+  };
+  desenhar();
+}
+
+// ---------- tabela de artigos ----------
+export function tabela(t, casos) {
+  const linha = (caso, formas, base) => `<tr><th scope="row" lang="de">${caso}</th>${formas.map((f, i) => `<td lang="de" class="${f !== base[i] ? "mudou" : ""}">${f}</td>`).join("")}</tr>`;
+  const uma = (nome, d, cab) => `<table class="de-tabela"><caption>${nome}</caption><thead><tr><td></td>${cab.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${casos.map((c) => linha(c, d[c], d.Nominativ)).join("")}</tbody></table>`;
+  const cab = ["der", "die", "das"].map((a) => `<span class="de-art ${a}" lang="de">${a}</span>`);
+  return `<div class="de-tabelas">${uma("o, a, os, as", t.definido, [...cab, "plural"])}${uma("um, uma (no plural: meus, minhas)", t.indefinido, [...cab, "plural"])}</div><p class="muted small">Em destaque, o que muda em relação ao Nominativ.</p>`;
 }

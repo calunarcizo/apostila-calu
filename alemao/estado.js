@@ -57,6 +57,14 @@ export const registrar = (id, certoDePrimeira) => mudar((d) => {
 export const verPalavra = (id) => mudar((d) => { d.glossario[id] = d.glossario[id] || "vista"; });
 export const alternarAtiva = (id) => mudar((d) => { d.glossario[id] = d.glossario[id] === "ativa" ? "vista" : "ativa"; });
 
+// Escolhe n itens para uma série: errados, nunca feitos, depois os mais antigos.
+export function escolherItens(chaves, n, itens = ler().itens) {
+  const peso = (k) => (itens[k]?.rever ? 0 : itens[k] ? 2 : 1);
+  const sorte = new Map(chaves.map((k) => [k, Math.random()]));
+  return [...chaves].sort((a, b) => peso(a) - peso(b) || (peso(a) === 2 ? itens[a].ultima.localeCompare(itens[b].ultima) : sorte.get(a) - sorte.get(b)))
+    .slice(0, n).sort((a, b) => sorte.get(a) - sorte.get(b));
+}
+
 // Próximo micro: primeiro o que errou, depois o que nunca fez, depois o mais antigo.
 export function proximoMicro(ids, itens = ler().itens) {
   const antigo = (a, b) => itens[a].ultima.localeCompare(itens[b].ultima);

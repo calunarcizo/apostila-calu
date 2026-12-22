@@ -8,6 +8,7 @@ As regras abaixo são conferidas por `validar()` em `alemao/texto.js`, dentro de
 | `modulos.json` | Metas, três modos de tempo, módulos (`pronto` ou `em-preparacao`) e estantes |
 | `glossario.json` | Fonte única das palavras. Os exercícios apontam para cá pelo `id` |
 | `identidade-6m.json` | Primeira unidade: estações, começos de frase e fins de semana |
+| `genero-casos.json` | Treino de gênero e casos: tabelas, `palavras` (com `pista`) e `licoes` (teoria e itens) |
 | `estantes.json` | `queer`, `girias` e `neutra`, fora do núcleo gramatical |
 
 ## Lacunas
@@ -42,6 +43,12 @@ Alternativas usam barra: `{Mein|Unser}`. Cada chave vira um campo.
 - `leitura`: `[[nota|texto]]` marca o trecho e `notas` explica. As duas partes de um verbo separável usam a mesma nota.
 - `shadowing`: `klang` (som e pausas com `|`), `anker` (3 a 5 ids com artigo) e `mini` (uma frase A1/A2). `fonte` é obrigatória.
   Só entram textos próprios ou em domínio público.
+
+## Lição de gênero e casos (`licoes[]`)
+
+- `teoria[]`: `titulo` e `texto`; opcionais `frase` (`[den Text|Akkusativ]` marca o caso), `lista`, `tabela` (casos a mostrar) e `casos`.
+- `itens[]`: `tipo: "caso"` (trecho entre colchetes e `certa`) ou `tipo: "lacuna"` (mesmas chaves das outras lacunas, `porque` e `erros`).
+- `mistura: true` usa os itens de todas as lições. O treino sorteia 10, com os errados primeiro.
 
 ## Gíria ou meme (`girias[]`)
 

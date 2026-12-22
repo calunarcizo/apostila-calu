@@ -3,6 +3,7 @@ import modulos from "./dados/modulos.json";
 import unidade from "./dados/identidade-6m.json";
 import glossario from "./dados/glossario.json";
 import estantes from "./dados/estantes.json";
+import treino from "./dados/genero-casos.json";
 import * as E from "./estado.js";
 import * as C from "./componentes.js";
 import { esc, dobrar } from "./texto.js";
@@ -24,11 +25,11 @@ const capa = (sobre, titulo, texto, de) => `<header class="de-capa"><p class="ey
 
 // ---------- menu ----------
 $("#nav").innerHTML = `
-  <a href="#inicio">Início</a><a href="#unidade">Identidade</a><a href="#glossario">Glossário vivo</a>
+  <a href="#inicio">Início</a><a href="#unidade">Identidade</a><a href="#treino">Gênero &amp; casos</a><a href="#glossario">Glossário vivo</a>
   ${modulos.estantes.map((e) => `<a href="#estante/${e.id}">${esc(e.nome)}</a>`).join("")}<a href="#ajustes">Ajustes</a>`;
 
 function marcarMenu(h) {
-  const base = /^(estacao|sessao)/.test(h) ? "unidade" : h;
+  const base = /^(treino|sessao\/treino)/.test(h) ? "treino" : /^(estacao|sessao)/.test(h) ? "unidade" : h;
   for (const a of $$("#nav a")) a.getAttribute("href") === "#" + base ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
 }
 
@@ -41,6 +42,7 @@ function rota() {
   if (tipo === "sessao" && montarSessao(id, sub)) telaSessao(h, montarSessao(id, sub));
   else if (tipo === "unidade") telaUnidade();
   else if (tipo === "estacao" && estacao(id)) telaEstacao(estacao(id));
+  else if (tipo === "treino") licao(id) ? telaLicao(licao(id)) : telaTreino();
   else if (tipo === "glossario") telaGlossario();
   else if (tipo === "estante" && id === "queer-identidade") telaQueer();
   else if (tipo === "estante" && id === "radar-girias-memes") telaGirias();
@@ -74,7 +76,7 @@ function telaInicio() {
     <section class="de-metas"><div><b>6 meses</b><p>${esc(modulos.metas.seis_meses)}</p></div><div><b>1 ano</b><p>${esc(modulos.metas.um_ano)}</p></div></section>
     <h2>Módulos</h2>
     <ul class="de-lista">${modulos.modulos.map((m) => m.estado === "pronto"
-      ? `<li><a href="#${m.rota || "unidade"}"><b>${esc(m.nome)}</b><span>${esc(m.resumo)}</span><span class="muted">${m.id === unidade.id ? `${feitos} de ${CHUNKS.length} chunks` : `${ativas} em uso`}</span></a></li>`
+      ? `<li><a href="#${m.rota || "unidade"}"><b>${esc(m.nome)}</b><span>${esc(m.resumo)}</span><span class="muted">${{ [unidade.id]: `${feitos} de ${CHUNKS.length} chunks`, [treino.id]: `${treino.licoes.length} lições` }[m.id] || `${ativas} em uso`}</span></a></li>`
       : `<li class="off"><div><b>${esc(m.nome)}</b><span>${esc(m.resumo)}</span><span class="muted">Em preparação</span></div></li>`).join("")}</ul>`;
 }
 
@@ -97,13 +99,55 @@ function telaEstacao(e) {
   const feito = (k) => (it[k] ? (it[k].rever ? "Rever" : "Feito") : "");
   vista.innerHTML = `${capa(e.titulo_pt, e.titulo, e.gancho, true).replace('<p class="lead">', '<p class="lead" lang="pt-BR">')}
     <h2>Micro</h2>
-    <ul class="de-lista">${e.chunks.map((c) => `<li><a href="#sessao/micro/${c.id}"><b lang="de">${esc(c.chunk)}</b><span>${esc(c.frase_pt)}</span><span class="muted">${feito(microId(c.id)) || "3–5 min"}</span></a></li>`).join("")}</ul>
+    <ul class="de-lista">${e.chunks.map((c) => `<li><a href="#sessao/micro/${c.id}"><b lang="de">${esc(c.chunk)}</b><span>${esc(c.frase_pt)}${G.get(c.glossario).separavel ? " " + C.seloTrennbar : ""}</span><span class="muted">${feito(microId(c.id)) || "3–5 min"}</span></a></li>`).join("")}</ul>
     <h2>Mais tempo</h2>
     <ul class="de-lista">
       <li><a href="#sessao/janela/${e.id}"><b>Janela</b><span>${esc(e.janela.cena.titulo)}</span><span class="muted">${feito("janela/" + e.id) || "10–15 min"}</span></a></li>
       <li><a href="#sessao/escrita/${e.id}"><b>Escrita sem muleta</b><span>${esc(e.escrita.tarefa)}</span><span class="muted">${feito("escrita/" + e.id)}</span></a></li>
     </ul>
     <p><a href="#unidade">← Todas as estações</a></p>`;
+}
+
+// ---------- treino de gênero e casos ----------
+const licao = (id) => treino.licoes.find((l) => l.id === id);
+const PALAVRAS = treino.palavras.map((p) => {
+  const g = p.glossario ? G.get(p.glossario) : p;
+  // A dica do erro não entrega o artigo.
+  const dica = /^(-|Termina|Muitas|Palavra composta|Composta)/.test(p.pista) ? "Aqui há uma pista na forma." : "Esta é de memória.";
+  return { tipo: "genero", chave: "genero/" + (p.glossario || p.id), artigo: g.artigo, palavra: g.palavra, pt: g.pt, pista: p.pista, dica };
+});
+const ITENS = treino.licoes.flatMap((l) => (l.itens || []).map((x) => ({ ...x, chave: "caso/" + x.id })));
+const itensDa = (l) => (l.id === "genero" ? PALAVRAS : l.mistura ? ITENS : ITENS.filter((x) => l.itens.some((y) => y.id === x.id)));
+
+function telaTreino() {
+  const it = E.ler().itens;
+  vista.innerHTML = `${capa("Módulo", treino.nome, "Cada lição tem uma teoria curta e um treino de até 10 itens. O que você errar volta primeiro.")}
+    <ul class="de-lista">${treino.licoes.map((l) => {
+      const todos = itensDa(l);
+      const rever = todos.filter((x) => it[x.chave]?.rever).length;
+      const feitos = todos.filter((x) => it[x.chave]).length;
+      return `<li><a href="#treino/${l.id}"><b lang="de">${esc(l.titulo)}</b><span>${esc(l.titulo_pt)}. ${esc(l.resumo)}</span><span class="muted">${rever ? `${rever} para rever` : `${feitos} de ${todos.length}`}</span></a></li>`;
+    }).join("")}</ul>
+    <h2>Palavras minhas</h2><p class="muted">Os substantivos que você adiciona no glossário também entram no treino de gênero.</p>`;
+}
+
+const COR = { Nominativ: "nom", Akkusativ: "akk", Dativ: "dat", Genitiv: "gen" };
+function telaLicao(l) {
+  const frase = (t) => esc(t).replace(/\[([^|\]]+)\|([^\]]+)\]/g, (_, p, c) => `<span class="de-caso ${COR[c]}">${p}<small>${c}</small></span>`);
+  vista.innerHTML = `${capa(l.titulo_pt, l.titulo, l.resumo, true).replace('<p class="lead">', '<p class="lead" lang="pt-BR">')}
+    <p><a class="btn prim" href="#sessao/treino/${l.id}">Treinar</a></p>
+    ${l.teoria.map((t) => `<section class="de-teoria"><h2>${esc(t.titulo)}</h2>
+      ${t.frase ? `<p class="de-frase" lang="de">${frase(t.frase)}</p>` : ""}<p>${esc(t.texto)}</p>
+      ${t.lista ? `<ul class="de-finais">${t.lista.map(([a, f, ex]) => `<li><span class="de-art ${a}" lang="de">${a}</span><b lang="de">${esc(f)}</b><span class="muted" lang="de">${esc(ex)}</span></li>`).join("")}</ul>` : ""}
+      ${t.casos ? `<ul class="de-finais">${treino.casos.map((c) => `<li><b lang="de">${c.caso}</b><span><span lang="de">${esc(c.pergunta)}</span> ${esc(c.papel)}</span><span class="muted"><span lang="de">${esc(c.exemplo)}</span> ${esc(c.exemplo_pt)}</span></li>`).join("")}</ul>` : ""}
+      ${t.tabela ? C.tabela(treino.tabelas, t.tabela) : ""}</section>`).join("")}
+    <div class="de-rodape"><a class="btn" href="#treino">Todas as lições</a><a class="btn prim" href="#sessao/treino/${l.id}">Treinar</a></div>`;
+}
+
+function serieDa(l) {
+  let todos = itensDa(l);
+  if (l.id === "genero") todos = [...todos, ...E.ler().palavras.filter((p) => ["der", "die", "das"].includes(p.artigo)).map((p) => ({ tipo: "genero", chave: "genero/" + p.id, artigo: p.artigo, palavra: p.palavra, pt: p.pt, pista: "Palavra sua do glossário.", dica: "Esta é uma palavra sua." }))];
+  return E.escolherItens(todos.map((x) => x.chave), 10).map((k) => todos.find((x) => x.chave === k));
 }
 
 // ---------- sessões ----------
@@ -133,6 +177,10 @@ function montarSessao(modo, id) {
       ["Roteiro", C.roteiro, { r: f.roteiro, id, frases: { profissao: p.exemplo, fundacao: p.exemplo2 } }],
       ["Leitura", C.leitura, { l: f.leitura, id }],
       ["Shadowing", C.shadowing, { s: f.shadowing, ancoras: f.shadowing.anker.map((a) => G.get(a)) }]] };
+  }
+  if (modo === "treino") {
+    const l = licao(id);
+    return l && { titulo: l.titulo, volta: "#treino/" + id, palavras: [], passos: [["Treino", C.serie, { itens: serieDa(l), registrar: E.registrar }]] };
   }
   return null;
 }
@@ -178,9 +226,9 @@ function telaSessao(h, s) {
     }
     E.mudar((d) => { d.sessao = null; });
     const p = proximas();
-    vista.innerHTML = `<div class="de-sessao">${capa(s.titulo, pulou ? "Fica para depois" : "Feito", pulou ? "Você pulou uma parte. Este exercício continua na fila." : notas.includes(false) ? "Teve erro de primeira, então ele volta antes dos outros." : "Guarde a frase e use hoje, em voz alta.")}
+    vista.innerHTML = `<div class="de-sessao">${capa(s.titulo, pulou ? "Fica para depois" : "Feito", pulou ? "Você pulou uma parte. Este exercício continua na fila." : notas.includes(false) ? (s.volta.startsWith("#treino") ? "O que você errou de primeira volta antes no próximo treino." : "Teve erro de primeira, então ele volta antes dos outros.") : s.volta.startsWith("#treino") ? "Tudo certo de primeira." : "Guarde a frase e use hoje, em voz alta.")}
       ${!pulou && s.palavras.length ? `<h2>No seu glossário</h2><ul class="de-ancoras">${s.palavras.map((x) => G.get(x)).map((g) => `<li><span lang="de">${g.artigo ? artigo(g) : esc(g.palavra)}</span> <span class="muted">${esc(g.pt)}</span></li>`).join("")}</ul>` : ""}
-      <div class="de-rodape"><a class="btn" href="#inicio">Parar por aqui</a><a class="btn prim" href="${p.micro[0]}">Mais um micro</a></div></div>`;
+      <div class="de-rodape"><a class="btn" href="#inicio">Parar por aqui</a>${s.volta.startsWith("#treino") ? `<a class="btn" href="${s.volta}">Rever a teoria</a><a class="btn prim" href="#treino">Escolher outra lição</a>` : `<a class="btn prim" href="${p.micro[0]}">Mais um micro</a>`}</div></div>`;
     vista.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   };
@@ -212,7 +260,7 @@ function telaGlossario() {
     $("#lista").innerHTML = lista.map((g) => `<li id="g-${esc(g.id)}"><div class="de-linha"><b class="de-verbete" lang="de">${g.artigo ? artigo(g) : esc(g.palavra)}</b>${botaoVoz(g.artigo ? `${g.artigo} ${g.palavra}` : g.palavra)}<button type="button" class="de-uso" data-uso="${esc(g.id)}" aria-pressed="${st[g.id] === "ativa"}">em uso</button></div>
       <p>${esc(g.pt)}${g.plural ? ` <span class="muted" lang="de">· ${esc(g.plural)}</span>` : ""}</p>
       <p lang="de">${esc(g.exemplo)} ${botaoVoz(g.exemplo, "Frase")}</p>${g.exemplo_pt ? `<p class="muted">${esc(g.exemplo_pt)}</p>` : ""}
-      ${g.separavel ? `<p class="small" lang="de">${["praesens", "nebensatz", "perfekt"].map((k) => esc(g.separavel[k]).replace(/\{([^}]+)\}/g, '<b class="de-prefixo">$1</b>')).join("<br>")}</p>` : ""}
+      ${g.separavel ? `<p>${C.seloTrennbar}</p><p class="small" lang="de">${["praesens", "nebensatz", "perfekt"].map((k) => esc(g.separavel[k]).replace(/\{([^}]+)\}/g, '<b class="de-prefixo">$1</b>')).join("<br>")}</p>` : ""}
       ${g.pronuncia ? `<p class="small muted">${esc(g.pronuncia)}</p>` : ""}${g.nota ? `<p class="small muted">${esc(g.nota)}</p>` : ""}
       <p>${g.registro === "umgang" ? selo("umgang") : ""}${g.emprestimo ? `<span class="de-selo">empréstimo: ${esc(g.emprestimo)}</span>` : ""}${g.minha ? `<span class="de-selo">minha</span> <button type="button" class="de-link" data-editar="${esc(g.id)}">Editar</button> <button type="button" class="de-link" data-tirar="${esc(g.id)}">Remover</button>` : ""}</p></li>`).join("") || `<li>Nada com esse filtro. Limpe a busca ou adicione a palavra logo abaixo.</li>`;
   };
