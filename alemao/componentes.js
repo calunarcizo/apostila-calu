@@ -2,6 +2,7 @@
 import { esc, lacunas, semChaves, comparar, motivo, limpar, nomeGenero } from "./texto.js";
 import { ler, mudar } from "./estado.js";
 import { falar } from "./voz.js";
+import { conferir, perguntaClaude } from "./conferir.js";
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -139,7 +140,7 @@ function dicaTrennbar(g) {
 // ---------- chunk ----------
 export function chunk(el, { c, g }, ctx) {
   const sep = g.separavel;
-  el.innerHTML = `
+  el.innerHTML = `<div class="de-com-lab"><div class="de-ficha-chunk">
     <div class="de-chunk">
       <p class="de-grande" lang="de">${esc(c.chunk)}</p>
       <p class="de-frase" lang="de">${sep ? destacar(c.cloze.texto) : esc(c.frase)}</p>
@@ -155,8 +156,62 @@ export function chunk(el, { c, g }, ctx) {
       ${c.nota ? `<div><dt>Uso</dt><dd>${esc(c.nota)}</dd></div>` : ""}
     </dl>
     ${c.kasus ? `<details class="de-kasus"><summary>Abrir a regra, se quiser</summary><p>${esc(c.kasus)}</p></details>` : ""}
-    <p class="de-instrucao">Fale a frase em voz alta duas vezes antes de seguir.</p>`;
+    <p class="de-instrucao">Fale a frase em voz alta duas vezes antes de seguir.</p></div>
+    <section class="de-lab" aria-labelledby="labTitulo"><h2 id="labTitulo">Testar uma frase minha</h2><div></div></section></div>`;
+  laboratorio($(".de-lab div", el), g, ctx.entradas());
   ctx.pronto(null);
+}
+
+// ---------- frases de teste ----------
+// Espaço livre para escrever com uma palavra. Mostra só o que a conferência sabe e diz o que ela não sabe.
+const TIPOS = { erro: ["Corrija", "nao"], olhe: ["Olhe de novo", "olhe"], ok: ["Conferido", "ok"] };
+export function laboratorio(el, g, entradas) {
+  let editando = null;
+  const minhas = () => ler().frases[g.id] || [];
+  const guardar = (fn) => mudar((d) => { const l = fn(d.frases[g.id] || []); if (l.length) d.frases[g.id] = l; else delete d.frases[g.id]; });
+  el.innerHTML = `
+    <form class="de-lab-form"><label><span>Escreva uma frase com <b lang="de">${esc(g.palavra)}</b></span>
+      <textarea lang="de" rows="2" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></label>
+      <div class="de-linha"><button class="btn">Conferir e guardar</button><button type="button" class="btn" data-cancelar hidden>Cancelar</button></div></form>
+    <p class="muted small" role="status" data-aviso></p>
+    <ul class="de-frases"></ul>`;
+  const campo = $("textarea", el), aviso = $("[data-aviso]", el);
+  campo.after(teclas(el));
+  const desenhar = () => {
+    $(".de-frases", el).innerHTML = minhas().map((f) => {
+      const r = conferir(f.texto, g, entradas);
+      const erro = r.some((x) => x.tipo === "erro");
+      return `<li data-frase="${esc(f.id)}"><p class="de-frase" lang="de">${esc(f.texto)}</p>
+        ${r.length ? `<ul class="de-checagens">${r.map((x) => `<li class="${TIPOS[x.tipo][1]}"><b>${TIPOS[x.tipo][0]}:</b> ${esc(x.texto)}</li>`).join("")}</ul>` : ""}
+        <p class="de-naosei"><b>Não sei</b> dizer se ${erro ? "o resto da frase está certo" : "a frase inteira está certa"}. Aqui só confiro algumas regras fixas.</p>
+        <div class="de-linha">${botaoVoz(f.texto)}<button type="button" class="de-link" data-acao="editar">Editar</button><button type="button" class="de-link" data-acao="copiar">Copiar pergunta para o Claude</button><button type="button" class="de-link" data-acao="remover">Remover</button></div></li>`;
+    }).join("");
+  };
+  const fechar = () => { editando = null; campo.value = ""; $("[data-cancelar]", el).hidden = true; };
+  $("[data-cancelar]", el).onclick = fechar;
+  campo.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("form", el).requestSubmit(); } };
+  $("form", el).onsubmit = (e) => {
+    e.preventDefault();
+    const texto = campo.value.trim().normalize("NFC");
+    if (texto.split(/\s+/).length < 2) { aviso.textContent = "Escreva uma frase com pelo menos duas palavras."; return; }
+    const nova = { id: editando || "f" + Date.now().toString(36), texto, em: new Date().toISOString() };
+    guardar((l) => (l.some((f) => f.id === nova.id) ? l.map((f) => (f.id === nova.id ? nova : f)) : [nova, ...l]));
+    fechar();
+    desenhar();
+    aviso.textContent = "Frase guardada. O resultado está logo abaixo.";
+  };
+  $(".de-frases", el).onclick = async (e) => {
+    const b = e.target.closest("[data-acao]");
+    if (!b) return;
+    const f = minhas().find((x) => x.id === b.closest("[data-frase]").dataset.frase);
+    if (b.dataset.acao === "editar") { editando = f.id; campo.value = f.texto; $("[data-cancelar]", el).hidden = false; campo.focus(); }
+    if (b.dataset.acao === "remover") { if (editando === f.id) fechar(); guardar((l) => l.filter((x) => x.id !== f.id)); desenhar(); aviso.textContent = "Frase removida."; }
+    if (b.dataset.acao === "copiar") {
+      try { await navigator.clipboard.writeText(perguntaClaude(f.texto, g)); aviso.innerHTML = 'Pergunta copiada. <a href="https://claude.ai/new" target="_blank" rel="noopener">Abra o Claude</a> e cole lá.'; }
+      catch { aviso.textContent = "Este navegador não deixou copiar."; }
+    }
+  };
+  desenhar();
 }
 
 // ---------- checagem de gênero ou prefixo ----------

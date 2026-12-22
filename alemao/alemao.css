@@ -186,3 +186,20 @@ label.btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .de-caso.gen{border-color:var(--prefixo)}
 mark{background:var(--prefixo);color:var(--prefixo-ink);border-radius:4px;padding:0 5px}
 @media (min-width:640px){.de-finais li{grid-template-columns:110px minmax(0,1fr) minmax(0,1.2fr)}}
+/* frases de teste */
+section.de-lab{border-top:1px solid var(--line);padding-top:18px;margin-top:8px;display:grid;gap:12px}
+.de-lab>div,.de-lab-form{display:grid;gap:10px}
+.de-lab-form textarea{min-height:76px;font-size:1.15rem;margin:6px 0 8px}
+.de-frases{list-style:none;margin:0;padding:0}
+.de-frases>li{border-top:1px solid var(--line);padding:14px 0 6px;display:grid;gap:8px}
+.de-checagens .nao b{color:var(--bad)}
+.de-naosei{padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.de-ficha-chunk{display:grid;gap:18px;align-content:start;min-width:0}
+/* No computador, o espaço de teste fica ao lado do chunk, à vista sem rolar. */
+@media (min-width:1200px){
+.de-vista:has(.de-com-lab),.de-sessao:has(.de-com-lab){max-width:1080px}
+.de-com-lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:start}
+section.de-lab{border-top:0;border-left:1px solid var(--line);padding:0 0 0 32px;margin:0}
+section.de-lab h2{margin:0}
+.de-sessao:has(.de-com-lab) .de-rodape{width:calc(100% - 460px)}
+}

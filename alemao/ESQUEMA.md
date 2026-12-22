@@ -59,3 +59,14 @@ Obrigatórios: `ano_ou_onda`, `registro` (`ironia`, `afeto`, `internet`, `region
 
 Um objeto JSON só em `localStorage["calu-de-progresso"]` (formato em `vazio()`, em `alemao/estado.js`).
 Para sincronizar depois com o Supabase, o objeto inteiro cabe numa coluna `jsonb`, uma linha por pessoa; `atualizado_em` diz qual versão é a mais nova.
+
+## Frases de teste e conferência
+
+`conferir.js` lê a frase no próprio navegador, sem internet, e devolve `erro`, `olhe` ou `ok` por ponto.
+
+- `erro` só entra quando a regra não tem exceção plausível. Na dúvida, use `olhe` ou não diga nada.
+- A tela sempre diz que não sabe se a frase inteira está certa. Não troque isso por "frase correta".
+- O teste passa todas as frases alemãs do workbook pela conferência: nenhuma pode virar `erro`.
+- Verbos precisam de `formas`: presente sem o prefixo, na ordem ich, du, er, wir, ihr, sie.
+- `avisos` (opcional): `[{ palavra, texto }]`, um alerta quando aquela palavra aparece na frase.
+- As frases ficam em `frases` no progresso: id da palavra -> `[{ id, texto, em }]`.

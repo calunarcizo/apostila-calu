@@ -13,6 +13,7 @@ export function vazio() {
     dicas: {},      // id da escrita -> maior nível de dica aberto (0 a 3)
     glossario: {},  // id da palavra -> "vista" | "ativa"
     palavras: [],   // palavras adicionadas à mão
+    frases: {},     // id da palavra -> [{ id, texto, em }]: frases de teste escritas por Calú
     sessao: null,   // { rota, passo, notas, titulo, em }: onde parou
   };
 }
@@ -28,6 +29,8 @@ export function completar(d) {
     preferencias: { ...base.preferencias, ...mapa(d.preferencias) },
     itens: mapa(d.itens), textos: mapa(d.textos), dicas: mapa(d.dicas), glossario: mapa(d.glossario),
     palavras: Array.isArray(d.palavras) ? d.palavras.filter((p) => p && typeof p.palavra === "string" && typeof p.id === "string") : [],
+    frases: Object.fromEntries(Object.entries(mapa(d.frases)).filter(([, l]) => Array.isArray(l))
+      .map(([k, l]) => [k, l.filter((f) => f && typeof f.texto === "string" && typeof f.id === "string")])),
     sessao: d.sessao && typeof d.sessao.rota === "string" ? d.sessao : null,
   };
 }

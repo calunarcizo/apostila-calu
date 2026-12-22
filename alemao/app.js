@@ -205,6 +205,7 @@ function telaSessao(h, s) {
     const ctx = {
       pronto: (certo) => { notas[passo] = certo ?? "livre"; $("#seguir").hidden = false; $("#pular").hidden = true; },
       palavra: (g) => E.verPalavra(g),
+      entradas: todas,
     };
     comp($("#corpo"), dados, ctx);
     $("#seguir").onclick = () => avancar(true);
@@ -253,6 +254,7 @@ function telaGlossario() {
   const desenhar = () => {
     const st = E.ler().glossario;
     const b = dobrar(f.busca.trim());
+    const n = (id) => { const t = E.ler().frases[id]?.length; return t ? ` (${t})` : ""; };
     const lista = todas().filter((g) => (!b || dobrar(`${g.artigo || ""} ${g.palavra} ${g.pt} ${g.tema || ""}`).includes(b))
       && (!f.genero || (f.genero === "verbo" ? g.classe === "verbo" : f.genero === "separavel" ? !!g.separavel : g.artigo === f.genero))
       && (!f.estado || (f.estado === "vista" ? !!st[g.id] : st[g.id] === "ativa"))).sort((x, y) => x.palavra.replace("sich ", "").localeCompare(y.palavra.replace("sich ", ""), "de"));
@@ -262,16 +264,22 @@ function telaGlossario() {
       <p lang="de">${esc(g.exemplo)} ${botaoVoz(g.exemplo, "Frase")}</p>${g.exemplo_pt ? `<p class="muted">${esc(g.exemplo_pt)}</p>` : ""}
       ${g.separavel ? `<p>${C.seloTrennbar}</p><p class="small" lang="de">${["praesens", "nebensatz", "perfekt"].map((k) => esc(g.separavel[k]).replace(/\{([^}]+)\}/g, '<b class="de-prefixo">$1</b>')).join("<br>")}</p>` : ""}
       ${g.pronuncia ? `<p class="small muted">${esc(g.pronuncia)}</p>` : ""}${g.nota ? `<p class="small muted">${esc(g.nota)}</p>` : ""}
-      <p>${g.registro === "umgang" ? selo("umgang") : ""}${g.emprestimo ? `<span class="de-selo">empréstimo: ${esc(g.emprestimo)}</span>` : ""}${g.minha ? `<span class="de-selo">minha</span> <button type="button" class="de-link" data-editar="${esc(g.id)}">Editar</button> <button type="button" class="de-link" data-tirar="${esc(g.id)}">Remover</button>` : ""}</p></li>`).join("") || `<li>Nada com esse filtro. Limpe a busca ou adicione a palavra logo abaixo.</li>`;
+      <p>${g.registro === "umgang" ? selo("umgang") : ""}${g.emprestimo ? `<span class="de-selo">empréstimo: ${esc(g.emprestimo)}</span>` : ""}${g.minha ? `<span class="de-selo">minha</span> <button type="button" class="de-link" data-editar="${esc(g.id)}">Editar</button> <button type="button" class="de-link" data-tirar="${esc(g.id)}">Remover</button>` : ""}</p>
+      <details class="de-kasus de-lab" data-lab="${esc(g.id)}"><summary>Testar uma frase minha${n(g.id)}</summary><div></div></details></li>`).join("") || `<li>Nada com esse filtro. Limpe a busca ou adicione a palavra logo abaixo.</li>`;
   };
   for (const k of Object.keys(f)) $("#" + k).addEventListener("input", (e) => { f[k] = e.target.value; desenhar(); });
+  // O espaço de frases só é montado quando abre: são dezenas de palavras na lista.
+  $("#lista").addEventListener("toggle", (e) => {
+    const id = e.target.dataset?.lab;
+    if (id && e.target.open && !$("form", e.target)) C.laboratorio($("div", e.target), todas().find((g) => g.id === id), todas());
+  }, true);
   $("#lista").onclick = (e) => {
     const uso = e.target.closest("[data-uso]");
     const tirar = e.target.closest("[data-tirar]");
     const editar = e.target.closest("[data-editar]");
     if (editar) abrirEdicao(E.ler().palavras.find((p) => p.id === editar.dataset.editar));
     if (uso) { const id = uso.dataset.uso; E.alternarAtiva(id); desenhar(); $(`[data-uso="${CSS.escape(id)}"]`)?.focus(); }
-    if (tirar) { if (tirar.dataset.tirar === editando) fecharEdicao(); E.mudar((d) => { d.palavras = d.palavras.filter((p) => p.id !== tirar.dataset.tirar); delete d.glossario[tirar.dataset.tirar]; }); desenhar(); }
+    if (tirar) { if (tirar.dataset.tirar === editando) fecharEdicao(); E.mudar((d) => { d.palavras = d.palavras.filter((p) => p.id !== tirar.dataset.tirar); delete d.glossario[tirar.dataset.tirar]; delete d.frases[tirar.dataset.tirar]; }); desenhar(); }
   };
   // O mesmo formulário adiciona e edita. "editando" guarda o id da palavra aberta.
   let editando = null;
