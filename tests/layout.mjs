@@ -51,6 +51,7 @@ try {
   await p.click('.ap-nav a[href="#unidade/u5"]');
   await p.waitForFunction(() => document.querySelector("#view-unidade h1").textContent.startsWith("Present perfect"));
   check((await p.locator("#view-unidade .ap-card").count()) === 0, "unidade fechada não mostra temas");
+  check((await p.locator('div.fechado[data-u="u4b"]').count()) === 1 && (await p.locator('.ap-nav a[href="#unidade/u4b"]').count()) === 1, "passado contínuo entra na trilha");
   await p.click('.ap-nav a[href="#ajustes"]');
   await p.click("#lvlSum");
   await p.selectOption("#nivel", "3");

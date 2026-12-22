@@ -19,13 +19,13 @@ function item(rota, icone, texto, { nota = "", fechado = false } = {}) {
 
 const topo = document.createElement("div");
 topo.className = "ap-topo";
-topo.innerHTML = `<a href="${inicio}#trilha">Sua apostila</a><button type="button" aria-expanded="false" aria-controls="ap-lado"><span aria-hidden="true">☰</span> Menu</button>`;
+topo.innerHTML = `<a href="${inicio}#trilha">English Workbook 2027</a><button type="button" aria-expanded="false" aria-controls="ap-lado"><span aria-hidden="true">☰</span> Menu</button>`;
 const fundo = document.createElement("div");
 fundo.className = "ap-fundo";
 const lado = document.createElement("aside");
 lado.className = "ap-lado";
 lado.id = "ap-lado";
-lado.innerHTML = `<div class="ap-lado-topo"><a class="ap-marca" href="${inicio}#trilha">Sua apostila<small>Calú Narcizo</small></a><button type="button" class="ap-fechar" aria-label="Fechar menu">✕</button></div><nav class="ap-nav" aria-label="Seções"></nav>`;
+lado.innerHTML = `<div class="ap-lado-topo"><a class="ap-marca" href="${inicio}#trilha">English Workbook 2027<small>Calú Narcizo English School</small></a><button type="button" class="ap-fechar" aria-label="Fechar menu">✕</button></div><nav class="ap-nav" aria-label="Seções"></nav>`;
 document.body.prepend(topo, lado, fundo);
 
 const nav = lado.querySelector("nav");
@@ -45,6 +45,7 @@ export function atualizarMenu() {
     + item("verbos", "✎", "Verbos irregulares")
     + item("revisar", "↺", "Para revisar", { nota: pendentes ? `<em>${pendentes}</em>` : "" })
     + item("indice", "☰", "Índice remissivo")
+    + `<a href="leitura.html"><span aria-hidden="true">≡</span><b>Teste de leitura</b></a>`
     + item("ajustes", "⚙", "Meu nível e tema");
 }
 
