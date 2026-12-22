@@ -30,6 +30,16 @@ Abertos para todo mundo: `entrar.html` e o teste de nivelamento.
 
 Teste (Supabase de mentira): `npm run build && NODE_PATH=$(npm root -g) npm run test:login`.
 
+## Progresso no painel
+
+O painel docente mostra, por estudante, os erros mais comuns (com exemplos), o que já sai certo e o que foi treinado.
+
+- `supabase/progresso.sql`: tabelas `respostas` e `progresso` com as regras (cada pessoa grava e lê só o que é seu; docente lê tudo). Rodar uma vez, depois de `acesso.sql`.
+- `acesso/registro.js`: carregado pelo porteiro, observa as correções (`.fb.ok` / `.fb.no`) e manda ao Supabase. Sem rede, guarda na fila do navegador. Textos livres não são enviados.
+- `acesso/tipos-erro.js`: agrupa os erros em tipos a partir da dica mostrada. `acesso/painel.js`: contas e telas.
+
+Teste: `npm run build && NODE_PATH=$(npm root -g) npm run test:progresso`.
+
 ## Rodar localmente
 
 ```bash

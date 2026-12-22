@@ -614,6 +614,7 @@ const SYNC_NUVEM = false;
   $("syncNote").textContent = SYNC_NUVEM
     ? (logado ? "☁️ Progresso sincronizado na sua conta." : "💾 Progresso salvo neste aparelho. Entre na sua conta para sincronizar em outros dispositivos.")
     : (logado ? "💾 Progresso salvo neste aparelho. A sincronização com a sua conta em outros dispositivos está chegando." : "💾 Progresso salvo neste aparelho. Em outro celular ou computador, a trilha começa do zero.");
+  $("syncNote").textContent += " Suas respostas nos exercícios aparecem para Calú, para preparar suas aulas.";
 })();
 window.addEventListener("hashchange", route);
 window.addEventListener("focus", atualizar);
