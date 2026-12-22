@@ -14,7 +14,8 @@
     "test:yoruba": "node tests/yoruba.mjs",
     "test:layout": "node tests/layout.mjs",
     "test:verbos": "node tests/verbos-setor.mjs",
-    "test:memes": "node tests/memes.mjs"
+    "test:memes": "node tests/memes.mjs",
+    "test:icone": "node tests/icone.mjs"
   },
   "devDependencies": {
     "vite": "^5.4.10"

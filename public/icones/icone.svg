@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Livro aberto em forma de balão de fala. Tudo o que importa cabe no círculo central (o Android corta as bordas). -->
+  <rect width="512" height="512" fill="#1f5fa8"/>
+  <path fill="#fff" d="M256 164c-34-24-78-32-124-28a18 18 0 0 0-16 18v176a18 18 0 0 0 18 18h34v50a10 10 0 0 0 17 7l57-57h136a18 18 0 0 0 18-18V154a18 18 0 0 0-16-18c-46-4-90 4-124 28z"/>
+  <path fill="none" stroke="#1f5fa8" stroke-width="14" stroke-linecap="round" d="M256 176v138"/>
+  <path fill="none" stroke="#9db9d8" stroke-width="18" stroke-linecap="round" d="M152 192q38-2 68 12M152 238q38-2 68 12M152 284q20-1 38 3"/>
+  <path fill="none" stroke="#f2a71b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" d="m296 248 24 26 44-66"/>
+</svg>
