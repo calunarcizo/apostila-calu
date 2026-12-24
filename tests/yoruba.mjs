@@ -4,6 +4,8 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { prepararSupabase } from "./supabase-mock.mjs";
 import { aplicarTom } from "../yoruba/teclado.js";
+import { ATIVIDADES, TRILHAS, REFERENCIAS, TIPOS } from "../yoruba/dados.js";
+import { HISTORIA } from "../yoruba/historia.js";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 let failed = 0;
@@ -17,6 +19,16 @@ check(tom("\u0300", "ọ\u0301".normalize("NFC")) === "ọ\u0300".normalize("NFC
 check(tom("\u0301", "é") === "e", "teclado: mesmo tom de novo tira o tom");
 check(tom("\u0301", "n") === "ń", "teclado: n leva tom (ń)");
 check(aplicarTom("ṣ", 1, "\u0301") === null, "teclado: consoante sem tom é recusada");
+
+// Trilha 1: cada tema tem atividade, e todo passo aponta para fontes que existem.
+const daTrilha = ATIVIDADES.filter((a) => a.trilha === "historia");
+check(TRILHAS[0].conteudos.every((c) => daTrilha.some((a) => a.titulo === c && HISTORIA[a.id])), "trilha 1: os 7 temas têm atividade");
+const semFonte = [];
+for (const [id, passos] of Object.entries(HISTORIA)) passos.forEach((p, i) => {
+  const partes = p.blocos || (p.tipo === "reflexao" ? [] : [p]);
+  for (const x of partes) if (!x.fontes?.length || x.fontes.some((f) => !REFERENCIAS[f]) || (x.tipoInfo && !TIPOS[x.tipoInfo])) semFonte.push(`${id}/${i}`);
+});
+check(semFonte.length === 0, "trilha 1: toda informação tem fonte cadastrada " + semFonte.join(" "));
 
 // A página não aparece para estudantes no build.
 check(!readFileSync("dist/index.html", "utf8").includes("yoruba"), "página inicial da apostila não tem link para a área");
@@ -134,6 +146,53 @@ await cenario({ email: "calu@gmail.com", situacao: "docente" }, DESK, async (pag
   await page.click("#nav a[href='#historico']");
   await page.waitForSelector("#descobertas li");
   check((await page.locator("#descobertas li").count()) === 5, "histórico mostra descobertas");
+});
+
+// Trilha 1: faz as 7 atividades do começo ao fim, errando uma vez em cada tipo de exercício.
+await cenario({ email: "calu@gmail.com", situacao: "docente" }, DESK, async (page) => {
+  await page.goto(base + "/yoruba.html#trilha/historia");
+  await page.waitForSelector(".yo-grade a.yo-card");
+  check((await page.locator(".yo-grade a.yo-card").count()) === 7, "trilha 1: 7 cards abrem atividade");
+  check((await page.locator(".yo-card h3 .yo-tom").innerText()) === "Ifẹ̀", "título com ẹ̀ usa a fonte que posiciona o tom");
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: "/tmp/yo-trilha1.png", fullPage: true });
+  for (const [id, passos] of Object.entries(HISTORIA)) {
+    await page.goto(base + `/yoruba.html#atividade/${id}/0`);
+    for (const [i, p] of passos.entries()) {
+      await page.waitForFunction((t) => document.querySelector("#vista h1")?.textContent === t, p.titulo);
+      if (p.tipo === "estimativa") await page.click(`.yo-opcao[data-i='${p.certa}']`);
+      if (p.tipo === "associar") {
+        await page.click(`[data-a="${p.pares[0].a}"]`); await page.click(`[data-b="${p.pares[1].b}"]`);
+        if (!(await page.locator(".yo-retorno").innerText()).includes("Ainda não")) check(false, `${id}: associação errada não explica`);
+        for (const x of p.pares) { await page.click(`[data-a="${x.a}"]`); await page.click(`[data-b="${x.b}"]`); }
+      }
+      if (p.tipo === "ordenar") {
+        await page.click("[data-o='1']");
+        if (!(await page.locator(".yo-retorno").innerText()).includes("Ainda não")) check(false, `${id}: ordem errada não explica`);
+        for (let k = 0; k < p.itens.length; k++) await page.click(`[data-o='${k}']`);
+        if ((await page.locator(".yo-linha li").count()) !== p.itens.length) check(false, `${id}: linha do tempo incompleta`);
+      }
+      if (p.tipo === "vf") for (const [k, it] of p.itens.entries()) await page.click(`[data-i='${k}'][data-v='${it.certo}']`);
+      if (p.tipo === "classificar") for (const [k, it] of p.itens.entries()) await page.click(`[data-i='${k}'][data-k='${k === 0 ? (it.certa + 1) % p.categorias.length : it.certa}']`);
+      if (id === "historia-povos") await page.screenshot({ path: `/tmp/yo-povos-${i}.png`, fullPage: true });
+      await page.click("#avancar");
+    }
+    await page.waitForFunction(() => document.querySelector("#vista h1")?.textContent === "Atividade concluída");
+    check((await page.locator(".yo-leitura .yo-lista li").count()) === passos.filter((p) => p.descoberta).length, `${id}: concluída, com as descobertas`);
+  }
+  await page.goto(base + "/yoruba.html#inicio");
+  await page.waitForSelector("#trilhas");
+  check((await page.locator("[data-trilha='historia'] .meta").innerText()).includes("7 de 7 concluídas"), "início mostra o andamento da trilha 1");
+});
+
+await cenario({ email: "calu@gmail.com", situacao: "docente" }, CEL, async (page) => {
+  for (const id of ["historia-povos/2", "historia-povos/3", "historia-politica/2", "historia-religioes/2"]) {
+    await page.goto(base + "/yoruba.html#atividade/" + id);
+    await page.reload();
+    await page.waitForSelector("#corpo button");
+    check(!(await page.evaluate(() => document.body.scrollWidth > window.innerWidth + 1)), `celular: ${id} cabe na tela`);
+    await page.screenshot({ path: `/tmp/yo-cel-${id.replace("/", "-")}.png`, fullPage: true });
+  }
 });
 
 await cenario({ email: "calu@gmail.com", situacao: "docente" }, CEL, async (page) => {
