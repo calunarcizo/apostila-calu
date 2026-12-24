@@ -98,6 +98,8 @@ export const TRILHAS = [
 ];
 
 // Atividades. "trilha" liga a atividade a uma trilha; "inicio" = comece por aqui.
+// O título de uma atividade de trilha é igual ao do tema em "conteudos": é assim que o card do tema abre a atividade.
+// "proxima" = atividade sugerida no fim; "seguinte" = trilhas sugeridas no fim.
 export const ATIVIDADES = [
   {
     id: "boas-vindas",
@@ -107,6 +109,70 @@ export const ATIVIDADES = [
     minutos: "8 a 10 min",
     conquista: "Primeira exploração",
     seguinte: ["historia", "lingua"],
+  },
+  {
+    id: "historia-povos",
+    trilha: "historia",
+    titulo: "História dos povos iorubás",
+    resumo: "De comunidades de 4.000 anos atrás aos impérios de Ifẹ̀ e Oyo.",
+    minutos: "5 a 8 min",
+    conquista: "Linha do tempo",
+    proxima: "historia-ife",
+  },
+  {
+    id: "historia-ife",
+    trilha: "historia",
+    titulo: "Ifẹ̀ e outros centros históricos",
+    resumo: "Esculturas, contas de vidro e uma teoria absurda sobre Atlântida.",
+    minutos: "5 a 8 min",
+    conquista: "Olho de museu",
+    proxima: "historia-politica",
+  },
+  {
+    id: "historia-politica",
+    trilha: "historia",
+    titulo: "Organização social e política",
+    resumo: "Como um conselho podia dizer “chega” a um rei.",
+    minutos: "5 a 8 min",
+    conquista: "Poder dividido",
+    proxima: "historia-parentesco",
+  },
+  {
+    id: "historia-parentesco",
+    trilha: "historia",
+    titulo: "Parentesco e organização familiar",
+    resumo: "Casa, casamento, senioridade e um debate que continua aberto.",
+    minutos: "5 a 8 min",
+    conquista: "Gente da casa",
+    proxima: "historia-colonizacao",
+  },
+  {
+    id: "historia-colonizacao",
+    trilha: "historia",
+    titulo: "Colonização e transformações culturais",
+    resumo: "De um porto bombardeado às mulheres que fizeram um rei deixar o trono.",
+    minutos: "5 a 8 min",
+    conquista: "Um século de mudanças",
+    proxima: "historia-diaspora",
+  },
+  {
+    id: "historia-diaspora",
+    trilha: "historia",
+    titulo: "Diáspora africana",
+    resumo: "Nagô, Lucumí, Aku, Agudá: idas e voltas pelo Atlântico.",
+    minutos: "5 a 8 min",
+    conquista: "Travessias",
+    proxima: "historia-religioes",
+  },
+  {
+    id: "historia-religioes",
+    trilha: "historia",
+    titulo: "Antropologia das religiões tradicionais",
+    resumo: "Ifá, os orixás e a arte de descrever sem julgar.",
+    minutos: "5 a 8 min",
+    conquista: "Outro olhar",
+    proxima: null,
+    seguinte: ["literatura", "lingua"],
   },
 ];
 
@@ -134,5 +200,132 @@ export const REFERENCIAS = {
   },
   falola: {
     texto: "Toyin Falola e Akintunde Akinyemi (orgs.), Encyclopedia of the Yoruba. Bloomington: Indiana University Press, 2016.",
+  },
+  ogundiran: {
+    texto: "Akinwumi Ogundiran, The Yoruba: A New History. Bloomington: Indiana University Press, 2020.",
+    url: "https://iupress.org/9780253051493/the-yoruba",
+  },
+  ogundiranArtigo: {
+    texto: "“A long view sheds fresh light on the history of the Yoruba people in West Africa”. The Conversation, 2021 (sobre o livro de Ogundiran).",
+    url: "https://www.dailymaverick.co.za/article/2021-07-11-a-long-view-sheds-fresh-light-on-the-history-of-the-yoruba-people-in-west-africa",
+  },
+  alade: {
+    texto: "A. D. Alade, “Stories of Migration and State Formation in Yorubaland”. Rosetta 17, 2015.",
+    url: "https://rosetta.bham.ac.uk/wp-content/uploads/2024/02/Alade_Stories-of-Migration_Rosetta17.pdf",
+  },
+  oduduwaWiki: {
+    texto: "Wikipedia (em inglês), verbete “Oduduwa”, que resume as versões e autores como Robin Law e Robin Horton.",
+    url: "https://en.wikipedia.org/wiki/Oduduwa",
+  },
+  babalola: {
+    texto: "A. B. Babalola, S. K. McIntosh, L. Dussubieux e T. Rehren, “Ile-Ife and Igbo Olokun in the history of glass in West Africa”. Antiquity, 2017.",
+    url: "https://discovery.ucl.ac.uk/id/eprint/1558828/",
+  },
+  natgeo: {
+    texto: "National Geographic History, reportagem sobre as cabeças de Ifẹ̀.",
+    url: "https://www.nationalgeographic.com/history/history-magazine/article/nigerian-treasures-ife-heads-bronze",
+  },
+  oyoLumen: {
+    texto: "Lumen Learning, World History, capítulo “The Yoruba States”.",
+    url: "https://courses.lumenlearning.com/suny-worldhistory/chapter/the-yoruba-states/",
+  },
+  oyoWiki: {
+    texto: "Wikipedia (em inglês), verbete “Oyo Empire”.",
+    url: "https://en.wikipedia.org/wiki/Oyo_Empire",
+  },
+  oyoMesiWiki: {
+    texto: "Wikipedia (em inglês), verbete “Oyo Mesi”.",
+    url: "https://en.wikipedia.org/wiki/Oyo_Mesi",
+  },
+  johnson: {
+    texto: "Samuel Johnson, The History of the Yorubas. Londres, 1921.",
+  },
+  ibadanWiki: {
+    texto: "Wikipedia (em inglês), verbete “Ibadan Republic”, com base em Bolanle Awe, Toyin Falola e Ruth Watson, entre outros.",
+    url: "https://en.wikipedia.org/wiki/Ibadan_Republic",
+  },
+  lagosWiki: {
+    texto: "Wikipedia (em inglês), verbete “Lagos Colony”.",
+    url: "https://en.wikipedia.org/wiki/Lagos_Colony",
+  },
+  nolte: {
+    texto: "Insa Nolte, verbete “Kinship”, em Encyclopedia of the Yoruba (orgs. Falola e Akinyemi), 2016.",
+    url: "https://research.birmingham.ac.uk/files/29697570/Entry_Kinship_in_2016_Encyclopedia_of_the_Yoruba_IUP_.pdf",
+  },
+  oyewumi: {
+    texto: "Oyeronke Oyewumi, The Invention of Women: Making an African Sense of Western Gender Discourses. University of Minnesota Press, 1997.",
+    url: "https://muse.jhu.edu/book/27704",
+  },
+  bakare: {
+    texto: "Bibi Bakare-Yusuf, “Yorubas Don’t Do Gender”, resenha crítica de The Invention of Women, 2003 (consultada pelo resumo na Wikipedia).",
+    url: "https://en.wikipedia.org/wiki/Oy%C3%A8r%C3%B3nk%E1%BA%B9%CC%81_Oy%C4%9Bw%C3%B9m%C3%AD",
+  },
+  kiriji: {
+    texto: "Wikipedia (em inglês), verbete “Kiriji War”, com base em S. A. Akintoye e Samuel Johnson.",
+    url: "https://en.wikipedia.org/wiki/Kiriji_War",
+  },
+  abeokuta: {
+    texto: "Wikipedia (em inglês), verbete “Abeokuta Women’s Revolt”, com base em Judith Byfield, Cheryl Johnson-Odim e Nina Mba.",
+    url: "https://en.wikipedia.org/wiki/Abeokuta_Women%27s_Revolt",
+  },
+  crowther: {
+    texto: "Wikipedia (em inglês), verbete “Samuel Ajayi Crowther”.",
+    url: "https://en.wikipedia.org/wiki/Samuel_Ajayi_Crowther",
+  },
+  dacb: {
+    texto: "Dictionary of African Christian Biography, verbete sobre Samuel Ajayi Crowther.",
+    url: "https://dacb.org/stories/nigeria/crowther-samwel/",
+  },
+  matoryArtigo: {
+    texto: "J. Lorand Matory, “Yorubá: as rotas e as raízes da nação transatlântica, 1830-1950”. Horizontes Antropológicos 4(9), 1998.",
+    url: "https://www.scielo.br/j/ha/a/gXdf3gXQczbgGVRzWPMjq7f/",
+  },
+  matoryLivro: {
+    texto: "J. Lorand Matory, Black Atlantic Religion. Princeton University Press, 2005.",
+    url: "https://press.princeton.edu/node/23071",
+  },
+  lovejoy: {
+    texto: "Henry B. Lovejoy e Olatunji Ojo, “‘Lucumí’, ‘Terranova’, and the Origins of the Yoruba Nation”. Journal of African History 56(3), 2015.",
+    url: "https://www.cambridge.org/core/journals/journal-of-african-history/article/lucumi-terranova-and-the-origins-of-the-yoruba-nation/3D8942AFD0DC113AD1EB7800827F0D95",
+  },
+  falolaChilds: {
+    texto: "Toyin Falola e Matt D. Childs (orgs.), The Yoruba Diaspora in the Atlantic World. Indiana University Press, 2005.",
+    url: "https://iupress.org/9780253217165/the-yoruba-diaspora-in-the-atlantic-world",
+  },
+  brasileirosWiki: {
+    texto: "Wikipedia (em inglês), verbete “Brazilian Nigerians”.",
+    url: "https://en.wikipedia.org/wiki/Brazilian_Nigerians",
+  },
+  smithsonian: {
+    texto: "Smithsonian Folklife Festival, texto sobre a rebelião malê.",
+    url: "https://festival.si.edu/blog/male-rebellion-african-muslim-brazilian-uprising",
+  },
+  reisArtigo: {
+    texto: "João José Reis, “The Malê Revolt” (tradução de Molly Quinn), leitura da Universidade de Warwick.",
+    url: "https://warwick.ac.uk/fac/arts/history/students/modules/am101/topics/w12/the_male_revolt.pdf",
+  },
+  unescoIfa: {
+    texto: "Unesco, Patrimônio Cultural Imaterial: “Ifa divination system”, 2008.",
+    url: "https://ich.unesco.org/en/RL/ifa-divination-system-00146",
+  },
+  unescoOsun: {
+    texto: "Unesco, Patrimônio Mundial: “Osun-Osogbo Sacred Grove”, 2005.",
+    url: "https://whc.unesco.org/en/list/1118",
+  },
+  peelTres: {
+    texto: "J. D. Y. Peel, Christianity, Islam, and Orisa Religion: Three Traditions in Comparison and Interaction. University of California Press, 2015 (acesso aberto).",
+    url: "https://www.ucpress.edu/books/christianity-islam-and-orisa-religion/paper",
+  },
+  olupona: {
+    texto: "Jacob K. Olupona, City of 201 Gods: Ile-Ife in Time, Space, and the Imagination. University of California Press, 2011.",
+    url: "https://www.ucpress.edu/books/city-of-201-gods/paper",
+  },
+  serra: {
+    texto: "Ordep Serra, “Monumentos negros: uma experiência”. Afro-Ásia 33, 2005.",
+    url: "https://www.redalyc.org/pdf/770/77003306.pdf",
+  },
+  casaBranca: {
+    texto: "Wikipedia (em inglês), verbete “Ilê Axé Iyá Nassô Oká”.",
+    url: "https://en.wikipedia.org/wiki/Il%C3%AA_Ax%C3%A9_Iy%C3%A1_Nass%C3%B4_Ok%C3%A1",
   },
 };
