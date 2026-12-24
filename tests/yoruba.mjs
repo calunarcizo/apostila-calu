@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { prepararSupabase } from "./supabase-mock.mjs";
 import { aplicarTom } from "../yoruba/teclado.js";
-import { ATIVIDADES, TRILHAS, REFERENCIAS, TIPOS } from "../yoruba/dados.js";
+import { ATIVIDADES, TRILHAS, REFERENCIAS, LEITURA, TIPOS } from "../yoruba/dados.js";
 import { HISTORIA } from "../yoruba/historia.js";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
@@ -29,6 +29,8 @@ for (const [id, passos] of Object.entries(HISTORIA)) passos.forEach((p, i) => {
   for (const x of partes) if (!x.fontes?.length || x.fontes.some((f) => !REFERENCIAS[f]) || (x.tipoInfo && !TIPOS[x.tipoInfo])) semFonte.push(`${id}/${i}`);
 });
 check(semFonte.length === 0, "trilha 1: toda informação tem fonte cadastrada " + semFonte.join(" "));
+
+check(Object.values(REFERENCIAS).every((r) => !r.leitura || LEITURA[r.leitura]), "fontes: todo aviso de leitura existe");
 
 // A página não aparece para estudantes no build.
 check(!readFileSync("dist/index.html", "utf8").includes("yoruba"), "página inicial da apostila não tem link para a área");
@@ -174,6 +176,10 @@ await cenario({ email: "calu@gmail.com", situacao: "docente" }, DESK, async (pag
       }
       if (p.tipo === "vf") for (const [k, it] of p.itens.entries()) await page.click(`[data-i='${k}'][data-v='${it.certo}']`);
       if (p.tipo === "classificar") for (const [k, it] of p.itens.entries()) await page.click(`[data-i='${k}'][data-k='${k === 0 ? (it.certa + 1) % p.categorias.length : it.certa}']`);
+      if (id === "historia-diaspora" && i === 1) {
+        check((await page.locator("#fontesPasso .yo-conferir").count()) === 3 && (await page.locator(".yo-retorno").innerText()).includes("“Aku” ainda está a conferir"), "fontes não lidas na íntegra aparecem sinalizadas, e Aku também");
+        await page.screenshot({ path: "/tmp/yo-conferir.png", fullPage: true });
+      }
       if (id === "historia-povos") await page.screenshot({ path: `/tmp/yo-povos-${i}.png`, fullPage: true });
       await page.click("#avancar");
     }

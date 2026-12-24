@@ -1,5 +1,5 @@
 // Área pessoal Yorùbá & Nigeria: navegação por endereço (#), telas e atividades.
-import { TRILHAS, ATIVIDADES, REFERENCIAS, TIPOS } from "./dados.js";
+import { TRILHAS, ATIVIDADES, REFERENCIAS, LEITURA, TIPOS } from "./dados.js";
 import { PASSOS as BOAS_VINDAS } from "./boas-vindas.js";
 import { HISTORIA } from "./historia.js";
 import * as P from "./progresso.js";
@@ -167,7 +167,8 @@ function telaHistorico() {
 function fontes(ids) {
   return (ids || []).map((id) => {
     const r = REFERENCIAS[id];
-    return r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${esc(r.texto)}</a>` : esc(r.texto);
+    const aviso = r.leitura ? ` <span class="yo-conferir">${esc(LEITURA[r.leitura])}</span>` : "";
+    return (r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${esc(r.texto)}</a>` : esc(r.texto)) + aviso;
   }).join("<br>");
 }
 

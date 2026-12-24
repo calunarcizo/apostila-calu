@@ -176,6 +176,15 @@ export const ATIVIDADES = [
   },
 ];
 
+// "leitura" diz o que falta conferir em cada obra. Sem o campo, o texto da fonte foi consultado
+// (exceção: ethnologue e constituicao, das boas-vindas, ainda sem registro de conferência).
+export const LEITURA = {
+  nao: "Obra ainda não aberta: conferir",
+  resumo: "Lida só por resumo: conferir na obra",
+  artigo: "Lido só um artigo sobre o livro: conferir na obra",
+  verbete: "Lido só o verbete “Kinship”: conferir o resto",
+};
+
 export const REFERENCIAS = {
   ethnologue: {
     texto: "Ethnologue: Languages of the World, verbete “Nigeria”. SIL International (edição anual).",
@@ -187,23 +196,29 @@ export const REFERENCIAS = {
   britannicaNg: {
     texto: "Encyclopaedia Britannica, verbete “Nigeria”.",
     url: "https://www.britannica.com/place/Nigeria",
+    leitura: "nao",
   },
   britannicaYo: {
     texto: "Encyclopaedia Britannica, verbete “Yoruba”.",
     url: "https://www.britannica.com/topic/Yoruba",
+    leitura: "nao",
   },
   peel: {
     texto: "J. D. Y. Peel, Religious Encounter and the Making of the Yoruba. Bloomington: Indiana University Press, 2000.",
+    leitura: "nao",
   },
   reis: {
     texto: "João José Reis, Rebelião escrava no Brasil: a história do levante dos malês em 1835. São Paulo: Companhia das Letras, 2003.",
+    leitura: "nao",
   },
   falola: {
     texto: "Toyin Falola e Akintunde Akinyemi (orgs.), Encyclopedia of the Yoruba. Bloomington: Indiana University Press, 2016.",
+    leitura: "verbete",
   },
   ogundiran: {
     texto: "Akinwumi Ogundiran, The Yoruba: A New History. Bloomington: Indiana University Press, 2020.",
     url: "https://iupress.org/9780253051493/the-yoruba",
+    leitura: "artigo",
   },
   ogundiranArtigo: {
     texto: "“A long view sheds fresh light on the history of the Yoruba people in West Africa”. The Conversation, 2021 (sobre o livro de Ogundiran).",
@@ -239,6 +254,7 @@ export const REFERENCIAS = {
   },
   johnson: {
     texto: "Samuel Johnson, The History of the Yorubas. Londres, 1921.",
+    leitura: "nao",
   },
   ibadanWiki: {
     texto: "Wikipedia (em inglês), verbete “Ibadan Republic”, com base em Bolanle Awe, Toyin Falola e Ruth Watson, entre outros.",
@@ -255,10 +271,12 @@ export const REFERENCIAS = {
   oyewumi: {
     texto: "Oyeronke Oyewumi, The Invention of Women: Making an African Sense of Western Gender Discourses. University of Minnesota Press, 1997.",
     url: "https://muse.jhu.edu/book/27704",
+    leitura: "resumo",
   },
   bakare: {
     texto: "Bibi Bakare-Yusuf, “Yorubas Don’t Do Gender”, resenha crítica de The Invention of Women, 2003 (consultada pelo resumo na Wikipedia).",
     url: "https://en.wikipedia.org/wiki/Oy%C3%A8r%C3%B3nk%E1%BA%B9%CC%81_Oy%C4%9Bw%C3%B9m%C3%AD",
+    leitura: "resumo",
   },
   kiriji: {
     texto: "Wikipedia (em inglês), verbete “Kiriji War”, com base em S. A. Akintoye e Samuel Johnson.",
@@ -283,14 +301,17 @@ export const REFERENCIAS = {
   matoryLivro: {
     texto: "J. Lorand Matory, Black Atlantic Religion. Princeton University Press, 2005.",
     url: "https://press.princeton.edu/node/23071",
+    leitura: "resumo",
   },
   lovejoy: {
     texto: "Henry B. Lovejoy e Olatunji Ojo, “‘Lucumí’, ‘Terranova’, and the Origins of the Yoruba Nation”. Journal of African History 56(3), 2015.",
     url: "https://www.cambridge.org/core/journals/journal-of-african-history/article/lucumi-terranova-and-the-origins-of-the-yoruba-nation/3D8942AFD0DC113AD1EB7800827F0D95",
+    leitura: "resumo",
   },
   falolaChilds: {
     texto: "Toyin Falola e Matt D. Childs (orgs.), The Yoruba Diaspora in the Atlantic World. Indiana University Press, 2005.",
     url: "https://iupress.org/9780253217165/the-yoruba-diaspora-in-the-atlantic-world",
+    leitura: "nao",
   },
   brasileirosWiki: {
     texto: "Wikipedia (em inglês), verbete “Brazilian Nigerians”.",
@@ -315,10 +336,12 @@ export const REFERENCIAS = {
   peelTres: {
     texto: "J. D. Y. Peel, Christianity, Islam, and Orisa Religion: Three Traditions in Comparison and Interaction. University of California Press, 2015 (acesso aberto).",
     url: "https://www.ucpress.edu/books/christianity-islam-and-orisa-religion/paper",
+    leitura: "resumo",
   },
   olupona: {
     texto: "Jacob K. Olupona, City of 201 Gods: Ile-Ife in Time, Space, and the Imagination. University of California Press, 2011.",
     url: "https://www.ucpress.edu/books/city-of-201-gods/paper",
+    leitura: "resumo",
   },
   serra: {
     texto: "Ordep Serra, “Monumentos negros: uma experiência”. Afro-Ásia 33, 2005.",
@@ -327,5 +350,10 @@ export const REFERENCIAS = {
   casaBranca: {
     texto: "Wikipedia (em inglês), verbete “Ilê Axé Iyá Nassô Oká”.",
     url: "https://en.wikipedia.org/wiki/Il%C3%AA_Ax%C3%A9_Iy%C3%A1_Nass%C3%B4_Ok%C3%A1",
+  },
+  anderson: {
+    texto: "Richard Peter Anderson, Abolition in Sierra Leone, cap. 6, “Religion, Return, and the Making of the Aku”. Cambridge University Press, 2020.",
+    url: "https://cambridge.org/core/books/abolition-in-sierra-leone/religion-return-and-the-making-of-the-aku/E10C6813133ACC67D5128691867A1E4B",
+    leitura: "resumo",
   },
 };
