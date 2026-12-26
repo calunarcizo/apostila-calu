@@ -3,19 +3,24 @@ import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { prepararSupabase } from "./supabase-mock.mjs";
-import { validar, comparar, motivo, lacunas, semChaves } from "../alemao/texto.js";
+import { validar, comparar, motivo, lacunas, semChaves, validarSituacoes } from "../alemao/texto.js";
 import { conferir } from "../alemao/conferir.js";
+import { lerLinhas, jogadaKim } from "../alemao/situacoes.js";
 import { proximoMicro, completar, escolherItens } from "../alemao/estado.js";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 let failed = 0;
 const check = (ok, nome) => { if (!ok) failed++; console.log(`${ok ? "ok  " : "FAIL"} ${nome}`); };
 const json = (f) => JSON.parse(readFileSync(new URL(`../alemao/dados/${f}.json`, import.meta.url), "utf8"));
-const glossario = json("glossario"), unidade = json("identidade-6m"), estantes = json("estantes"), treino = json("genero-casos");
+const glossario = json("glossario"), unidade = json("identidade-6m"), estantes = json("estantes"), treino = json("genero-casos"), situacoes = json("situacoes");
 
 // ---------- conteúdo e funções puras ----------
 const problemas = validar({ glossario, unidade, estantes, treino });
 check(problemas.length === 0, "conteúdo segue as regras" + (problemas.length ? ": " + problemas.join(" | ") : ""));
+const chunksTodos = unidade.estacoes.flatMap((e) => e.chunks.map((c) => c.id));
+const destinos = new Set([...unidade.estacoes.map((e) => "#estacao/" + e.id), ...chunksTodos.map((c) => "#sessao/micro/" + c), ...treino.licoes.map((l) => "#treino/" + l.id), "#estante/linguagem-neutra", "#estante/queer-identidade"]);
+const probSit = validarSituacoes(situacoes, glossario, (h) => destinos.has(h));
+check(probSit.length === 0, "situações completas, com tradução em toda linha e links que existem" + (probSit.length ? ": " + probSit.join(" | ") : ""));
 const quebrado = structuredClone({ glossario, unidade, estantes, treino });
 delete quebrado.glossario.entradas[0].artigo;
 delete quebrado.estantes.girias[0].risco_de_cringe;
@@ -53,6 +58,8 @@ const juntar = (o, k) => {
   else if (o) for (const [a, b] of Object.entries(o)) juntar(b, a);
 };
 for (const f of [glossario, unidade, estantes, treino]) juntar(f, "");
+// Nas transcrições, uma frase pode ocupar duas linhas. Aqui elas voltam a ser uma só.
+for (const x of situacoes.situacoes) for (const l of [x.dialogo.map((y) => y.de).join("\n"), x.texto.linhas.map((y) => y.de).join(" ")]) for (const t of l.split("\n")) certas.add(t);
 const inventados = new Set();
 for (const t of certas) for (const g of glossario.entradas) for (const x of conferir(t, g, glossario.entradas)) if (x.tipo === "erro") inventados.add(`${t} => ${x.texto}`);
 check(certas.size > 200 && inventados.size === 0, `nenhum erro inventado em ${certas.size} frases certas` + (inventados.size ? ": " + [...inventados].join(" | ") : ""));
@@ -102,6 +109,7 @@ await cenario(docente, CEL, async (page) => {
   await page.goto(base + "/docente.html");
   await page.click("a[href='alemao.html']");
   await page.waitForSelector(".de-modo");
+  check((await page.locator(".de-agora").count()) === 1 && (await page.locator("a[href^='#situacao/']").count()) === situacoes.situacoes.length, "início abre com a próxima situação e lista as outras");
   check((await page.locator(".de-modo").count()) === 3, "início pergunta o tempo e mostra três modos");
   check(await cabe(page), "celular: início cabe na tela");
   await page.screenshot({ path: "/tmp/de-inicio-cel.png", fullPage: true });
@@ -402,6 +410,88 @@ await cenario(docente, DESK, async (page) => {
   await page.setViewportSize(CEL);
   check(await cabe(page), "espaço de frases cabe no celular");
 });
+
+// Voz de mentira: registra o que foi pedido e termina na hora.
+const vozFalsa = () => {
+  window.falas = [];
+  window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
+  const s = { getVoices: () => [{ lang: "de-DE", name: "Teste" }], cancel() {}, addEventListener() {}, speak(u) { window.falas.push(u.text); setTimeout(() => u.onend?.(), 10); } };
+  Object.defineProperty(window, "speechSynthesis", { value: s });
+};
+await cenario(docente, DESK, async (page) => {
+  await page.addInitScript(vozFalsa);
+  const s = situacoes.situacoes.find((x) => x.id === "jogo");
+  await ir(page, "situacao/jogo");
+  await page.click("text=Entrar na situação");
+  await page.click("#seguir");
+  await page.click("[data-ouvir]");
+  await page.waitForFunction((n) => window.falas.length === n, s.dialogo.length);
+  check((await page.evaluate(() => window.falas))[1] === s.dialogo[1].de, "ouvir toca a conversa inteira, na ordem");
+  for (const [i, q] of s.perguntas.entries()) await page.locator(".de-perguntas section").nth(i).locator("button", { hasText: q.opcoes[q.certa] }).first().click();
+  await page.click("#seguir");
+  await page.waitForSelector(".de-linhas");
+  check((await page.locator(".de-linhas .de-alemao").count()) === s.dialogo.length && (await page.locator(".de-linhas .de-traducao").count()) === s.dialogo.length, "shadowing mostra alemão e português em toda linha");
+  await page.screenshot({ path: "/tmp/de-shadow.png", fullPage: true });
+  await page.evaluate(() => { window.falas = []; });
+  await page.click("[data-modo=papel]");
+  await page.waitForSelector(".sua-vez");
+  check((await page.locator(".sua-vez .de-quem").innerText()) === "Calú" && !(await page.evaluate(() => window.falas)).includes(s.dialogo[1].de), "fazer a minha parte cala as falas de Calú");
+  await page.click("[data-parar]");
+  const paradas = await page.evaluate(() => window.falas.length);
+  await page.waitForTimeout(2500);
+  check((await page.evaluate(() => window.falas.length)) === paradas && (await page.locator(".sua-vez,.tocando").count()) === 0, "parar para de verdade");
+  await page.uncheck("[data-ver=pt]");
+  check(!(await page.locator(".de-traducao").first().isVisible()), "dá para esconder o português");
+  await page.click("#seguir");
+  await page.waitForSelector(".de-tabuleiro");
+  for (let i = 0; i < 5 && (await page.locator("[data-novo]").count()) === 0; i++) {
+    await page.locator("[data-casa]:not([disabled])").first().click();
+    if (i === 0) await page.screenshot({ path: "/tmp/de-tarefa.png", fullPage: true });
+    await page.click("[data-respondi]");
+  }
+  check((await page.locator("[data-novo]").count()) === 1, "tic-tac-toe chega ao fim, uma pergunta por casa");
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.click("[data-conversar]");
+  await page.waitForSelector("[data-aviso] a");
+  check((await page.evaluate(() => navigator.clipboard.readText())).includes("Não invente regra"), "conversa copiada leva a situação e a regra de não inventar");
+  await page.click("[data-fiz]");
+  await page.click("#seguir");
+  await page.waitForSelector(".de-foco");
+  await page.screenshot({ path: "/tmp/de-denovo.png", fullPage: true });
+  await page.click("[data-fiz]");
+  await page.click("#seguir");
+  await page.waitForFunction(() => document.querySelector("h1").textContent === "Feito");
+  check((await progresso(page)).itens["situacao/jogo"].vezes === 1, "situação feita entra no progresso");
+
+  await ir(page, "textos");
+  await page.fill("[name=origem]", "Oi, tudo bem?");
+  await page.click("#pedir");
+  await page.waitForSelector("#avisoPedido a");
+  check((await page.evaluate(() => navigator.clipboard.readText())).includes("Oi, tudo bem?"), "pedido de tradução leva o texto colado");
+  await page.fill("[name=linhas]", "Kim: Hallo <b>du</b>! | Oi!\nCalú: Na, wie geht's? | E aí, tudo bem?");
+  await page.fill("[name=titulo]", "Meu teste");
+  await page.click("#formTexto button.prim");
+  await page.waitForSelector("[data-modo=papel]");
+  check((await page.locator(".de-linhas > li").count()) === 2 && (await page.locator(".de-alemao b").count()) === 0, "texto próprio vira shadowing com papéis, sem virar HTML");
+  await page.reload();
+  await page.waitForSelector(".de-linhas > li");
+  await page.setViewportSize(CEL);
+  check(await cabe(page), "shadowing cabe no celular");
+  await page.click("#tirarTexto"); await page.click("#tirarTexto");
+  await page.waitForSelector("#formTexto");
+  check((await progresso(page)).transcricoes.length === 0, "remover o texto pede confirmação e apaga");
+  await page.screenshot({ path: "/tmp/de-textos-cel.png", fullPage: true });
+  await ir(page, "texto/festa-texto");
+  await page.screenshot({ path: "/tmp/de-shadow-cel.png", fullPage: true });
+  await ir(page, "inicio");
+  await page.waitForSelector(".de-agora");
+  check(await cabe(page), "início cabe no celular");
+  await page.screenshot({ path: "/tmp/de-inicio-novo-cel.png", fullPage: true });
+  for (const x of situacoes.situacoes) { await ir(page, "sessao/situacao/" + x.id); await page.waitForSelector(".de-expressoes"); if (!(await cabe(page))) check(false, x.id + " não cabe no celular"); }
+});
+const lidas = lerLinhas("```\n1. Ich komme gleich. | Já vou.\nAlso: los! | Então: vamos!\n|---|---|\nNur Deutsch.\n```");
+check(lidas.length === 3 && lidas.every((l) => !l.quem) && lidas[1].de === "Also: los!" && lidas[2].pt === "", "leitura das linhas ignora enfeites e não confunde “Also:” com nome");
+check(jogadaKim(["O", "O", null, "X", "X", null, null, null, null]) === 2 && jogadaKim(["X", "X", null, "O", null, null, null, null, null]) === 2, "Kim fecha o trio ou bloqueia");
 
 await browser.close();
 server.kill();

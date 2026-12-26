@@ -35,6 +35,26 @@ export const limpar = (s) => s.normalize("NFC").toLowerCase().replace(/[.,!?;:�
 const NOMES_GENERO = { der: "masculino", die: "feminino", das: "neutro" };
 export const nomeGenero = (a, plural) => (plural ? "plural" : NOMES_GENERO[a]);
 
+// Regras das situações. "existe" diz se um endereço de foco leva a algum lugar.
+export function validarSituacoes({ situacoes }, glossario, existe) {
+  const erros = [];
+  const falta = (cond, msg) => { if (!cond) erros.push(msg); };
+  const ids = new Set(glossario.entradas.map((g) => g.id));
+  falta(new Set(situacoes.map((s) => s.id)).size === situacoes.length, "situação com id repetido");
+  for (const s of situacoes) {
+    for (const k of ["titulo", "titulo_pt", "onde", "meta"]) falta(s[k], `${s.id}: falta ${k}`);
+    falta(["du", "Sie"].includes(s.tratamento), `${s.id}: tratamento é du ou Sie`);
+    for (const l of [...s.expressoes, ...s.dialogo, ...s.texto.linhas]) falta(l.de && l.pt, `${s.id}: “${l.de || l.pt}” sem par em alemão e português`);
+    falta(new Set(s.dialogo.map((l) => l.quem)).size === 2 && s.dialogo.some((l) => l.quem === "Calú"), `${s.id}: o diálogo precisa de Calú e mais uma pessoa`);
+    falta(s.perguntas.every((q) => q.opcoes[q.certa] && q.porque), `${s.id}: pergunta sem resposta ou explicação`);
+    falta(s.tarefa.missao && s.tarefa.de_novo && s.tarefa.papel && s.tarefa.criterios.length >= 3, `${s.id}: tarefa incompleta`);
+    falta(!s.tarefa.jogo || s.tarefa.jogo.length === 9, `${s.id}: o jogo precisa de 9 perguntas`);
+    for (const [h] of s.foco.links) falta(existe(h), `${s.id}: o endereço ${h} não existe`);
+    for (const p of s.palavras) falta(ids.has(p), `${s.id}: glossário “${p}” não existe`);
+  }
+  return erros;
+}
+
 // Regras de conteúdo do workbook. Devolve a lista de problemas (vazia = tudo certo).
 export function validar({ glossario, unidade, estantes, treino }) {
   const erros = [];
