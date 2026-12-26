@@ -45,7 +45,7 @@ export function embaralhar(lista, semente) {
 const retorno = (ok, titulo, texto) => `<div class="de-retorno ${ok ? "ok" : "nao"}" role="status"><b>${esc(titulo)}</b> ${esc(texto || "")}</div>`;
 
 // Letras alemãs para o campo que estava em uso.
-function teclas(el) {
+export function teclas(el) {
   const caixa = document.createElement("div");
   caixa.className = "de-teclas";
   let campo = null;
@@ -267,7 +267,7 @@ export function cena(el, { cena: s, id }, ctx) {
   perguntas($(".de-perguntas", el), s.perguntas, id, ctx);
 }
 
-function perguntas(el, lista, id, ctx) {
+export function perguntas(el, lista, id, ctx) {
   const certos = new Map();
   lista.forEach((q, i) => {
     const d = document.createElement("section");

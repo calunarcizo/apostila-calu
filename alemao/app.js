@@ -4,10 +4,11 @@ import unidade from "./dados/identidade-6m.json";
 import glossario from "./dados/glossario.json";
 import estantes from "./dados/estantes.json";
 import treino from "./dados/genero-casos.json";
+import sit from "./dados/situacoes.json";
 import * as E from "./estado.js";
 import * as C from "./componentes.js";
+import * as T from "./situacoes.js";
 import { esc, dobrar } from "./texto.js";
-import { calar } from "./voz.js";
 
 const { $, $$, artigo, botaoVoz, selo } = C;
 const vista = $("#vista");
@@ -15,6 +16,7 @@ const G = new Map(glossario.entradas.map((g) => [g.id, g]));
 const CHUNKS = unidade.estacoes.flatMap((e) => e.chunks.map((c) => ({ ...c, estacao: e.id })));
 const estacao = (id) => unidade.estacoes.find((e) => e.id === id);
 const fds = (id) => unidade.fins_de_semana.find((f) => f.id === id);
+const situacao = (id) => sit.situacoes.find((s) => s.id === id);
 const microId = (id) => "micro/" + id;
 const opcaoNeutra = (grupo) => {
   const g = estantes.neutra.grupos.find((x) => x.id === grupo);
@@ -25,21 +27,25 @@ const capa = (sobre, titulo, texto, de) => `<header class="de-capa"><p class="ey
 
 // ---------- menu ----------
 $("#nav").innerHTML = `
-  <a href="#inicio">Início</a><a href="#unidade">Identidade</a><a href="#treino">Gênero &amp; casos</a><a href="#glossario">Glossário vivo</a>
+  <a href="#inicio">Início</a><a href="#situacoes">Situações</a><a href="#textos">Textos para shadowing</a><a href="#unidade">Identidade</a><a href="#treino">Gênero &amp; casos</a><a href="#glossario">Glossário vivo</a>
   ${modulos.estantes.map((e) => `<a href="#estante/${e.id}">${esc(e.nome)}</a>`).join("")}<a href="#ajustes">Ajustes</a>`;
 
 function marcarMenu(h) {
-  const base = /^(treino|sessao\/treino)/.test(h) ? "treino" : /^(estacao|sessao)/.test(h) ? "unidade" : h;
+  const base = /^(situac|sessao\/situacao)/.test(h) ? "situacoes" : /^texto/.test(h) ? "textos" : /^(treino|sessao\/treino)/.test(h) ? "treino" : /^(estacao|sessao)/.test(h) ? "unidade" : h;
   for (const a of $$("#nav a")) a.getAttribute("href") === "#" + base ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
 }
 
 // ---------- rotas ----------
 function rota() {
-  calar();
+  T.pararTudo();
   let h = "inicio";
   try { h = decodeURIComponent(location.hash.slice(1)) || "inicio"; } catch { /* endereço quebrado: início */ }
   const [tipo, id, sub] = h.split("/");
   if (tipo === "sessao" && montarSessao(id, sub)) telaSessao(h, montarSessao(id, sub));
+  else if (tipo === "situacoes") telaSituacoes();
+  else if (tipo === "situacao" && situacao(id)) telaSituacao(situacao(id));
+  else if (tipo === "textos") telaTextos();
+  else if (tipo === "texto" && textoDe(id)) telaTexto(textoDe(id));
   else if (tipo === "unidade") telaUnidade();
   else if (tipo === "estacao" && estacao(id)) telaEstacao(estacao(id));
   else if (tipo === "treino") licao(id) ? telaLicao(licao(id)) : telaTreino();
@@ -68,16 +74,94 @@ function proximas() {
 function telaInicio() {
   const d = E.ler();
   const p = proximas();
+  const agora = proximaSituacao();
   const feitos = CHUNKS.filter((c) => d.itens[microId(c.id)]).length;
   const ativas = Object.values(d.glossario).filter((x) => x === "ativa").length;
-  vista.innerHTML = `${capa("Workbook pessoal", "Deutsch mit Calú", "Quanto tempo você tem agora?", true).replace('<p class="lead">', '<p class="lead" lang="pt-BR">')}
-    <div class="de-modos">${modulos.modos.map((m) => `<a class="de-modo" href="${p[m.id][0]}" data-modo="${m.id}"><b>${esc(m.nome)}</b><span class="de-tempo">${esc(m.tempo)}</span><span class="muted">${esc(m.faz)}</span><span class="de-prox">A seguir: <span lang="de">${esc(p[m.id][1])}</span></span></a>`).join("")}</div>
+  vista.innerHTML = `${capa("Workbook pessoal", "Deutsch mit Calú", "O que você quer resolver em alemão hoje?", true).replace('<p class="lead">', '<p class="lead" lang="pt-BR">')}
     ${d.sessao ? `<p class="de-continuar"><a class="btn" href="#${esc(d.sessao.rota)}">Continuar: ${esc(d.sessao.titulo)}, passo ${Number(d.sessao.passo) + 1}</a></p>` : ""}
+    <a class="de-agora" href="#situacao/${agora.id}"><span>${d.itens[sitId(agora.id)] ? "Fazer de novo" : "Próxima situação"}</span><b lang="de">${esc(agora.titulo)}</b><span>${esc(agora.onde)}</span><span><b>Tarefa:</b> ${esc(agora.meta)}</span></a>
+    <h2>Outras situações</h2>
+    ${listaSituacoes(sit.situacoes.filter((s) => s !== agora))}
+    <h2>Só alguns minutos?</h2>
+    <p class="muted">Peças curtas para chegar à próxima situação com mais recursos.</p>
+    <div class="de-modos">${modulos.modos.map((m) => `<a class="de-modo" href="${p[m.id][0]}" data-modo="${m.id}"><b>${esc(m.nome)}</b><span class="de-tempo">${esc(m.tempo)}</span><span class="muted">${esc(m.faz)}</span><span class="de-prox">A seguir: <span lang="de">${esc(p[m.id][1])}</span></span></a>`).join("")}</div>
     <section class="de-metas"><div><b>6 meses</b><p>${esc(modulos.metas.seis_meses)}</p></div><div><b>1 ano</b><p>${esc(modulos.metas.um_ano)}</p></div></section>
-    <h2>Módulos</h2>
+    <h2>Tudo o que há aqui</h2>
     <ul class="de-lista">${modulos.modulos.map((m) => m.estado === "pronto"
-      ? `<li><a href="#${m.rota || "unidade"}"><b>${esc(m.nome)}</b><span>${esc(m.resumo)}</span><span class="muted">${{ [unidade.id]: `${feitos} de ${CHUNKS.length} chunks`, [treino.id]: `${treino.licoes.length} lições` }[m.id] || `${ativas} em uso`}</span></a></li>`
+      ? `<li><a href="#${m.rota || "unidade"}"><b>${esc(m.nome)}</b><span>${esc(m.resumo)}</span><span class="muted">${{ [unidade.id]: `${feitos} de ${CHUNKS.length} chunks`, [treino.id]: `${treino.licoes.length} lições`, situacoes: `${sit.situacoes.filter((s) => d.itens[sitId(s.id)]).length} de ${sit.situacoes.length}`, textos: `${sit.situacoes.length * 2 + d.transcricoes.length} textos` }[m.id] || `${ativas} em uso`}</span></a></li>`
       : `<li class="off"><div><b>${esc(m.nome)}</b><span>${esc(m.resumo)}</span><span class="muted">Em preparação</span></div></li>`).join("")}</ul>`;
+}
+
+// ---------- situações ----------
+const sitId = (id) => "situacao/" + id;
+function proximaSituacao() {
+  const it = E.ler().itens;
+  return situacao(E.proximoMicro(sit.situacoes.map((s) => sitId(s.id)), it).slice("situacao/".length));
+}
+const listaSituacoes = (lista) => {
+  const it = E.ler().itens;
+  return `<ul class="de-lista">${lista.map((s) => `<li><a href="#situacao/${s.id}"><b lang="de">${esc(s.titulo)}</b><span>${esc(s.titulo_pt)}. ${esc(s.meta)}</span><span class="muted">${it[sitId(s.id)] ? `Feita ${it[sitId(s.id)].vezes}×` : "20–30 min"}</span></a></li>`).join("")}</ul>`;
+};
+function telaSituacoes() {
+  vista.innerHTML = `${capa("Módulo", "Situações", "Cada uma termina com uma tarefa que você cumpre falando. A gramática aparece no fim, a partir do que a cena pediu.")}${listaSituacoes(sit.situacoes)}`;
+}
+function telaSituacao(s) {
+  vista.innerHTML = `${capa(s.titulo_pt, s.titulo, s.onde, true).replace('<p class="lead">', '<p class="lead" lang="pt-BR">')}
+    <p class="de-dica"><b>Sua tarefa:</b> ${esc(s.meta)}</p>
+    <ol class="de-caminho"><li><b>Situação</b> Entre na cena e pegue as frases que resolvem.</li><li><b>Ouvir</b> A conversa inteira, sem ler.</li><li><b>Shadowing</b> Transcrição com tradução, frase a frase.</li><li><b>Tarefa</b> Resolva a situação falando.</li><li><b>De novo</b> A mesma tarefa, com uma condição nova.</li></ol>
+    <p><a class="btn prim" href="#sessao/situacao/${s.id}">Entrar na situação</a></p>
+    <h2>Ir direto ao shadowing</h2>
+    <ul class="de-lista">${textosDa(s).map(itemTexto).join("")}</ul>
+    <p><a href="#situacoes">← Todas as situações</a></p>`;
+}
+
+// ---------- textos para shadowing ----------
+const textosDa = (s) => [
+  { id: s.id + "-conversa", titulo: s.titulo, titulo_pt: "Conversa: " + s.titulo_pt, linhas: s.dialogo, fonte: sit.fonte, volta: "#situacao/" + s.id },
+  { id: s.id + "-texto", titulo: s.texto.titulo, titulo_pt: "Relato: " + s.texto.titulo_pt, linhas: s.texto.linhas, fonte: sit.fonte, volta: "#situacao/" + s.id }];
+const textoDe = (id) => sit.situacoes.flatMap(textosDa).find((t) => t.id === id) || E.ler().transcricoes.find((t) => t.id === id);
+const itemTexto = (t) => `<li><a href="#texto/${esc(t.id)}"><b lang="de">${esc(t.titulo)}</b><span>${esc(t.titulo_pt || "Texto seu")}</span><span class="muted">${t.linhas.length} ${t.linhas.length === 1 ? "frase" : "frases"}</span></a></li>`;
+
+function telaTextos() {
+  const meus = E.ler().transcricoes;
+  vista.innerHTML = `${capa("Módulo", "Textos para shadowing", "Alemão de um lado, português do outro. Ouça tudo, repita frase a frase ou faça uma das partes da conversa.")}
+    <h2>Meus textos</h2>
+    ${meus.length ? `<ul class="de-lista">${meus.map(itemTexto).join("")}</ul>` : '<p class="muted">Traga a transcrição de um vídeo ou podcast, ou um texto seu em português.</p>'}
+    <details class="de-kasus" id="trazer"${meus.length ? "" : " open"}><summary>Trazer um texto</summary>
+      <form id="formTexto"><label>1. Cole aqui o texto ou a transcrição, em qualquer língua<textarea name="origem" rows="4"></textarea></label>
+        <div class="de-linha"><button type="button" class="btn" id="pedir">Copiar pedido de tradução para o Claude</button></div><p class="muted small" id="avisoPedido" role="status">O Claude devolve uma frase por linha: alemão | português.</p>
+        <label>2. Cole aqui a resposta<textarea name="linhas" rows="6" placeholder="Ich komme gleich. | Já vou."></textarea></label>
+        <label>3. Dê um título<input name="titulo"></label>
+        <div class="de-linha"><button class="btn prim">Guardar e abrir</button></div><p class="muted small" id="avisoTexto" role="status">O texto fica só neste navegador e entra no arquivo de progresso.</p></form></details>
+    <h2>Prontos</h2>
+    <ul class="de-lista">${sit.situacoes.flatMap(textosDa).map(itemTexto).join("")}</ul>`;
+  const c = $("#formTexto").elements;
+  $("#pedir").onclick = () => {
+    if (!c.origem.value.trim()) { $("#avisoPedido").textContent = "Cole o texto primeiro."; c.origem.focus(); return; }
+    T.copiar(T.pedidoTraducao(c.origem.value.trim()), $("#avisoPedido"), "Pedido copiado.");
+  };
+  $("#formTexto").onsubmit = (e) => {
+    e.preventDefault();
+    const linhas = T.lerLinhas(c.linhas.value);
+    if (!linhas.length) { $("#avisoTexto").textContent = "Falta o texto em alemão no passo 2."; c.linhas.focus(); return; }
+    const t = { id: "t" + Date.now().toString(36), titulo: c.titulo.value.trim() || linhas[0].de.slice(0, 40), linhas, em: new Date().toISOString() };
+    E.mudar((d) => { d.transcricoes.unshift(t); });
+    location.hash = "texto/" + t.id;
+  };
+}
+
+function telaTexto(t) {
+  const meu = !t.volta;
+  vista.innerHTML = `${capa(t.titulo_pt || "Texto seu", t.titulo, "Escolha um jeito de treinar. Não precisa entender cada palavra.", true).replace('<p class="lead">', '<p class="lead" lang="pt-BR">')}
+    <div id="corpo"></div>
+    <div class="de-linha"><a href="${t.volta || "#textos"}">← Voltar</a>${meu ? '<button type="button" class="de-link" id="tirarTexto">Remover este texto</button>' : ""}</div>`;
+  T.transcricao($("#corpo"), t, { pronto() {} });
+  // Remover pede um segundo toque, porque não dá para desfazer.
+  if (meu) $("#tirarTexto").onclick = (e) => {
+    if (!e.target.dataset.certeza) { e.target.dataset.certeza = "1"; e.target.textContent = "Remover de vez?"; return; }
+    E.mudar((d) => { d.transcricoes = d.transcricoes.filter((x) => x.id !== t.id); });
+    location.hash = "textos";
+  };
 }
 
 function telaUnidade() {
@@ -152,6 +236,10 @@ function serieDa(l) {
 
 // ---------- sessões ----------
 function montarSessao(modo, id) {
+  if (modo === "situacao") {
+    const s = situacao(id);
+    return s && { titulo: s.titulo, volta: "#situacao/" + id, palavras: s.palavras, passos: [["Situação", T.abertura, { s }], ["Ouvir", T.ouvir, { s }], ["Shadowing", T.transcricao, { linhas: s.dialogo, fonte: sit.fonte }], ["Tarefa", T.tarefa, { s }], ["De novo", T.tarefa, { s, repetir: true }]] };
+  }
   if (modo === "micro") {
     const c = CHUNKS.find((x) => x.id === id);
     if (!c) return null;
@@ -194,7 +282,7 @@ function telaSessao(h, s) {
   const notas = salvo?.rota === h && Array.isArray(salvo.notas) ? [...salvo.notas] : [];
 
   const desenhar = () => {
-    calar();
+    T.pararTudo();
     E.mudar((d) => { d.sessao = { rota: h, passo, notas, titulo: s.titulo, em: new Date().toISOString() }; });
     const [nome, comp, dados] = s.passos[passo];
     vista.innerHTML = `<div class="de-sessao">
@@ -219,7 +307,7 @@ function telaSessao(h, s) {
   };
 
   const fim = () => {
-    calar();
+    T.pararTudo();
     const pulou = s.passos.some((_, i) => (notas[i] ?? null) === null);
     if (!pulou) {
       E.registrar(id, notas.every((n) => n !== false));
@@ -227,9 +315,9 @@ function telaSessao(h, s) {
     }
     E.mudar((d) => { d.sessao = null; });
     const p = proximas();
-    vista.innerHTML = `<div class="de-sessao">${capa(s.titulo, pulou ? "Fica para depois" : "Feito", pulou ? "Você pulou uma parte. Este exercício continua na fila." : notas.includes(false) ? (s.volta.startsWith("#treino") ? "O que você errou de primeira volta antes no próximo treino." : "Teve erro de primeira, então ele volta antes dos outros.") : s.volta.startsWith("#treino") ? "Tudo certo de primeira." : "Guarde a frase e use hoje, em voz alta.")}
+    vista.innerHTML = `<div class="de-sessao">${capa(s.titulo, pulou ? "Fica para depois" : "Feito", pulou ? "Você pulou uma parte. Este exercício continua na fila." : notas.includes(false) ? (s.volta.startsWith("#treino") ? "O que você errou de primeira volta antes no próximo treino." : "Teve erro de primeira, então ele volta antes dos outros.") : s.volta.startsWith("#treino") ? "Tudo certo de primeira." : id.startsWith("situacao/") ? "Você resolveu a situação duas vezes. Ela volta depois das outras." : "Guarde a frase e use hoje, em voz alta.")}
       ${!pulou && s.palavras.length ? `<h2>No seu glossário</h2><ul class="de-ancoras">${s.palavras.map((x) => G.get(x)).map((g) => `<li><span lang="de">${g.artigo ? artigo(g) : esc(g.palavra)}</span> <span class="muted">${esc(g.pt)}</span></li>`).join("")}</ul>` : ""}
-      <div class="de-rodape"><a class="btn" href="#inicio">Parar por aqui</a>${s.volta.startsWith("#treino") ? `<a class="btn" href="${s.volta}">Rever a teoria</a><a class="btn prim" href="#treino">Escolher outra lição</a>` : `<a class="btn prim" href="${p.micro[0]}">Mais um micro</a>`}</div></div>`;
+      <div class="de-rodape"><a class="btn" href="#inicio">Parar por aqui</a>${s.volta.startsWith("#treino") ? `<a class="btn" href="${s.volta}">Rever a teoria</a><a class="btn prim" href="#treino">Escolher outra lição</a>` : id.startsWith("situacao/") ? `<a class="btn" href="#texto/${id.slice(9)}-texto">Mais um shadowing desta cena</a><a class="btn prim" href="#situacao/${proximaSituacao().id}">Próxima situação</a>` : `<a class="btn prim" href="${p.micro[0]}">Mais um micro</a>`}</div></div>`;
     vista.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   };

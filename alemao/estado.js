@@ -14,6 +14,7 @@ export function vazio() {
     glossario: {},  // id da palavra -> "vista" | "ativa"
     palavras: [],   // palavras adicionadas à mão
     frases: {},     // id da palavra -> [{ id, texto, em }]: frases de teste escritas por Calú
+    transcricoes: [], // textos trazidos para shadowing: { id, titulo, linhas: [{ quem?, de, pt }], em }
     sessao: null,   // { rota, passo, notas, titulo, em }: onde parou
   };
 }
@@ -31,6 +32,8 @@ export function completar(d) {
     palavras: Array.isArray(d.palavras) ? d.palavras.filter((p) => p && typeof p.palavra === "string" && typeof p.id === "string") : [],
     frases: Object.fromEntries(Object.entries(mapa(d.frases)).filter(([, l]) => Array.isArray(l))
       .map(([k, l]) => [k, l.filter((f) => f && typeof f.texto === "string" && typeof f.id === "string")])),
+    transcricoes: (Array.isArray(d.transcricoes) ? d.transcricoes : []).filter((t) => t && typeof t.id === "string" && typeof t.titulo === "string" && Array.isArray(t.linhas))
+      .map((t) => ({ ...t, linhas: t.linhas.filter((l) => l && typeof l.de === "string") })),
     sessao: d.sessao && typeof d.sessao.rota === "string" ? d.sessao : null,
   };
 }

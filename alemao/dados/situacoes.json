@@ -1,0 +1,730 @@
+{
+  "v": 1,
+  "fonte": "Texto escrito para este workbook.",
+  "situacoes": [
+    {
+     "id": "festa",
+     "titulo": "Neue Leute kennenlernen",
+     "titulo_pt": "Conhecer gente numa festa",
+     "onde": "Você chega a uma festa em Berlim e quase não conhece ninguém.",
+     "meta": "Começar uma conversa, dizer quem você é e descobrir duas coisas sobre a outra pessoa.",
+     "tratamento": "du",
+     "expressoes": [
+      { "de": "Schön, dich kennenzulernen!", "pt": "Prazer em conhecer você!" },
+      { "de": "Freut mich auch.", "pt": "O prazer é meu também." },
+      { "de": "Was machst du so?", "pt": "O que você faz da vida?" },
+      { "de": "Ich komme aus …", "pt": "Sou de…" },
+      { "de": "Wollen wir was trinken?", "pt": "Vamos beber alguma coisa?" }
+     ],
+     "dialogo": [
+      { "quem": "Noa", "de": "Hi! Kennst du hier auch niemanden?", "pt": "Oi! Você também não conhece ninguém aqui?" },
+      { "quem": "Calú", "de": "Doch, aber nur eine Person. Ich bin Calú.", "pt": "Conheço, mas só uma pessoa. Sou Calú." },
+      { "quem": "Noa", "de": "Ich bin Noa. Schön, dich kennenzulernen!", "pt": "Sou Noa. Prazer em conhecer você!" },
+      { "quem": "Calú", "de": "Freut mich auch. Wohnst du hier in der Nähe?", "pt": "O prazer é meu também. Você mora aqui perto?" },
+      { "quem": "Noa", "de": "Ja, gleich um die Ecke. Und du? Bist du zu Besuch?", "pt": "Moro, logo ali na esquina. E você? Está de visita?" },
+      { "quem": "Calú", "de": "Genau. Ich komme aus Brasilien und bleibe zwei Wochen.", "pt": "Isso. Sou do Brasil e fico duas semanas." },
+      { "quem": "Noa", "de": "Cool! Und was machst du so?", "pt": "Legal! E o que você faz da vida?" },
+      { "quem": "Calú", "de": "Ich unterrichte Englisch und lerne gerade Deutsch. Und du?", "pt": "Ensino inglês e estou aprendendo alemão. E você?" },
+      { "quem": "Noa", "de": "Ich arbeite in einem Museum. Wollen wir was trinken?", "pt": "Trabalho num museu. Vamos beber alguma coisa?" },
+      { "quem": "Calú", "de": "Gern! Dann erzählst du mir mehr vom Museum.", "pt": "Vamos! Aí você me conta mais do museu." }
+     ],
+     "perguntas": [
+      {
+       "pergunta": "Onde Noa mora?",
+       "opcoes": [
+        "Perto da festa",
+        "Em outra cidade",
+        "No Brasil"
+       ],
+       "certa": 0,
+       "porque": "Gleich um die Ecke: logo ali na esquina."
+      },
+      {
+       "pergunta": "Quanto tempo Calú fica?",
+       "opcoes": [
+        "Duas semanas",
+        "Dois dias",
+        "Dois meses"
+       ],
+       "certa": 0,
+       "porque": "Ich bleibe zwei Wochen."
+      }
+     ],
+     "tarefa": {
+      "missao": "Converse em voz alta com alguém que você acabou de conhecer na festa.",
+      "criterios": [
+       "Eu disse meu nome e de onde venho",
+       "Eu contei o que faço",
+       "Eu fiz pelo menos duas perguntas",
+       "Eu propus alguma coisa para continuar a conversa"
+      ],
+      "de_novo": "Agora a pessoa fala pouco e só responde ja ou nein. Faça três perguntas que peçam uma resposta maior, com was, wo ou warum.",
+      "papel": "Noa, uma pessoa simpática numa festa em Berlim que trabalha num museu"
+     },
+     "foco": {
+      "texto": "Doch responde “sim” a uma pergunta feita com negação. Com ja, a resposta ficaria estranha.",
+      "links": [
+       [
+        "#estacao/wer-ich-bin",
+        "Quem sou"
+       ],
+       [
+        "#sessao/micro/kennenlernen",
+        "neue Leute kennenlernen"
+       ]
+      ]
+     },
+     "palavras": [
+      "kennenlernen",
+      "person",
+      "museum"
+     ],
+     "texto": {
+      "titulo": "Auf der Party",
+      "titulo_pt": "Na festa",
+      "linhas": [
+       { "de": "Ich kenne auf dieser Party fast niemanden.", "pt": "Não conheço quase ninguém nesta festa." },
+       { "de": "Am Anfang ist das immer komisch.", "pt": "No começo é sempre estranho." },
+       { "de": "Also stelle ich eine einfache Frage:", "pt": "Então faço uma pergunta simples:" },
+       { "de": "Woher kennst du die Leute hier?", "pt": "De onde você conhece o pessoal daqui?" },
+       { "de": "Das klappt fast immer.", "pt": "Quase sempre dá certo." },
+       { "de": "Dann höre ich erst mal zu.", "pt": "Depois, primeiro eu escuto." },
+       { "de": "Nach zehn Minuten ist die Party gar nicht mehr so komisch.", "pt": "Depois de dez minutos, a festa já não é tão estranha." }
+      ]
+     }
+    },
+    {
+     "id": "aula-online",
+     "titulo": "Die erste Stunde online",
+     "titulo_pt": "Primeira aula online de conversação",
+     "onde": "Você entra na primeira aula com Robin, que ensina alemão por vídeo.",
+     "meta": "Dizer por que aprende alemão, o que quer treinar e como prefere ser corrigide.",
+     "tratamento": "du",
+     "expressoes": [
+      { "de": "Kannst du mich gut hören?", "pt": "Você me ouve bem?" },
+      { "de": "Ich möchte über … sprechen.", "pt": "Quero falar sobre…" },
+      { "de": "Kannst du das bitte noch einmal sagen?", "pt": "Pode dizer isso de novo, por favor?" },
+      { "de": "Lieber am Ende, bitte.", "pt": "Melhor no final, por favor." },
+      { "de": "Wie sagt man das auf Deutsch?", "pt": "Como se diz isso em alemão?" }
+     ],
+     "dialogo": [
+      { "quem": "Robin", "de": "Hallo Calú! Kannst du mich gut hören?", "pt": "Oi, Calú! Você me ouve bem?" },
+      { "quem": "Calú", "de": "Ja, ich höre dich gut. Und du mich?", "pt": "Sim, ouço bem. E você, me ouve?" },
+      { "quem": "Robin", "de": "Auch, super. Warum lernst du Deutsch?", "pt": "Também, ótimo. Por que você aprende alemão?" },
+      { "quem": "Calú", "de": "Ich möchte mich auf Deutsch unterhalten können.", "pt": "Quero conseguir conversar em alemão." },
+      { "quem": "Robin", "de": "Schön. Was möchtest du heute üben?", "pt": "Que bom. O que você quer treinar hoje?" },
+      { "quem": "Calú", "de": "Ich möchte über meine Arbeit sprechen.", "pt": "Quero falar sobre o meu trabalho." },
+      { "quem": "Robin", "de": "Gut. Soll ich dich sofort korrigieren oder erst am Ende?", "pt": "Certo. Corrijo na hora ou só no final?" },
+      { "quem": "Calú", "de": "Lieber am Ende, bitte. Sonst verliere ich den Faden.", "pt": "Melhor no final, por favor. Senão perco o fio da meada." },
+      { "quem": "Robin", "de": "Alles klar. Dann erzähl mal!", "pt": "Combinado. Então conta!" },
+      { "quem": "Calú", "de": "Moment, kannst du das bitte noch einmal sagen?", "pt": "Um momento, pode dizer isso de novo, por favor?" },
+      { "quem": "Robin", "de": "Klar. Erzähl mal: Was machst du beruflich?", "pt": "Claro. Conta: qual é o seu trabalho?" }
+     ],
+     "perguntas": [
+      {
+       "pergunta": "Quando Calú quer ser corrigide?",
+       "opcoes": [
+        "No final",
+        "Na hora",
+        "Nunca"
+       ],
+       "certa": 0,
+       "porque": "Lieber am Ende: melhor no final."
+      },
+      {
+       "pergunta": "Sobre o que Calú quer falar?",
+       "opcoes": [
+        "Trabalho",
+        "Viagem",
+        "Família"
+       ],
+       "certa": 0,
+       "porque": "Ich möchte über meine Arbeit sprechen."
+      }
+     ],
+     "tarefa": {
+      "missao": "Abra a sua primeira aula: cumprimente, diga por que aprende alemão e combine como a aula vai funcionar.",
+      "criterios": [
+       "Eu disse por que aprendo alemão",
+       "Eu escolhi o tema de hoje",
+       "Eu disse como quero ser corrigide",
+       "Eu pedi para repetir alguma coisa"
+      ],
+      "de_novo": "Agora a internet está ruim. Peça para repetir, para falar mais devagar e confirme o que entendeu.",
+      "papel": "Robin, docente de alemão numa primeira aula de conversação por vídeo"
+     },
+     "foco": {
+      "texto": "Com möchte, o outro verbo vai inteiro para o fim: Ich möchte über meine Arbeit sprechen.",
+      "links": [
+       [
+        "#estacao/was-ich-unterrichte",
+        "O que ensino"
+       ],
+       [
+        "#estacao/meine-sprachen",
+        "Idiomas"
+       ]
+      ]
+     },
+     "palavras": [
+      "anfangen",
+      "satz"
+     ],
+     "texto": {
+      "titulo": "Vor der Stunde",
+      "titulo_pt": "Antes da aula",
+      "linhas": [
+       { "de": "Gleich fängt meine Deutschstunde an.", "pt": "Daqui a pouco começa a minha aula de alemão." },
+       { "de": "Ich bin ein bisschen nervös.", "pt": "Estou com um pouco de nervosismo." },
+       { "de": "Auf meinem Zettel stehen drei Sätze.", "pt": "No meu papel há três frases." },
+       { "de": "Wenn ich etwas nicht verstehe, frage ich nach.", "pt": "Se eu não entender alguma coisa, pergunto." },
+       { "de": "Fehler sind okay, denn dafür ist die Stunde da.", "pt": "Errar tudo bem, porque a aula é para isso." },
+       { "de": "Also: Mikrofon an, Kamera an, los!", "pt": "Então: microfone ligado, câmera ligada, vamos!" }
+      ]
+     }
+    },
+    {
+     "id": "cafe",
+     "titulo": "Im Café bestellen",
+     "titulo_pt": "Pedir num café",
+     "onde": "Você está no balcão de um café e quer comer ali mesmo.",
+     "meta": "Fazer o pedido, perguntar sobre um ingrediente e pagar.",
+     "tratamento": "Sie",
+     "expressoes": [
+      { "de": "Ich hätte gern …", "pt": "Eu gostaria de…" },
+      { "de": "Haben Sie auch Hafermilch?", "pt": "Vocês têm leite de aveia?" },
+      { "de": "Ist da … drin?", "pt": "Isso leva…?" },
+      { "de": "Zum Hieressen oder zum Mitnehmen?", "pt": "Para comer aqui ou para levar?" },
+      { "de": "Mit Karte, bitte.", "pt": "No cartão, por favor." }
+     ],
+     "dialogo": [
+      { "quem": "Bedienung", "de": "Hallo! Was darf es sein?", "pt": "Olá! O que vai ser?" },
+      { "quem": "Calú", "de": "Hallo! Ich hätte gern einen Kaffee und ein Stück Kuchen.", "pt": "Olá! Eu gostaria de um café e um pedaço de bolo." },
+      { "quem": "Bedienung", "de": "Welchen Kuchen möchten Sie? Wir haben Apfelkuchen und Käsekuchen.", "pt": "Qual bolo você quer? Temos bolo de maçã e cheesecake." },
+      { "quem": "Calú", "de": "Den Apfelkuchen, bitte. Ist da Zimt drin?", "pt": "O de maçã, por favor. Leva canela?" },
+      { "quem": "Bedienung", "de": "Ja, ein bisschen. Ist das okay?", "pt": "Sim, um pouco. Tudo bem?" },
+      { "quem": "Calú", "de": "Ja, klar. Haben Sie auch Hafermilch?", "pt": "Sim, claro. Vocês têm leite de aveia?" },
+      { "quem": "Bedienung", "de": "Natürlich. Zum Hieressen oder zum Mitnehmen?", "pt": "Claro. Para comer aqui ou para levar?" },
+      { "quem": "Calú", "de": "Zum Hieressen, bitte.", "pt": "Para comer aqui, por favor." },
+      { "quem": "Bedienung", "de": "Das macht sieben Euro fünfzig. Bar oder mit Karte?", "pt": "São sete euros e cinquenta. Dinheiro ou cartão?" },
+      { "quem": "Calú", "de": "Mit Karte, bitte.", "pt": "No cartão, por favor." },
+      { "quem": "Bedienung", "de": "Danke! Ich bringe Ihnen alles an den Tisch.", "pt": "Obrigade! Levo tudo à sua mesa." }
+     ],
+     "perguntas": [
+      {
+       "pergunta": "O que Calú pergunta sobre o bolo?",
+       "opcoes": [
+        "Se leva canela",
+        "Quanto custa",
+        "Se está quente"
+       ],
+       "certa": 0,
+       "porque": "Ist da Zimt drin? Zimt é canela."
+      },
+      {
+       "pergunta": "Quanto custa tudo?",
+       "opcoes": [
+        "7,50 euros",
+        "17 euros",
+        "5,70 euros"
+       ],
+       "certa": 0,
+       "porque": "Sieben Euro fünfzig."
+      }
+     ],
+     "tarefa": {
+      "missao": "Peça uma bebida e algo para comer, do seu gosto, e pague.",
+      "criterios": [
+       "Eu pedi com Ich hätte gern …",
+       "Eu perguntei sobre um ingrediente",
+       "Eu disse se era para comer ali ou levar",
+       "Eu escolhi como pagar"
+      ],
+      "de_novo": "Agora o que você queria acabou. Pergunte o que mais tem, escolha outra coisa e peça para levar.",
+      "papel": "a pessoa que atende no balcão de um café na Alemanha"
+     },
+     "foco": {
+      "texto": "Depois de Ich hätte gern vem Akkusativ: der Kaffee vira einen Kaffee, das Stück continua ein Stück.",
+      "links": [
+       [
+        "#treino/nom-akk",
+        "Nominativ × Akkusativ"
+       ]
+      ]
+     },
+     "palavras": [
+      "zuhoeren",
+      "tisch",
+      "wort"
+     ],
+     "texto": {
+      "titulo": "Mein Café",
+      "titulo_pt": "Meu café",
+      "linhas": [
+       { "de": "Samstags gehe ich immer ins gleiche Café.", "pt": "Aos sábados vou sempre ao mesmo café." },
+       { "de": "Ich setze mich ans Fenster und bestelle einen Kaffee.", "pt": "Sento perto da janela e peço um café." },
+       { "de": "Die Leute reden, die Tassen klappern,", "pt": "As pessoas conversam, as xícaras tilintam," },
+       { "de": "und draußen fährt die Straßenbahn vorbei.", "pt": "e lá fora passa o bonde." },
+       { "de": "Ich habe ein Buch dabei, aber ich lese kaum.", "pt": "Levo um livro, mas quase não leio." },
+       { "de": "Ich höre lieber zu.", "pt": "Prefiro escutar." },
+       { "de": "So lerne ich jede Woche ein neues Wort.", "pt": "Assim aprendo uma palavra nova por semana." }
+      ]
+     }
+    },
+    {
+     "id": "trabalho",
+     "titulo": "Über die Arbeit sprechen",
+     "titulo_pt": "Falar do trabalho num evento",
+     "onde": "Num evento de educação, alguém puxa conversa com você no intervalo.",
+     "meta": "Explicar o que você faz, perguntar de volta e combinar de manter contato.",
+     "tratamento": "Sie",
+     "expressoes": [
+      { "de": "Was machen Sie beruflich?", "pt": "Qual é o seu trabalho?" },
+      { "de": "Ich leite eine Schule.", "pt": "Dirijo uma escola." },
+      { "de": "Mir ist wichtig, dass …", "pt": "Para mim é importante que…" },
+      { "de": "Das klingt spannend.", "pt": "Parece interessante." },
+      { "de": "Können wir in Kontakt bleiben?", "pt": "Podemos manter contato?" }
+     ],
+     "dialogo": [
+      { "quem": "Alex", "de": "Guten Tag! Sind Sie auch zum ersten Mal hier?", "pt": "Boa tarde! Também é a sua primeira vez aqui?" },
+      { "quem": "Calú", "de": "Ja. Ich heiße Calú und komme aus Brasilien.", "pt": "Sim. Meu nome é Calú e venho do Brasil." },
+      { "quem": "Alex", "de": "Alex Weber, freut mich. Was machen Sie beruflich?", "pt": "Alex Weber, prazer. Qual é o seu trabalho?" },
+      { "quem": "Calú", "de": "Ich unterrichte Englisch und leite eine Schule.", "pt": "Ensino inglês e dirijo uma escola." },
+      { "quem": "Alex", "de": "Interessant! Wen unterrichten Sie?", "pt": "Interessante! Para quem você dá aula?" },
+      { "quem": "Calú", "de": "Vor allem Erwachsene. Viele brauchen Englisch für die Arbeit.", "pt": "Principalmente pessoas adultas. Muitas precisam de inglês para o trabalho." },
+      { "quem": "Alex", "de": "Und was ist Ihnen im Unterricht wichtig?", "pt": "E o que é importante para você na aula?" },
+      { "quem": "Calú", "de": "Mir ist wichtig, dass alle viel sprechen. Und was machen Sie?", "pt": "Para mim é importante que todo mundo fale bastante. E você, o que faz?" },
+      { "quem": "Alex", "de": "Ich arbeite bei einer Stiftung. Wir planen gerade ein Projekt für Schulen.", "pt": "Trabalho numa fundação. Estamos planejando um projeto para escolas." },
+      { "quem": "Calú", "de": "Das klingt spannend. Können wir in Kontakt bleiben?", "pt": "Parece interessante. Podemos manter contato?" },
+      { "quem": "Alex", "de": "Gern! Hier ist meine Karte.", "pt": "Com prazer! Aqui está o meu cartão." }
+     ],
+     "perguntas": [
+      {
+       "pergunta": "Onde Alex trabalha?",
+       "opcoes": [
+        "Numa fundação",
+        "Numa escola",
+        "Num museu"
+       ],
+       "certa": 0,
+       "porque": "Ich arbeite bei einer Stiftung."
+      },
+      {
+       "pergunta": "O que é importante para Calú na aula?",
+       "opcoes": [
+        "Que todo mundo fale",
+        "Que haja silêncio",
+        "Que haja prova"
+       ],
+       "certa": 0,
+       "porque": "Mir ist wichtig, dass alle viel sprechen."
+      }
+     ],
+     "tarefa": {
+      "missao": "Apresente o seu trabalho em até um minuto e termine combinando um contato.",
+      "criterios": [
+       "Eu disse o que faço e para quem",
+       "Eu contei o que é importante para mim no trabalho",
+       "Eu perguntei sobre o trabalho da outra pessoa",
+       "Eu combinei de manter contato"
+      ],
+      "de_novo": "Agora você tem só 30 segundos, porque o intervalo está acabando. Diga o essencial e peça o contato.",
+      "papel": "Alex Weber, que trabalha numa fundação de educação e trata as pessoas por Sie"
+     },
+     "foco": {
+      "texto": "Depois de dass, o verbo vai para o fim: dass alle viel sprechen.",
+      "links": [
+       [
+        "#estacao/was-ich-unterrichte",
+        "O que ensino"
+       ],
+       [
+        "#estacao/mein-weg",
+        "Minha trajetória"
+       ]
+      ]
+     },
+     "palavras": [
+      "unterrichten",
+      "schule",
+      "stiftung",
+      "projekt"
+     ],
+     "texto": {
+      "titulo": "Ein Tag in der Schule",
+      "titulo_pt": "Um dia na escola",
+      "linhas": [
+       { "de": "Mein Tag fängt ruhig an.", "pt": "Meu dia começa tranquilo." },
+       { "de": "Zuerst mache ich Kaffee, dann bereite ich den Unterricht vor.", "pt": "Primeiro faço café, depois preparo a aula." },
+       { "de": "Um neun kommt die erste Gruppe.", "pt": "Às nove chega o primeiro grupo." },
+       { "de": "Heute sprechen wir über Reisen.", "pt": "Hoje falamos sobre viagens." },
+       { "de": "Am Anfang sind alle leise,", "pt": "No começo todo mundo fala baixo," },
+       { "de": "aber nach fünf Minuten reden alle durcheinander.", "pt": "mas depois de cinco minutos todo mundo fala ao mesmo tempo." },
+       { "de": "Genau das mag ich an meiner Arbeit.", "pt": "É bem disso que eu gosto no meu trabalho." }
+      ]
+     }
+    },
+    {
+     "id": "jogo",
+     "titulo": "Beim Spielen quatschen",
+     "titulo_pt": "Jogar da velha batendo papo",
+     "onde": "Você joga tic-tac-toe com Kim e a conversa corre junto com o jogo.",
+     "meta": "Dizer a jogada e, ao mesmo tempo, manter a conversa.",
+     "tratamento": "du",
+     "expressoes": [
+      { "de": "Wer fängt an?", "pt": "Quem começa?" },
+      { "de": "Du bist dran!", "pt": "É a sua vez!" },
+      { "de": "Ich nehme die Mitte.", "pt": "Fico com o meio." },
+      { "de": "oben links, unten rechts", "pt": "em cima à esquerda, embaixo à direita" },
+      { "de": "Unentschieden! Noch eine Runde?", "pt": "Empate! Mais uma rodada?" }
+     ],
+     "dialogo": [
+      { "quem": "Kim", "de": "Willst du X oder O?", "pt": "Você quer X ou O?" },
+      { "quem": "Calú", "de": "Ich nehme X. Wer fängt an?", "pt": "Fico com X. Quem começa?" },
+      { "quem": "Kim", "de": "Du fängst an. Und, wie war dein Wochenende?", "pt": "Você começa. E aí, como foi o fim de semana?" },
+      { "quem": "Calú", "de": "Ganz ruhig. Ich nehme die Mitte.", "pt": "Bem tranquilo. Fico com o meio." },
+      { "quem": "Kim", "de": "Oben links. Was hast du gemacht?", "pt": "Em cima à esquerda. O que você fez?" },
+      { "quem": "Calú", "de": "Ich habe viel gelesen. Unten rechts. Du bist dran!", "pt": "Li bastante. Embaixo à direita. É a sua vez!" },
+      { "quem": "Kim", "de": "Hm, Moment. Oben rechts. Magst du Fantasy?", "pt": "Hum, um momento. Em cima à direita. Você gosta de fantasia?" },
+      { "quem": "Calú", "de": "Ja, sehr! Oben in der Mitte. Fast hattest du drei!", "pt": "Sim, muito! Em cima no meio. Você quase fez três!" },
+      { "quem": "Kim", "de": "Mist! Dann nehme ich unten die Mitte.", "pt": "Droga! Então fico com o meio de baixo." },
+      { "quem": "Calú", "de": "Rechts in der Mitte.", "pt": "À direita no meio." },
+      { "quem": "Kim", "de": "Links in der Mitte. Heute gewinnt wohl niemand.", "pt": "À esquerda no meio. Pelo jeito, hoje ninguém ganha." },
+      { "quem": "Calú", "de": "Unentschieden! Noch eine Runde?", "pt": "Empate! Mais uma rodada?" }
+     ],
+     "perguntas": [
+      {
+       "pergunta": "O que Calú fez no fim de semana?",
+       "opcoes": [
+        "Leu bastante",
+        "Viajou",
+        "Jogou com Kim"
+       ],
+       "certa": 0,
+       "porque": "Ich habe viel gelesen."
+      },
+      {
+       "pergunta": "Quem ganha?",
+       "opcoes": [
+        "Ninguém",
+        "Kim",
+        "Calú"
+       ],
+       "certa": 0,
+       "porque": "Unentschieden é empate."
+      }
+     ],
+     "tarefa": {
+      "missao": "Jogue uma partida aqui embaixo. Para marcar uma casa, responda em voz alta à pergunta dela.",
+      "criterios": [
+       "Eu disse a posição de cada jogada em alemão",
+       "Eu respondi às perguntas em voz alta",
+       "Eu devolvi pelo menos uma pergunta"
+      ],
+      "de_novo": "Jogue de novo com mais uma regra: cada resposta precisa ter um motivo, com weil.",
+      "papel": "Kim, que joga tic-tac-toe comigo por texto, faz uma jogada por vez, mostra o tabuleiro e puxa conversa",
+      "jogo": [
+       { "de": "Wie war dein Wochenende?", "pt": "Como foi o seu fim de semana?" },
+       { "de": "Was isst du am liebsten?", "pt": "O que você mais gosta de comer?" },
+       { "de": "Welches Buch magst du?", "pt": "De que livro você gosta?" },
+       { "de": "Was machst du morgen?", "pt": "O que você vai fazer amanhã?" },
+       { "de": "Wohin möchtest du reisen?", "pt": "Para onde você quer viajar?" },
+       { "de": "Was hörst du gerade für Musik?", "pt": "Que música você anda ouvindo?" },
+       { "de": "Was ist dir bei der Arbeit wichtig?", "pt": "O que é importante para você no trabalho?" },
+       { "de": "Wann stehst du auf?", "pt": "A que horas você se levanta?" },
+       { "de": "Was hat dich heute gefreut?", "pt": "O que alegrou você hoje?" }
+      ]
+     },
+     "foco": {
+      "texto": "Wer fängt an? Du fängst an. O verbo é anfangen: an vai para o fim e o a vira ä com du e er/sie/es.",
+      "links": [
+       [
+        "#sessao/micro/anfangen",
+        "anfangen: fängt … an"
+       ]
+      ]
+     },
+     "palavras": [
+      "anfangen",
+      "gespraech"
+     ],
+     "texto": {
+      "titulo": "Noch eine Runde",
+      "titulo_pt": "Mais uma rodada",
+      "linhas": [
+       { "de": "Kim und ich spielen jeden Sonntag.", "pt": "Kim e eu jogamos todo domingo." },
+       { "de": "Das Spiel ist einfach, das Reden nicht.", "pt": "O jogo é simples, conversar não." },
+       { "de": "Beim ersten Mal habe ich nur ja und nein gesagt.", "pt": "Na primeira vez eu só disse sim e não." },
+       { "de": "Heute erzähle ich ganze Geschichten.", "pt": "Hoje conto histórias inteiras." },
+       { "de": "Manchmal vergesse ich sogar, dass ich dran bin.", "pt": "Às vezes até esqueço que é a minha vez." },
+       { "de": "Dann lacht Kim und gewinnt.", "pt": "Aí Kim ri e ganha." }
+      ]
+     }
+    },
+    {
+     "id": "telefone",
+     "titulo": "Einen Termin verschieben",
+     "titulo_pt": "Remarcar uma consulta por telefone",
+     "onde": "Você tem uma consulta na terça e não pode ir.",
+     "meta": "Remarcar por telefone e confirmar o novo dia e horário.",
+     "tratamento": "Sie",
+     "expressoes": [
+      { "de": "Ich habe am Dienstag einen Termin.", "pt": "Tenho um horário na terça." },
+      { "de": "Leider kann ich da nicht.", "pt": "Infelizmente não posso nesse horário." },
+      { "de": "Kann ich den Termin verschieben?", "pt": "Posso remarcar?" },
+      { "de": "Das passt gut.", "pt": "Fica bom." },
+      { "de": "Auf Wiederhören!", "pt": "Até logo! (só ao telefone)" }
+     ],
+     "dialogo": [
+      { "quem": "Praxis", "de": "Praxis Lindner, guten Tag!", "pt": "Consultório Lindner, boa tarde!" },
+      { "quem": "Calú", "de": "Guten Tag, hier ist Calú. Ich habe am Dienstag einen Termin.", "pt": "Boa tarde, aqui é Calú. Tenho um horário na terça." },
+      { "quem": "Praxis", "de": "Um wie viel Uhr?", "pt": "A que horas?" },
+      { "quem": "Calú", "de": "Um zehn. Leider kann ich da nicht. Kann ich den Termin verschieben?", "pt": "Às dez. Infelizmente não posso. Posso remarcar?" },
+      { "quem": "Praxis", "de": "Moment, ich schaue mal nach. Geht es am Donnerstag um vierzehn Uhr?", "pt": "Um momento, vou ver. Pode ser quinta às catorze horas?" },
+      { "quem": "Calú", "de": "Da arbeite ich leider. Haben Sie auch später etwas frei?", "pt": "Nesse horário eu trabalho, infelizmente. Tem algo livre mais tarde?" },
+      { "quem": "Praxis", "de": "Ja, um sechzehn Uhr dreißig.", "pt": "Sim, às dezesseis e trinta." },
+      { "quem": "Calú", "de": "Das passt gut. Also Donnerstag, sechzehn Uhr dreißig?", "pt": "Fica bom. Então quinta, dezesseis e trinta?" },
+      { "quem": "Praxis", "de": "Genau. Ich trage Sie ein.", "pt": "Isso. Vou anotar você." },
+      { "quem": "Calú", "de": "Vielen Dank! Auf Wiederhören!", "pt": "Muito obrigade! Até logo!" },
+      { "quem": "Praxis", "de": "Auf Wiederhören!", "pt": "Até logo!" }
+     ],
+     "perguntas": [
+      {
+       "pergunta": "Quando fica a consulta?",
+       "opcoes": [
+        "Quinta, 16h30",
+        "Terça, 10h",
+        "Quinta, 14h"
+       ],
+       "certa": 0,
+       "porque": "Donnerstag, sechzehn Uhr dreißig."
+      },
+      {
+       "pergunta": "Por que 14h não serve?",
+       "opcoes": [
+        "Calú trabalha",
+        "Calú viaja",
+        "O consultório fecha"
+       ],
+       "certa": 0,
+       "porque": "Da arbeite ich leider."
+      }
+     ],
+     "tarefa": {
+      "missao": "Ligue para o consultório: diga qual horário você tem, explique que não pode e marque outro.",
+      "criterios": [
+       "Eu disse o dia e a hora do horário antigo",
+       "Eu pedi para remarcar",
+       "Eu recusei uma opção com educação",
+       "Eu repeti o novo dia e horário para confirmar"
+      ],
+      "de_novo": "Agora só há horários de manhã, e você só pode à tarde. Pergunte pela semana seguinte.",
+      "papel": "a pessoa que atende o telefone de um consultório e trata as pessoas por Sie"
+     },
+     "foco": {
+      "texto": "Dia leva am (am Donnerstag), hora leva um (um sechzehn Uhr dreißig).",
+      "links": [
+       [
+        "#treino/dativ",
+        "Dativ"
+       ]
+      ]
+     },
+     "palavras": [],
+     "texto": {
+      "titulo": "Eine Sprachnachricht",
+      "titulo_pt": "Uma mensagem de voz",
+      "linhas": [
+       { "de": "Hi Sam, hier ist Kim.", "pt": "Oi, Sam, aqui é Kim." },
+       { "de": "Du, ich schaffe es heute leider nicht.", "pt": "Olha, infelizmente não consigo hoje." },
+       { "de": "Mein Zug fällt aus,", "pt": "Meu trem foi cancelado," },
+       { "de": "und der nächste kommt erst in einer Stunde.", "pt": "e o próximo só vem daqui a uma hora." },
+       { "de": "Können wir uns morgen treffen?", "pt": "A gente pode se encontrar amanhã?" },
+       { "de": "Ich habe ab sechs Zeit.", "pt": "Tenho tempo a partir das seis." },
+       { "de": "Sag mir kurz Bescheid, ja? Bis dann!", "pt": "Me avisa rapidinho, tá? Até!" }
+      ]
+     }
+    },
+    {
+     "id": "caminho",
+     "titulo": "Nach dem Weg fragen",
+     "titulo_pt": "Perguntar o caminho",
+     "onde": "Você está a pé numa cidade nova e procura o museu.",
+     "meta": "Entender o caminho, pedir para repetir e confirmar com as suas palavras.",
+     "tratamento": "Sie",
+     "expressoes": [
+      { "de": "Entschuldigung, wie komme ich zum Museum?", "pt": "Com licença, como chego ao museu?" },
+      { "de": "geradeaus bis zur Ampel", "pt": "em frente até o semáforo" },
+      { "de": "links, rechts", "pt": "à esquerda, à direita" },
+      { "de": "Können Sie das bitte noch einmal langsamer sagen?", "pt": "Pode dizer isso de novo, mais devagar, por favor?" },
+      { "de": "Schönen Tag noch!", "pt": "Um bom dia!" }
+     ],
+     "dialogo": [
+      { "quem": "Calú", "de": "Entschuldigung, wie komme ich zum Museum?", "pt": "Com licença, como chego ao museu?" },
+      { "quem": "Passant*in", "de": "Zu Fuß oder mit der Bahn?", "pt": "A pé ou de trem?" },
+      { "quem": "Calú", "de": "Zu Fuß, wenn es nicht zu weit ist.", "pt": "A pé, se não for muito longe." },
+      { "quem": "Passant*in", "de": "Das sind nur zehn Minuten. Gehen Sie geradeaus bis zur Ampel.", "pt": "São só dez minutos. Siga em frente até o semáforo." },
+      { "quem": "Calú", "de": "Geradeaus bis zur Ampel. Und dann?", "pt": "Em frente até o semáforo. E depois?" },
+      { "quem": "Passant*in", "de": "Dann links, und an der Brücke gehen Sie rechts.", "pt": "Depois à esquerda, e na ponte vá à direita." },
+      { "quem": "Calú", "de": "Können Sie das bitte noch einmal langsamer sagen?", "pt": "Pode dizer isso de novo, mais devagar, por favor?" },
+      { "quem": "Passant*in", "de": "Klar. An der Ampel links, an der Brücke rechts.", "pt": "Claro. No semáforo à esquerda, na ponte à direita." },
+      { "quem": "Calú", "de": "Ah, danke! Hat das Museum heute auf?", "pt": "Ah, obrigade! O museu abre hoje?" },
+      { "quem": "Passant*in", "de": "Ich glaube schon, bis achtzehn Uhr.", "pt": "Acho que sim, até as dezoito horas." },
+      { "quem": "Calú", "de": "Super, vielen Dank! Schönen Tag noch!", "pt": "Ótimo, muito obrigade! Um bom dia!" }
+     ],
+     "perguntas": [
+      {
+       "pergunta": "O que fazer na ponte?",
+       "opcoes": [
+        "Ir à direita",
+        "Ir à esquerda",
+        "Seguir em frente"
+       ],
+       "certa": 0,
+       "porque": "An der Brücke rechts."
+      },
+      {
+       "pergunta": "Quanto tempo leva a pé?",
+       "opcoes": [
+        "Dez minutos",
+        "Uma hora",
+        "Dezoito minutos"
+       ],
+       "certa": 0,
+       "porque": "Das sind nur zehn Minuten."
+      }
+     ],
+     "tarefa": {
+      "missao": "Pergunte o caminho para um lugar que você quer visitar e repita o trajeto para confirmar.",
+      "criterios": [
+       "Eu perguntei com Wie komme ich zum … ou zur …",
+       "Eu pedi para repetir ou falar mais devagar",
+       "Eu repeti o caminho em voz alta",
+       "Eu agradeci e me despedi"
+      ],
+      "de_novo": "Agora troque de lado: alguém pergunta a você como chegar da sua casa até a padaria mais próxima.",
+      "papel": "uma pessoa na rua que conhece bem a cidade e trata as pessoas por Sie"
+     },
+     "foco": {
+      "texto": "Zum serve para der e das (zum Museum), zur para die (zur Ampel).",
+      "links": [
+       [
+        "#treino/wo-wohin",
+        "Wo × wohin"
+       ],
+       [
+        "#treino/dativ",
+        "Dativ"
+       ]
+      ]
+     },
+     "palavras": [
+      "museum",
+      "weg"
+     ],
+     "texto": {
+      "titulo": "Falsch abgebogen",
+      "titulo_pt": "Virei no lugar errado",
+      "linhas": [
+       { "de": "Eigentlich wollte ich ins Museum.", "pt": "Na verdade, eu queria ir ao museu." },
+       { "de": "Aber an der Brücke bin ich falsch abgebogen.", "pt": "Mas na ponte virei no lugar errado." },
+       { "de": "Plötzlich stand ich vor einem kleinen Buchladen.", "pt": "De repente eu estava na frente de uma livraria pequena." },
+       { "de": "Ich bin nur kurz reingegangen,", "pt": "Entrei só um pouquinho," },
+       { "de": "und eine Stunde war weg.", "pt": "e lá se foi uma hora." },
+       { "de": "Das Museum hatte schon zu.", "pt": "O museu já estava fechado." },
+       { "de": "Dafür habe ich jetzt drei neue Bücher.", "pt": "Em compensação, agora tenho três livros novos." }
+      ]
+     }
+    },
+    {
+     "id": "stammtisch",
+     "titulo": "Beim queeren Stammtisch",
+     "titulo_pt": "Primeira vez num encontro queer",
+     "onde": "Você vai pela primeira vez a um encontro mensal da comunidade.",
+     "meta": "Dizer como quer ser chamade, perguntar sobre o grupo e combinar de voltar.",
+     "tratamento": "du",
+     "expressoes": [
+      { "de": "Sag einfach Calú, ohne Pronomen.", "pt": "Diga só Calú, sem pronome." },
+      { "de": "Bist du zum ersten Mal hier?", "pt": "É a sua primeira vez aqui?" },
+      { "de": "Ich bin ein bisschen aufgeregt.", "pt": "Estou com um friozinho na barriga." },
+      { "de": "Wie oft trefft ihr euch?", "pt": "Com que frequência vocês se encontram?" },
+      { "de": "Komm gern wieder!", "pt": "Volte quando quiser!" }
+     ],
+     "dialogo": [
+      { "quem": "Mika", "de": "Hallo, schön, dass du da bist! Ich bin Mika.", "pt": "Oi, que bom que você veio! Sou Mika." },
+      { "quem": "Calú", "de": "Hallo Mika! Ich bin Calú.", "pt": "Oi, Mika! Sou Calú." },
+      { "quem": "Mika", "de": "Welche Pronomen benutzt du?", "pt": "Que pronomes você usa?" },
+      { "quem": "Calú", "de": "Sag einfach Calú, ohne Pronomen. Und du?", "pt": "Diga só Calú, sem pronome. E você?" },
+      { "quem": "Mika", "de": "Bei mir auch nur der Name. Bist du zum ersten Mal hier?", "pt": "Comigo também, só o nome. É a sua primeira vez aqui?" },
+      { "quem": "Calú", "de": "Ja. Ich bin ein bisschen aufgeregt.", "pt": "Sim. Estou com um friozinho na barriga." },
+      { "quem": "Mika", "de": "Das war ich auch! Wie hast du uns gefunden?", "pt": "Eu também estava! Como você achou a gente?" },
+      { "quem": "Calú", "de": "Im Internet. Ich wollte neue Leute kennenlernen.", "pt": "Na internet. Eu queria conhecer gente nova." },
+      { "quem": "Mika", "de": "Dann bist du hier richtig.", "pt": "Então você está no lugar certo." },
+      { "quem": "Calú", "de": "Wie oft trefft ihr euch?", "pt": "Com que frequência vocês se encontram?" },
+      { "quem": "Mika", "de": "Jeden ersten Freitag im Monat. Komm gern wieder!", "pt": "Toda primeira sexta do mês. Volte quando quiser!" }
+     ],
+     "perguntas": [
+      {
+       "pergunta": "Como Mika quer ser chamade?",
+       "opcoes": [
+        "Só pelo nome",
+        "Com er",
+        "Com sie"
+       ],
+       "certa": 0,
+       "porque": "Bei mir auch nur der Name."
+      },
+      {
+       "pergunta": "Quando o grupo se encontra?",
+       "opcoes": [
+        "Na primeira sexta do mês",
+        "Toda sexta",
+        "Uma vez por ano"
+       ],
+       "certa": 0,
+       "porque": "Jeden ersten Freitag im Monat."
+      }
+     ],
+     "tarefa": {
+      "missao": "Chegue ao encontro, diga como quer ser chamade e descubra como o grupo funciona.",
+      "criterios": [
+       "Eu disse meu nome e como quero ser chamade",
+       "Eu perguntei como a outra pessoa quer ser chamada",
+       "Eu contei como cheguei ali",
+       "Eu perguntei quando é o próximo encontro"
+      ],
+      "de_novo": "Agora alguém usa o pronome errado para você. Corrija com calma, em uma frase, e siga a conversa.",
+      "papel": "Mika, que recebe pessoas novas num encontro queer mensal e usa só o próprio nome, sem pronomes"
+     },
+     "foco": {
+      "texto": "Há mais de uma forma em uso para falar de si sem er nem sie. A escolha é sua.",
+      "links": [
+       [
+        "#estante/linguagem-neutra",
+        "Linguagem neutra"
+       ],
+       [
+        "#estante/queer-identidade",
+        "Queer & identidade"
+       ]
+      ]
+     },
+     "palavras": [
+      "kennenlernen"
+     ],
+     "texto": {
+      "titulo": "Der erste Freitag",
+      "titulo_pt": "A primeira sexta",
+      "linhas": [
+       { "de": "Jeden ersten Freitag im Monat treffen wir uns in einer kleinen Bar.", "pt": "Toda primeira sexta do mês a gente se encontra num bar pequeno." },
+       { "de": "Manche kommen schon seit Jahren,", "pt": "Algumas pessoas vêm há anos," },
+       { "de": "andere sind heute zum ersten Mal da.", "pt": "outras estão aqui pela primeira vez." },
+       { "de": "Am Anfang sagen alle ihren Namen,", "pt": "No começo, cada pessoa diz o seu nome," },
+       { "de": "und wer möchte, auch die Pronomen.", "pt": "e, se quiser, também os pronomes." },
+       { "de": "Dann wird geredet, gelacht und manchmal gestritten.", "pt": "Depois se conversa, se ri e às vezes se discute." },
+       { "de": "Um Mitternacht will niemand nach Hause gehen.", "pt": "À meia-noite ninguém quer ir para casa." }
+      ]
+     }
+    }
+  ]
+}

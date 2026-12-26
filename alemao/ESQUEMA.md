@@ -9,6 +9,7 @@ As regras abaixo são conferidas por `validar()` em `alemao/texto.js`, dentro de
 | `glossario.json` | Fonte única das palavras. Os exercícios apontam para cá pelo `id` |
 | `identidade-6m.json` | Primeira unidade: estações, começos de frase e fins de semana |
 | `genero-casos.json` | Treino de gênero e casos: tabelas, `palavras` (com `pista`) e `licoes` (teoria e itens) |
+| `situacoes.json` | Situações: diálogo, relato, tarefa e foco. É o caminho principal do workbook |
 | `estantes.json` | `queer`, `girias` e `neutra`, fora do núcleo gramatical |
 
 ## Lacunas
@@ -70,3 +71,12 @@ Para sincronizar depois com o Supabase, o objeto inteiro cabe numa coluna `jsonb
 - Verbos precisam de `formas`: presente sem o prefixo, na ordem ich, du, er, wir, ihr, sie.
 - `avisos` (opcional): `[{ palavra, texto }]`, um alerta quando aquela palavra aparece na frase.
 - As frases ficam em `frases` no progresso: id da palavra -> `[{ id, texto, em }]`.
+
+## Situação (`situacoes[]`)
+
+O caminho é por tarefa: entrar na cena, ouvir sem ler, shadowing, cumprir a tarefa falando e repetir com uma condição nova. A gramática (`foco`) só aparece no fim.
+
+- `dialogo[]` e `texto.linhas[]`: uma frase curta por linha, `{ quem, de, pt }`. As falas de `Calú` viram a parte que Calú faz.
+- `tarefa`: `missao`, `criterios` (o que dá para marcar depois de falar), `de_novo` (condição da repetição) e `papel` (quem o Claude faz na conversa copiada). `jogo` é opcional: 9 perguntas para o tic-tac-toe.
+- `foco.links[]`: `[endereço, nome]` de uma estação, micro ou lição que existe.
+- Só entram textos próprios. Textos trazidos por Calú ficam em `transcricoes`, no progresso, nunca no repositório.

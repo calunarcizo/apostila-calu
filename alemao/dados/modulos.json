@@ -10,10 +10,11 @@
     { "id": "fds", "nome": "Fim de semana", "tempo": "25–35 min", "faz": "Roteiro de fala, leitura anotada e shadowing com densidade." }
   ],
   "modulos": [
+    { "id": "situacoes", "nome": "Situações", "resumo": "Uma cena da vida real, uma transcrição para shadowing e uma tarefa para cumprir falando.", "estado": "pronto", "rota": "situacoes" },
+    { "id": "textos", "nome": "Textos para shadowing", "resumo": "Transcrições em alemão com tradução, e espaço para os seus textos.", "estado": "pronto", "rota": "textos" },
     { "id": "identidade-6m", "nome": "Identidade", "resumo": "Quem sou, o que ensino, idiomas, Alemanha.", "estado": "pronto" },
     { "id": "genero-casos", "nome": "Gênero & casos", "resumo": "Der, die, das e os quatro casos, com teoria curta e treino.", "estado": "pronto", "rota": "treino" },
     { "id": "glossario-vivo", "nome": "Glossário vivo", "resumo": "Busca, gênero, exemplo de fala, áudio e pronúncia.", "estado": "pronto", "rota": "glossario" },
-    { "id": "cenas-vivas", "nome": "Cenas vivas", "resumo": "Conhecer alguém, museu, restaurante, direções.", "estado": "em-preparacao" },
     { "id": "radar-verbo-separavel", "nome": "Radar do verbo separável", "resumo": "Escuta e encaixe de prefixo.", "estado": "em-preparacao" },
     { "id": "escrita-sem-muleta", "nome": "Escrita sem muleta", "resumo": "Produção guiada com cada vez menos apoio.", "estado": "em-preparacao" }
   ],
