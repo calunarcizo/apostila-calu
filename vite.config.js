@@ -8,6 +8,7 @@ const pages = [
   "mestrado", "terceiro", "writing", "listening", "apresentacao", "memes",
   "yoruba", // área pessoal de Calú (só docente)
   "alemao", // área pessoal de Calú (só docente)
+  "meu-c2", // área pessoal de Calú (só docente)
 ];
 
 export default defineConfig({
