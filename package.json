@@ -15,7 +15,8 @@
     "test:meu-terceiro": "node tests/meu-terceiro.mjs",
     "test:layout": "node tests/layout.mjs",
     "test:verbos": "node tests/verbos-setor.mjs",
-    "test:memes": "node tests/memes.mjs"
+    "test:memes": "node tests/memes.mjs",
+    "test:c2": "node tests/meu-c2.mjs"
   },
   "devDependencies": {
     "vite": "^5.4.10"

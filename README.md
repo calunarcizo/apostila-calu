@@ -72,6 +72,7 @@ npm run test:e2e   # teste de fumaça das páginas (precisa do Playwright instal
 | `yoruba.html` | Área pessoal Yorùbá & Nigeria (só conta docente; código em `yoruba/`) |
 | `alemao.html` | Workbook pessoal de alemão (só conta docente; código em `alemao/`) |
 | `meu-terceiro.html` | Área pessoal de estudos do terceiro setor (só conta docente; código em `meu-terceiro/`) |
+| `meu-c2.html` | Área pessoal de C2: quatro habilidades, áreas de trabalho e banco de palavras (só conta docente; código em `meu-c2/`, conteúdo em `meu-c2/dados.js`; teste `npm run test:c2`) |
 
 ## Layout com menu lateral
 

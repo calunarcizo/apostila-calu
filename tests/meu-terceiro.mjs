@@ -18,7 +18,7 @@ check(treinos.filter((t) => t.tipo === "lacuna").every((t) => t.itens.every((i) 
 })), "lacunas: uma palavra por campo e pista certa");
 check(!readFileSync("dist/index.html", "utf8").includes("meu-terceiro"), "a apostila não tem link para a área");
 
-const PORT = 4187;
+const PORT = 4197;
 const base = `http://localhost:${PORT}`;
 const server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], { stdio: "ignore" });
 await new Promise((r) => setTimeout(r, 2500));

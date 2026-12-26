@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR" data-acesso="docente" class="trava">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu C2 · área pessoal</title>
+<meta name="robots" content="noindex">
+<style>html.trava body{visibility:hidden}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./acesso/acesso.css">
+<link rel="stylesheet" href="./meu-c2/c2.css">
+<!-- Só abre para a conta docente (Calú). Estudantes são mandados para entrar.html. -->
+<script type="module" src="./acesso/porteiro.js"></script>
+</head>
+<body>
+<div class="c2">
+  <aside class="c2-lado">
+    <a class="c2-marca" href="#inicio">Meu C2</a>
+    <nav class="c2-nav" id="nav" aria-label="Seções"></nav>
+    <div class="c2-lado-pe"><a href="docente.html">Painel docente</a></div>
+  </aside>
+  <div class="c2-main" id="main"><main class="c2-vista" id="vista" tabindex="-1"></main></div>
+</div>
+<button type="button" class="btn prim c2-flutua" id="guardarSel" hidden></button>
+<script type="module" src="./meu-c2/app.js"></script>
+</body>
+</html>
