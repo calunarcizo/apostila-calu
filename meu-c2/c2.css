@@ -1,0 +1,119 @@
+/* Área pessoal de C2. Cores e fontes vêm de acesso/acesso.css. */
+:root{--soft:#e3ebf5;--marca:#f2b632;--marca-ink:#142233}
+@media (prefers-color-scheme:dark){:root{--soft:#1e2d40;--marca:#f2c051}}
+.c2{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
+.c2-lado{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
+.c2-marca{font:800 1rem var(--display);color:var(--ink);text-decoration:none;flex:none}
+.c2-nav,.c2-lado-pe{display:flex;gap:2px;flex:none}
+.c2-nav a,.c2-lado-pe a{white-space:nowrap;padding:10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px}
+.c2-nav a:hover,.c2-lado-pe a:hover{background:var(--soft)}
+.c2-nav a[aria-current]{background:var(--soft);font-weight:600}
+.c2-lado-pe a{color:var(--muted)}
+.c2-main{min-width:0;padding:0 16px 96px}
+.c2-main .calu-conta{max-width:none;padding:8px 0 0}
+.c2-vista{max-width:960px;margin:0 auto;padding-top:20px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.c2-vista:focus{outline:none}
+.c2-vista h2{margin:0;font-size:1.25rem}
+.c2-vista>h2,.c2-sessao>h2{margin-top:12px}
+.c2-vista h3{margin:0;font:700 1.05rem/1.35 var(--display)}
+.c2-capa{display:grid;gap:8px}
+.lead{font-size:18px;color:var(--muted);max-width:62ch}
+.c2-linha{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.c2-linha>.c2-cresce{flex:1 1 220px}
+.c2-rapido form{align-items:end}
+.c2-fim{margin-left:auto}
+.c2-bloco{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.c2-cartoes{display:grid;gap:12px}
+.c2-cartao{display:grid;gap:8px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;grid-template-columns:minmax(0,1fr)}
+.c2-cartao h3{font-size:1.3rem}
+.c2-cartao .btn{margin-top:auto;justify-self:start;text-align:left}
+.c2-lista,.c2-gloss,.c2-usos,.c2-itens{list-style:none;margin:0;padding:0}
+.c2-lista,.c2-gloss{border-top:1px solid var(--line)}
+.c2-lista li,.c2-gloss li{border-bottom:1px solid var(--line)}
+.c2-lista li>a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 4px;color:var(--ink);text-decoration:none}
+.c2-lista li>a:hover{background:var(--soft)}
+.c2-lista b{font:700 1.1rem var(--display);overflow-wrap:anywhere}
+.c2-lista a>span:nth-child(2){grid-column:1;color:var(--muted);overflow-wrap:anywhere}
+.c2-lista a>span:nth-child(3){grid-column:2;grid-row:1;font-size:14px;max-width:44vw;text-align:right}
+.c2-vazio{padding:14px 4px;color:var(--muted)}
+.c2-gloss li{padding:16px 0;display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+.c2-verbete{font:700 1.3rem var(--display)}
+.c2-selo{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.c2-selo.treino{background:var(--marca);color:var(--marca-ink)}
+.c2-selo.minha{background:var(--good);color:var(--surface)}
+.c2-voz,.c2-link{font:600 14px var(--body);cursor:pointer;min-height:44px;color:var(--accent);background:none;border:0;padding:4px 6px}
+.c2-link{text-decoration:underline}
+.c2-vista:has(.c2-sessao){max-width:700px}
+.c2-sessao{display:grid;gap:18px;max-width:700px;width:100%;margin:0 auto;grid-template-columns:minmax(0,1fr)}
+.c2-sessao>div,.c2-sessao>section{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.c2-titulo{font-size:1.5rem}
+.c2-dupla,.c2-dupla>div{display:grid;gap:18px;align-content:start;grid-template-columns:minmax(0,1fr)}
+#qs,#fim,#ditado,#uso{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.c2-dupla h1{font-size:clamp(1.6rem,4vw,2rem)}
+.c2-texto{display:grid;gap:14px;font-size:1.12rem;line-height:1.75;max-width:64ch;overflow-wrap:break-word}
+.c2-frase{font-size:1.2rem;line-height:1.65;max-width:62ch}
+.c2-frase input{display:inline-block;width:auto;max-width:100%;font-size:1.1rem;padding:5px 8px;margin:2px;background:var(--surface)}
+.c2-pergunta{display:grid;gap:10px}
+.c2-opcoes{display:grid;gap:8px}
+.btn.c2-opcao{justify-content:flex-start;text-align:left;font-weight:500}
+.c2-opcao.certa,input.certa{border-color:var(--good);box-shadow:0 0 0 1px var(--good)}
+.c2-opcao.errada,input.errada{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.c2-retorno{padding:12px 14px;border-radius:10px;background:var(--soft)}
+.c2-retorno.ok b{color:var(--good)}
+.c2-retorno.nao b{color:var(--bad)}
+.c2-cloze,.c2-ditado,.c2-uso{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.c2-lugar{display:grid;gap:8px;justify-items:start}
+.c2-lugar:empty{display:none}
+.c2-lugar .c2-retorno{width:100%}
+.c2-itens{display:grid;gap:26px}
+.c2-itens>li{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px;grid-template-columns:minmax(0,1fr)}
+.c2-chave{letter-spacing:.04em}
+.c2-ficha{margin:0;display:grid;gap:8px}
+.c2-ficha div{display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr);gap:12px}
+.c2-ficha dt{color:var(--muted);font-size:14px}
+.c2-ficha dd{margin:0;overflow-wrap:anywhere}
+.c2-usos{display:grid;gap:14px}
+blockquote{margin:0;padding:12px 16px;border-radius:12px;background:var(--soft);font-size:1.1rem}
+textarea,select{font:16px/1.6 var(--body);padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+textarea{min-height:92px;resize:vertical}
+.c2-longo{min-height:340px;font-size:1.08rem;line-height:1.7}
+.c2-filtros{display:grid;gap:12px}
+.c2-alvos{display:grid;gap:10px;padding:16px 18px;border-radius:14px;background:var(--soft)}
+.c2-alvos ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.c2-alvos li.usada b::before{content:"✓ ";color:var(--good)}
+.c2-criterios{display:grid;gap:4px}
+.c2-criterios label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:8px 0;color:var(--ink);font-size:16px;cursor:pointer}
+.c2-criterios input{width:20px;height:20px;margin:2px 0 0}
+.c2-apoio,.c2-passos{margin:0;padding-left:22px;display:grid;gap:6px}
+.c2-relogio{font:800 2.6rem var(--display);font-variant-numeric:tabular-nums}
+.c2-sessao audio{width:100%}
+.c2-dita{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.c2-dita .c2-lugar{grid-column:1/-1}
+.c2-detalhe,.c2-dialogo details{border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.c2-detalhe summary,.c2-dialogo summary{cursor:pointer;font-weight:600;padding:12px 0}
+.c2-detalhe>*:not(summary),.c2-dialogo details>*:not(summary){margin-bottom:14px}
+.c2-dialogo{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:20px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+.c2-dialogo::backdrop{background:rgb(10 18 28/.55)}
+.c2-dialogo form{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.c2-dialogo h2{margin:0}
+.c2-flutua{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));z-index:8;max-width:calc(100vw - 24px)}
+.c2-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:9;padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--bg);max-width:calc(100vw - 24px)}
+.c2-oculto{position:absolute;opacity:0;width:1px;height:1px}
+input[type=range],input[type=checkbox]{padding:0;accent-color:var(--accent)}
+mark{background:var(--marca);color:var(--marca-ink);border-radius:4px;padding:0 4px}
+:is(a,button,input,select,textarea,summary):focus-visible,label.btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:640px){.c2-cartoes{grid-template-columns:1fr 1fr}.c2-filtros{grid-template-columns:2fr 1fr 1fr}}
+@media (min-width:980px){
+  .c2{grid-template-columns:232px minmax(0,1fr);grid-template-rows:none}
+  .c2-lado{height:100vh;flex-direction:column;align-items:stretch;padding:24px 14px;border-bottom:0;border-right:1px solid var(--line);gap:20px}
+  .c2-marca{font-size:1.25rem;padding:0 10px}
+  .c2-nav,.c2-lado-pe{flex-direction:column}
+  .c2-lado-pe{margin-top:auto}
+  .c2-main{padding:0 40px 96px}
+}
+/* No computador, o texto fica parado ao lado das perguntas. */
+@media (min-width:1200px){
+  .c2-vista:has(.c2-dupla){max-width:1120px}
+  .c2-dupla{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px}
+  .c2-dupla:not(.c2-escrita)>div:first-child{position:sticky;top:20px}
+}
