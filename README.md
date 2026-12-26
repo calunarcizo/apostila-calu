@@ -71,6 +71,7 @@ npm run test:e2e   # teste de fumaça das páginas (precisa do Playwright instal
 | `memes.html` | Inglês com memes: frases do dia a dia, interpretação, phrasal verbs, trocadilhos (código em `memes/`) |
 | `yoruba.html` | Área pessoal Yorùbá & Nigeria (só conta docente; código em `yoruba/`) |
 | `alemao.html` | Workbook pessoal de alemão (só conta docente; código em `alemao/`) |
+| `meu-terceiro.html` | Área pessoal de estudos do terceiro setor (só conta docente; código em `meu-terceiro/`) |
 
 ## Layout com menu lateral
 
@@ -98,5 +99,12 @@ ou interpretação acadêmica. Teste: `npm run build && NODE_PATH=$(npm root -g)
 Mesma separação: só a conta docente abre, link só no painel, progresso em `calu-de-progresso`. O conteúdo fica em
 `alemao/dados/*.json` e o formato está descrito em [`alemao/ESQUEMA.md`](alemao/ESQUEMA.md).
 Teste: `npm run build && NODE_PATH=$(npm root -g) npm run test:alemao` (também confere as regras de conteúdo).
+
+## Área pessoal de terceiro setor
+
+Mesma separação: só a conta docente abre, link só no painel, progresso e textos em `calu-terceiro-progresso`, neste navegador.
+Não confundir com `terceiro.html`, que é a trilha de estudantes. Os materiais ficam em `meu-terceiro/dados.js`: resumos em palavras
+próprias, citações curtas e link para o original. O layout reaproveita `yoruba/yoruba.css`.
+Teste: `npm run build && NODE_PATH=$(npm root -g) npm run test:meu-terceiro`.
 
 Cada unidade abre direto num tema pelo endereço, por exemplo `u4.html#porto`.
