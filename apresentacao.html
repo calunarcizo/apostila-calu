@@ -162,6 +162,9 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 .play { font: inherit; font-size: .82rem; font-weight: 600; flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--accent); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
 .stage { font-family: var(--display); font-size: 1.05rem; color: var(--accent); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; padding-top: 6px; border-top: 3px solid var(--accent); }
 .stage small { font-family: var(--body); font-size: .8rem; color: var(--muted); }
+a.chip { text-decoration: none; }
+.chip[aria-current="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+[hidden] { display: none !important; }
 .map { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .map li { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
 .map li b { font-family: var(--display); color: var(--accent); }
@@ -174,11 +177,13 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 <style>html.trava body{visibility:hidden}</style><script>document.documentElement.classList.add("trava")</script><script type="module" src="./acesso/porteiro.js"></script></head>
 <body>
 <div class="wrap">
-  <a class="backlink" href="index.html">← Voltar à trilha</a>
+  <a class="backlink" id="volta" href="index.html">← Voltar ao início</a>
   <header style="display:grid;gap:8px">
-    <span class="eyebrow">Calú Narcizo English School · Speaking · Trilha da apresentação</span>
+    <span class="eyebrow">Calú Narcizo English School · <span id="habNome">Apresentação completa</span></span>
     <h1>Apresentação pessoal</h1>
-    <p class="muted">Do "oi, meu nome é…" de 30 segundos até uma apresentação de 2 a 3 minutos numa reunião, sem ler. São 6 etapas: cada uma acrescenta um bloco ao texto e treina a gramática desse bloco. Faça uma etapa por vez.</p>
+    <p class="muted" id="introTudo">Do "oi, meu nome é…" de 30 segundos até uma apresentação de 2 a 3 minutos numa reunião, sem ler. São 6 etapas: cada uma acrescenta um bloco ao texto e treina a gramática desse bloco. Faça uma etapa por vez.</p>
+    <p class="muted" id="introHab" hidden></p>
+    <nav class="chips" id="habs" aria-label="Partes da apresentação"></nav>
   </header>
 
   <div class="scorebar" aria-live="polite">
@@ -189,7 +194,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
   <div class="warn" id="noVoice" hidden>Não encontrei voz em inglês americano neste aparelho, então o áudio não vai tocar. Os jogos funcionam do mesmo jeito.</div>
 
   <section class="card">
-    <div class="step-head"><span class="step-num">0</span><h2>A trilha</h2></div>
+    <div class="step-head"><span class="step-num">0</span><h2>As etapas</h2></div>
     <ul class="map" id="map"></ul>
     <p class="callout"><strong>Pontos:</strong> acerto de primeira vale 10, de segunda vale 5. Acertos seguidos viram combo. Uma etapa fica verde quando você acerta 60% dela. Toque em <b>Ouvir</b> para escutar as frases com voz americana e repetir junto.</p>
     <p class="small muted" style="font-size:.88rem">Como se fala: MAIÚSCULA = sílaba forte, <span class="say">ã</span> = som fraco.</p>
@@ -197,34 +202,34 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 
   <!-- ETAPA 1 -->
   <div class="stage" id="st1">Etapa 1 · Quem sou eu <small>30 segundos · to be, a / an, números, alfabeto</small></div>
-  <section class="card">
+  <section class="card" data-hab="listening">
     <div class="step-head"><span class="step-num">1</span><h2>Ouça o modelo</h2></div>
     <p class="muted">Uma apresentação curta, do jeito que se fala numa reunião online. Ouça, repita junto e depois troque pelos seus dados.</p>
     <ul class="model" id="m1"></ul>
   </section>
-  <section class="card">
+  <section class="card" data-hab="reading">
     <div class="step-head"><span class="step-num">2</span><h2>Monte a apresentação</h2></div>
     <p class="muted">Toque nas frases na ordem certa. Para tirar uma frase, toque nela de novo.</p>
     <div class="built blocks" id="o1built" aria-label="Sua apresentação"></div>
     <div class="blocks" id="o1bank"></div>
     <div class="row"><span class="fb" id="o1fb"></span><button class="btn small" id="o1btn">Conferir</button></div>
   </section>
-  <section class="card">
+  <section class="card" data-hab="grammar">
     <div class="step-head"><span class="step-num">3</span><h2>a ou an?</h2></div>
     <p class="muted">Quem manda é o som da palavra logo depois: <b>a</b> antes de som de consoante, <b>an</b> antes de som de vogal.</p>
     <div class="items" id="g_aan"></div>
   </section>
-  <section class="card">
+  <section class="card" data-hab="grammar">
     <div class="step-head"><span class="step-num">4</span><h2>A característica vem antes</h2></div>
     <p class="muted">Em português: diretor audiovisual. Em inglês: audiovisual director. Uma palavra por linha.</p>
     <div class="items" id="g_adj"></div>
   </section>
-  <section class="card">
+  <section class="card" data-hab="grammar">
     <div class="step-head"><span class="step-num">5</span><h2>Caça ao erro</h2></div>
     <p class="muted">Erros de primeiras versões reais. Toque na palavra que está errada.</p>
     <div class="items" id="g_find"></div>
   </section>
-  <section class="card">
+  <section class="card" data-hab="listening">
     <div class="step-head"><span class="step-num">6</span><h2>-teen ou -ty?</h2></div>
     <p class="muted">Toque em Ouvir e escolha o número. thirTEEN tem força no fim; THIRty, no começo.</p>
     <div class="items" id="g_num"></div>
@@ -232,22 +237,22 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 
   <!-- ETAPA 2 -->
   <div class="stage" id="st2">Etapa 2 · O que eu faço <small>1 minuto · presente simples</small></div>
-  <section class="card">
+  <section class="card" data-hab="listening">
     <div class="step-head"><span class="step-num">7</span><h2>Ouça o bloco novo</h2></div>
     <p class="muted">Este bloco entra depois do cargo. Exemplo de terceiro setor: troque pela sua organização.</p>
     <ul class="model" id="m2"></ul>
   </section>
-  <section class="card">
+  <section class="card" data-hab="grammar">
     <div class="step-head"><span class="step-num">8</span><h2>I work ou it works?</h2></div>
     <p class="muted">Com he, she, it, the company e the foundation, o verbo ganha -s. Uma palavra por linha.</p>
     <div class="items" id="g_s"></div>
   </section>
-  <section class="card">
+  <section class="card" data-hab="grammar">
     <div class="step-head"><span class="step-num">9</span><h2>Negativa e pergunta</h2></div>
     <p class="muted">do / does, don't / doesn't. Uma palavra por linha.</p>
     <div class="items" id="g_neg"></div>
   </section>
-  <section class="card">
+  <section class="card" data-hab="reading">
     <div class="step-head"><span class="step-num">10</span><h2>Ligue as palavras do trabalho</h2></div>
     <p class="muted">Toque numa palavra em inglês e depois no significado.</p>
     <div class="match"><div class="col" id="v1en"></div><div class="col" id="v1pt"></div></div>
@@ -256,7 +261,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 
   <!-- ETAPA 3 -->
   <div class="stage" id="st3">Etapa 3 · Como a gente trabalha <small>1 minuto e meio · first, then · because, but, so</small></div>
-  <section class="card">
+  <section class="card" data-hab="reading">
     <div class="step-head"><span class="step-num">11</span><h2>Os 4 passos</h2></div>
     <p class="muted">Monte o processo na ordem certa. Depois ouça e fale sem olhar.</p>
     <div class="built blocks" id="o2built" aria-label="O processo"></div>
@@ -264,12 +269,12 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
     <div class="row"><span class="fb" id="o2fb"></span><button class="btn small" id="o2btn">Conferir</button></div>
     <ul class="model" id="m3"></ul>
   </section>
-  <section class="card">
+  <section class="card" data-hab="grammar">
     <div class="step-head"><span class="step-num">12</span><h2>because, but ou so?</h2></div>
     <p class="muted">because = porque · but = mas · so = então</p>
     <div class="items" id="g_conn"></div>
   </section>
-  <section class="card">
+  <section class="card" data-hab="grammar">
     <div class="step-head"><span class="step-num">13</span><h2>can, need, want</h2></div>
     <p class="muted">Uma palavra por linha.</p>
     <div class="items" id="g_can"></div>
@@ -277,21 +282,21 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 
   <!-- ETAPA 4 -->
   <div class="stage" id="st4">Etapa 4 · Minha trajetória <small>2 minutos · passado simples, planos, números grandes</small></div>
-  <section class="card">
+  <section class="card" data-hab="listening">
     <div class="step-head"><span class="step-num">14</span><h2>Ouça o bloco novo</h2></div>
     <ul class="model" id="m4"></ul>
   </section>
-  <section class="card">
+  <section class="card" data-hab="grammar">
     <div class="step-head"><span class="step-num">15</span><h2>Conte o que aconteceu</h2></div>
     <p class="muted">Verbo no passado. Regular ganha -ed; was, became, went e got são irregulares. Uma palavra por linha.</p>
     <div class="items" id="g_past"></div>
   </section>
-  <section class="card">
+  <section class="card" data-hab="listening">
     <div class="step-head"><span class="step-num">16</span><h2>O som do -ed</h2></div>
     <p class="muted">T depois de som surdo (worked), D depois de som sonoro (approved), ID só depois de T ou D (started). Ouça e escolha.</p>
     <div class="items" id="g_ed"></div>
   </section>
-  <section class="card">
+  <section class="card" data-hab="grammar">
     <div class="step-head"><span class="step-num">17</span><h2>Planos e números grandes</h2></div>
     <p class="muted">Uma palavra por linha. Em inglês, a vírgula separa milhar (50,000).</p>
     <div class="items" id="g_plan"></div>
@@ -299,18 +304,18 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 
   <!-- ETAPA 5 -->
   <div class="stage" id="st5">Etapa 5 · Perguntas da reunião <small>responder e não travar</small></div>
-  <section class="card">
+  <section class="card" data-hab="speaking">
     <div class="step-head"><span class="step-num">18</span><h2>Pergunta e resposta</h2></div>
     <p class="muted">Toque numa pergunta e depois na resposta que combina.</p>
     <div class="match"><div class="col" id="v2en"></div><div class="col" id="v2pt"></div></div>
     <span class="fb" id="v2fb"></span>
   </section>
-  <section class="card">
+  <section class="card" data-hab="speaking">
     <div class="step-head"><span class="step-num">19</span><h2>Frases de sobrevivência</h2></div>
     <p class="muted">Para usar quando não entender, em vez de ficar em silêncio. Uma palavra por linha.</p>
     <div class="items" id="g_surv"></div>
   </section>
-  <section class="card">
+  <section class="card" data-hab="speaking">
     <div class="step-head"><span class="step-num">20</span><h2>O que você diz?</h2></div>
     <p class="muted">Escolha a melhor reação para cada situação da reunião.</p>
     <div class="items" id="g_sit"></div>
@@ -318,7 +323,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 
   <!-- ETAPA 6 -->
   <div class="stage" id="st6">Etapa 6 · Apresentação final <small>2 a 3 minutos, sem ler</small></div>
-  <section class="card">
+  <section class="card" data-hab="speaking">
     <div class="step-head"><span class="step-num">21</span><h2>Agora é a sua apresentação</h2></div>
     <p>Escreva a sua, juntando as etapas 1 a 4. A lista abaixo vai se marcando enquanto você escreve.</p>
     <p class="small muted" style="font-size:.88rem"><i>Frases de apoio: Hi, good evening. Thank you for this meeting. · My name is… · I'm … years old. · I'm a / an… at… · I work with… · First, we… Then… · I started as… Then I became… · In the future, I want to… · Thank you for your time. Do you have any questions?</i></p>
@@ -326,7 +331,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
     <div class="row"><span class="wc" id="wc">0 palavras</span><span><button class="btn ghost small" id="hear">Ouvir a minha</button> <button class="btn ghost small" id="copy">Copiar</button></span></div>
     <ul class="checks" id="checks"></ul>
   </section>
-  <section class="card">
+  <section class="card" data-hab="speaking">
     <div class="step-head"><span class="step-num">22</span><h2>Fale sem ler</h2></div>
     <p>Esconda o texto, deixe só as palavras-chave e fale em voz alta. Grave com o celular e mande para Calú.</p>
     <div class="row"><span class="timer" id="clock">0:00</span><span><button class="btn small" id="go">Começar</button> <button class="btn ghost small" id="hide">Esconder o texto</button></span></div>
@@ -471,6 +476,31 @@ const STAGES = [
 ];
 const TOTAL = STAGES.reduce((a, s) => a + s.ids().length, 0);
 
+// ---------- a mesma página, inteira ou só com a parte de uma habilidade (apresentacao.html#listening)
+// O progresso é um só (KEY); cada parte mostra e conta os seus exercícios. As contas por prefixo também estão em layout/habilidades.js.
+const HABS = { grammar: "🧩 Grammar", listening: "🔊 Listening", speaking: "👄 Speaking", reading: "📖 Reading" };
+const PREFIXOS = { listening: ["num", "ed"], speaking: ["v2", "surv", "sit"], reading: ["o1", "o2", "v1"] };
+const habDe = id => { const p = id.replace(/-\d+$/, ""); return Object.keys(PREFIXOS).find(h => PREFIXOS[h].includes(p)) || "grammar"; };
+let hab = null;
+const daParte = ids => hab ? ids.filter(i => habDe(i) === hab) : ids;
+function mostrarParte() {
+  const h = location.hash.slice(1); hab = Object.hasOwn(HABS, h) ? h : null;
+  document.querySelectorAll("section[data-hab]").forEach(s => { s.hidden = !!hab && s.dataset.hab !== hab; });
+  let etapa = null, visiveis = 0, n = 0;
+  document.querySelectorAll(".stage, section[data-hab]").forEach(e => {
+    if (e.matches(".stage")) { if (etapa) etapa.hidden = !visiveis; etapa = e; visiveis = 0; return; }
+    if (!e.hidden) { visiveis++; n++; e.querySelector(".step-num").textContent = n; } });
+  if (etapa) etapa.hidden = !visiveis;
+  $("introTudo").hidden = !!hab; $("introHab").hidden = !hab;
+  $("introHab").textContent = hab ? `Só os exercícios de ${HABS[hab].slice(3)} da apresentação. As outras partes estão nos botões abaixo.` : "";
+  $("habNome").textContent = hab ? HABS[hab].slice(3) : "Apresentação completa";
+  $("volta").href = hab && hab !== "grammar" ? "index.html#" + hab : "index.html"; $("volta").textContent = hab && hab !== "grammar" ? "← Voltar a " + HABS[hab].slice(3) : "← Voltar ao início";
+  $("habs").innerHTML = [["trilha", "Tudo"], ...Object.entries(HABS)].map(([k, nome]) => `<a class="chip" href="#${k}"${k === (hab || "trilha") ? ' aria-current="true"' : ""}>${nome}</a>`).join("");
+  updateScore();
+}
+$("map").addEventListener("click", e => { const a = e.target.closest("a"); if (a) { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView(); } });
+window.addEventListener("hashchange", () => { mostrarParte(); window.scrollTo({ top: 0 }); });
+
 // ---------- pontos
 const ptsOf = () => Object.values(results).reduce((a, v) => a + (v === 2 ? 10 : v === 1 ? 5 : 0), 0);
 function persist() {
@@ -480,10 +510,12 @@ function persist() {
   updateScore();
 }
 function updateScore() {
-  const done = Object.keys(results).length, right = Object.values(results).filter(v => v > 0).length, pts = ptsOf();
+  const ids = daParte(STAGES.flatMap(s => s.ids())), TOTAL = ids.length, notas = ids.filter(i => i in results).map(i => results[i]);
+  const done = notas.length, right = notas.filter(v => v > 0).length, pts = notas.reduce((a, v) => a + (v === 2 ? 10 : v === 1 ? 5 : 0), 0);
   $("scoreText").textContent = `${pts} pontos · ${done} de ${TOTAL}`;
   $("scoreFill").style.width = (done / TOTAL * 100) + "%";
-  $("map").innerHTML = STAGES.map(s => { const ids = s.ids();
+  $("map").innerHTML = STAGES.filter(s => !$("st" + s.n).hidden).map(s => { const ids = daParte(s.ids());
+    if (!ids.length && s.n < 6) return `<li><b>${s.n}</b><a href="#st${s.n}">${s.name}</a><small>ouvir o modelo</small></li>`;
     if (!ids.length) { const ok = (saved.best || 0) >= 120; return `<li class="${ok ? "ok" : ""}"><b>${s.n}</b><a href="#st${s.n}">${s.name}</a><small>${ok ? "✓ 2 min sem ler" : "fale 2 a 3 min"}</small></li>`; }
     const r = ids.filter(i => results[i] > 0).length, ok = r / ids.length >= 0.6;
     return `<li class="${ok ? "ok" : ""}"><b>${s.n}</b><a href="#st${s.n}">${s.name}</a><small>${ok ? "✓ " : ""}${r} de ${ids.length}</small></li>`; }).join("");
@@ -623,8 +655,8 @@ function buildAll() {
   $("best").textContent = saved.best ? `Seu recorde: ${fmt(saved.best)}` : "";
   updateScore();
 }
-$("resetAll").onclick = () => { results = {}; combo = 0; $("combo").textContent = ""; saved = { mine: $("mine").value, best: saved.best }; persist(); buildAll(); window.scrollTo({ top: 0 }); };
-buildAll();
+$("resetAll").onclick = () => { results = hab ? Object.fromEntries(Object.entries(results).filter(([i]) => habDe(i) !== hab)) : {}; combo = 0; $("combo").textContent = ""; saved = { mine: $("mine").value, best: saved.best }; persist(); buildAll(); window.scrollTo({ top: 0 }); };
+buildAll(); mostrarParte();
 </script>
 <!-- VOZ-CALU v1: velocidade, voz mais natural e pausas entre frases (vale para todos os botões de ouvir) -->
 <style id="voz-calu-css">

@@ -75,13 +75,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .pair .field { display: grid; gap: 4px; min-width: 0; }
 .pair select { width: 100%; }
-.trks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.trk { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; min-height: 44px; }
-.trk input { grid-row: span 2; margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); }
-.trk b { font-size: .92rem; }
-.trk small { color: var(--muted); font-size: .8rem; line-height: 1.35; }
-.trk.on { border: 2px solid var(--accent); padding: 9px 11px; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
-@media (max-width: 560px) { .pair, .trks { grid-template-columns: 1fr; } .start .btn.main { display: block; width: 100%; text-align: center; } }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; } .start .btn.main { display: block; width: 100%; text-align: center; } }
 .start .btn.main { font-size: 1rem; padding: 12px 18px; }
 .foot { text-align: center; border-top: 1px solid var(--line); padding-top: 14px; }
 @media (max-width: 560px) { .next .btn.main { display: block; width: 100%; justify-self: stretch; } }
@@ -131,16 +125,33 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
     <p class="small" id="revAviso" hidden></p>
     <section class="card feature" id="areaCard" hidden aria-labelledby="h-area"></section>
 
-    <h2 class="ap-sec">Níveis</h2>
+    <h2 class="ap-sec">Habilidades</h2>
+    <div class="ap-grade" id="habilidades"></div>
+    <h2 class="ap-sec"><span aria-hidden="true">🧩</span> Grammar, por nível</h2>
     <div class="ap-grade" id="path"></div>
-    <h2 class="ap-sec" id="h-extras">Trilhas extras</h2>
-    <div class="ap-grade" id="extras"></div>
   </main>
 
   <main id="view-unidade" class="ap-vista" hidden></main>
+  <main id="view-habilidade" class="ap-vista" hidden></main>
+  <main id="view-glossario" class="ap-vista" hidden>
+    <header class="ap-capa"><p class="eyebrow">Materiais</p><h1>Meu glossário</h1><p class="lead">As palavras que você quer guardar, com a frase onde encontrou cada uma.</p></header>
+    <form class="card ap-novo" autocomplete="off">
+      <label>Inglês <input class="search" name="en" lang="en" maxlength="120" required autocapitalize="off"></label>
+      <label>Português <input class="search" name="pt" maxlength="160" required></label>
+      <label class="larga">Frase (se quiser) <input class="search" name="fr" lang="en" maxlength="300"></label>
+      <button class="btn">Guardar palavra</button>
+    </form>
+    <p class="small" id="gAviso" role="status"></p>
+    <div class="ap-vista" id="gFerramentas" hidden>
+      <input class="search" id="gBusca" type="search" placeholder="Procure no seu glossário…" aria-label="Procurar no glossário">
+      <div class="row" style="justify-content:space-between"><span class="small muted" id="gConta"></span><button class="chip" id="gCopiar" type="button">Copiar para planilha</button></div>
+    </div>
+    <ul class="ap-termos" id="gLista"></ul>
+    <p class="small muted">Seu glossário fica salvo só neste aparelho. Copie para uma planilha de vez em quando para não perder.</p>
+  </main>
 
   <main id="view-ajustes" class="ap-vista" hidden>
-    <header class="ap-capa"><p class="eyebrow">Seu caminho</p><h1>Meu nível e tema</h1><p class="lead">Seu ponto de partida: nível, setor e trilhas extras.</p></header>
+    <header class="ap-capa"><p class="eyebrow">Ajustes</p><h1>Meu nível e tema</h1><p class="lead">Seu ponto de partida: nível, setor e tema dos exercícios.</p></header>
     <section class="card" aria-labelledby="h-me">
       <h2 id="h-me">Nível</h2>
       <div class="start">
@@ -158,26 +169,21 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
           <a class="small" id="refazer" href="nivelamento.html" hidden>Refazer o teste</a>
         </div>
       </details>
-      <p class="small" id="leituraLinha"><a href="leitura.html">Teste de nível de leitura (A1 a C2)</a><span id="leituraInfo" class="muted"></span></p>
       <div class="pair">
         <div class="field"><label for="area" class="small" style="font-weight:600">Setor</label><select id="area"></select></div>
         <div class="field"><label for="temas" class="small" style="font-weight:600">Tema dos exercícios</label><select id="temas"></select></div>
       </div>
       <p class="small muted">Define o vocabulário das atividades (outros temas ficam salvos para revisão).</p>
-      <fieldset style="border:0;padding:0;margin:0;display:grid;gap:6px">
-        <legend class="small" style="font-weight:600;margin-bottom:6px">Trilhas extras de interesse <span class="muted" style="font-weight:400">• opcionais, selecionadas por Calú</span></legend>
-        <div class="trks" id="trilhas"></div>
-      </fieldset>
     </section>
   </main>
 
   <main id="view-revisar" class="ap-vista" hidden>
-    <header class="ap-capa"><p class="eyebrow">Seu caminho</p><h1>Para revisar</h1><p class="lead">Temas que você terminou com menos de 70%.</p></header>
+    <header class="ap-capa"><p class="eyebrow">Materiais</p><h1>Para revisar</h1><p class="lead">Temas que você terminou com menos de 70%.</p></header>
     <section class="card" id="revCard"><ul class="review" id="review" style="margin:0;padding-left:18px"></ul></section>
   </main>
 
   <main id="view-verbos" class="ap-vista" hidden>
-    <header class="ap-capa"><p class="eyebrow">Seu caminho</p><h1>Verbos irregulares</h1></header>
+    <header class="ap-capa"><p class="eyebrow">Grammar</p><h1>Verbos irregulares</h1></header>
     <p class="small muted">No Modo treino, toque no ? para testar sua memória antes de revelar. Escolha o seu setor (marcado com ★) para ver exemplos aplicados ao seu trabalho.</p>
     <input class="search" id="vq" type="search" placeholder="Procure: bought, levar, swollen…" aria-label="Procurar verbo">
     <div class="chips" id="vtemas" role="group" aria-label="Lista de verbos"></div>
@@ -187,7 +193,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   </main>
 
   <main id="view-indice" class="ap-vista" hidden>
-    <header class="ap-capa"><p class="eyebrow">Seu caminho</p><h1>Índice remissivo</h1></header>
+    <header class="ap-capa"><p class="eyebrow">Materiais</p><h1>Índice remissivo</h1></header>
     <input class="search" id="q" type="search" placeholder="Procure: already, since, voz passiva, by the time…" aria-label="Procurar no índice">
     <div class="letters" id="letters"></div>
     <div class="idx" id="idx"></div>
@@ -197,8 +203,10 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 </div>
 
 <script type="module">
-import { THEMES, UNITS, LEVELS, PASS, ls, unitStats, visiveis, situacao, paraRevisar } from "./layout/trilha.js";
+import { THEMES, UNITS, LEVELS, HABILIDADES, PASS, ls, unitStats, situacao, paraRevisar } from "./layout/trilha.js";
 import { atualizarMenu } from "./layout/menu.js";
+import { ATIVIDADES, telaHabilidade } from "./layout/habilidades.js";
+import { telaGlossario } from "./layout/glossario.js";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -210,17 +218,11 @@ function render() {
   $("startU1").hidden = !!nivel || anyStarted; $("startU1").href = "u1.html#" + ls.get("calu-tema", "geral");
   const teste = ls.get("calu-nivelamento", null);
   const peloTeste = teste && teste.nivel === nivel ? `, pelo teste de ${new Date(teste.data).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}` : "";
-  const leit = ls.get("calu-leitura", null);
-  $("leituraInfo").textContent = leit ? ` · último: ${leit.nivel || "nenhum nível"} em ${new Date(leit.data).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}` : "";
   $("lvlSum").textContent = nivel ? `Seu nível: ${$("nivel").selectedOptions[0].text}${peloTeste} · trocar` : "Já sabe seu nível? Selecione aqui";
   const fav = ls.get("calu-tema", "geral");
   const area = ls.get("calu-area", "");
-  const trilhas = ls.get("calu-trilhas", null);
   $("temas").innerHTML = Object.entries(THEMES).map(([k, v]) => `<option value="${k}" ${k === fav ? "selected" : ""}>${esc(v)}</option>`).join("");
   $("area").innerHTML = `<option value="" ${!area ? "selected" : ""}>escolha</option>` + Object.entries(THEMES).filter(([k]) => k !== "geral" && k !== "cultura").map(([k, v]) => `<option value="${k}" ${k === area ? "selected" : ""}>${esc(v)}</option>`).join("") + `<option value="outra" ${area === "outra" ? "selected" : ""}>Outra área</option>`;
-  const extras = UNITS.filter(u => u.extra);
-  $("trilhas").innerHTML = extras.map(u => { const on = !trilhas || trilhas.includes(u.id); return `<label class="trk ${on ? "on" : ""}"><input type="checkbox" data-u="${u.id}" ${on ? "checked" : ""}><b>${esc(u.name)}</b><small>${esc(u.sub)}</small></label>`; }).join("");
-  $("trilhas").querySelectorAll("input").forEach(c => c.onchange = () => { ls.set("calu-trilhas", [...$("trilhas").querySelectorAll("input:checked")].map(x => x.dataset.u)); render(); });
   const ts = UNITS.find(u => u.id === "ts"); const showTs = area === "terceiro";
   $("areaCard").hidden = !showTs;
   if (showTs) { const st = unitStats(ts); const keys = Object.keys(ts.themes); const next = keys.find(k => !st.list[k] || st.list[k].pct < PASS) || keys[0];
@@ -229,13 +231,12 @@ function render() {
   let xp = 0, themesDone = 0;
   for (const { st } of lista) { xp += st.xp || 0; themesDone += st.done; }
   $("path").innerHTML = lista.filter(x => !x.u.extra).map(x => unitCard(x, x.u.id === current)).join("");
-  const extrasOn = lista.filter(x => x.u.extra);
-  $("extras").innerHTML = extrasOn.map(x => unitCard(x)).join("");
-  $("h-extras").hidden = !extrasOn.length;
+  $("habilidades").innerHTML = Object.entries(HABILIDADES).filter(([k]) => k !== "grammar").map(([k, h]) => { const n = ATIVIDADES.filter(a => a.hab === k).length;
+    return `<a class="ap-card" href="#${k}"><h3><span aria-hidden="true">${h.icone}</span> ${h.nome}</h3><p>${esc(h.sub)}</p><span class="meta">${n} ${n === 1 ? "atividade" : "atividades"}</span></a>`; }).join("");
   $("sXP").textContent = xp; $("sThemes").textContent = themesDone; $("sStreak").textContent = activeDays();
   const hasProgress = xp > 0 || themesDone > 0;
   $("statsBar").hidden = !hasProgress; $("welcome").hidden = hasProgress;
-  renderNext(nivel, fav, trilhas, current);
+  renderNext(nivel, fav, current);
   const review = paraRevisar();
   $("review").innerHTML = review.map(({ u, t, s }) => `<li><a href="${u.file}#${t}">${esc(u.name)} · ${esc(u.themes[t])}</a>: ${Math.round(s.pct * 100)}%. Refaça os passos com erro, ou faça a unidade em outro tema.</li>`).join("") || "<li>Nada pendente. Quando você terminar um tema com menos de 70%, ele aparece aqui.</li>";
   $("revAviso").hidden = !review.length;
@@ -247,18 +248,17 @@ const bar = pct => `<span class="ap-barra"><i style="width:${pct}%"></i></span>`
 // Card de uma unidade na página inicial.
 function unitCard({ u, st, unlocked, finished }, atual) {
   const n = Object.keys(u.themes || {}).length;
-  const oque = u.id === "mes" ? "áreas" : u.extra ? (n > 1 ? "módulos" : "módulo") : "temas";
   const estado = u.soon ? pill("Em breve") : !unlocked ? pill("Termine a unidade anterior para abrir")
     : finished ? pill("Concluída", true) : st.started ? pill("Em andamento") : atual ? pill("Comece aqui") : pill("Não começada");
-  const dentro = `${u.extra ? "" : `<span class="num">${u.level}</span>`}<h3>${esc(u.name)}</h3>${u.soon ? "" : `<p>${esc(u.sub)}</p>`}
+  const dentro = `<span class="num">${u.level}</span><h3>${esc(u.name)}</h3>${u.soon ? "" : `<p>${esc(u.sub)}</p>`}
     ${st.started ? bar(Math.round(st.best * 100)) : ""}
-    <span class="meta">${u.extra ? "" : `<span>${LEVELS[u.level].split(" · ")[1]}</span>`}${estado}${unlocked ? `<span>${st.done} de ${n} ${oque}${st.started ? ` · melhor ${Math.round(st.best * 100)}%` : ""}</span>` : ""}</span>`;
+    <span class="meta"><span>${LEVELS[u.level].split(" · ")[1]}</span>${estado}${unlocked ? `<span>${st.done} de ${n} temas${st.started ? ` · melhor ${Math.round(st.best * 100)}%` : ""}</span>` : ""}</span>`;
   return unlocked ? `<a class="ap-card${atual ? " atual" : ""}" data-u="${u.id}" href="#unidade/${u.id}">${dentro}</a>`
     : `<div class="ap-card fechado" data-u="${u.id}">${dentro}</div>`;
 }
 // Card de ação principal: nivelamento no primeiro acesso, "continuar de onde parei" depois.
-function renderNext(nivel, fav, trilhas, current) {
-  const visible = UNITS.filter(u => !u.soon && (!u.extra || !trilhas || trilhas.includes(u.id)));
+function renderNext(nivel, fav, current) {
+  const visible = UNITS.filter(u => !u.soon);
   const startOf = u => u.extra ? Object.keys(u.themes)[0] : (u.themes[fav] ? fav : Object.keys(u.themes)[0]);
   let last = null;
   for (const u of visible) for (const [t, s] of Object.entries(unitStats(u).list))
@@ -310,7 +310,7 @@ function renderUnit(id) {
       ${u.extra ? "" : `<p class="small muted">A mesma aula em cada tema. Faça no seu e, para revisar, repita em outro.</p>`}`;
   }
   const recolhido = vistaAtual === "unidade/" + id && !!$("view-unidade").querySelector("details:not([open])");
-  $("view-unidade").innerHTML = `<header class="ap-capa"><p class="eyebrow">${LEVELS[u.level]}</p><h1>${esc(u.name)}</h1><p class="lead">${esc(u.sub)}</p></header>${corpo}`;
+  $("view-unidade").innerHTML = `<header class="ap-capa"><p class="eyebrow">${u.hab ? HABILIDADES[u.hab].nome : LEVELS[u.level]}</p><h1>${esc(u.name)}</h1><p class="lead">${esc(u.sub)}</p></header>${corpo}`;
   if (recolhido) $("view-unidade").querySelector("details").open = false;
 }
 $("nivel").onchange = () => { ls.set("calu-nivel", +$("nivel").value); render(); };
@@ -318,7 +318,6 @@ $("temas").onchange = () => { ls.set("calu-tema", $("temas").value); render(); }
 $("area").onchange = () => { const a = $("area").value; ls.set("calu-area", a);
   let hasFav = false; try { hasFav = localStorage.getItem("calu-tema") != null; } catch {}
   if (a && THEMES[a] && !hasFav) ls.set("calu-tema", a);
-  const tr = ls.get("calu-trilhas", null); if (a === "terceiro" && tr && !tr.includes("ts")) ls.set("calu-trilhas", [...tr, "ts"]);
   render(); };
 
 // ---------- índice remissivo
@@ -589,17 +588,18 @@ function renderVerbs() {
 $("vq").addEventListener("input", renderVerbs);
 $("vquiz").onclick = () => { const b = $("vquiz"); b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); renderVerbs(); };
 
-const VIEWS = ["trilha", "unidade", "ajustes", "revisar", "verbos", "indice"];
+const VIEWS = ["trilha", "unidade", "ajustes", "revisar", "verbos", "indice", "glossario", "habilidade"];
 let vistaAtual = null;
 function route() {
   let hv = location.hash.slice(1);
   if (THEMES[hv]) { ls.set("calu-tema", hv); history.replaceState(null, "", "#trilha"); hv = "trilha"; }
   const [nome, id] = hv.split("/");
   const unidade = nome === "unidade" && UNITS.some(u => u.id === id && !u.soon) ? id : null;
-  const v = VIEWS.includes(nome) && (nome !== "unidade" || unidade) ? nome : "trilha";
+  const hab = nome !== "grammar" && Object.hasOwn(HABILIDADES, nome) ? nome : null;
+  const v = hab ? "habilidade" : VIEWS.includes(nome) && nome !== "habilidade" && (nome !== "unidade" || unidade) ? nome : "trilha";
   VIEWS.forEach(k => { $("view-" + k).hidden = v !== k; });
   render();
-  if (v === "indice") renderIdx(); else if (v === "verbos") renderVerbs(); else if (v === "unidade") renderUnit(unidade);
+  if (v === "indice") renderIdx(); else if (v === "verbos") renderVerbs(); else if (v === "unidade") renderUnit(unidade); else if (hab) telaHabilidade($("view-habilidade"), hab); else if (v === "glossario") telaGlossario($("view-glossario"));
   // Ao trocar de tela, volta ao topo; ao só atualizar o progresso, fica onde está.
   if (vistaAtual !== null && vistaAtual !== hv) window.scrollTo(0, 0);
   vistaAtual = hv;

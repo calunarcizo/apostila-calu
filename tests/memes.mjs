@@ -68,8 +68,9 @@ try {
   if (process.env.SAIDA) await d.saveAs(process.env.SAIDA + "/meu-meme.png");
 
   await page.goto(base + "/"); await page.waitForSelector(".calu-conta");
-  check((await page.locator('#extras [data-u="mm"]').innerText()).includes("4 de 4"), "home mostra a trilha concluída");
   check((await page.locator('#path div.fechado[data-u="u3"]').count()) === 1, "fazer memes não abre os níveis de gramática");
+  await page.goto(base + "/#reading"); await page.waitForSelector("#view-habilidade .ap-card");
+  check((await page.locator('#view-habilidade [href^="memes.html"] .ap-pilula.ok').count()) === 4, "Reading mostra os 4 módulos concluídos");
   check(erros.length === 0, "sem erros de JavaScript " + erros.join(" | "));
 } finally { await browser.close(); server.kill(); }
 process.exit(failed ? 1 : 0);

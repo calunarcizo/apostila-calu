@@ -1,15 +1,18 @@
 // Menu lateral da apostila (no celular, abre pelo botão "Menu").
 // A página precisa de <body class="com-menu">; nas unidades, data-unidade="u4" marca o item atual.
-import { situacao, paraRevisar } from "./trilha.js";
+import { situacao, paraRevisar, UNITS, HABILIDADES } from "./trilha.js";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const naInicial = !document.body.dataset.unidade;
 const inicio = naInicial ? "" : "index.html";
 
+const ROTAS = ["ajustes", "revisar", "verbos", "indice", "glossario", ...Object.keys(HABILIDADES).filter((h) => h !== "grammar")];
 function rotaAtual() {
-  if (!naInicial) return "unidade/" + document.body.dataset.unidade;
   const [nome, id] = location.hash.slice(1).split("/");
-  return nome === "unidade" ? `unidade/${id}` : ["ajustes", "revisar", "verbos", "indice"].includes(nome) ? nome : "trilha";
+  const unidade = naInicial ? (nome === "unidade" ? id : null) : document.body.dataset.unidade;
+  // Páginas de Listening, Speaking, Reading e Writing marcam a categoria; as de Grammar, o próprio tópico.
+  if (unidade) return UNITS.find((u) => u.id === unidade)?.hab || "unidade/" + unidade;
+  return ROTAS.includes(nome) ? nome : "trilha";
 }
 
 function item(rota, icone, texto, { nota = "", fechado = false } = {}) {
@@ -31,22 +34,30 @@ document.body.prepend(topo, lado, fundo);
 const nav = lado.querySelector("nav");
 const botao = topo.querySelector("button");
 
+let rotaAnterior = null;
 export function atualizarMenu() {
-  const { lista } = situacao();
-  const pendentes = paraRevisar().length;
-  const extras = lista.filter((x) => x.u.extra);
+  const pendentes = paraRevisar().length, rota = rotaAtual();
+  // A lista de Grammar abre sozinha quando a página atual está nela; depois disso, fica como a pessoa deixou.
+  const chegou = rota !== rotaAnterior && (rota.startsWith("unidade/") || rota === "verbos");
+  const aberta = chegou || !!nav.querySelector("details")?.open;
+  const foco = nav.contains(document.activeElement) && document.activeElement.matches("summary");
+  rotaAnterior = rota;
+  const topicos = situacao().lista.filter((x) => !x.u.extra && !x.u.soon).map(({ u, unlocked, finished }) =>
+    item(`unidade/${u.id}`, u.level, u.name, { fechado: !unlocked, nota: finished ? '<em class="ok" role="img" aria-label="concluída">✓</em>' : "" }));
+  // A gramática da apresentação pessoal é de nível 1: entra logo depois do Presente simples.
+  topicos.splice(1, 0, '<a href="apresentacao.html#grammar"><span aria-hidden="true">1</span><b>Apresentação pessoal</b></a>');
+  const { grammar, ...outras } = HABILIDADES;
   nav.innerHTML = item("trilha", "◎", "Início")
-    + "<p>Níveis</p>"
-    + lista.filter((x) => !x.u.extra && !x.u.soon).map(({ u, unlocked, finished }) =>
-      item(`unidade/${u.id}`, u.level, u.name, { fechado: !unlocked, nota: finished ? '<em class="ok" role="img" aria-label="concluída">✓</em>' : "" })).join("")
-    + (extras.length ? "<p>Trilhas extras</p>" + extras.map(({ u, finished }) =>
-      item(`unidade/${u.id}`, "+", u.name, { nota: finished ? '<em class="ok" role="img" aria-label="concluída">✓</em>' : "" })).join("") : "")
-    + "<p>Seu caminho</p>"
-    + item("verbos", "✎", "Verbos irregulares")
-    + item("revisar", "↺", "Para revisar", { nota: pendentes ? `<em>${pendentes}</em>` : "" })
-    + item("indice", "☰", "Índice remissivo")
-    + `<a href="leitura.html"><span aria-hidden="true">≡</span><b>Teste de leitura</b></a>`
-    + item("ajustes", "⚙", "Meu nível e tema");
+    + "<p>Habilidades</p>"
+    + `<details${aberta ? " open" : ""}><summary><span aria-hidden="true">${grammar.icone}</span><b>${grammar.nome}</b></summary><div>${topicos.join("")}${item("verbos", "✎", "Verbos irregulares")}</div></details>`
+    + Object.entries(outras).map(([k, h]) => item(k, h.icone, h.nome)).join("")
+    + "<p>Materiais</p>"
+    + item("glossario", "🗂️", "Meu glossário")
+    + item("revisar", "🔁", "Para revisar", { nota: pendentes ? `<em>${pendentes}</em>` : "" })
+    + item("indice", "🔎", "Índice remissivo")
+    + "<p>Ajustes</p>"
+    + item("ajustes", "⚙️", "Meu nível e tema");
+  if (foco) nav.querySelector("summary").focus();
 }
 
 function abrir(sim) {
