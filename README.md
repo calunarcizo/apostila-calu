@@ -90,6 +90,13 @@ e a `u4.html`. Para levar a outra unidade: carregar `layout.css` e `menu.js` no 
 `<body class="com-menu" data-unidade="…">` e trocar o cabeçalho para `class="ap-capa"`.
 Teste: `npm run build && NODE_PATH=$(npm root -g) npm run test:layout`.
 
+## Trilha do terceiro setor
+
+Cada módulo de `terceiro.html` abre só com a meta, "O que você vai aprender" (`APRENDE`, três linhas por módulo) e as etapas.
+A troca de módulo é um dropdown com os módulos do nível da pessoa (`calu-nivel`) e os que ela já começou; o nível seguinte
+aparece quando todos os do atual chegam a 60%. Sem nível salvo, vale o do módulo aberto. Módulo novo precisa de uma linha em `APRENDE`.
+Teste: `npm run build && NODE_PATH=$(npm root -g) npm run test:terceiro`.
+
 ## Trilha de memes
 
 Textos e perguntas em `memes/dados.js`; os desenhos são próprios (`memes/desenho.js`), porque imagens de meme costumam ter dono.
