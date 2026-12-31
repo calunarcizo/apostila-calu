@@ -155,7 +155,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 <style>html.trava body{visibility:hidden}</style><script>document.documentElement.classList.add("trava")</script><script type="module" src="./acesso/porteiro.js"></script></head>
 <body>
 <div class="wrap">
-  <a class="backlink" href="index.html">← Voltar à trilha</a>
+  <a class="backlink" href="index.html#listening">← Voltar a Listening</a>
   <header style="display:grid;gap:8px">
     <span class="eyebrow">Calú Narcizo English School · Listening · Terceiro setor</span>
     <h1>Ouvir e entender</h1>
@@ -213,7 +213,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="sons">
     <div class="step-head"><span class="step-num">1</span><h2>Magic -e: qual você ouviu?</h2></div>
     <p class="muted">Toque em ▶ e escolha a palavra que você ouviu.</p>
     <div class="items" id="g1"></div>
@@ -243,13 +243,13 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
     <div class="items" id="g5"></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="ditado">
     <div class="step-head"><span class="step-num">6</span><h2>Ditado</h2></div>
     <p class="muted">Ouça quantas vezes quiser e escreva a frase. Pontuação e maiúsculas não contam.</p>
     <div class="items" id="g6"></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="escuta">
     <div class="step-head"><span class="step-num">7</span><h2>Escuta longa: uma ONG em Recife</h2></div>
     <p>Primeiro ouça tudo uma vez, sem parar, e responda a pergunta de <b>skimming</b> (ideia geral). Depois ouça de novo para as perguntas de <b>scanning</b> (detalhes).</p>
     <div class="controls"><button class="play" id="g7play">Ouvir tudo</button><button class="play slow" id="g7slow">Ouvir devagar</button><button class="btn ghost small" id="g7stop">Parar</button></div>
@@ -258,7 +258,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
     <p class="transcript" id="g7text" hidden></p>
   </section>
 
-  <section class="card">
+  <section class="card" id="shadowing">
     <div class="step-head"><span class="step-num">8</span><h2>Shadowing</h2></div>
     <p>Ouça e repita junto, ao mesmo tempo que a voz, copiando o ritmo e as ligações. Faça três vezes cada frase: devagar, normal e de olhos fechados.</p>
     <div class="items" id="g8"></div>
@@ -460,6 +460,8 @@ $("g7tr").onclick = () => { $("g7text").hidden = !$("g7text").hidden; $("g7tr").
 $("myPlay").onclick = () => { const w = $("myWord").value.trim(); if (w) say(w); };
 $("myWord").addEventListener("keydown", e => { if (e.key === "Enter") $("myPlay").click(); });
 $("myNotes").addEventListener("input", persist);
+// Os exercícios são montados aqui, então a página só sabe onde fica #ditado ou #escuta depois de pronta.
+window.addEventListener("load", () => { if (["sons", "ditado", "escuta", "shadowing"].includes(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView(); });
 $("resetAll").onclick = () => { results = {}; combo = 0; $("combo").textContent = ""; persist(); buildAll(); window.scrollTo({ top: 0 }); };
 buildAll();
 </script>

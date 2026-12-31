@@ -74,6 +74,14 @@ npm run test:e2e   # teste de fumaça das páginas (precisa do Playwright instal
 | `meu-terceiro.html` | Área pessoal de estudos do terceiro setor (só conta docente; código em `meu-terceiro/`) |
 | `meu-c2.html` | Área pessoal de C2: quatro habilidades, áreas de trabalho e banco de palavras (só conta docente; código em `meu-c2/`, conteúdo em `meu-c2/dados.js`; teste `npm run test:c2`) |
 
+## Categorias do menu
+
+O menu separa a apostila em Grammar (lista que abre com os tópicos), Listening, Speaking, Reading e Writing, mais Materiais
+(glossário pessoal, Para revisar e índice). `layout/habilidades.js` diz o que aparece em cada categoria: para publicar um vídeo,
+uma música, um TED Talk, um roteiro ou um PDF, acrescente uma linha em `ATIVIDADES` com habilidade, tipo, nível, assunto e link.
+`apresentacao.html` abre inteira ou só com a parte de uma habilidade (`apresentacao.html#listening`), com um progresso só.
+O glossário (`layout/glossario.js`) fica em `calu-glossario`, neste navegador. A escolha antiga de trilhas (`calu-trilhas`) não é mais lida.
+
 ## Layout com menu lateral
 
 `layout/` guarda o que é comum às páginas: `trilha.js` (lista de unidades, temas e contas de progresso),
