@@ -162,12 +162,19 @@ input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px
 .play { font: inherit; font-size: .82rem; font-weight: 600; flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--accent); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
 .stage { font-family: var(--display); font-size: 1.05rem; color: var(--accent); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; padding-top: 6px; border-top: 3px solid var(--accent); }
 .stage small { font-family: var(--body); font-size: .8rem; color: var(--muted); }
-.map { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.map li { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
-.map li b { font-family: var(--display); color: var(--accent); }
-.map li small { color: var(--muted); font-size: .8rem; text-align: right; }
-.map li.ok { border-color: var(--good); background: var(--good-bg); }
-.map li.ok small { color: var(--good); }
+.topo { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+.troca { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: .85rem; color: var(--muted); min-width: 0; }
+.troca select { font: inherit; font-size: .95rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; max-width: 100%; min-width: 0; }
+.troca select:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.foco h2 { font-size: 1.05rem; }
+.meta-mod { border-left: 4px solid var(--signal); background: var(--soft); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 1.05rem; }
+.meta-mod b { display: block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.aprende { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.ajuda { font-size: .9rem; color: var(--muted); }
+.ajuda summary { cursor: pointer; }
+.ajuda p { margin-top: 8px; }
+.ajuda a { color: var(--accent); }
+@media (max-width: 480px) { .troca, .troca select { width: 100%; } }
 .timer { font-family: var(--mono); font-size: 2rem; color: var(--accent); }
 .warn { border-left: 4px solid var(--bad); background: var(--bad-bg); padding: 8px 14px; border-radius: 0 10px 10px 0; font-size: .9rem; }
 </style>
@@ -1162,11 +1169,8 @@ const LEVEL_NAMES = { N1: "Nível 1 · A1", N2: "Nível 2 · A2", N3: "Nível 3 
 
 </script>
 <style>
-.lvl { display: inline-block; font: 700 .72rem var(--body); letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); vertical-align: middle; }
-.lvl.c2 { background: var(--signal); color: #1d1606; }
 .map li a { text-decoration: none; color: var(--ink); font-weight: 600; }
 .map li[aria-current="true"] { border-color: var(--accent); border-width: 2px; }
-.map-level { font: 700 .78rem var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 10px 0 2px; }
 .pt, .tr-line { display: block; color: var(--muted); font-size: .86rem; font-style: italic; font-family: var(--body); }
 body.no-tr .pt, body.no-tr .tr-line { display: none; }
 details.tr { font-size: .86rem; color: var(--muted); }
@@ -1185,11 +1189,16 @@ details.tr summary { cursor: pointer; color: var(--accent); font-weight: 600; fo
 h3 { margin-top: 4px; }
 </style>
 <div class="wrap">
-  <a class="backlink" href="index.html#speaking">← Voltar a Speaking</a>
-  <header style="display:grid;gap:8px">
-    <span class="eyebrow">Calú Narcizo English School · Trilha do terceiro setor</span>
+  <div class="topo">
+    <a class="backlink" href="index.html#speaking">← Voltar a Speaking</a>
+    <label class="troca">Trocar de módulo <select id="modSel"></select></label>
+  </div>
+  <header class="card foco">
+    <span class="eyebrow">Trilha do terceiro setor · <span id="nivelMod"></span></span>
     <h1 id="title">Terceiro setor</h1>
-    <p class="muted" id="goal"></p>
+    <p class="meta-mod"><b>Sua meta</b> <span id="goal"></span></p>
+    <h2>O que você vai aprender</h2>
+    <ul class="aprende" id="aprende"></ul>
   </header>
 
   <div class="scorebar" aria-live="polite">
@@ -1200,13 +1209,6 @@ h3 { margin-top: 4px; }
   </div>
   <div class="warn" id="noVoice" hidden>Não encontrei voz em inglês americano neste aparelho, então o áudio não vai tocar. Os jogos funcionam do mesmo jeito.</div>
 
-  <section class="card">
-    <div class="step-head"><span class="step-num">0</span><h2>Os módulos</h2></div>
-    <p class="muted">Do acolhimento de visitantes ao grant writing C2. Comece pelo seu nível e avance quando quiser: todos os módulos ficam abertos. Um módulo fica verde quando você acerta 60% dele.</p>
-    <div id="map"></div>
-    <p class="callout"><strong>Pontos:</strong> acerto de primeira vale 10, de segunda vale 5. Acertos seguidos viram combo. Toque em <b>Ouvir</b> para escutar com voz americana. Cada módulo termina com um <b>role-play com roteiro pronto</b>: dá para treinar sozinho(a) com a voz ou fazer em aula com Calú.</p>
-  </section>
-
   <div id="mod" style="display:grid;gap:22px"></div>
 
   <section class="card final" id="final">
@@ -1215,7 +1217,11 @@ h3 { margin-top: 4px; }
     <p id="finalMsg" class="muted">Faça os jogos para ver o seu resultado.</p>
     <p><a class="btn" id="nextMod" href="#">Próximo módulo →</a></p>
   </section>
-  <p class="muted" style="font-size:.85rem">Seu progresso fica salvo neste navegador.</p>
+  <details class="ajuda"><summary>Como funcionam os pontos e os níveis</summary>
+    <p>Acerto de primeira vale 10, de segunda vale 5. Acertos seguidos viram combo. O módulo fica concluído quando você acerta 60% dele.</p>
+    <p id="nivelNota"></p>
+    <p>Seu progresso fica salvo neste navegador.</p>
+  </details>
 </div>
 <script>
 MODS.push({
@@ -1295,6 +1301,29 @@ MODS.push({
   }
 });
 
+// "O que você vai aprender", no topo de cada módulo.
+const APRENDE = {
+  recepcao: ["Dar as boas-vindas e puxar um small talk curto", "Oferecer café ou água com Can I get you…?", "Mostrar o espaço e explicar onde ficam as coisas"],
+  fazemos: ["Responder What does your organization do?", "Usar to be para dizer quem é e verbo de ação para dizer o que faz", "Falar das causas da organização: moradia, clima, direitos humanos"],
+  voluntarios: ["Dar instruções e explicar o que é obrigatório e o que é proibido", "Usar at, on e in para horários, dias e meses", "Preparar a pessoa voluntária para uma saída de campo"],
+  eventos: ["Fazer check-in no hotel e no evento", "Abrir uma conversa no coffee break e fazer boas perguntas", "Encerrar a conversa com educação e manter o contato"],
+  pitch: ["Montar o pitch em 7 partes, do nome ao pedido", "Escolher o tempo verbal de cada parte", "Usar since, for e in para contar a história da organização"],
+  termos: ["Diferenciar NGO, nonprofit, charity e CSO", "Escolher o termo conforme o país e o contexto", "Explicar em inglês que tipo de organização é a sua"],
+  raca: ["Explicar as categorias de raça do IBGE em inglês", "Falar de favela, periferia e quilombo sem reforçar estigma", "Responder à pergunta de uma jornalista estrangeira"],
+  reuniao: ["Entender circle back, loop in, take it offline e outras expressões de call", "Usar essas expressões para concordar, retomar e adiar um assunto", "Participar de uma call com parceiros de vários países"],
+  pessoas: ["Trocar termos como the poor e victims por termos que respeitam as pessoas", "Reescrever frases com foco na potência", "Responder com tato a quem ainda usa a linguagem antiga"],
+  officer: ["Reconhecer os cargos de uma fundação e de uma ONG", "Prever o que um Program Officer pergunta", "Responder com dado, história e transparência sobre riscos"],
+  captacao: ["Diferenciar grant, endowment, crowdfunding e matching gift", "Entender uma chamada e uma letter of inquiry", "Pedir mais prazo por telefone e por e-mail"],
+  politica: ["Explicar eleição, Congresso e economia em inglês", "Separar fato, opinião com cuidado e opinião forte demais", "Ligar o cenário político ao trabalho da organização"],
+  perfis: ["Descrever perfis de personalidade e de liderança", "Reconhecer pistas do perfil na reunião e no e-mail", "Adaptar o jeito de falar a cada perfil"],
+  palestra: ["Montar a fala: abertura, mapa, dados, caso real e fechamento", "Usar frases de transição e apresentar slides com dados", "Responder a perguntas difíceis e ganhar tempo para pensar"],
+  grant: ["Conhecer as partes de uma grant proposal", "Diferenciar input, activity, output, outcome e impact", "Passar um projeto de lei de incentivo para o logframe"],
+  contas: ["Usar o vocabulário de auditoria, orçamento e contrapartida", "Diferenciar cash match de in-kind contribution", "Transformar um relato em parágrafo de impacto com dados"],
+  c2escrita: ["Cortar adjetivos e mostrar o impacto com evidência", "Usar vocabulário de alta precisão, como scalable framework e catalytic funding", "Defender core support diante de um comitê avaliador"],
+  c2negocia: ["Negociar overhead, recurso flexível e compromisso de vários anos", "Suavizar e fortalecer frases em um impasse", "Propor relatórios mais simples e prazos realistas"],
+  c2painel: ["Montar uma fala de 3 minutos para um painel internacional", "Discordar com elegância e devolver a palavra", "Moderar um painel e abrir para perguntas"]
+};
+
 const LORDER = ["N1", "N2", "N3", "N4", "N5", "C2"];
 MODS.sort((a, b) => LORDER.indexOf(a.lvl) - LORDER.indexOf(b.lvl));
 const $ = id => document.getElementById(id);
@@ -1335,14 +1364,26 @@ function persist() {
   try { const d = new Date().toLocaleDateString("sv"); const days = JSON.parse(localStorage.getItem("calu-days") || "[]"); if (!days.includes(d)) { days.push(d); localStorage.setItem("calu-days", JSON.stringify(days.slice(-400))); } } catch {}
   updateScore();
 }
-function renderMap() {
-  let html = "", last = null;
-  MODS.forEach((m, i) => { if (m.lvl !== last) { if (last) html += "</ul>"; html += `<p class="map-level">${LEVEL_NAMES[m.lvl]}</p><ul class="map">`; last = m.lvl; }
-    const s = m.id === M.id ? { right: Object.values(results).filter(v => v > 0).length, total: TOTAL } : statsOf(m.id);
-    const ok = s && s.right / s.total >= 0.6;
-    html += `<li class="${ok ? "ok" : ""}" ${m.id === M.id ? 'aria-current="true"' : ""}><b>${i + 1}</b><a href="#${m.id}">${m.title}</a><small>${ok ? "✓ " : ""}${s ? s.right + " de " + s.total : "novo"}</small></li>`; });
-  $("map").innerHTML = html + "</ul>";
+// Nível da pessoa (1 a 6, o mesmo da página inicial). Sem nível salvo, vale o do módulo aberto.
+const nivelSalvo = () => { const n = +lsg("calu-nivel", 0); return LORDER[n - 1] ? n : 0; };
+const doNivel = l => MODS.filter(m => m.lvl === l);
+const passou = m => { const s = statsOf(m.id); return !!s && s.right / s.total >= 0.6; };
+// Sobe de nível só quando todos os módulos do nível estão concluídos.
+function nivelAtual() {
+  const de = nivelSalvo() ? nivelSalvo() - 1 : LORDER.indexOf(M.lvl);
+  return LORDER.slice(de).find(l => doNivel(l).some(m => !passou(m))) || LORDER[LORDER.length - 1];
 }
+function renderTroca() {
+  const nv = nivelAtual(), meus = doNivel(nv), outros = MODS.filter(m => m.lvl !== nv && (m === M || statsOf(m.id)));
+  const op = (m, comNivel) => `<option value="${m.id}"${m === M ? " selected" : ""}>${passou(m) ? "✓ " : ""}${esc(m.title)}${comNivel ? " (" + (m.lvl === "C2" ? "C2" : LEVEL_NAMES[m.lvl].split(" · ")[1]) + ")" : ""}</option>`;
+  const html = `<optgroup label="${LEVEL_NAMES[nv]}">${meus.map(m => op(m)).join("")}</optgroup>` + (outros.length ? `<optgroup label="Você já abriu">${outros.map(m => op(m, true)).join("")}</optgroup>` : "");
+  if ($("modSel").dataset.html !== html) { $("modSel").innerHTML = html; $("modSel").dataset.html = html; }
+  $("nivelNota").innerHTML = (nivelSalvo() ? "A lista de módulos segue o seu nível" : "Você ainda não informou o seu nível, então a lista segue o módulo aberto") + `. Os módulos seguintes aparecem quando você conclui os deste nível. <a href="index.html#ajustes">${nivelSalvo() ? "Mudar" : "Informar"} meu nível</a>`;
+  const i = meus.indexOf(M), nx = [...meus.slice(i + 1), ...meus.slice(0, Math.max(i, 0))].find(m => !passou(m));
+  $("nextMod").href = nx ? "#" + nx.id : "index.html#speaking";
+  $("nextMod").textContent = nx ? "Próximo módulo: " + nx.title + " →" : "Voltar a Speaking →";
+}
+$("modSel").onchange = () => { location.hash = $("modSel").value; };
 function updateScore() {
   const done = Object.keys(results).length, right = Object.values(results).filter(v => v > 0).length, pts = ptsOf();
   $("scoreText").textContent = `${pts} pontos · ${done} de ${TOTAL}`;
@@ -1354,7 +1395,7 @@ function updateScore() {
     pct >= 90 ? `Medalha de ouro: ${pts} pontos. Agora faça o role-play em voz alta e grave para Calú.` :
     pct >= 60 ? `Módulo concluído com ${pts} pontos. Refaça os itens com erro para subir de medalha.` :
     `Você terminou com ${pts} pontos. Toque em Recomeçar módulo: na segunda vez fica bem mais fácil.`;
-  renderMap();
+  renderTroca();
 }
 function hit(id, ok) {
   if (!(id in results)) { if (ok) { results[id] = 2; combo++; } else { results[id] = 0; combo = 0; } }
@@ -1484,10 +1525,11 @@ function load(id) {
   M = MODS.find(m => m.id === id) || MODS[0]; lss("calu-3s-last", M.id);
   saved = lsg(KEY(M.id), {}) || {}; results = saved.results || {}; combo = 0; $("combo").textContent = "";
   document.title = M.title + " · Terceiro setor";
-  $("title").innerHTML = esc(M.title) + ` <span class="lvl ${M.lvl === "C2" ? "c2" : ""}">${LEVEL_NAMES[M.lvl]}</span>`;
-  $("goal").textContent = "Meta: " + M.goal;
+  $("title").textContent = M.title; $("nivelMod").textContent = LEVEL_NAMES[M.lvl];
+  $("goal").textContent = M.goal;
+  $("aprende").replaceChildren(...APRENDE[M.id].map(t => el("li", null, t)));
   const mod = $("mod"); mod.textContent = "";
-  const stg = el("div", "stage"); stg.append(document.createTextNode(M.title), el("small", null, M.sub)); mod.append(stg);
+  const stg = el("div", "stage"); mod.append(stg);
   let n = 1, total = 0;
   const c1 = card(n++, "O que muda"); const intro = el("div"); intro.style.display = "grid"; intro.style.gap = "12px"; intro.innerHTML = M.intro; c1.append(intro);
   if (M.extraModel) modelList(intro.querySelector("#" + M.extraModel.id), M.extraModel.lines);
@@ -1503,15 +1545,14 @@ function load(id) {
   (M.quizzes || []).forEach(q => { const c = card(n++, q.title, q.hint); quiz(c, q); });
   const cr = card(n++, "🎭 Role-play: " + M.role.title); roleplay(cr, M.role);
   TOTAL = total;
-  const i = MODS.indexOf(M), nx = MODS[(i + 1) % MODS.length];
-  $("nextMod").href = "#" + nx.id; $("nextMod").textContent = (i + 1 < MODS.length ? "Próximo módulo: " : "Voltar ao começo: ") + nx.title + " →";
+  stg.append(document.createTextNode("Trilha de conteúdo"), el("small", null, (n - 1) + " etapas"));
   updateScore();
 }
 $("resetAll").onclick = () => { if (!M) return; results = {}; saved = { quiz: saved.quiz }; persist(); load(M.id); window.scrollTo({ top: 0 }); };
 function setTr(on) { document.body.classList.toggle("no-tr", !on); $("trToggle").setAttribute("aria-pressed", on ? "true" : "false"); $("trToggle").textContent = "🇧🇷 Tradução: " + (on ? "sim" : "não"); }
 $("trToggle").onclick = () => { const on = $("trToggle").getAttribute("aria-pressed") !== "true"; lss("calu-3s-tr", on); setTr(on); };
 setTr(lsg("calu-3s-tr", true));
-function route() { const h = location.hash.slice(1); const id = MODS.some(m => m.id === h) ? h : lsg("calu-3s-last", MODS[0].id); if (!M || M.id !== id) { load(id); window.scrollTo({ top: 0 }); } }
+function route() { const h = location.hash.slice(1); const id = MODS.some(m => m.id === h) ? h : lsg("calu-3s-last", null) || doNivel(LORDER[Math.max(nivelSalvo(), 1) - 1])[0].id; if (!M || M.id !== id) { load(id); window.scrollTo({ top: 0 }); } }
 window.addEventListener("hashchange", route);
 route();
 </script>
